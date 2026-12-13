@@ -37,14 +37,23 @@ test('Chanel case study supports popovers, sortable tables, brand filter, waterf
   await fy25Header.locator('button').click();
   await expect(fy25Header).toHaveAttribute('aria-sort', 'descending');
 
-  // Hovering a trajectory observation column stays stable without oscillating back to FY2025
+  // Hovering or tapping a year updates the measure and the recovery gap together
   const trajectory = page.locator('[data-chanel-trajectory]').first();
   await trajectory.scrollIntoViewIfNeeded();
   const fy23Zone = trajectory.locator('[data-trajectory-observation="0"]');
-  await fy23Zone.hover();
+  if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+    await fy23Zone.hover();
+  } else {
+    await fy23Zone.tap();
+  }
   await page.waitForTimeout(450);
   await expect(trajectory.locator('[data-trajectory-year="0"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(trajectory.locator('[data-trajectory-label]')).toHaveText('FY2023');
+  await expect(trajectory.locator('[data-track-end]')).toHaveText(Array(3).fill('100.0 · Baseline'));
+  await trajectory.getByRole('button', { name: 'FY2025', exact: true }).click();
+  await expect(trajectory.locator('[data-track-end]')).toHaveText([
+    '97.6 · −2.4 pts', '73.5 · −26.5 pts', '70.5 · −29.5 pts',
+  ]);
 
   // Waterfall SVG bar click syncs readout
   const bridge = page.locator('.chanel-bridge');
