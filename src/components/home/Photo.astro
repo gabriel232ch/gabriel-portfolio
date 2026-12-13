@@ -1,0 +1,8 @@
+---
+import { variants, type Photograph } from '../../lib/photography';
+interface Props { photo: Photograph; sizes: string; class?: string }
+const { photo, sizes, class: cssClass } = Astro.props;
+const srcset = variants(photo).map(({ width, name }) => '/photos/' + name + '.webp ' + width + 'w').join(', ');
+---
+<img class={cssClass} src={photo.src} {srcset} {sizes} width={photo.width} height={photo.height}
+  alt={photo.alt} loading="lazy" decoding="async" />

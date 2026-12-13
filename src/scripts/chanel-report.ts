@@ -77,8 +77,7 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
   const years = [...chart.querySelectorAll<HTMLButtonElement>('[data-trajectory-year]')];
   const guide = chart.querySelector<SVGLineElement>('[data-trajectory-guide]');
   const gapLabel = chart.querySelector<SVGTextElement>('[data-slope-gap-label]');
-  const plot = chart.querySelector<SVGSVGElement>('[data-trajectory-plot]');
-  const x100 = 136 + ((100 - 40) / 66) * (560 - 136);
+  const plot = chart.querySelector<SVGSVGElement | HTMLElement>('[data-trajectory-plot]');
   let activeYear = records.length - 1;
 
   const activate = (index: number) => {
@@ -124,34 +123,10 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
       }
 
       if (isFinance) {
-        const focus = chart.querySelector<SVGCircleElement>(`[data-trajectory-focus="${i}"]`);
-        const gapBar = chart.querySelector<SVGRectElement>(`[data-track-gap="${i}"]`);
-        const reboundBar = chart.querySelector<SVGRectElement>(`[data-track-rebound="${i}"]`);
-        const endText = chart.querySelector<SVGTextElement>(`[data-track-end="${i}"]`);
-        const troughPos = records[1]?.metrics[i]?.trackPos ?? metric.trackPos;
-        const gapLeft = Math.min(metric.trackPos, x100);
-        const gapWidth = Math.max(0, x100 - metric.trackPos);
-
-        focus?.setAttribute('cx', String(metric.trackPos));
-        gapBar?.setAttribute('x', String(gapLeft));
-        gapBar?.setAttribute('width', String(gapWidth));
-        if (gapBar) gapBar.dataset.deep = String(metric.isDeepLoss);
-
-        if (reboundBar) {
-          if (index === 2) {
-            reboundBar.setAttribute('x', String(Math.min(troughPos, metric.trackPos)));
-            reboundBar.setAttribute('width', String(Math.abs(metric.trackPos - troughPos)));
-            reboundBar.style.opacity = '1';
-          } else {
-            reboundBar.style.opacity = '0';
-          }
-        }
-
-        if (endText) {
-          endText.textContent =
-            index === 0 ? `${metric.index} · Baseline` : `${metric.index} · ${metric.gapPts}`;
-          endText.classList.toggle('is-negative', metric.isDeepLoss);
-        }
+        const track = chart.querySelector<HTMLElement>(`[data-trajectory-line="${i}"]`);
+        track?.style.setProperty('--level', metric.trackPos + '%');
+        const end = track?.querySelector('[data-track-end]');
+        if (end) end.textContent = metric.index + ' · ' + metric.gapPts;
       } else {
         const point = chart.querySelector(`[data-trajectory-focus="${i}"]`);
         point?.setAttribute('cx', String(row.x));
@@ -177,11 +152,15 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
     });
   });
 
-  // Full-zone hover bands inside SVG with pointerleave ONLY on the plot SVG
-  chart.querySelectorAll<SVGElement>('[data-trajectory-observation]').forEach((zone) => {
+  // Only the pricing plot has time on its horizontal axis. In the recovery
+  // chart a horizontal position represents a percentage, so preview on year
+  // buttons instead. Touch scrolling must never select a different year.
+  chart.querySelectorAll<SVGElement | HTMLButtonElement>('[data-trajectory-observation]').forEach((zone) => {
     const idx = Number(zone.dataset.trajectoryObservation);
-    zone.addEventListener('pointerenter', () => activate(idx));
-    zone.addEventListener('pointermove', () => activate(idx));
+    zone.addEventListener('pointerenter', (event) => {
+      if (event instanceof PointerEvent && event.pointerType === 'mouse') activate(idx);
+    });
+    if (isFinance) return;
     zone.addEventListener('click', () => {
       selectedYear = idx;
       activate(selectedYear);
@@ -189,6 +168,7 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
   });
 
   plot?.addEventListener('pointerleave', (event) => {
+    if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse') return;
     const rect = plot.getBoundingClientRect();
     const stillInside =
       event.clientX >= rect.left &&

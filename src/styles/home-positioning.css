@@ -1,92 +1,3 @@
-/* Editorial positioning, capabilities, and remote contact layers.
- * Uses only frozen semantic typography tokens (--font-* and --font-size-*). */
-
-.home-hero--photographic .home-hero__context {
-  display: grid;
-  gap: var(--space-4);
-  max-width: 34rem;
-}
-
-.home-hero__eyebrow {
-  margin: 0;
-  color: rgb(255 255 255 / 78%);
-  font-family: var(--font-metadata);
-  font-size: var(--font-size-micro);
-  letter-spacing: 0.1em;
-}
-
-.home-hero__role {
-  margin: 0;
-  max-width: 38ch;
-  color: rgb(255 255 255 / 88%);
-  font-family: var(--font-reading);
-  font-size: var(--font-size-supporting);
-  line-height: 1.55;
-}
-
-.home-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-2);
-}
-
-.home-hero__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid rgb(255 255 255 / 42%);
-  border-radius: 999px;
-  color: #fff;
-  background: rgb(7 22 34 / 45%);
-  font-family: var(--font-metadata);
-  font-size: var(--font-size-micro);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition:
-    background-color var(--motion-fast) var(--ease-editorial),
-    border-color var(--motion-fast) var(--ease-editorial),
-    transform var(--motion-fast) var(--ease-editorial);
-}
-
-.home-hero__cta--primary {
-  background: #fff;
-  border-color: #fff;
-  color: #071622;
-}
-
-.home-hero__cta:hover {
-  transform: translateY(-1px);
-  border-color: #fff;
-}
-
-.home-hero__cta--primary:hover {
-  background: #f4f3f6;
-}
-
-@media (max-width: 47.99rem) {
-  .home-hero__eyebrow {
-    color: var(--accent-strong);
-  }
-
-  .home-hero__role {
-    color: var(--ink-muted);
-  }
-
-  .home-hero__cta {
-    color: var(--ink);
-    border-color: var(--hairline);
-    background: var(--paper-raised);
-  }
-
-  .home-hero__cta--primary {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
-}
-
 /* Capabilities & Track Record */
 .home-capabilities,
 .home-contact {
@@ -421,10 +332,6 @@
 }
 
 @media (min-width: 72rem) {
-  .home-hero--photographic .home-hero__context {
-    grid-column: 1 / span 5;
-  }
-
   .home-capabilities__header,
   .home-capabilities__pillars,
   .home-capabilities__ledger,

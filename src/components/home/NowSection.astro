@@ -1,5 +1,6 @@
 ---
-import type { HOME_STATE } from '../../data/home';
+import Photo from './Photo.astro';
+import { HOME_STATE } from '../../data/home';
 
 interface Props {
   now: typeof HOME_STATE.now;
@@ -23,6 +24,11 @@ const tripDates = dateFormat.formatRange(new Date(trip.startDate), new Date(trip
     <p class="home-now__intro">{now.intro}</p>
   </div>
 
+  <figure class="florence">
+    <Photo photo={HOME_STATE.intro.portrait} sizes="(max-width: 700px) 90vw, 55vw" />
+    <figcaption>{HOME_STATE.intro.portrait.caption} · Piazzale Michelangelo</figcaption>
+  </figure>
+
   <div class="home-now__trip" aria-labelledby="hong-kong-title">
     <div class="home-now__trip-heading">
       <h3 id="hong-kong-title">{trip.place}</h3>
@@ -31,14 +37,7 @@ const tripDates = dateFormat.formatRange(new Date(trip.startDate), new Date(trip
     <div class="home-now__photos">
       {trip.photos.map((photo, index) => (
         <figure class="home-now__photo" data-personal-snapshot>
-          <img
-            src={photo.src}
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            loading="lazy"
-            decoding="async"
-          />
+          <Photo photo={photo} sizes={index === 0 ? "320px" : "85vw"} />
           {index === 0 && <figcaption>{photo.caption}</figcaption>}
         </figure>
       ))}
@@ -50,14 +49,7 @@ const tripDates = dateFormat.formatRange(new Date(trip.startDate), new Date(trip
     <div class="home-now__moments-grid">
       {now.personalMoments.photos.map((photo) => (
         <figure class="home-now__moment" data-personal-moment>
-          <img
-            src={photo.src}
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            loading="lazy"
-            decoding="async"
-          />
+          <Photo photo={photo} sizes="(max-width: 700px) 55vw, 320px" />
           <figcaption>{photo.caption}</figcaption>
         </figure>
       ))}
