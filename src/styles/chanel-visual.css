@@ -505,7 +505,10 @@
 .chanel-report .report-details { transition: border-color 300ms; }
 .chanel-report .report-details[open] { border-color: var(--accent); }
 .chanel-report [data-chanel-visible] { transition: opacity 750ms var(--chanel-ease), transform 850ms var(--chanel-ease); }
-.chanel-report [data-chanel-visible='false'] { opacity: 0; transform: translateY(24px); }
+.chanel-report [data-chanel-visible='false'] { opacity: 0; }
+/* Keep chart controls under the pointer throughout the entry animation. */
+.chanel-report [data-chanel-visible='false']:not(.chanel-viz) { transform: translateY(24px); }
+.chanel-viz__segments button { scroll-margin-block: 6rem; }
 .chanel-trajectory[data-chanel-visible='false'] .chanel-trajectory__line { stroke-dashoffset: 1; }
 .chanel-trajectory[data-chanel-visible='false'] .chanel-kpi-card__bar-fill { transform: scaleY(0); }
 .chanel-bridge[data-chanel-visible='false'] .chanel-bridge__bar { transform: scaleY(.01); }

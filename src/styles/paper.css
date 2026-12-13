@@ -28,3 +28,17 @@
 }
 ::selection { background: var(--ink); color: var(--paper); }
 html { scroll-padding-top: 5rem; }
+
+/* On a phone the floating button covered résumé and source links. The home
+   signature already leads to the top. Reports keep a button after the text. */
+@media (max-width: 48rem) {
+  .edition ~ .back-to-top { display: none; }
+  .back-to-top {
+    position: static;
+    display: flex;
+    margin: 1rem auto max(2rem,env(safe-area-inset-bottom));
+  }
+}
+@media (scripting: none) {
+  [data-theme-toggle], [data-back-to-top] { display: none; }
+}
