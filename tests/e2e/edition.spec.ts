@@ -53,3 +53,15 @@ test.describe('HTML-only reading', () => {
     }
   });
 });
+
+test('study pages including the Olist period comparison fit on small phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  for (const route of ['olist-marketplace-analysis', 'luxury-handbag-pricing-architecture', 'why-some-people-choose-smaller-companies']) {
+    await page.goto('/work/' + route + '/');
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, route).toBeLessThanOrEqual(1);
+  }
+});
