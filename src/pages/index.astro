@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/home/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeNavigation from '../components/home/HomeNavigation.astro';
 import HomeHero from '../components/home/HomeHero.astro';
@@ -20,6 +21,8 @@ import '../styles/home-chanel-experience.css';
 import '../styles/home-spacing.css';
 import '../styles/home-photographic.css';
 import '../styles/home-positioning.css';
+import StudyIndex from '../components/home/StudyIndex.astro';
+import '../styles/edition.css';
 ---
 
 <BaseLayout
@@ -27,24 +30,19 @@ import '../styles/home-positioning.css';
   description="Gabriel Chen — bilingual (EN/ZH) data & commercial analyst and AI workflow builder. Marketplace analytics (PostgreSQL, Python, Tableau, Power BI), luxury pricing & financial research, and repeatable AI research systems."
   noindex={false}
 >
-  <main>
+  <main class="edition" id="top">
     <div class="site-progress" aria-hidden="true"><span data-scroll-progress></span></div>
     <HomeNavigation />
     <HomeHero state={HOME_STATE} />
-    <CapabilitiesSection capabilities={HOME_STATE.capabilities} />
+    <StudyIndex />
     <OlistChapter copy={HOME_STATE.projects.olist} />
     <ChanelChapter copy={HOME_STATE.projects.chanel} />
     <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
+
+    <CapabilitiesSection capabilities={HOME_STATE.capabilities} />
     <WorkWithMeSection workWithMe={HOME_STATE.workWithMe} profile={HOME_STATE.profile} />
     <figure class="photo-interlude" data-photo-placement="venice">
-      <img
-        src={HOME_STATE.photography.venice.src}
-        width={HOME_STATE.photography.venice.width}
-        height={HOME_STATE.photography.venice.height}
-        alt={HOME_STATE.photography.venice.alt}
-        loading="lazy"
-        decoding="async"
-      />
+      <Photo photo={HOME_STATE.photography.venice} sizes="100vw" />
       <figcaption>{HOME_STATE.photography.venice.caption}</figcaption>
     </figure>
     <NowSection now={HOME_STATE.now} />

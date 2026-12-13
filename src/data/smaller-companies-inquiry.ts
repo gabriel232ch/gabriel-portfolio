@@ -64,7 +64,7 @@ export const SMALLER_COMPANIES_INQUIRY = {
     },
     {
       id: 'source-truth',
-      heading: 'The output problem was partly an upstream information problem',
+      heading: 'Which facts could a candidate verify?',
       questionBefore:
         'If an answer was absent or inaccurate, was the prompt the only thing that needed work?',
       evidenceOrProblem:
@@ -72,7 +72,7 @@ export const SMALLER_COMPANIES_INQUIRY = {
       reframe:
         'Before optimizing what AI said, I needed to understand what information existed, how consistent it was, and which facts could be trusted.',
       body: [
-        'The prompt test and the review of available company information pointed in the same direction: output quality was constrained by the information environment upstream.',
+        'I could see gaps in model answers and in the available company material. I couldn’t isolate whether the gaps came from the sources, the retrieval process or the model.',
         'The work therefore moved from GEO output optimization toward information quality and a more dependable source of truth. This was an accumulation of signals, not a conclusion drawn from one test.',
       ],
       archiveHref: `${timelineUrl}#early-inquiry-geo-and-information-quality`,

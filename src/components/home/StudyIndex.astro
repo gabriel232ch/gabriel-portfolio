@@ -1,0 +1,27 @@
+---
+import { HOME_STATE } from '../../data/home';
+
+const { projects } = HOME_STATE;
+const entries = [
+  ['olist-chart', 'Olist', 'Marketplace analytics', 'Which delivery problems still needed attention?', projects.olist.href, 'daybreak', 'Explore chart'],
+  ['chanel-chart', 'Chanel', 'Financial research', 'Did profit recover as far as sales?', projects.chanel.href, 'tide', 'Explore chart'],
+  ['inquiry-questions', 'Choosing a firm', 'AI & candidate research', 'What could a candidate actually verify?', projects.smallerCompanies.href, 'dusk', 'Explore questions'],
+];
+---
+<section class="studies" id="work" aria-labelledby="study-title">
+  <h2 id="study-title">Selected <em>work</em></h2>
+  <ol>
+    {entries.map(([id, title, field, question, href, print, view], i) => (
+      <li>
+        <a class="study-page" href={href}>
+          <span class="study-number">0{i+1}</span>
+          <span class="study-print"><img loading="lazy" src={'/prints/'+print+'-1200.webp'} alt="" width="1200" height="600" /></span>
+          <span class="study-title">{title}</span>
+          <span class="study-question"><small>{field}</small>{question}</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <a class="study-jump" href={'#'+id} aria-label={view+' for '+title}>{view} ↓</a>
+      </li>
+    ))}
+  </ol>
+</section>

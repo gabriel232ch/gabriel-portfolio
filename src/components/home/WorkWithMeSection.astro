@@ -21,16 +21,6 @@ const { workWithMe, profile } = Astro.props;
     <p class="body-copy home-contact__lede">{workWithMe.lede}</p>
   </div>
 
-  <div class="home-contact__modes">
-    {workWithMe.modes.map((mode) => (
-      <article class="home-contact__mode">
-        <p class="data-copy">{mode.label}</p>
-        <h3 class="editorial">{mode.title}</h3>
-        <p>{mode.description}</p>
-      </article>
-    ))}
-  </div>
-
   <div class="home-contact__actions-panel">
     <div class="home-contact__direct">
       <p class="data-copy">DIRECT CONTACT</p>
@@ -56,22 +46,38 @@ const { workWithMe, profile } = Astro.props;
       <a href="/llms.txt">llms.txt ↗</a>
     </nav>
   </div>
+
+  <div class="home-contact__modes">
+    {workWithMe.modes.map((mode) => (
+      <article class="home-contact__mode">
+        <p class="data-copy">{mode.label}</p>
+        <h3 class="editorial">{mode.title}</h3>
+        <p>{mode.description}</p>
+      </article>
+    ))}
+  </div>
 </section>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
+    const original = button.textContent;
+    let reset: number;
     button.addEventListener('click', async () => {
       const email = button.dataset.copyEmail;
       if (!email) return;
       try {
         await navigator.clipboard.writeText(email);
-        const original = button.textContent;
         button.textContent = 'Copied';
-        window.setTimeout(() => {
-          button.textContent = original;
-        }, 2000);
       } catch {
-        window.location.href = `mailto:${email}`;
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector('.home-contact__email')!);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        button.textContent = 'Copy manually';
+      } finally {
+        clearTimeout(reset);
+        reset = window.setTimeout(() => { button.textContent = original; }, 2500);
       }
     });
   });

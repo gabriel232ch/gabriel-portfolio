@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 import { HOME_STATE } from '../../data/home';
 
 interface Props {
@@ -9,15 +10,7 @@ const { closing } = Astro.props;
 ---
 
 <footer class="home-closing editorial-grid" data-home-closing>
-  <img
-    class="home-closing__backdrop"
-    src={HOME_STATE.photography.coast.src}
-    width={HOME_STATE.photography.coast.width}
-    height={HOME_STATE.photography.coast.height}
-    alt={HOME_STATE.photography.coast.alt}
-    loading="lazy"
-    decoding="async"
-  />
+  <Photo photo={HOME_STATE.photography.coast} sizes="100vw" class="home-closing__backdrop" />
   <div class="home-closing__note">
     <p class="home-closing__message editorial">{closing.message}</p>
     <nav class="home-closing__links" aria-label="Gabriel links">

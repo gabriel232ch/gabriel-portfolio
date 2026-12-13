@@ -99,12 +99,28 @@ if (existsSync(indexPath)) {
       errors.push(`dist/index.html missing required reference: ${snippet}`);
     }
   }
+}
 
-  // Ensure every local image referenced by homepage exists in dist/
-  const imgSrcMatches = indexHtml.matchAll(/<img[^>]+src="(\/[^"]+)"/g);
-  for (const match of imgSrcMatches) {
-    const assetRel = decodeURIComponent(match[1].replace(/^\//, ''));
-    checkFile(assetRel);
+// Validate all image candidates, including high-DPI options and on-demand prints.
+for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
+  const file = resolve(distDir, route);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, 'utf8');
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    for (const [, sources] of tag.matchAll(/\s(?:src|srcset)="([^"]+)"/g)) {
+      for (const candidate of sources.split(',')) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (url.startsWith('/')) checkFile(decodeURIComponent(url.slice(1)));
+      }
+    }
+    const plate = tag.match(/data-plate="([a-z-]+)"/)?.[1];
+    if (plate) {
+      checkFile(`prints/${plate}-1200.webp`);
+      checkFile(`prints/${plate}-2400.webp`);
+    }
+  }
+  for (const [, fragment] of html.matchAll(/<a\b[^>]*\shref="#([^"]+)"/g)) {
+    if (!html.includes(` id="${fragment}"`)) errors.push(`Missing #${fragment} on ${route}`);
   }
 }
 

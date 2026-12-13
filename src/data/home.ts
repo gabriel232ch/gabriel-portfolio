@@ -14,8 +14,6 @@ export interface HomeArchiveItem {
 export const HOME_STATE = {
   profile: {
     eyebrow: 'DATA & COMMERCIAL ANALYST · AI WORKFLOWS · EN / ZH',
-    roleNote:
-      'Remote analytics, commercial research, and AI-assisted workflows — open to full-time roles and focused project engagements.',
     email: 'gabrielchen060@gmail.com',
     linkedin: 'https://www.linkedin.com/in/wentao-chen-476155367',
     github: 'https://github.com/gabriel232ch',
@@ -36,34 +34,34 @@ export const HOME_STATE = {
   },
   capabilities: {
     kicker: 'CAPABILITIES & TRACK RECORD',
-    heading: 'Rigorous analysis, paired with repeatable AI workflows.',
+    heading: 'How I work',
     lede:
-      'I help commercial, e-commerce, and lean teams turn messy operational data and public market evidence into decision-ready priorities — and codify recurring research into dependable agent workflows.',
+      'I investigate where a business is losing ground, check competing explanations and build tools that make the next investigation easier.',
     pillars: [
       {
         index: '01',
         label: 'MARKETPLACE & OPS ANALYTICS',
-        title: 'Diagnose operational leaks and shifting KPIs',
+        title: 'Find where service slipped',
         summary:
-          'Multi-table SQL modeling, metric decomposition, cohort timing diagnostics, and sensitivity checks that separate active risk from static dashboard noise.',
+          'I use SQL to follow orders over time, compare markets and check how much a shortlist changes when the rules change.',
         proofLabel: 'See Olist study →',
         proofHref: '#olist',
       },
       {
         index: '02',
         label: 'COMMERCIAL & PRICING RESEARCH',
-        title: 'Structure filings, pricing ladders, and peer signals',
+        title: 'Reconcile prices with performance',
         summary:
-          'Operating-profit bridges, cross-brand price-architecture panels, and bilingual (EN/ZH) public-source synthesis with explicit evidence boundaries.',
+          'I compare company filings with competitor disclosures and product prices, keeping different currencies, dates and business units separate.',
         proofLabel: 'See Chanel study →',
         proofHref: '#chanel',
       },
       {
         index: '03',
         label: 'AI AGENT WORKFLOWS & SYSTEMS',
-        title: 'Turn complex research into reusable pipelines',
+        title: 'Build a repeatable research process',
         summary:
-          'Multi-agent research harnesses, Golden-Sample content systems, multi-platform LLM evaluation matrices, and production MCP integrations.',
+          'I compare model answers with primary sources, turn reviewed examples into writing guides and connect assistants to working tools through MCP.',
         proofLabel: 'See research systems →',
         proofHref: '#smaller-companies',
       },
@@ -74,28 +72,28 @@ export const HOME_STATE = {
         role: 'Sales Operations Support Intern',
         period: '2025',
         impact:
-          'Combined AVC/GfK market data with up to ~1M sales records to surface a 550–600 L South China portfolio gap (2 reports forwarded to regional GMs); audited weekly >40% off-RRP pricing exceptions; cut 4 weekly channel reports from ~2h to ~1h with Power Query.',
+          'I combined AVC/GfK data with internal sales records to identify a gap in 550–600 L refrigerators in South China. Two reports reached regional managers. I also audited price deviations above 40% and used Power Query to halve weekly reporting time from about two hours to one.',
       },
       {
         org: 'Quantitative Investment Firm',
         role: 'AI Brand Strategy Intern',
         period: '2026',
         impact:
-          'Built a 60-observation AI retrieval evaluation across 12 prompts and 5 platforms, distilled employee-interview evidence into reusable Golden-Sample writing workflows, and designed an interactive candidate decision prototype.',
+          'I compared 60 AI answers across 12 prompts and five platforms, interviewed employees and built a prototype to help candidates weigh their options.',
       },
       {
         org: 'Avia Games',
         role: 'Business Development Intern',
         period: '2024–2025',
         impact:
-          'Structured 710+ merchant quotes into location/feature pricing benchmarks and a reusable venue directory, lifting negotiation success from ~30% to ~50% and reducing average exclusive booking costs by ~20%.',
+          'I organized 710+ quotes by location and venue features. During the project, negotiation success rose from about 30% to 50% and average exclusive booking costs fell by about 20%.',
       },
     ],
     alsoBuilt: [
       {
         name: 'YUYE (Personal Finance App)',
         detail:
-          'Private multi-currency ledger, dynamic monthly budget envelopes, and prepaid-entitlement tracker on Cloudflare Pages + D1, with a ChatGPT MCP server supporting preview-and-confirm write operations (120/120 passing tests).',
+          'Private multi-currency ledger, dynamic monthly budget envelopes, and prepaid-entitlement tracker on Cloudflare Pages + D1, with a ChatGPT MCP server supporting preview-and-confirm write operations.',
         href: null,
       },
       {
@@ -160,18 +158,18 @@ export const HOME_STATE = {
       context: 'POSTGRESQL · PYTHON · TABLEAU · POWER BI',
       title: 'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
       samsung:
-        'After working with ~1M-row commercial sales datasets in Excel and Power Query at Samsung, I wanted to test an end-to-end decision-science workflow on unfamiliar relational marketplace data — from raw schema contracts to executive prioritization.',
+        'At Samsung I worked with large sales files in Excel and Power Query. Olist gave me a different challenge. With nine files and 1.55 million rows, which problems would I ask an operations team to tackle first?',
       learning:
-        'Static KPI dashboards flagged six commercially material category × state markets as high-risk. Instead of accepting the cumulative shortlist at face value, I built 19 reproducible PostgreSQL scripts, Python validations, and Tableau/Power BI exports to trace monthly trajectories, routes, and review timestamps.',
-      highlight: '97.39% of 8+ day late reviews were written before the parcel even arrived.',
-      arrival: 'The timeline changed the priorities.',
+        'Six markets looked risky when I pooled eight months of orders. I split them by month, then checked the delivery and review timestamps. That last check changed what I thought a low score meant.',
+      highlight: 'For orders that arrived at least eight days late, 1,678 of 1,723 selected reviews came in before delivery (97.39%).',
+      arrival: 'One order can appear in several tables.',
       noQuestion:
-        'Starting from nine raw Olist files (1.55M source rows), I established strict order, item, customer, and review grain contracts before diagnosing where scale outpaced service.',
+        'A join can count a purchase several times. Across 19 PostgreSQL scripts, I kept orders, items and reviews separate, checked the results in Python and exported the findings to Tableau and Power BI.',
       businessQuestion:
-        'Which markets still need operational intervention, and what should Olist test before scaling further?',
-      shift: 'SQL stopped being a query exercise. It became a traceable decision system.',
+        'Would I still send the same six markets to the operations team?',
+      shift: 'I’d start with the latest orders.',
       reflection:
-        'Several historical risk markets recovered by spring while others deteriorated later in the year, and pre-delivery review timing reframed severe-delay scores as an expectation and alert problem to A/B test.',
+        'Watches and gifts in Rio improved between the two periods. Office furniture in São Paulo slipped. I’d recheck recent orders before assigning staff, then test whether a delay notice helps customers while keeping review timing fixed.',
       cta: 'Explore the analysis →',
       href: '/work/olist-marketplace-analysis/',
     },
@@ -179,21 +177,21 @@ export const HOME_STATE = {
       context: 'FINANCIAL & PRICING RESEARCH · MILAN · 2025 → NOW',
       title: 'Luxury Was Slowing. Why Did Chanel Look Different?',
       opening:
-        'I first started investigating luxury resilience while studying Luxury Management at Università Bocconi in Milan. As growth stalled across the sector, brands like Gucci, LVMH Fashion & Leather Goods, Hermès, and Chanel diverged sharply.',
+        'I started following the luxury slowdown at Bocconi in Milan. Gucci and LVMH Fashion & Leather Goods reported declines in 2025. Hermès grew. Where did Chanel fit?',
       return:
-        'Chanel’s FY2025 return to reported growth stood out against peers. I reconciled three years of consolidated filings, peer disclosures, and a 161-observation France/US handbag price panel to separate observable facts from brand narratives.',
+        'I compared three years of group accounts with peer disclosures, then looked at 161 handbag listings across four brands in France and the US. The accounts and the listings answer different questions.',
       resultsTitle: 'What actually recovered?',
       results:
-        'Chanel also declined in 2024. Revenue returned to 97.6% of its FY2023 level in 2025 (+1.8% comparable), but operating profit (73.5%) and free cash flow (70.5%) remained much further behind due to lower gross profit and higher SG&A.',
+        'Chanel reported 1.8% comparable growth in FY2025 over FY2024. Against the older FY2023 baseline, revenue reached 97.6%, operating profit 73.5% and free cash flow 70.5%.',
       recoveryTitle: 'Where did revenue return?',
       recovery:
-        'Europe and the Americas added reported revenue in 2025, while Asia Pacific continued to decline. Retail and wholesale both improved — but group figures span Fashion, Fragrance & Beauty (~$8.54bn third-party scale estimate), and Watches & Fine Jewellery.',
+        'Reported revenue rose in Europe and the Americas in FY2025 while Asia Pacific fell again. Retail and wholesale both grew. The group totals include fashion, beauty, watches and fine jewellery.',
       explanationsTitle: 'What can public evidence establish?',
       explanations:
-        'Business scope limits any handbag-only explanation. Beauty carries major scale, selected public accounts highlight CHANEL 25 for everyday use, and the France/US price study documents positioning and a €3,300 / $3,600 pre-icon to icon jump without claiming causal revenue impact.',
+        'In the August 2026 snapshot, the gap between two tiers of Chanel handbags was €3,300 in France and $3,600 in the US. Those asking prices came after the recovery. They tell us where the bags sat in the range.',
       unresolved:
-        'The case pins down what is verified in filings and scopes the exact Week-1 internal analyses — PVM bridge, division margins, and cohort incrementality — a strategy or buy-side team would run next.',
-      status: 'An uneven, partial recovery — with clear analytical boundaries.',
+        'To test a pricing explanation, I’d ask for units sold and actual selling prices by division and market for FY2024 and FY2025.',
+      status: 'Sales came closer to their earlier level than profit did.',
       cta: 'Explore the research →',
       href: '/work/luxury-handbag-pricing-architecture/',
     },
@@ -201,22 +199,22 @@ export const HOME_STATE = {
       context: 'AI EVALUATION · RESEARCH SYSTEMS · 2026',
       title: 'Why Do Some People Choose Smaller Companies?',
       opening:
-        'This six-week applied engagement at a quantitative investment firm began as an AI search visibility (GEO) question: how do language models describe a specialized smaller firm to technical candidates?',
+        'At a quantitative investment firm, I spent six weeks asking how candidates learn about a smaller employer. I started by looking at what AI search told them.',
       shift:
-        'A structured 60-observation evaluation across 12 prompts and 5 platforms pointed upstream: output quality was constrained by dispersed, unverifiable public facts — and a sharper slogan could not substitute for inspectable organizational reality.',
+        'An early search turned up scattered, inconsistent facts. I interviewed employees and drafted six stories. Later, I tested 12 prompts on five platforms. I marked 40 of 60 answers as acknowledging at least one information gap.',
       turn: 'From ad-hoc inquiry to reusable AI workflows.',
       research:
-        'To turn qualitative research into repeatable output, I structured content around candidate decision queries, codified Golden Samples into an AI-assisted writing process, and built a multi-agent research harness for cross-case synthesis.',
-      status: 'Decision-support framing, backed by repeatable AI research systems.',
+        'I used three reviewed drafts as examples for an AI writing guide. For the next set of company studies, I built a shared research checklist so parallel agents would collect comparable evidence.',
+      status: 'The prototype lets candidates explore a choice. Its effect on their decisions remains untested.',
       cta: 'Explore the research & workflows →',
       href: '/work/why-some-people-choose-smaller-companies/',
     },
   },
   workWithMe: {
-    kicker: 'WORK WITH ME · REMOTE (EN / ZH)',
-    heading: 'Looking for an analyst who pairs evidence rigor with AI workflows?',
+    kicker: 'CONTACT · EN / ZH',
+    heading: 'Work with me',
     lede:
-      'I work asynchronously across time zones (UTC+8, with flexible Europe and US overlap) and deliver traceable SQL/Python analysis, decision-ready briefs, and reusable agent pipelines.',
+      'I’m open to remote analyst roles and focused projects. Send me the question you’re trying to answer and the decision it would change.',
     modes: [
       {
         label: '01 / REMOTE FULL-TIME ROLES',
@@ -236,7 +234,7 @@ export const HOME_STATE = {
   now: {
     kicker: 'THE PERSON BEHIND THE WORK',
     intro:
-      'Outside of queries and research workflows, this site also stays a living record of places, curiosity, and things I am learning along the way.',
+      'A few things I want to keep here alongside the work. A night above Florence, a concert in Hong Kong and a dog on a train.',
     items: [
       { id: 'learning', label: 'Learning', value: 'Italian' },
       { id: 'working', label: 'Working on', value: 'gabrielchen.me & YUYE finance MCP' },

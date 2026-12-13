@@ -1,19 +1,19 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/paper.css';
 Astro.response.status = 404;
 ---
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="noindex" />
-    <title>Not Found — Gabriel Chen</title>
-  </head>
-  <body>
-    <main>
-      <p>404</p>
-      <h1>This page does not exist.</h1>
-      <a href="/">Return home</a>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Page not found — Gabriel Chen">
+  <main>
+    <p class="data-copy">Gabriel Chen / 404</p>
+    <h1>This page does not exist.</h1>
+    <nav><a href="/">Return home</a><a href="/#work">Selected work →</a></nav>
+    <img src="/prints/daybreak-1200.webp" alt="" width="1200" height="600"/>
+  </main>
+</BaseLayout>
+<style>
+  main { position: relative; isolation: isolate; min-height: 100svh; padding-top: 15vh; }
+  h1 { max-width: 14ch; margin: .35em 0 .6em; font: 450 var(--font-size-project-title)/.95 var(--font-display); letter-spacing: -.04em; }
+  nav { display: flex; gap: 2rem; font-family: var(--font-numeric); }
+  img { position: absolute; bottom: 0; left: 0; z-index: -1; width: 100%; height: min(55vh,65vw); }
+</style>

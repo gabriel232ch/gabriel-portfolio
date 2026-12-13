@@ -1,0 +1,10 @@
+---
+import { plates } from '../../lib/landscape';
+interface Props { index: 0 | 1 | 2 }
+const { index } = Astro.props;
+const categories = ['Marketplace analytics', 'Luxury strategy', 'AI & candidate research'];
+---
+<div class="case-plate">
+  <p>0{index + 1} / {categories[index]}</p>
+  <img src={'/prints/'+plates[index]+'-1200.webp'} alt="" width="1200" height="600" />
+</div>

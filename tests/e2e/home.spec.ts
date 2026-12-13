@@ -12,7 +12,7 @@ test('Home opens with Gabriel identity and remote analytics positioning', async 
   await expect(page.getByText(
     'I like following questions until they become clearer — and building things that help me think better.',
   )).toBeVisible();
-  await expect(page.getByText('DATA & COMMERCIAL ANALYST · AI WORKFLOWS · EN / ZH')).toBeVisible();
+  await expect(page.locator('.cover-label')).toHaveText('DATA & COMMERCIAL ANALYST · AI WORKFLOWS · EN / ZH');
   await expect(page.locator('.home-hero__actions a[href="#contact"]')).toBeVisible();
   await expect(page.locator('.folio-number')).toHaveCount(0);
 });
@@ -144,7 +144,7 @@ test('Olist leads the work section with decision-focused diagnostics', async ({ 
     level: 2,
     name: 'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
   })).toBeVisible();
-  await expect(olist.getByText('97.39% of 8+ day late reviews were written before the parcel even arrived.')).toBeVisible();
+  await expect(olist.getByText('For orders that arrived at least eight days late, 1,678 of 1,723 selected reviews came in before delivery (97.39%).')).toBeVisible();
   await expect(olist.locator('[data-olist-data-map]')).toBeVisible();
   await expect(olist.locator('[data-olist-tension]')).toContainText('R$2.99M');
   await expect(olist.locator('[data-olist-tension]')).toContainText('R$7.22M');
@@ -176,8 +176,8 @@ test('smaller-company chapter highlights AI workflows while protecting employer 
 
 test('Case detail pages render executive briefs, decision protocols, and theme tokens', async ({ page }) => {
   const themes = {
-    light: { background: 'rgb(244, 243, 246)', ink: 'rgb(36, 27, 41)' },
-    dark: { background: 'rgb(20, 16, 22)', ink: 'rgb(242, 238, 245)' },
+    light: { background: 'rgb(248, 246, 238)', ink: 'rgb(19, 46, 43)' },
+    dark: { background: 'rgb(11, 27, 33)', ink: 'rgb(244, 242, 232)' },
   } as const;
 
   for (const [theme, colors] of Object.entries(themes)) {
@@ -243,16 +243,17 @@ test('Home preserves the analytics-first landmark order', async ({ page }) => {
   await page.goto('/');
 
   const landmarks = page.locator('main > header, main > section, main > footer');
-  await expect(landmarks).toHaveCount(9);
+  await expect(landmarks).toHaveCount(10);
   await expect(landmarks.nth(0)).toHaveClass(/home-navigation/);
   await expect(landmarks.nth(1)).toHaveClass(/home-hero/);
-  await expect(landmarks.nth(2)).toHaveAttribute('data-home-capabilities', '');
+  await expect(landmarks.nth(2)).toHaveId('work');
   await expect(landmarks.nth(3)).toHaveAttribute('data-home-chapter', 'olist');
   await expect(landmarks.nth(4)).toHaveAttribute('data-home-chapter', 'chanel');
   await expect(landmarks.nth(5)).toHaveAttribute('data-home-chapter', 'smaller-companies');
-  await expect(landmarks.nth(6)).toHaveAttribute('data-home-contact', '');
-  await expect(landmarks.nth(7)).toHaveId('about');
-  await expect(landmarks.nth(8)).toHaveAttribute('data-home-closing', '');
+  await expect(landmarks.nth(6)).toHaveAttribute('data-home-capabilities', '');
+  await expect(landmarks.nth(7)).toHaveAttribute('data-home-contact', '');
+  await expect(landmarks.nth(8)).toHaveId('about');
+  await expect(landmarks.nth(9)).toHaveAttribute('data-home-closing', '');
 
   const slugs = await page.locator('[data-work-slug]').evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('data-work-slug')),
@@ -298,7 +299,7 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
 test('Home has no viewport overflows', async ({ page }) => {
   await page.goto('/');
 
-  for (const width of [390, 768, 1024, 1440]) {
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     const overflow = await page.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
