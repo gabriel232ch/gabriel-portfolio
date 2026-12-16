@@ -1,0 +1,54 @@
+---
+import { olistResearch as data } from '../../data/olist-research';
+
+const groups = [
+  { label: 'All reviews', rows: data['review_timing.csv'] },
+  { label: 'Before delivery', rows: data['review_before_delivery.csv'] },
+  { label: 'After delivery', rows: data['review_after_delivery.csv'] },
+].map(({ label, rows }) => {
+  const row = rows.find(row => row.band === 'late8plus')!;
+  return { label, ...row, percent: (100 * row.low / row.reviewed).toFixed(2) };
+});
+---
+<figure id="review-split" class="review-split">
+  <figcaption>Which reviews are we counting?</figcaption>
+  <p>Scores of 1 or 2 among reviewed orders delivered at least eight days late, January–August 2018.</p>
+  <fieldset>
+    <legend>Include answers submitted</legend>
+    {groups.map((group, index) => (
+      <label>
+        <input type="radio" name="review-time" checked={index === 0} />
+        {group.label}
+      </label>
+    ))}
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    {groups.map(group => (
+      <div class="review-group">
+        <strong>{group.percent}%</strong>
+        <span>{group.low.toLocaleString('en-US')} low scores out of {group.reviewed.toLocaleString('en-US')} reviews</span>
+        <div class="review-track" aria-hidden="true"><div style={'width:'+group.percent+'%'}></div></div>
+      </div>
+    ))}
+  </div>
+  <p>Only 45 reviews came in after delivery. These are different orders, so the gap between groups cannot tell us how receiving a parcel changed any one customer’s rating.</p>
+</figure>
+<style>
+  .review-split { margin: 2rem 0; padding-block: 1.8rem; border-block: 1px solid var(--hairline); }
+  figcaption { font: 500 var(--font-size-section-title)/1 var(--font-display); letter-spacing: -.035em; }
+  .review-split p { font: var(--font-size-supporting)/1.6 var(--font-numeric); color: var(--ink-muted); }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { font: var(--font-size-micro)/1.5 var(--font-metadata); text-transform: uppercase; }
+  label { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; margin-right: 1rem; gap: .35rem; font-family: var(--font-numeric); }
+  input { accent-color: var(--accent); }
+  .review-group { padding: 1rem 0; font-family: var(--font-numeric); }
+  strong { display: block; font-size: var(--font-size-section-title); font-weight: 500; }
+  .review-track { background: var(--hairline); height: .75rem; margin-top: .75rem; }
+  .review-track div { height: 100%; background: var(--accent); }
+  @supports selector(:has(input:checked)) {
+    .review-group { display: none; }
+    .review-split:has(label:nth-of-type(1) input:checked) .review-group:nth-child(1),
+    .review-split:has(label:nth-of-type(2) input:checked) .review-group:nth-child(2),
+    .review-split:has(label:nth-of-type(3) input:checked) .review-group:nth-child(3) { display: block; }
+  }
+</style>

@@ -1,0 +1,50 @@
+/* Public pages share a type family, numeric baseline and neutral surfaces.
+   The historical type specimens in /lab keep their own tokens. */
+html:root {
+  --paper: #fff;
+  --paper-raised: #fff;
+  --surface: #f7f8fb;
+  --wash: #f7f8fc;
+  --ink: #101116;
+  --ink-muted: #545b68;
+  --hairline: #dce0e8;
+  --surface-soft: #15244808;
+  --accent: #123fda;
+  --accent-strong: #0835c9;
+  --accent-soft: #144fff11;
+  --focus-ring: #1449df;
+  --font-display: var(--font-numeric);
+  --font-reading: var(--font-numeric);
+  --font-metadata: var(--font-numeric);
+  --font-size-body: clamp(1.06rem, 1.32vw, 1.21rem);
+  --line-height-reading: 1.62;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+html:root[data-theme='dark'] {
+  --paper: #101217;
+  --paper-raised: #1a1e26;
+  --surface: #191e2a;
+  --wash: #141925;
+  --ink: #f6f7fb;
+  --ink-muted: #b6bdca;
+  --hairline: #373f50;
+  --surface-soft: #ffffff08;
+  --accent: #94afff;
+  --accent-strong: #adc3ff;
+  --accent-soft: #719aff24;
+  --focus-ring: #9fb6ff;
+}
+/* Font shorthands in report components reset inherited figure settings. */
+html:root body :is(h1,h2,h3,h4,p,dt,dd,li,figcaption,.result,.observations strong,.receipt strong) {
+  font-variant-numeric: lining-nums proportional-nums;
+}
+html:root body :is(table, td, th, output, .review-group strong, .trajectory-story__readout strong, .review-group, .olist-kpis, .olist-window, .market-matrix, .trajectory-story__readout, .chanel-experience__reading) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+:is(.report-page, .inquiry-page) :is(h1,h2,h3,h4,.report-claim) {
+  letter-spacing: -.045em;
+  font-weight: 500;
+  line-height: 1.1;
+}
+:is(.report-page, .inquiry-page) .data-copy { letter-spacing: .035em; }
+:is(.report-page, .inquiry-page) :is(p,li,dt,dd) { overflow-wrap: anywhere; }

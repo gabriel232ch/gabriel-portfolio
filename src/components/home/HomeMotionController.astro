@@ -15,7 +15,7 @@
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.22 },
+      { threshold: 0, rootMargin: '0px 0px 100px' },
     );
 
     nodes.forEach((node) => observer.observe(node));

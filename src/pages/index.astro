@@ -11,15 +11,11 @@ import NowSection from '../components/home/NowSection.astro';
 import HomeClosing from '../components/home/HomeClosing.astro';
 import HomeMotionController from '../components/home/HomeMotionController.astro';
 import { HOME_STATE } from '../data/home';
-import '../styles/home.css';
-import '../styles/home-chanel.css';
-import '../styles/home-olist.css';
-import '../styles/home-inquiry.css';
+import Viewer from '../components/home/Viewer.astro';
 import '../styles/home-editorial.css';
 import '../styles/home-chanel-experience.css';
-import '../styles/home-spacing.css';
-import '../styles/home-photographic.css';
-import '../styles/home-positioning.css';
+import '../styles/reading.css';
+import '../styles/portfolio.css';
 ---
 
 <BaseLayout
@@ -27,28 +23,19 @@ import '../styles/home-positioning.css';
   description="Gabriel Chen — bilingual (EN/ZH) data & commercial analyst and AI workflow builder. Marketplace analytics (PostgreSQL, Python, Tableau, Power BI), luxury pricing & financial research, and repeatable AI research systems."
   noindex={false}
 >
-  <main>
-    <div class="site-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <main id="top" class="portfolio">
     <HomeNavigation />
-    <HomeHero state={HOME_STATE} />
+    <HomeHero />
+    <div class="frame work" id="work">
+      <OlistChapter copy={HOME_STATE.projects.olist} />
+      <ChanelChapter copy={HOME_STATE.projects.chanel} />
+      <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
+    </div>
     <CapabilitiesSection capabilities={HOME_STATE.capabilities} />
-    <OlistChapter copy={HOME_STATE.projects.olist} />
-    <ChanelChapter copy={HOME_STATE.projects.chanel} />
-    <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
-    <WorkWithMeSection workWithMe={HOME_STATE.workWithMe} profile={HOME_STATE.profile} />
-    <figure class="photo-interlude" data-photo-placement="venice">
-      <img
-        src={HOME_STATE.photography.venice.src}
-        width={HOME_STATE.photography.venice.width}
-        height={HOME_STATE.photography.venice.height}
-        alt={HOME_STATE.photography.venice.alt}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>{HOME_STATE.photography.venice.caption}</figcaption>
-    </figure>
     <NowSection now={HOME_STATE.now} />
+    <WorkWithMeSection workWithMe={HOME_STATE.workWithMe} profile={HOME_STATE.profile} />
     <HomeClosing closing={HOME_STATE.closing} />
+    <Viewer />
     <HomeMotionController />
   </main>
 </BaseLayout>

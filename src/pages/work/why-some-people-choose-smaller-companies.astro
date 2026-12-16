@@ -50,6 +50,7 @@ const arcSummaries = inquiry.chapters.map((chapter, index) => ({
   questionBefore: chapter.questionBefore,
   reframe: chapter.reframe,
 }));
+import '../../styles/journal.css';
 ---
 
 <BaseLayout
@@ -61,9 +62,9 @@ const arcSummaries = inquiry.chapters.map((chapter, index) => ({
     <div class="site-progress" aria-hidden="true"><span data-scroll-progress></span></div>
     <div class="inquiry-header-wrap">
       <header class="inquiry-page__header">
-        <a class="inquiry-page__identity" href="/">GABRIEL CHEN</a>
+        <a class="inquiry-page__identity" href="/">Gabriel Chen</a>
         <div class="inquiry-page__header-tools">
-          <a class="inquiry-page__back" href="/#work">← BACK TO WORK</a>
+          <a class="inquiry-page__back" href="/#work">← Back to work</a>
           <ThemeToggle />
         </div>
       </header>
@@ -86,7 +87,6 @@ const arcSummaries = inquiry.chapters.map((chapter, index) => ({
 
       <article class="inquiry-page__article">
         <header class="inquiry-page__hero">
-          <p class="inquiry-page__kicker">APPLIED RESEARCH &amp; AI WORKFLOWS · FIELD NOTES</p>
           <h1 data-vt-name="work-inquiry-title">{inquiry.title}</h1>
           <p class="inquiry-page__dek">{inquiry.dek}</p>
           <p class="inquiry-page__opening">{inquiry.opening}</p>
@@ -97,12 +97,12 @@ const arcSummaries = inquiry.chapters.map((chapter, index) => ({
               <dd>Six-week applied strategy and AI-visibility research project at a quantitative investment firm (details anonymized).</dd>
             </div>
             <div>
-              <dt class="data-copy">EVALUATION &amp; AI SYSTEMS BUILT</dt>
-              <dd>60-observation multi-platform LLM evaluation matrix (12 prompts × 5 platforms), Golden-Sample writing workflow (2–3h → ~20–30m/article), and a multi-agent parallel case-research harness (~1 day → ~1h+/case).</dd>
+              <dt class="data-copy">WHAT I OBSERVED</dt>
+              <dd>I logged one answer for each of 12 prompts on five platforms. I coded 40 of 60 as acknowledging an information gap. Search settings and models varied. <a href="#evaluation">See the coding limits ↓</a></dd>
             </div>
             <div>
               <dt class="data-copy">DECISION REFRAMING</dt>
-              <dd>Moved from slogan-level persuasion to inspectable decision support—aligning upstream source-of-truth facts with candidate queries and an interactive crossroads prototype.</dd>
+              <dd>I built a prototype around the choices candidates face. To learn whether it helps, I’d compare how accurately people describe a role after using each version. <a href="#crossroads">View prototype status ↓</a></dd>
             </div>
           </dl>
 
@@ -295,7 +295,7 @@ const arcSummaries = inquiry.chapters.map((chapter, index) => ({
           <ol class="inquiry-protocol__steps">
             <li>
               <p class="data-copy">01 / BASELINE &amp; SOURCE-OF-TRUTH AUDIT</p>
-              <p class="body-copy">Start with a structured multi-platform prompt matrix (12–20 real buyer or candidate queries across major models) to diagnose what is omitted, stale, or inconsistent upstream—before spending budget on surface copy.</p>
+              <p class="body-copy">List the questions candidates actually ask. For each, record verified facts and sources before checking model answers. Code accuracy, omissions and citation presence separately. A missing citation alone does not tell us why a model missed a fact.</p>
             </li>
             <li>
               <p class="data-copy">02 / GOLDEN SAMPLES TO REUSABLE WORKFLOW</p>
@@ -303,7 +303,7 @@ const arcSummaries = inquiry.chapters.map((chapter, index) => ({
             </li>
             <li>
               <p class="data-copy">03 / PARALLEL RESEARCH HARNESS &amp; RE-EVALUATION</p>
-              <p class="body-copy">Run parallel agent pipelines for comparative competitor or market synthesis (compressing day-long manual case builds into ~1-hour windows), then re-score live model outputs against the original baseline.</p>
+              <p class="body-copy">Run the same questions repeatedly with recorded model versions, search settings and dates. Have a second reviewer code a sample independently. Compare new and unchanged topics, and track human review time and corrections alongside elapsed time.</p>
             </li>
           </ol>
         </section>
