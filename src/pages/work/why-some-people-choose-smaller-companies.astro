@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ThemeToggle from '../../components/system/ThemeToggle.astro';
+import StudyHeader from '../../components/home/StudyHeader.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import {
   PUBLIC_RESEARCH_ARCHIVE_URL,
@@ -60,15 +60,7 @@ import '../../styles/journal.css';
 >
   <main class="inquiry-page">
     <div class="site-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-    <div class="inquiry-header-wrap">
-      <header class="inquiry-page__header">
-        <a class="inquiry-page__identity" href="/">Gabriel Chen</a>
-        <div class="inquiry-page__header-tools">
-          <a class="inquiry-page__back" href="/#smaller-companies">← Back to work</a>
-          <ThemeToggle />
-        </div>
-      </header>
-    </div>
+    <StudyHeader chapter="smaller-companies"/>
 
     <div class="inquiry-page__shell">
       <aside class="inquiry-toc" aria-label="On this page">

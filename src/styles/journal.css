@@ -1,32 +1,24 @@
 @import './reading.css';
 
-:is(.report-topline, .inquiry-page__header) {
-  align-items: center;
-  min-height: 4.5rem;
-  padding-block: .75rem;
-  background: var(--paper);
-}
 .report-page, .inquiry-page { padding-top: 0; }
-.report-topline__identity span:last-child { display: none; }
-.report-topline__identity span:first-child, .inquiry-page__identity {
-  font: 550 1.55rem/1 var(--font-display);
-  text-transform: capitalize;
-  letter-spacing: -.035em;
-  text-decoration: none;
+.study-header {
+  position:sticky;top:0;z-index:35;
+  display:flex;align-items:center;gap:clamp(.8rem,2.8vw,3rem);min-height:4.5rem;
+  background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(18px);
+  font:500 clamp(.96rem,1.16vw,1.18rem)/1.15 var(--font-numeric);letter-spacing:-.018em;
 }
-.report-topline__tools a, .inquiry-page__back {
-  font: 500 .95rem/1.2 var(--font-reading);
-  letter-spacing: -.01em;
-  text-transform: none;
-  text-decoration: none;
-  color: var(--ink);
+.study-header nav {display:flex;align-items:center;gap:clamp(1.25rem,2.8vw,3rem);}
+.study-header a {min-height:44px;display:flex;align-items:center;text-decoration:none;}
+.study-header a:hover {color:var(--accent);}
+.study-signature {margin-right:auto;}
+.study-signature svg {width:clamp(8.5rem,12.5vw,13rem);overflow:visible;}
+.study-header [data-theme-toggle] {
+  position:static;color:var(--ink);width:44px;height:44px;
+  display:grid;place-items:center;margin-right:-.6rem;padding:0;
 }
-.inquiry-page__header-tools { padding: 0; }
-:is(.inquiry-page__header,.report-topline) [data-theme-toggle] {
-  position: static;
-  padding: .75rem .35rem;
-  color: var(--accent);
-}
+.study-header [data-theme-label] {display:none;}
+.study-header .glyph {display:block;width:1.4rem;height:1.4rem;}
+.study-header .glyph svg {width:100%;height:100%;}
 .report-page .report-hero {
   min-height: auto;
   padding-block: clamp(2.5rem,5vw,5.5rem);
@@ -75,8 +67,27 @@
   .report-page .report-title, .inquiry-page h1 { font-size: clamp(2.6rem,10vw,4rem); }
   .report-page .report-hero__main { grid-column: 1 / -1; }
   .report-index { top: 0; max-height: none; }
-  .report-topline__tools a, .inquiry-page__back { font-size: .85rem; }
-  .report-topline__identity span:first-child, .inquiry-page__identity { font-size: 1.3rem; }
-  .report-topline, .inquiry-page__header { gap: .45rem; }
-  .report-topline__tools, .inquiry-page__header-tools { gap: .7rem; }
+  .study-header {min-height:4.4rem;gap:.55rem;font-size:.94rem;}
+  .study-signature svg {width:clamp(6.1rem,27vw,8rem);}
+  .study-header nav a:not(:first-child) {display:none;}
 }
+
+/* Evidence can be opened while a section is still scrolling. Keep the
+   close control in a stable position, independent of the moving trigger. */
+.evidence-popover[popover] {
+  position:fixed;
+  position-area:none;
+  position-try-fallbacks:none;
+  inset:0;
+  margin:auto;
+  max-block-size:84dvh;
+  overflow:auto;
+  background:var(--paper-raised);
+  border:1px solid var(--hairline);
+  border-radius:1rem;
+  box-shadow:0 1.25rem 6rem #060b2326;
+}
+.evidence-popover[popover]::backdrop {background:#07091935;}
+.evidence-popover .evidence-popover__card {margin:0;border:0;padding:1.45rem;box-shadow:none;}
+.evidence-popover .evidence-popover__card::before {display:none;}
+.evidence-popover .evidence-popover__close {min-width:44px;min-height:44px;border-radius:50%;font-size:1.2rem;}
