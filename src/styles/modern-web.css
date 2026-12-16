@@ -10,10 +10,6 @@
 
 /* 1. Cross-Document View Transitions (MPA) */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   @keyframes mwg-page-out-forward {
     to {
       opacity: 0;
