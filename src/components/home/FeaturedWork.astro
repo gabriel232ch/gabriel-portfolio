@@ -1,0 +1,76 @@
+---
+import book from '@phosphor-icons/core/assets/regular/book-open.svg?raw';
+import Icon from './Icon.astro';
+---
+<section class="featured frame" id="work" aria-label="Selected work">
+  <article class="feature market" id="samsung" aria-labelledby="market-title" data-home-motion>
+    <img class="room" src="/kitchen.webp" alt="" loading="lazy" width="1942" height="809"/>
+    <div class="feature-copy">
+      <p class="eyebrow">Samsung &nbsp; / &nbsp; Market research</p>
+      <h2 id="market-title">What was missing<br/> <em>on the shelf?</em></h2>
+      <p>In South China, I found a gap in Samsung’s range of 550–600 L refrigerators.</p>
+      <details class="market-notes">
+        <summary>How I found it <span aria-hidden="true"></span></summary>
+        <div>
+          <p>I compared regional sales with AVC and GfK market data, then matched competing models by price and capacity. That narrowed a broad sales question to a specific part of the range.</p>
+          <p>Two reports reached regional managers. My next step would be to check store availability before recommending a new model.</p>
+          <small>Sales Operations Support Intern · 2025<br/>Illustrative scene, not a specific model.</small>
+        </div>
+      </details>
+    </div>
+  </article>
+  <article class="feature product" id="yuye" aria-labelledby="product-title" data-home-motion>
+    <div class="feature-copy">
+      <p class="eyebrow">YUYE &nbsp; / &nbsp; AI product</p>
+      <h2 id="product-title">A ledger that<br/> <em>asks first.</em></h2>
+      <p>I built YUYE to log spending in plain language. AI prepares the entry. You check the amount and currency before anything is saved.</p>
+      <details class="market-notes">
+        <summary>Why I added a preview <span aria-hidden="true"></span></summary>
+        <div>
+          <p>A transfer can look like spending. A purchase abroad can lose its original currency. Both mistakes can make a monthly budget misleading.</p>
+          <p>I split the process in two. The assistant proposes an entry, and the ledger waits for explicit confirmation. The same system tracks budgets and prepaid purchases across currencies.</p>
+          <small>Personal project · Cloudflare Pages, D1 and MCP</small>
+        </div>
+      </details>
+    </div>
+    <div class="demo" aria-label="YUYE sample transaction">
+      <div class="ticket">
+        <div class="ticket-top"><span class="glyph" aria-hidden="true" set:html={book}/> YUYE <small>Interactive demo</small></div>
+        <p class="request">“A coffee in Milan for €3.50.”</p>
+        <div class="draft" aria-live="polite">
+          <div class="entry"><span><span data-type>Coffee</span><small>Milan · Food &amp; drink</small></span><strong>€3.50</strong></div>
+          <p data-state>Ready for your review</p>
+        </div>
+        <button hidden type="button" data-demo><span>Confirm sample</span> <Icon name="right" /></button>
+        <small>Example only. No account connected.</small>
+      </div>
+    </div>
+  </article>
+</section>
+<script>
+  // This is a fixed illustration of the review step. No service requests or storage.
+  const button = document.querySelector<HTMLButtonElement>('[data-demo]')!;
+  const ticket = button.closest('.ticket')!;
+  const state = ticket.querySelector('[data-state]')!;
+  const label = button.querySelector('span')!;
+  const prompt = ticket.querySelector('.request')!;
+  const kind = ticket.querySelector('[data-type]')!;
+  const note = ticket.querySelector('.entry small')!;
+  const amount = ticket.querySelector('.entry strong')!;
+  const coffee = [prompt, kind, note, amount].map(node => node.textContent!);
+  const savings = ['“Move $50 into savings.”', 'Transfer', 'Checking → Savings', '$50.00'];
+  let transfer = false;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    if (ticket.classList.toggle('confirmed')) {
+      state.textContent = transfer ? 'Confirmed · Spending unchanged' : 'Confirmed · €3.50 spent';
+      label.textContent = transfer ? 'Start over' : 'Try a transfer';
+    } else {
+      transfer = !transfer;
+      const sample = transfer ? savings : coffee;
+      [prompt, kind, note, amount].forEach((node, index) => { node.textContent = sample[index]; });
+      label.textContent = 'Confirm sample';
+      state.textContent = transfer ? 'Between your accounts · No expense' : 'Ready for your review';
+    }
+  });
+</script>

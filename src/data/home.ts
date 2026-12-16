@@ -13,7 +13,7 @@ export interface HomeArchiveItem {
 
 export const HOME_STATE = {
   profile: {
-    eyebrow: 'DATA & COMMERCIAL ANALYST · AI WORKFLOWS · EN / ZH',
+    eyebrow: 'GO-TO-MARKET · AI PRODUCTS · EN / ZH',
     email: 'gabrielchen060@gmail.com',
     linkedin: 'https://www.linkedin.com/in/wentao-chen-476155367',
     github: 'https://github.com/gabriel232ch',
@@ -209,27 +209,6 @@ export const HOME_STATE = {
       cta: 'Explore the research & workflows →',
       href: '/work/why-some-people-choose-smaller-companies/',
     },
-  },
-  workWithMe: {
-    kicker: 'CONTACT · EN / ZH',
-    heading: 'Work with me',
-    lede:
-      'I’m open to remote analyst roles and focused projects. Send me the question you’re trying to answer and the decision it would change.',
-    modes: [
-      {
-        label: '01 / REMOTE FULL-TIME ROLES',
-        title: 'Data, Business, Commercial & AI-Enabled Analyst',
-        description:
-          'Marketplace & operations analytics, commercial/pricing intelligence, sales operations, and strategy roles where clear metric definitions and fast, self-directed execution matter.',
-      },
-      {
-        label: '02 / FOCUSED REMOTE PROJECTS',
-        title: 'Analytics Audits, Market Research & Agent Workflows',
-        description:
-          'Scoped 1–4 week engagements: SQL/KPI diagnostics, competitive pricing & financial deep-dives (EN/ZH), Tableau/Power BI reporting cleanup, or custom AI research & evaluation harnesses.',
-      },
-    ],
-    responseNote: 'Typically reply within 24 hours · Web-safe EN & ZH resumes below (full copy on request).',
   },
   now: {
     kicker: 'THE PERSON BEHIND THE WORK',

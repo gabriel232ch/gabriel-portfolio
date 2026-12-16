@@ -3,11 +3,10 @@ import Icon from './Icon.astro';
 import type { HOME_STATE } from '../../data/home';
 
 interface Props {
-  workWithMe: typeof HOME_STATE.workWithMe;
   profile: typeof HOME_STATE.profile;
 }
 
-const { workWithMe, profile } = Astro.props;
+const { profile } = Astro.props;
 ---
 
 <section
@@ -16,49 +15,19 @@ const { workWithMe, profile } = Astro.props;
   aria-labelledby="contact-title"
   data-home-contact
 >
-  <div class="home-contact__header">
-    <p class="data-copy">{workWithMe.kicker}</p>
-    <h2 id="contact-title" class="display">{workWithMe.heading}</h2>
-    <p class="body-copy home-contact__lede">{workWithMe.lede}</p>
-  </div>
-
-  <div class="home-contact__actions-panel">
-    <div class="home-contact__direct">
-      <p class="data-copy">DIRECT CONTACT</p>
-      <div class="home-contact__email-row">
-        <a class="home-contact__email editorial" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <button
-          type="button"
-          hidden class="home-contact__copy data-copy"
-          data-copy-email={profile.email}
-          aria-live="polite"
-        >
-          Copy email
-        </button>
-      </div>
-      <p class="home-contact__meta data-copy">{profile.timezone} · {workWithMe.responseNote}</p>
+  <h2 id="contact-title">Get in <em>touch</em></h2>
+  <div class="contact-ways">
+    <div class="home-contact__email-row">
+      <a class="home-contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <button type="button" hidden class="home-contact__copy" data-copy-email={profile.email} aria-live="polite">Copy email</button>
     </div>
-
-    <nav class="home-contact__links data-copy" aria-label="Contact and profile links">
-      <a href={profile.resumeEnUrl} target="_blank" rel="noreferrer">Resume PDF (EN) <Icon name="down" /></a>
-      <a href={profile.resumeZhUrl} target="_blank" rel="noreferrer">Resume PDF (ZH) <Icon name="down" /></a>
+    <nav class="home-contact__links" aria-label="Contact and profile links">
       <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="out" /></a>
       <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="out" /></a>
-      <a href="/llms.txt">llms.txt <Icon name="out" /></a>
+      <a href={profile.resumeEnUrl} aria-label="Resume PDF (EN)" target="_blank" rel="noreferrer">Résumé EN <Icon name="down" /></a>
+      <a href={profile.resumeZhUrl} aria-label="Resume PDF (ZH)" target="_blank" rel="noreferrer">Résumé ZH <Icon name="down" /></a>
     </nav>
   </div>
-
-  <details class="practice"><summary>Availability and scope</summary>
-  <div class="home-contact__modes">
-    {workWithMe.modes.map((mode) => (
-      <article class="home-contact__mode">
-        <p class="data-copy">{mode.label}</p>
-        <h3 class="editorial">{mode.title}</h3>
-        <p>{mode.description}</p>
-      </article>
-    ))}
-  </div>
-  </details>
 </section>
 
 <script>
