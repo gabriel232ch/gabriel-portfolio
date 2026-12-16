@@ -16,10 +16,10 @@ html:root {
   --ink: #211e20;
   --ink-muted: #625e5a;
   --hairline: #24222626;
-  --accent: #8b412a;
-  --accent-strong: #763621;
-  --accent-soft: #9a482511;
-  --focus-ring: #884327;
+  --accent: #143be0;
+  --accent-strong: #1133c7;
+  --accent-soft: #1640d610;
+  --focus-ring: #143be0;
   --font-display: 'Portfolio figures', 'Cormorant Garamond Variable', Georgia, serif;
   --font-reading: 'Portfolio figures', Baskerville, 'Libre Baskerville', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-metadata: 'Portfolio figures', 'IBM Plex Mono', ui-monospace, monospace;
@@ -33,10 +33,10 @@ html:root[data-theme='dark'] {
   --ink: #f7f4ea;
   --ink-muted: #bfbab4;
   --hairline: #f8f6ee31;
-  --accent: #edba93;
-  --accent-strong: #ffcca5;
-  --accent-soft: #e7ae801a;
-  --focus-ring: #efbfa6;
+  --accent: #99b6ff;
+  --accent-strong: #b8ccff;
+  --accent-soft: #8091ff22;
+  --focus-ring: #bcd1ff;
 }
 html:root body :is(h1,h2,h3,h4,p,dt,dd,li,figcaption,.result,.observations strong,.receipt strong) {
   font-variant-numeric: lining-nums proportional-nums;
@@ -57,3 +57,7 @@ html:root summary:focus-visible { box-shadow:inset 3px 0 var(--focus-ring); padd
 :is(.report-page,.inquiry-page) :is(p,li,dt,dd) { overflow-wrap: anywhere; }
 :is(.report-page,.inquiry-page) :is(p,li,dd,td) a:any-link {color:var(--accent-strong);font-weight:600;}
 :is(.report-page,.inquiry-page) :is(p,dd) a:any-link:hover {background:var(--accent-soft);}
+
+@media (prefers-reduced-motion:no-preference) {
+  .study-signature,.masthead .brand {view-transition-name:signature;}
+}

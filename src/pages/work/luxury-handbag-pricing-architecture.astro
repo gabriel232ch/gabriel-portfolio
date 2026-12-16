@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from '../../components/system/ThemeToggle.astro';
+import StudyHeader from '../../components/home/StudyHeader.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -53,18 +53,7 @@ import '../../styles/journal.css';
   lang="en"
 >
   <main class="report-page chanel-report">
-    <div class="report-topline-wrap">
-      <header class="report-topline">
-        <a class="report-topline__identity" href="/">
-          <span>Gabriel Chen</span>
-          <span class="data-copy">WORK / RESEARCH</span>
-        </a>
-        <div class="report-topline__tools">
-          <a class="data-copy" href="/#chanel">← Back to work</a>
-          <ThemeToggle />
-        </div>
-      </header>
-    </div>
+    <StudyHeader chapter="chanel"/>
     <div class="report-progress" aria-hidden="true"><span data-report-progress></span></div>
 
     <section class="report-hero" aria-labelledby="report-title">

@@ -2,40 +2,130 @@
 import Icon from './Icon.astro';
 ---
 <section class="intro" aria-labelledby="home-title">
-  <div class="frame cover">
+  <div class="cover">
     <div class="intro-copy">
-      <h1 id="home-title"><span class="sr-only">Gabriel Chen · </span>Go-to-market<br/>&amp; <em>AI products.</em></h1>
-      <p>I’m Gabriel Chen. I studied gaps in Samsung’s product range and built YUYE, an AI-assisted personal ledger.</p>
+      <h1 id="home-title">
+        <span class="sr-only">Gabriel Chen · </span>
+        <span class="line">Go-to-market</span>
+        <span class="line"><em>&amp; AI products.</em></span>
+      </h1>
+      <p>I’m Gabriel Chen. I found a gap in Samsung’s refrigerator lineup and built YUYE, an AI-assisted personal ledger.</p>
       <a class="jump" href="#work">Selected work <Icon name="down"/></a>
     </div>
+    <div class="seek" aria-hidden="true">
+      <div class="print">
+        <img src="/folio.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+        <div class="optic">
+          <svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle r="46"/>
+            <path d="M-46 0H46 M-41 -21Q0 -12 41 -21 M-41 21Q0 12 41 21 M-29 -36Q0 -29 29 -36 M-29 36Q0 29 29 36"/>
+            {Array.from({length: 12}, (_, i) =>
+              <path class="meridian" d="M0 -46C61.33 -46 61.33 46 0 46" style={`--i:${i};transform:scaleX(${Math.cos((i+.25)*Math.PI/6)})`}/>
+            )}
+          </svg>
+        </div>
+      </div>
+    </div>
     <div class="flight" aria-hidden="true">
-      <img src="/flight.webp" width="1480" height="987" alt="" fetchpriority="high" />
+      <div class="print"><img src="/folio.webp" width="1536" height="1024" alt=""/></div>
     </div>
   </div>
 </section>
+
 <script>
-  const cover = document.querySelector<HTMLElement>('.intro')!;
-  const plane = document.querySelector<HTMLElement>('.flight')!;
+  // The photograph below occupies the lens as it opens. Keep the two sections
+  // in document flow so anchor navigation and normal scrolling still work.
+  const intro = document.querySelector<HTMLElement>('.intro')!;
+  const cover = intro.querySelector<HTMLElement>('.cover')!;
+  const lens = intro.querySelector<HTMLElement>('.optic')!;
+  const scene = document.querySelector<HTMLElement>('.exposure')!;
+  const panel = scene.querySelector<HTMLElement>('.case-frame')!;
   const masthead = document.querySelector<HTMLElement>('.masthead')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const limit = (v: number) => Math.max(0, Math.min(1, v));
   let queued = false;
   let previous = -1;
+  let height = 0;
+  let width = 0;
+  let screenHeight = 0;
+  let px = 0;
+  let py = 0;
+  let x = 0;
+  let y = 0;
   function step() {
     queued = false;
-    const distance = cover.offsetHeight;
+    const t = reduced.matches ? 1 : limit(scrollY / height);
     masthead.classList.toggle('compact', scrollY > 16);
-    const t = reduced.matches ? 0 : Math.max(0, Math.min(1, scrollY / distance));
-    if (previous === t) return;
+    if (t === previous && (t === 1 || (px === x && py === y))) return;
     previous = t;
-    plane.style.setProperty('--travel', String(t));
+    if (t === 1) {
+      for (const key of ['transform','clip-path','--reveal','--zoom','--slide','pointer-events']) scene.style.removeProperty(key);
+      for (const key of ['transform','--fade','--progress','--retreat','--drift-x','--drift-y','pointer-events']) cover.style.removeProperty(key);
+      return;
+    }
+    x += (px - x) * .115;
+    y += (py - y) * .115;
+    if (Math.abs(x-px) < .002) x = px;
+    if (Math.abs(y-py) < .002) y = py;
+    const unfold = limit((t-.045)/.485);
+    const fade = limit(1-t*4);
+    const reveal = limit((t-.46)/.105);
+    cover.style.pointerEvents = t > .23 ? 'none' : '';
+    scene.style.pointerEvents = t < .51 ? 'none' : '';
+    scene.style.setProperty('--reveal', String(reveal));
+    scene.style.setProperty('--zoom', String(1-limit((t-.12)/.4)));
+    scene.style.setProperty('--slide', String(1-reveal));
+    cover.style.setProperty('--retreat',String(limit(1-(t-.17)*4)));
+    cover.style.setProperty('--drift-x', String(x*fade));
+    cover.style.setProperty('--drift-y', String(y*fade));
+    cover.style.setProperty('--progress', String(t));
+    cover.style.setProperty('--fade', String(fade));
+    cover.style.transform = 'translateY(' + scrollY + 'px)';
+    scene.style.transform = 'translateY(' + (scrollY-height) + 'px)';
+    if (unfold === 1 || t === 0) {
+      scene.style.clipPath = unfold === 1 ? 'none' : 'circle(0)';
+      if (t === 0 && (px !== x || py !== y)) schedule();
+      return;
+    }
+    const rect = lens.getBoundingClientRect();
+    const originX = rect.left + rect.width/2;
+    const originY = rect.top + rect.height/2 - masthead.offsetHeight;
+    const ease = unfold*unfold*(3-2*unfold);
+    const cx = originX + (width/2-originX)*ease;
+    const cy = originY + (screenHeight/2-originY)*ease;
+    const radius = (rect.width*.48 * limit(t*14)) + unfold*unfold*Math.hypot(width,screenHeight)*.58;
+    scene.style.clipPath = 'circle(' + radius + 'px at ' + cx + 'px ' + cy + 'px)';
+    if (px !== x || py !== y) schedule();
   }
   function schedule() {
     if (!queued) requestAnimationFrame(step);
     queued = true;
   }
-  step();
+  function measure() {
+    height = intro.offsetHeight;
+    screenHeight = cover.offsetHeight;
+    width = intro.offsetWidth;
+    previous = -1;
+    schedule();
+  }
+  cover.addEventListener('focusin', () => {
+    if (!reduced.matches && scrollY > 0) window.scrollTo({top:0,behavior:'instant'});
+  });
+  panel.addEventListener('focusin', () => {
+    if (previous < .54) scene.parentElement!.scrollIntoView({behavior:'instant'});
+  });
+  intro.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    px = event.clientX / width - .5;
+    py = event.clientY / height - .5;
+    schedule();
+  });
+  intro.addEventListener('pointerleave', () => { px=py=0; schedule(); });
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(intro);
+  intro.dataset.lens = '';
+  measure();
   addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', schedule);
-  addEventListener('pageshow', schedule);
-  reduced.addEventListener('change', schedule);
+  addEventListener('resize', measure);
+  addEventListener('pageshow', measure);
+  reduced.addEventListener('change', measure);
 </script>
