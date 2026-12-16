@@ -38,13 +38,6 @@ const shortDelta = (s: Series, i: number) => {
   return `${sign}${Math.abs(pct).toFixed(1)}% vs ’${String(years[0]).slice(2)}`;
 };
 
-// Finance mode: Horizontal Recovery Gap Tracks (domain 40..106 -> x 136..560)
-const trackXStart = 136;
-const trackXEnd = 560;
-const trackX = (v: number) => trackXStart + ((Math.max(40, Math.min(106, v)) - 40) / 66) * (trackXEnd - trackXStart);
-const trackX100 = trackX(100);
-const trackRowY = (si: number) => 42 + si * 54;
-
 // Price mode: FT / NYT Cropped Slopegraph (domain €3,000..€11,000 -> y 196..26)
 const slopeXStart = 58;
 const slopeXEnd = 496;
@@ -62,16 +55,9 @@ const priceColumns = years.map((_, i) => {
   return { index: i, x: left, width: right - left };
 });
 
-// Finance hit bands inside the horizontal track SVG so hovering each year zone maps cleanly 1:1
-const financeZoneX = [
-  { index: 0, x: trackX100 - 24, width: trackXEnd - (trackX100 - 24) + 120 }, // FY2023 baseline anchor zone
-  { index: 1, x: trackXStart - 136, width: trackX(65) - (trackXStart - 136) }, // FY2024 trough zone
-  { index: 2, x: trackX(65), width: (trackX100 - 24) - trackX(65) }, // FY2025 rebound zone
-];
-
 const records = years.map((year, i) => ({
   year,
-  x: isFinance ? trackX100 : slopeX(i),
+  x: isFinance ? 0 : slopeX(i),
   gapText: !isFinance && series.length >= 2
     ? `€${(series[0].actual[i] - series[1].actual[i]).toLocaleString('en-US')} gap · ${(series[0].actual[i] / series[1].actual[i]).toFixed(2)}×`
     : '',
@@ -85,7 +71,7 @@ const records = years.map((year, i) => ({
       deltaText: shortDelta(s, i),
       gapPts: isFinance ? (i === 0 ? 'Baseline' : `${delta >= 0 ? '+' : '−'}${Math.abs(delta).toFixed(1)} pts`) : '',
       isDeepLoss: isFinance && delta <= -10,
-      trackPos: isFinance ? trackX(val) : slopeX(i),
+      trackPos: val,
       position: isFinance ? 0 : slopeY(val),
     };
   }),
@@ -110,18 +96,6 @@ const kpiCards = series.map((s, si) => {
   };
 });
 
-const financeTracks = series.map((s, si) => {
-  const cy = trackRowY(si);
-  const x24 = trackX(s.values[1]);
-  const x25 = trackX(s.values[selected]);
-  const gapLeft = Math.min(x25, trackX100);
-  const gapWidth = Math.max(0, trackX100 - x25);
-  const reboundLeft = Math.min(x24, x25);
-  const reboundWidth = Math.abs(x25 - x24);
-  const delta = s.values[selected] - 100;
-  const isDeepLoss = delta <= -10;
-  return { s, si, cy, x24, x25, gapLeft, gapWidth, reboundLeft, reboundWidth, delta, isDeepLoss };
-});
 ---
 
 <figure
@@ -145,9 +119,9 @@ const financeTracks = series.map((s, si) => {
         {isFinance ? 'FY' : ''}{years[selected]}
       </span>
     </div>
-    <div class="chanel-viz__segments anchor-tabs" role="group" aria-label="Select observed year">
+    <div class="chanel-viz__segments anchor-tabs" role="group" aria-label="Select observed year" data-trajectory-plot={isFinance ? "" : undefined}>
       {years.map((year, i) => (
-        <button type="button" data-trajectory-year={i} aria-pressed={i === selected ? 'true' : 'false'}>
+        <button type="button" data-trajectory-year={i} data-trajectory-observation={isFinance ? i : undefined} aria-pressed={i === selected ? 'true' : 'false'}>
           {isFinance ? 'FY' : ''}{year}
         </button>
       ))}
@@ -212,100 +186,32 @@ const financeTracks = series.map((s, si) => {
     /* Google / McKinsey Horizontal Recovery Gap Tracks */
     <div class="chanel-tracks">
       <div class="chanel-tracks__head">
-        <span class="data-copy">RECOVERY TRACK · FY24 TROUGH → FY25 REBOUND → GAP TO FY23</span>
+        <span class="data-copy">Share of FY2023 level</span>
         <div class="chanel-tracks__legend data-copy" aria-hidden="true">
-          <span><i class="legend-trough"></i>FY24 low</span>
+          <span><i class="legend-trough"></i>FY2024 low</span>
           <span><i class="legend-current"></i>Selected</span>
-          <span><i class="legend-gap"></i>Unrecovered gap</span>
+          <span><i class="legend-gap"></i>Gap to FY2023</span>
         </div>
       </div>
 
-      <svg
-        class="chanel-trajectory__plot chanel-tracks__svg"
-        data-trajectory-plot
-        viewBox="0 0 680 212"
-        role="img"
-        aria-labelledby={`${id}-title ${id}-description`}
-      >
-        <title id={`${id}-title`}>{title}</title>
-        <desc id={`${id}-description`}>
-          {note} Horizontal recovery tracks indexed to FY2023 = 100. In FY2025, revenue stood at 97.6, operating profit at 73.5, and free cash flow at 70.5.
-        </desc>
-
-        {/* Scale ticks & FY23=100 baseline anchor */}
-        {[50, 75, 100].map((tick) => (
-          <g class="chanel-tracks__tick">
-            <line
-              x1={trackX(tick)}
-              x2={trackX(tick)}
-              y1="14"
-              y2="182"
-              class={tick === 100 ? 'chanel-tracks__baseline' : 'chanel-tracks__grid'}
-            />
-            <text x={trackX(tick)} y="200" text-anchor="middle">
-              {tick === 100 ? '100 (FY23)' : tick}
-            </text>
-          </g>
+      <div class="recovery-rows">
+        {series.map((s, i) => (
+          <div class="recovery-row" data-trajectory-line={i}
+            style={`--series-color:var(--chanel-series-${i}); --low:${s.values[1]}%; --level:${s.values[selected]}%`}>
+            <div class="recovery-reading">
+              <span>{s.label}</span>
+              <span data-track-end={i}>{records[selected].metrics[i].index} · {records[selected].metrics[i].gapPts}</span>
+            </div>
+            <div class="recovery-rail" aria-hidden="true">
+              <span class="recovery-rise"></span>
+              <span class="recovery-gap"></span>
+              <span class="recovery-low"></span>
+              <span class="recovery-selected"></span>
+            </div>
+          </div>
         ))}
-
-        {/* Three Horizontal Recovery Gap Tracks */}
-        {financeTracks.map(({ s, si, cy, x24, x25, gapLeft, gapWidth, reboundLeft, reboundWidth, delta, isDeepLoss }) => (
-          <g class="chanel-tracks__row" data-trajectory-line={si} style={`--series-color:var(--chanel-series-${si})`}>
-            <text class="chanel-tracks__label" x="0" y={cy + 4}>{s.label}</text>
-            {/* Subtle base rail */}
-            <rect class="chanel-tracks__rail" x={trackXStart} y={cy - 4} width={trackXEnd - trackXStart} height="8" rx="4" />
-            {/* Unrecovered gap segment to FY23=100 */}
-            <rect
-              class="chanel-tracks__gap-bar"
-              data-track-gap={si}
-              x={gapLeft}
-              y={cy - 5}
-              width={gapWidth}
-              height="10"
-              rx="3"
-              data-deep={isDeepLoss ? 'true' : 'false'}
-            />
-            {/* Rebound span from FY24 trough to FY25 */}
-            <rect
-              class="chanel-tracks__rebound"
-              data-track-rebound={si}
-              x={reboundLeft}
-              y={cy - 4}
-              width={reboundWidth}
-              height="8"
-              rx="4"
-            />
-            {/* FY24 trough hollow ring */}
-            <circle class="chanel-tracks__trough" cx={x24} cy={cy} r="4.5" />
-            {/* Active year marker */}
-            <circle class="chanel-tracks__focus" data-trajectory-focus={si} cx={x25} cy={cy} r="6.5" />
-            {/* Direct right-aligned index & gap readout */}
-            <text
-              class:list={['chanel-tracks__end', { 'is-negative': isDeepLoss }]}
-              data-track-end={si}
-              x="680"
-              y={cy + 4}
-              text-anchor="end"
-            >
-              {s.values[selected].toFixed(1)} · {delta >= 0 ? '+' : '−'}{Math.abs(delta).toFixed(1)} pts
-            </text>
-          </g>
-        ))}
-
-        {/* Non-overlapping interactive year zones */}
-        <g class="chanel-trajectory__zones" aria-hidden="true">
-          {financeZoneX.map((zone) => (
-            <rect
-              class="chanel-trajectory__zone"
-              data-trajectory-observation={zone.index}
-              x={zone.x}
-              y="8"
-              width={zone.width}
-              height="196"
-            />
-          ))}
-        </g>
-      </svg>
+        <div class="recovery-axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+      </div>
     </div>
   ) : (
     /* FT / NYT Direct-Labeled Cropped Slopegraph (€3k–€11k) */

@@ -1,66 +1,74 @@
 ---
 import { OLIST_DATA_METRICS } from '../../data/olist';
+import { reviewBands } from '../../data/review-bands';
 import OlistTrajectoryStory from './OlistTrajectoryStory.astro';
 import OlistMarketMatrix from './OlistMarketMatrix.astro';
-import OlistDataMap from './OlistDataMap.astro';
-
+import Icon from './Icon.astro';
 interface Props { copy: typeof import('../../data/home').HOME_STATE.projects.olist }
 const { copy } = Astro.props;
-const gmv = OLIST_DATA_METRICS.find((metric) => metric.id === 'gmv');
-const onTime = OLIST_DATA_METRICS.find((metric) => metric.id === 'on-time');
-if (!gmv || gmv.id !== 'gmv' || !onTime || onTime.id !== 'on-time') {
-  throw new Error('Olist homepage requires GMV and on-time comparison metrics.');
-}
+const featured = reviewBands[2];
+const metrics = OLIST_DATA_METRICS.filter(row => 'fromLabel' in row);
 ---
-
-<section
-  id="work"
-  class="olist-chapter editorial-grid"
-  aria-labelledby="olist-title"
-  data-home-chapter="olist"
-  data-work-slug="olist-marketplace-analysis"
->
-  <div id="olist" class="olist-chapter__intro">
-    <p class="data-copy">{copy.context}</p>
-    <h2 id="olist-title" class="display" data-vt-name="work-olist-title">{copy.title}</h2>
-    <p class="body-copy">{copy.samsung}</p>
-  </div>
-
-  <div class="olist-chapter__progression">
-    <p class="body-copy">{copy.learning}</p>
-    <p class="display olist-chapter__highlight">{copy.highlight}</p>
-    <p class="editorial statement olist-chapter__arrival">{copy.arrival}</p>
-    <p class="body-copy">{copy.noQuestion}</p>
-    <OlistDataMap />
-  </div>
-
-  <div class="olist-decision editorial-grid">
-    <div class="olist-decision__opening motion-reveal" data-home-motion><p class="data-copy">FROM GROWTH TO A QUESTION</p><h3 class="olist-decision__title">Where should<br />Olist look next?</h3></div>
-    <OlistTrajectoryStory />
-    <details class="olist-decision__all"><summary>Explore all six markets <span aria-hidden="true">+</span></summary><OlistMarketMatrix /></details>
-    <div class="olist-chapter__tension" data-olist-tension data-home-motion>
-      <div>
-        <span class="data-copy">{gmv.label}</span>
-        <strong>{gmv.fromLabel} → {gmv.toLabel}</strong>
-        <small>{gmv.context}</small>
-        <small>{gmv.note}</small>
-      </div>
-      <div>
-        <span class="data-copy">{onTime.label}</span>
-        <strong>{onTime.fromLabel} → {onTime.toLabel}</strong>
-        <small>{onTime.context}</small>
-        <small>{onTime.note}</small>
-      </div>
+<section class="study" id="olist" aria-labelledby="olist-title" data-home-chapter="olist" data-work-slug="olist-marketplace-analysis">
+  <div class="study-cover cover-olist">
+    <div class="study-text">
+      <p class="subject">Olist <span>/</span> Marketplace research</p>
+      <h2 id="olist-title" data-vt-name="work-olist-title"><span data-headline>The review <br/>arrived first.</span><span class="mobile-question">When did <br/>buyers review?</span></h2>
+      <p class="result" data-answer aria-live="polite">{featured.sentence}</p>
+      <fieldset class="delay-pick" hidden>
+        <legend>Days late</legend>
+        {reviewBands.map(item => (
+          <label><input type="radio" name="delay" value={item.band} checked={item === featured}
+            data-copy={item.sentence} data-percent={item.percent} /><span>{item.label}</span></label>
+        ))}
+      </fieldset>
+      <a class="read" href={copy.href}>Read the study <Icon name="out" /></a>
     </div>
-
+    <figure class="receipt" data-home-motion>
+      <img src="/receipt.webp" alt="" width="1122" height="1402" decoding="sync"/>
+      <figcaption>
+        <strong><span data-percent-value>{featured.percent}</span><small>%</small></strong>
+        <span>Reviews before delivery</span>
+      </figcaption>
+    </figure>
   </div>
-
-
-  <blockquote class="olist-chapter__question">{copy.businessQuestion}</blockquote>
-
-  <div class="olist-chapter__end">
-    <p class="display">{copy.shift}</p>
-    <p class="body-copy">{copy.reflection}</p>
-    <a href={copy.href}>{copy.cta}</a>
-  </div>
+  <details class="study-extra" id="olist-chart">
+    <summary>Explore delivery trends <span>Jan–Aug 2018</span></summary>
+    <div class="study-notes">
+      <div class="notes">
+        <h3>{copy.title}</h3>
+        <p>{copy.samsung}</p><p>{copy.learning}</p>
+        <p>{copy.arrival} {copy.noQuestion}</p>
+        <a href={copy.href + '#appendix'}>How I joined the tables <Icon name="out"/></a>
+      </div>
+      <OlistTrajectoryStory />
+    </div>
+    <div class="study-notes">
+      <div class="notes">
+        <h3>{copy.businessQuestion}</h3><p>{copy.shift} {copy.reflection}</p>
+        {metrics.map(m => <p>{m.label} · {m.fromLabel} → {m.toLabel}<br/><small>{m.context} {m.note}</small></p>)}
+      </div>
+      <OlistMarketMatrix />
+    </div>
+  </details>
 </section>
+<script>
+  const pick = document.querySelector<HTMLFieldSetElement>('.delay-pick')!;
+  const headline = document.querySelector<HTMLElement>('[data-headline]')!;
+  const answer = document.querySelector<HTMLElement>('[data-answer]')!;
+  const value = document.querySelector<HTMLElement>('[data-percent-value]')!;
+  const refresh = () => {
+    const input = pick.querySelector<HTMLInputElement>('input:checked')!;
+    // Use a neutral two-line question when comparing the bands. In the
+    // shortest band a minority of reviews precedes delivery.
+    headline.closest('h2')!.classList.toggle('comparing', input.value !== 'late8plus');
+    value.textContent = input.dataset.percent!;
+    answer.textContent = input.dataset.copy!;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const el of [answer, value]) el.animate({opacity:[.45, 1]}, {duration:180});
+    }
+  };
+  pick.hidden = false;
+  pick.addEventListener('change', refresh);
+  addEventListener('pageshow', refresh);
+</script>

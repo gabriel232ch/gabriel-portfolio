@@ -1,4 +1,8 @@
+---
+import half from '@phosphor-icons/core/assets/regular/circle-half.svg?raw';
+---
 <button type="button" data-theme-toggle aria-label="Switch color theme">
+  <span class="glyph" hidden aria-hidden="true" set:html={half} />
   <span data-theme-label>Theme</span>
 </button>
 
@@ -42,7 +46,7 @@
   const toggleTheme = () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('theme', next);
+    try { localStorage.setItem('theme', next); } catch { /* keep the in-page selection */ }
     syncLabel();
   };
 

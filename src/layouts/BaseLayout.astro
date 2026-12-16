@@ -27,10 +27,15 @@ const buildInfo = getBuildInfo();
     <meta name="description" content={description} />
     <meta name="build-commit" content={buildInfo.shortCommit} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/life/italy/florence-portrait.jpeg', Astro.site)} />
     <title>{title}</title>
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem('theme');
+        let stored;
+        try { stored = localStorage.getItem('theme'); } catch { /* storage disabled */ }
         const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme =
           stored === 'light' || stored === 'dark' ? stored : dark ? 'dark' : 'light';

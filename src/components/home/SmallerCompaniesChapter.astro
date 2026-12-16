@@ -1,35 +1,31 @@
 ---
 import InquiryQuestionMap from './InquiryQuestionMap.astro';
+import Icon from './Icon.astro';
 interface Props { copy: typeof import('../../data/home').HOME_STATE.projects.smallerCompanies }
-const { copy } = Astro.props;
+const {copy} = Astro.props;
 ---
-
-<section
-  id="smaller-companies"
-  class="smaller-companies-chapter editorial-grid"
-  aria-labelledby="smaller-companies-title"
-  data-home-chapter="smaller-companies"
-  data-work-slug="competitive-positioning-against-giants"
->
-  <div class="smaller-companies-chapter__question">
-    <p class="data-copy">{copy.context}</p>
-    <h2 id="smaller-companies-title" class="display" data-vt-name="work-inquiry-title">{copy.title}</h2>
-    <p class="body-copy">{copy.opening}</p>
+<section id="smaller-companies" class="study" aria-labelledby="smaller-companies-title" data-home-chapter="smaller-companies" data-work-slug="competitive-positioning-against-giants">
+  <div class="study-cover">
+    <div class="study-text">
+      <p class="subject">AI search <span>/</span> Candidate research</p>
+      <h2 id="smaller-companies-title" data-vt-name="work-inquiry-title">What could candidates verify?</h2>
+      <p class="result">I asked five AI platforms the same 12 questions about a smaller employer, then checked what a candidate could verify.</p>
+      <a class="read" href={copy.href}>Read the study <Icon name="out"/></a>
+    </div>
+    <figure class="observations" data-home-motion>
+      <strong>40 <small>of 60</small></strong>
+      <figcaption>answers acknowledged at least one information gap in my review.</figcaption>
+      <a href={copy.href+'#evaluation'}>How I coded the answers <Icon name="out"/></a>
+    </figure>
   </div>
-
-  <InquiryQuestionMap />
-
-  <div class="smaller-companies-chapter__shift motion-reveal" data-home-motion>
-    <p class="body-copy">{copy.shift}</p>
-  </div>
-
-  <div class="smaller-companies-chapter__trail">
-    <p class="display statement smaller-companies-chapter__turn">{copy.turn}</p>
-    <p class="body-copy">{copy.research}</p>
-  </div>
-
-  <div class="smaller-companies-chapter__status motion-reveal" data-home-motion>
-    <p class="display">{copy.status}</p>
-    <a href={copy.href}>{copy.cta}</a>
-  </div>
+  <details class="study-extra">
+    <summary>Follow the inquiry <span>Six weeks</span></summary>
+    <div class="study-notes">
+      <div class="notes">
+        <h3>{copy.title}</h3>
+        <p>{copy.opening}</p><p>{copy.shift}</p><p>{copy.research}</p><p>{copy.status}</p>
+      </div>
+      <InquiryQuestionMap/>
+    </div>
+  </details>
 </section>

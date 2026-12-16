@@ -1,13 +1,19 @@
 ---
 import ThemeToggle from '../system/ThemeToggle.astro';
+import Icon from './Icon.astro';
+import Signature from './Signature.astro';
 ---
-
-<header class="home-navigation editorial-grid" aria-label="Home navigation">
-  <nav class="home-navigation__links data-copy" aria-label="Home sections">
-    <a href="#work">WORK</a>
-    <a href="#capabilities">CAPABILITIES</a>
-    <a href="#contact">CONTACT</a>
-    <a href="#about">NOW</a>
-  </nav>
-  <ThemeToggle />
+<header class="masthead" aria-label="Home navigation">
+  <div class="masthead-inner frame">
+    <a class="brand" href="#top" aria-label="Gabriel Chen, back to top">
+      <span>gabrielchen.me</span><Signature />
+    </a>
+    <nav aria-label="Home sections">
+      <a href="#work">Work</a>
+      <a href="#capabilities">About</a>
+      <a href="#about">Now</a>
+      <a href="#contact">Contact<Icon name="out" /></a>
+    </nav>
+    <ThemeToggle />
+  </div>
 </header>

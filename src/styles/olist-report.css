@@ -223,7 +223,7 @@
 .olist-candidate-controls button[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
 .olist-candidate-controls button:hover { color: var(--ink); }
 .olist-candidate-panel__inner { padding-top: .35rem; }
-.olist-window { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-bottom: 1rem; }
+.olist-window { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .85rem; margin-bottom: 1rem; }
 .olist-window > div { padding: 1rem 1.1rem; border: 1px solid var(--hairline); border-radius: 10px; background: var(--paper-raised); }
 .olist-window span { display: block; font-family: var(--font-metadata); font-size: var(--font-size-micro); color: var(--ink-muted); }
 .olist-window strong { display: block; margin-top: .35rem; font-family: var(--font-numeric); font-size: var(--font-size-section-title); font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; }

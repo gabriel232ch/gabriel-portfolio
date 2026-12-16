@@ -1,61 +1,47 @@
 ---
-import type { HOME_STATE } from '../../data/home';
-import { GABRIEL_SIGNATURE_GLYPHS } from '../../data/signature';
-
-interface Props {
-  state: typeof HOME_STATE;
-}
-
-const { state } = Astro.props;
+import { HOME_STATE } from '../../data/home';
+import Icon from './Icon.astro';
+import Signature from './Signature.astro';
+import Photo from './Photo.astro';
+const {intro, photography, now} = HOME_STATE;
+const photos = [photography.milan, now.personalTrip.photos[1], intro.portrait,
+  now.personalMoments.photos[2], photography.venice];
 ---
-
-<section class="home-hero home-hero--photographic editorial-grid" aria-labelledby="home-title">
-  <div class="home-hero__identity">
-    <h1 id="home-title" class="home-hero__name" aria-label="Gabriel Chen">
-      <span class="home-hero__signature" data-signature-reveal>
-        <svg viewBox="0 0 1000 260" role="img" aria-label="Gabriel Chen" focusable="false">
-          {GABRIEL_SIGNATURE_GLYPHS.map((glyph) => (
-            <g style={`--signature-index: ${glyph.index};`}>
-              <path
-                class="home-hero__signature-draw"
-                d={glyph.path}
-                transform={glyph.transform}
-                pathLength="1"
-                aria-hidden="true"
-              />
-              <path
-                class="home-hero__signature-fill"
-                d={glyph.path}
-                transform={glyph.transform}
-                aria-hidden="true"
-              />
-            </g>
-          ))}
-        </svg>
-      </span>
-    </h1>
+<section class="intro" aria-labelledby="home-title">
+  <div class="fan" data-album>
+    {photos.map((photo, i) => (
+      <div class="fan-item" style={`--i:${i-2};--distance:${Math.abs(i-2)}`}>
+        <Photo photo={photo} sizes="(max-width: 700px) 19vw, (max-width: 1240px) 14vw, 214px" eager priority={i===2}/>
+      </div>
+    ))}
   </div>
-
-  <div class="home-hero__context">
-    <p class="home-hero__eyebrow data-copy">{state.profile.eyebrow}</p>
-    <p class="home-hero__intro editorial">{state.intro.statement}</p>
-    <p class="home-hero__role">{state.profile.roleNote}</p>
-    <nav class="home-hero__actions data-copy" aria-label="Primary actions">
-      <a class="home-hero__cta home-hero__cta--primary" href="#work">Explore work ↓</a>
-      <a class="home-hero__cta" href="#contact">Work with me →</a>
-    </nav>
-  </div>
-
-  <figure class="home-hero__portrait">
-    <img
-      src={state.intro.portrait.src}
-      width={state.intro.portrait.width}
-      height={state.intro.portrait.height}
-      alt={state.intro.portrait.alt}
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <figcaption>{state.intro.portrait.caption}</figcaption>
-  </figure>
+  <h1 id="home-title" aria-label="Gabriel Chen"><Signature /></h1>
+  <p>I study markets, from late deliveries to luxury pricing.</p>
+  <a class="jump" href="#work">Selected work <Icon name="down"/></a>
 </section>
+<script>
+  const cover = document.querySelector<HTMLElement>('.intro')!;
+  const masthead = document.querySelector<HTMLElement>('.masthead')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false;
+  let previous = -1;
+  function step() {
+    queued = false;
+    const distance = cover.offsetHeight;
+    masthead.classList.toggle('compact', scrollY > distance * .62);
+    const t = reduce.matches ? 0 : Math.max(0, Math.min(1, scrollY / (distance * .34)));
+    if (previous === t) return;
+    previous = t;
+    if (t > .12) cover.classList.add('settled');
+    cover.style.setProperty('--fold', String(t));
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(step);
+    queued = true;
+  }
+  step();
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  addEventListener('pageshow', schedule);
+  reduce.addEventListener('change', schedule);
+</script>

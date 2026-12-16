@@ -1,6 +1,4 @@
 ---
-import FolioNumber from '../../components/editorial/FolioNumber.astro';
-import SectionLabel from '../../components/editorial/SectionLabel.astro';
 import ThemeToggle from '../../components/system/ThemeToggle.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -45,6 +43,7 @@ const parseSignedPercent = (text: string) => {
   return match ? Number(match[0]) : Number.NaN;
 };
 
+import '../../styles/journal.css';
 ---
 
 <BaseLayout
@@ -57,11 +56,11 @@ const parseSignedPercent = (text: string) => {
     <div class="report-topline-wrap">
       <header class="report-topline">
         <a class="report-topline__identity" href="/">
-          <span>GABRIEL CHEN</span>
+          <span>Gabriel Chen</span>
           <span class="data-copy">WORK / RESEARCH</span>
         </a>
         <div class="report-topline__tools">
-          <a class="data-copy" href="/#work">← BACK TO WORK</a>
+          <a class="data-copy" href="/#work">← Back to work</a>
           <ThemeToggle />
         </div>
       </header>
@@ -69,22 +68,15 @@ const parseSignedPercent = (text: string) => {
     <div class="report-progress" aria-hidden="true"><span data-report-progress></span></div>
 
     <section class="report-hero" aria-labelledby="report-title">
-      <div class="report-hero__label">
-        <SectionLabel index="01" label="RESEARCH / LUXURY STRATEGY" />
-        <FolioNumber current="01" />
-      </div>
       <div class="report-hero__main">
-        <p class="report-kicker editorial"><em>Chanel Through the Slowdown</em></p>
+        <p class="report-kicker editorial"><em>Chanel · FY2023–FY2025</em></p>
         <h1 id="report-title" class="report-title" data-vt-name="work-chanel-title">How Chanel Navigated the Luxury Slowdown</h1>
-        <p class="report-lede">Where recovery occurred, and what the public evidence can explain.</p>
-        <p class="report-hero__summary">
-          Why did Chanel appear to fare differently as luxury slowed? This case reconciles FY2023–FY2025 consolidated filings, peer disclosures, and a 161-observation France/US handbag price panel to separate verified performance from brand narrative.
-        </p>
+        <p class="report-lede">In 2025, sales nearly regained their 2023 level. Operating profit and free cash flow still had much further to go.</p>
         <dl class="report-brief" aria-label="Executive brief">
-          <div><dt>BUSINESS QUESTION</dt><dd>Did Chanel genuinely outperform peers in FY2024–FY2025, where did revenue return, and how much can handbag pricing explain?</dd></div>
-          <div><dt>KEY FINDING</dt><dd>Revenue recovered to 97.6% of FY2023 (+1.8% comparable) led by Europe &amp; Americas while APAC kept falling, but operating profit (73.5%) and FCF (70.5%) trailed on −$773.0m gross profit and +$984.8m SG&amp;A.</dd></div>
-          <div><dt>DECISION IMPLICATION</dt><dd>With Beauty estimated at ~$8.54bn (~46% cross-source scale ratio), strategy teams cannot attribute group rebound to handbag pricing alone without division-level PVM and margin bridges.</dd></div>
-          <div><dt>STACK &amp; DELIVERABLES</dt><dd>Filed-account financial reconciliation · 161-row 4-brand FR/US price panel · Bilingual (EN/ZH) source audit · Interactive SVG exhibits.</dd></div>
+          <div><dt>TWO COMPARISONS</dt><dd>Comparable revenue grew 1.8% over FY2024. Reported dollar revenue reached 97.6% of FY2023. <a href="#performance">Compare the years ↓</a></dd></div>
+          <div><dt>THE PROFIT GAP</dt><dd>Operating profit reached 73.5% of FY2023, free cash flow 70.5%. Lower gross profit and higher SG&amp;A explain the bulk of the operating profit gap.</dd></div>
+          <div><dt>WHAT THE PRICES TELL US</dt><dd>The four-brand panel includes 161 observations and 147 numeric prices. The August 2026 snapshot describes positioning after the recovery.</dd></div>
+          <div><dt>WHAT I’D REQUEST</dt><dd>Compare actual prices, units and mix by division before attributing group growth to handbags. <a href="#conclusion">See the analysis plan ↓</a></dd></div>
         </dl>
         <p class="report-meta data-copy">
           OPERATING WINDOW: FY2023–FY2025 <span aria-hidden="true">/</span>
@@ -368,7 +360,7 @@ const parseSignedPercent = (text: string) => {
           <p class="report-note">This comparison uses selected continuous French lines and common observation years. Missing years are not treated as zero change; the longer historical panel is documented in the appendix.</p>
           <p>The price study confirms a high Classic anchor and steady repricing across core French lines. Crucially, those elevated prices were already in place during the FY2024 contraction—showing that list-price increases alone do not insulate demand when macro conditions soften.</p>
           <p class="report-note">The August 2026 snapshot records list-price positioning rather than FY2025 realized transaction prices. <a href={LUXURY_FLAGSHIP_SOURCES.report} target="_blank" rel="noreferrer">Full price study and source trail (ZH) ↗</a> · <a href={LUXURY_FLAGSHIP_SOURCES.currentPanel} target="_blank" rel="noreferrer">Current panel ↗</a></p>
-          <p>Because price architecture alone cannot account for the FY2025 inflection, the next step is examining how Chanel refreshed products, expanded distribution, and invested behind client experience.</p>
+          <p>To assess other possible explanations, I checked which product, distribution and client experience changes took place during FY2025.</p>
         </section>
 
         <section id="experience" tabindex="-1" class="report-section">
@@ -385,16 +377,16 @@ const parseSignedPercent = (text: string) => {
           </table></div>
           <p class="report-note">Actions and business commentary come from company annual releases. <a href={LUXURY_FLAGSHIP_SOURCES.chanel2023} target="_blank" rel="noreferrer">FY2023 ↗</a> · <a href={LUXURY_FLAGSHIP_SOURCES.chanel2024} target="_blank" rel="noreferrer">FY2024 ↗</a> · <a href={LUXURY_FLAGSHIP_SOURCES.chanel2025} target="_blank" rel="noreferrer">FY2025 ↗</a></p>
           <p>Product renewal and clienteling were already active in FY2024 while sales contracted—an essential commercial check. Activity volume alone does not lift revenue; what matters is whether specific launches and store investments shift conversion or repeat spend.</p>
-          <h3>Trading near-term margin for long-term capacity</h3>
-          <p>In FY2025, Chanel committed $1,449m in capital expenditure, $2,395m in brand support, over $700m in supplier and craftsmanship investments, and more than 40 new boutiques (distinct accounting categories that are not additive). Together with the +$984.8m SG&amp;A step-up since FY2023, the filings point to a deliberate trade-off: defending brand equity and retail footprint at the expense of near-term operating profit and cash flow.</p>
+          <h3>What did Chanel invest in?</h3>
+          <p>Chanel reported $1,449m of capital expenditure, $2,395m in brand support, over $700m of supplier and craftsmanship investments and more than 40 new boutiques in FY2025. The figures use different accounting categories and may overlap. The disclosures do not isolate how much of the two-year SG&amp;A increase came from opening stores, or what those stores earned.</p>
           <p>The separate August 2025–August 2026 creative calendar spans into FY2026; in this case, only products and touchpoints active inside FY2025 enter the slowdown diagnosis.</p>
         </section>
 
         <section id="conclusion" tabindex="-1" class="report-section">
           <p class="report-section__number data-copy">06 / THE ANSWER &amp; ITS LIMITS</p>
           <h2>What this case establishes</h2>
-          <p class="report-claim">Chanel experienced the slowdown, then delivered a partial, regionally uneven recovery in FY2025: revenue nearly returned to FY2023, while heavy SG&amp;A and gross-profit pressure kept earnings and cash flow nearly 30% below peak.</p>
-          <p>The central takeaway for strategy or consumer-sector teams is scope discipline. Treating Chanel as a pure handbag-pricing story misses a ~$8.54bn beauty business (~46% cross-source scale ratio), ongoing watches and fine jewellery growth, and an aggressive retail investment cycle. Public filings narrow the hypothesis set cleanly—and define the exact internal bridges needed next.</p>
+          <p class="report-claim">By FY2025, reported revenue was 2.4% below FY2023, operating profit 26.5% below and free cash flow 29.5% below. Europe and the Americas grew in the latest year while Asia Pacific declined.</p>
+          <p>The expense bridge reconciles operating profit. Explaining free cash flow also requires the cash effects of working capital, taxes and capital spending. The FY2024 third-party estimate of beauty sales gives a sense of scale, but cannot establish which division drove the FY2025 rebound.</p>
           <div class="report-boundaries">
             <div>
               <h3>Supported by public evidence</h3>
@@ -418,11 +410,11 @@ const parseSignedPercent = (text: string) => {
 
           <div class="report-protocol">
             <p class="data-copy report-protocol__kicker">DECISION PROTOCOL / WEEK-1 INTERNAL ANALYSIS PLAN</p>
-            <h3>What I would run first inside a strategy, FP&amp;A, or buy-side team</h3>
+            <h3>Three checks before attributing the recovery</h3>
             <ul class="report-bullets">
-              <li><strong>Division-level Price–Volume–Mix (PVM) bridge:</strong> Separate Fashion &amp; Leather Goods from Fragrance &amp; Beauty and Watches &amp; Fine Jewellery to quantify whether FY2025’s +1.8% comparable growth came from beauty scale, leather-goods pricing, or unit recovery.</li>
-              <li><strong>SG&amp;A &amp; boutique-cohort productivity audit:</strong> Decompose the +$984.8m SG&amp;A increase between new-boutique ramp (40+ openings), clienteling spend, and fixed overhead to test when operating margin can re-expand toward FY2023 levels.</li>
-              <li><strong>CHANEL 25 cohort incrementality vs. cannibalization check:</strong> Match transaction histories to measure whether everyday-bag buyers were new-to-brand, incremental repeat clients, or shifting spend away from higher-margin Classic Flap lines.</li>
+              <li><strong>Revenue.</strong> Reconcile FY2024–FY2025 comparable sales by division, region and channel. Separate matched-product price changes from unit volume, mix, introductions and exits, then reconcile currency and scope to reported totals.</li>
+              <li><strong>Profit and cash.</strong> Split the FY2023–FY2025 SG&amp;A increase by cost centre and store cohort. Compare mature and new boutiques on contribution after occupancy and labour. Reconcile operating profit to cash separately.</li>
+              <li><strong>CHANEL 25.</strong> Purchase histories can distinguish new and returning buyers. To estimate incremental spend, compare changes in total spending and margin across otherwise similar markets with different rollout dates. Check prior trends and allocation bias. If rollout followed demand, keep the comparison descriptive.</li>
             </ul>
           </div>
 

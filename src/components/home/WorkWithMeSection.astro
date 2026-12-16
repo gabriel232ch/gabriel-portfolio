@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { HOME_STATE } from '../../data/home';
 
 interface Props {
@@ -11,7 +12,7 @@ const { workWithMe, profile } = Astro.props;
 
 <section
   id="contact"
-  class="home-contact editorial-grid"
+  class="home-contact frame"
   aria-labelledby="contact-title"
   data-home-contact
 >
@@ -21,16 +22,6 @@ const { workWithMe, profile } = Astro.props;
     <p class="body-copy home-contact__lede">{workWithMe.lede}</p>
   </div>
 
-  <div class="home-contact__modes">
-    {workWithMe.modes.map((mode) => (
-      <article class="home-contact__mode">
-        <p class="data-copy">{mode.label}</p>
-        <h3 class="editorial">{mode.title}</h3>
-        <p>{mode.description}</p>
-      </article>
-    ))}
-  </div>
-
   <div class="home-contact__actions-panel">
     <div class="home-contact__direct">
       <p class="data-copy">DIRECT CONTACT</p>
@@ -38,7 +29,7 @@ const { workWithMe, profile } = Astro.props;
         <a class="home-contact__email editorial" href={`mailto:${profile.email}`}>{profile.email}</a>
         <button
           type="button"
-          class="home-contact__copy data-copy"
+          hidden class="home-contact__copy data-copy"
           data-copy-email={profile.email}
           aria-live="polite"
         >
@@ -49,29 +40,48 @@ const { workWithMe, profile } = Astro.props;
     </div>
 
     <nav class="home-contact__links data-copy" aria-label="Contact and profile links">
-      <a href={profile.resumeEnUrl} target="_blank" rel="noreferrer">Resume PDF (EN) ↓</a>
-      <a href={profile.resumeZhUrl} target="_blank" rel="noreferrer">Resume PDF (ZH) ↓</a>
-      <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href="/llms.txt">llms.txt ↗</a>
+      <a href={profile.resumeEnUrl} target="_blank" rel="noreferrer">Resume PDF (EN) <Icon name="down" /></a>
+      <a href={profile.resumeZhUrl} target="_blank" rel="noreferrer">Resume PDF (ZH) <Icon name="down" /></a>
+      <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="out" /></a>
+      <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="out" /></a>
+      <a href="/llms.txt">llms.txt <Icon name="out" /></a>
     </nav>
   </div>
+
+  <details class="practice"><summary>Availability and scope</summary>
+  <div class="home-contact__modes">
+    {workWithMe.modes.map((mode) => (
+      <article class="home-contact__mode">
+        <p class="data-copy">{mode.label}</p>
+        <h3 class="editorial">{mode.title}</h3>
+        <p>{mode.description}</p>
+      </article>
+    ))}
+  </div>
+  </details>
 </section>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
+    button.hidden = false;
+    const original = button.textContent;
+    let reset: number;
     button.addEventListener('click', async () => {
       const email = button.dataset.copyEmail;
       if (!email) return;
       try {
         await navigator.clipboard.writeText(email);
-        const original = button.textContent;
         button.textContent = 'Copied';
-        window.setTimeout(() => {
-          button.textContent = original;
-        }, 2000);
       } catch {
-        window.location.href = `mailto:${email}`;
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector('.home-contact__email')!);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        button.textContent = 'Copy manually';
+      } finally {
+        clearTimeout(reset);
+        reset = window.setTimeout(() => { button.textContent = original; }, 2500);
       }
     });
   });

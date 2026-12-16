@@ -1,5 +1,5 @@
 ---
-import type { HOME_STATE } from '../../data/home';
+import { HOME_STATE } from '../../data/home';
 
 interface Props {
   capabilities: typeof HOME_STATE.capabilities;
@@ -10,16 +10,18 @@ const { capabilities } = Astro.props;
 
 <section
   id="capabilities"
-  class="home-capabilities editorial-grid"
+  class="home-capabilities frame"
   aria-labelledby="capabilities-title"
   data-home-capabilities
 >
   <div class="home-capabilities__header">
-    <p class="data-copy">{capabilities.kicker}</p>
+    <p class="data-copy">About me</p>
     <h2 id="capabilities-title" class="display">{capabilities.heading}</h2>
     <p class="body-copy home-capabilities__lede">{capabilities.lede}</p>
   </div>
 
+  <details class="practice"><summary>Approach</summary>
+  <p>{HOME_STATE.intro.statement}</p>
   <div class="home-capabilities__pillars">
     {capabilities.pillars.map((pillar) => (
       <article class="home-capabilities__card motion-reveal" data-home-motion>
@@ -35,9 +37,10 @@ const { capabilities } = Astro.props;
     ))}
   </div>
 
+  </details>
   <div class="home-capabilities__ledger">
     <div class="home-capabilities__subhead">
-      <p class="data-copy">SELECTED OPERATING EXPERIENCE</p>
+      <p class="data-copy">Experience</p>
     </div>
     <div class="home-capabilities__rows">
       {capabilities.experience.map((item) => (
@@ -52,9 +55,10 @@ const { capabilities } = Astro.props;
     </div>
   </div>
 
+  <details class="practice"><summary>Other projects and tools</summary>
   <div class="home-capabilities__systems">
     <div class="home-capabilities__subhead">
-      <p class="data-copy">SHIPPED SYSTEMS &amp; ADDITIONAL WORK</p>
+      <p class="data-copy">Projects</p>
     </div>
     <div class="home-capabilities__systems-grid">
       {capabilities.alsoBuilt.map((project) => (
@@ -80,4 +84,5 @@ const { capabilities } = Astro.props;
       </div>
     ))}
   </dl>
+  </details>
 </section>
