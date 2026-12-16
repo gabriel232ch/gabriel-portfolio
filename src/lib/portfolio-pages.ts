@@ -5,7 +5,7 @@ export const PORTFOLIO_PAGES = [
     slug: 'home',
     title: 'Gabriel Chen — Portfolio',
     summary:
-      'Bilingual (EN/ZH) data & commercial analyst and AI workflow builder: Olist marketplace analytics, Chanel slowdown & pricing research, AI research workflows, and remote collaboration.',
+      'Go-to-market and AI product work by Gabriel Chen, including market research at Samsung, the YUYE personal ledger and studies of Olist, Chanel and AI search.',
     path: '/',
   },
   {

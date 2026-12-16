@@ -3,9 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeNavigation from '../components/home/HomeNavigation.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import CapabilitiesSection from '../components/home/CapabilitiesSection.astro';
-import OlistChapter from '../components/home/OlistChapter.astro';
-import ChanelChapter from '../components/home/ChanelChapter.astro';
-import SmallerCompaniesChapter from '../components/home/SmallerCompaniesChapter.astro';
+import FeaturedWork from '../components/home/FeaturedWork.astro';
+import Research from '../components/home/Research.astro';
 import WorkWithMeSection from '../components/home/WorkWithMeSection.astro';
 import NowSection from '../components/home/NowSection.astro';
 import HomeClosing from '../components/home/HomeClosing.astro';
@@ -19,21 +18,18 @@ import '../styles/portfolio.css';
 ---
 
 <BaseLayout
-  title="Gabriel Chen"
-  description="Gabriel Chen — bilingual (EN/ZH) data & commercial analyst and AI workflow builder. Marketplace analytics (PostgreSQL, Python, Tableau, Power BI), luxury pricing & financial research, and repeatable AI research systems."
+  title="Gabriel Chen — Go-to-market & AI products"
+  description="Gabriel Chen’s portfolio of go-to-market research and AI products, from a product range study at Samsung to YUYE, a personal ledger with a review step."
   noindex={false}
 >
   <main id="top" class="portfolio">
     <HomeNavigation />
     <HomeHero />
-    <div class="frame work" id="work">
-      <OlistChapter copy={HOME_STATE.projects.olist} />
-      <ChanelChapter copy={HOME_STATE.projects.chanel} />
-      <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
-    </div>
+    <FeaturedWork />
+    <Research />
     <CapabilitiesSection capabilities={HOME_STATE.capabilities} />
     <NowSection now={HOME_STATE.now} />
-    <WorkWithMeSection workWithMe={HOME_STATE.workWithMe} profile={HOME_STATE.profile} />
+    <WorkWithMeSection profile={HOME_STATE.profile} />
     <HomeClosing closing={HOME_STATE.closing} />
     <Viewer />
     <HomeMotionController />

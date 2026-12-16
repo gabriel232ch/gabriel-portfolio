@@ -3,20 +3,22 @@ import { expect, test } from '@playwright/test';
 test('Home leads from Gabriel to the three studies and personal sections', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Gabriel Chen' })).toBeVisible();
-  await expect(page.locator('.fan img')).toHaveCount(5);
-  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'About', 'Now', 'Contact']);
+  await expect(page.locator('h1')).toContainText('Go-to-market');
+  await expect(page.locator('h1')).toContainText('AI products');
+  await expect(page.locator('.intro-copy p')).toContainText(/Samsung.*YUYE/);
+  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'About', 'Contact']);
   await expect(page.locator('.jump')).toHaveAttribute('href', '#work');
   await page.locator('.jump').click();
   await expect(page).toHaveURL(/#work$/);
-  await expect(page.locator('#olist-title')).toBeInViewport();
-  expect(await page.locator('main > [id], #work > section').evaluateAll(nodes =>
-    nodes.map(n => n.id))).toEqual(['work', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
-  await expect(page.locator('#work .read')).toHaveCount(3);
+  await expect(page.locator('#market-title')).toBeInViewport();
+  expect(await page.locator('main > [id], #work > article, #research > section').evaluateAll(nodes =>
+    nodes.map(n => n.id))).toEqual(['work', 'samsung', 'yuye', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
+  await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });
 
 test('the receipt changes with the sample, including a minority before delivery', async ({ page }) => {
-  await page.goto('/#work');
+  await page.goto('/#olist');
   await expect(page.locator('[data-headline]')).toBeVisible();
   const controls = page.locator('.delay-pick');
   for (const [band, percent, counts] of [
@@ -111,8 +113,8 @@ test('Capabilities and Contact sections surface stack, experience, and direct li
 
 test('Case detail pages render executive briefs, decision protocols, and theme tokens', async ({ page }) => {
   const themes = {
-    light: { background: 'rgb(255, 255, 255)', ink: 'rgb(16, 17, 22)' },
-    dark: { background: 'rgb(16, 18, 23)', ink: 'rgb(246, 247, 251)' },
+    light: { background: 'rgb(248, 247, 243)', ink: 'rgb(33, 30, 32)' },
+    dark: { background: 'rgb(23, 22, 23)', ink: 'rgb(247, 244, 234)' },
   } as const;
 
   for (const [theme, colors] of Object.entries(themes)) {
@@ -148,7 +150,7 @@ test('Case detail pages render executive briefs, decision protocols, and theme t
 });
 
 test('mobile Chanel recovery chart stays within the viewport', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#chanel');
   await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   for (const width of [375, 390]) {
@@ -196,7 +198,10 @@ test('Home has no viewport overflows', async ({ page }) => {
 });
 
 test('smaller-company research link can be reached with a keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#research');
+  const select = page.locator('.research-top a[href="#smaller-companies"]');
+  await select.focus();
+  await page.keyboard.press('Enter');
   const link = page.locator('#smaller-companies a.read');
 
   const focusableCount = await page.locator('a[href], button, input, summary').count();
@@ -208,4 +213,40 @@ test('smaller-company research link can be reached with a keyboard', async ({ pa
   await expect(link).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/work\/why-some-people-choose-smaller-companies\/$/);
+});
+
+test('the YUYE example distinguishes spending from moving money without a server', async ({ page, context }) => {
+  await page.goto('/#yuye');
+  const demo = page.locator('[data-demo]');
+  await expect(demo).toBeVisible();
+  const writes: string[] = [];
+  page.on('request', request => { if (request.method() !== 'GET') writes.push(request.method()); });
+  await context.setOffline(true);
+  try {
+    await demo.click();
+    await expect(page.locator('.draft')).toContainText('€3.50 spent');
+    await demo.click();
+    await expect(page.locator('.entry')).toContainText('Transfer');
+    await expect(page.locator('.entry')).toContainText('$50.00');
+    await demo.click();
+    await expect(page.locator('.draft')).toContainText('Spending unchanged');
+    await demo.click();
+    await expect(page.locator('.entry')).toContainText('Coffee');
+    expect(writes).toEqual([]);
+  } finally {
+    await context.setOffline(false);
+  }
+});
+
+test('each study opens individually and returns to the selected study', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#research');
+  for (const id of ['chanel', 'smaller-companies', 'olist']) {
+    await page.locator('.research-top a[href="#' + id + '"]').click();
+    await expect(page.locator('.study:visible')).toHaveCount(1);
+    await page.locator('#' + id + ' .read').click();
+    await page.getByRole('link', {name: '← Back to work', exact: true}).first().click();
+    await expect(page.locator('.study:visible')).toHaveAttribute('id', id);
+    await expect(page.locator('.research-top')).toBeInViewport();
+  }
 });

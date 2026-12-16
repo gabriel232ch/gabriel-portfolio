@@ -11,7 +11,7 @@ const moments = [intro.portrait,photography.venice,...now.personalMoments.photos
 ---
 <section id="about" class="personal frame" aria-labelledby="now-title">
   <div class="bio">
-    <div><h2 id="now-title">Now</h2><p>{now.intro}</p></div>
+    <div><h2 id="now-title">Life <em>lately</em></h2><p>{now.intro}</p></div>
     <dl>{now.items.map(item => <div data-now-item={item.id}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
   </div>
   <div class="gallery" data-album>

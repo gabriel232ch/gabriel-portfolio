@@ -1,39 +1,33 @@
 ---
-import { HOME_STATE } from '../../data/home';
 import Icon from './Icon.astro';
-import Signature from './Signature.astro';
-import Photo from './Photo.astro';
-const {intro, photography, now} = HOME_STATE;
-const photos = [photography.milan, now.personalTrip.photos[1], intro.portrait,
-  now.personalMoments.photos[2], photography.venice];
 ---
 <section class="intro" aria-labelledby="home-title">
-  <div class="fan" data-album>
-    {photos.map((photo, i) => (
-      <div class="fan-item" style={`--i:${i-2};--distance:${Math.abs(i-2)}`}>
-        <Photo photo={photo} sizes="(max-width: 700px) 19vw, (max-width: 1240px) 14vw, 214px" eager priority={i===2}/>
-      </div>
-    ))}
+  <div class="frame cover">
+    <div class="intro-copy">
+      <h1 id="home-title"><span class="sr-only">Gabriel Chen · </span>Go-to-market<br/>&amp; <em>AI products.</em></h1>
+      <p>I’m Gabriel Chen. I studied gaps in Samsung’s product range and built YUYE, an AI-assisted personal ledger.</p>
+      <a class="jump" href="#work">Selected work <Icon name="down"/></a>
+    </div>
+    <div class="flight" aria-hidden="true">
+      <img src="/flight.webp" width="1480" height="987" alt="" fetchpriority="high" />
+    </div>
   </div>
-  <h1 id="home-title" aria-label="Gabriel Chen"><Signature /></h1>
-  <p>I study markets, from late deliveries to luxury pricing.</p>
-  <a class="jump" href="#work">Selected work <Icon name="down"/></a>
 </section>
 <script>
   const cover = document.querySelector<HTMLElement>('.intro')!;
+  const plane = document.querySelector<HTMLElement>('.flight')!;
   const masthead = document.querySelector<HTMLElement>('.masthead')!;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let queued = false;
   let previous = -1;
   function step() {
     queued = false;
     const distance = cover.offsetHeight;
-    masthead.classList.toggle('compact', scrollY > distance * .62);
-    const t = reduce.matches ? 0 : Math.max(0, Math.min(1, scrollY / (distance * .34)));
+    masthead.classList.toggle('compact', scrollY > 16);
+    const t = reduced.matches ? 0 : Math.max(0, Math.min(1, scrollY / distance));
     if (previous === t) return;
     previous = t;
-    if (t > .12) cover.classList.add('settled');
-    cover.style.setProperty('--fold', String(t));
+    plane.style.setProperty('--travel', String(t));
   }
   function schedule() {
     if (!queued) requestAnimationFrame(step);
@@ -43,5 +37,5 @@ const photos = [photography.milan, now.personalTrip.photos[1], intro.portrait,
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
   addEventListener('pageshow', schedule);
-  reduce.addEventListener('change', schedule);
+  reduced.addEventListener('change', schedule);
 </script>

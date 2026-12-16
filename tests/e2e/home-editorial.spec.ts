@@ -20,7 +20,7 @@ test('market matrix follows the selected month with exact rates and denominators
 });
 
 test('Chanel measure emphasis can be selected and cleared with the keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#chanel');
   await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   const profit = portrait.getByRole('button', { name: 'Operating profit', exact: true });
@@ -35,7 +35,7 @@ test('Chanel measure emphasis can be selected and cleared with the keyboard', as
 });
 
 test('selected inquiry turns reveal evidence and link to the source chapter', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#smaller-companies');
   await page.locator('#smaller-companies .study-extra > summary').click();
   const map = page.locator('.question-map');
   await map.locator('summary').last().click();
@@ -81,7 +81,7 @@ test('chart entry animation advances observations and yields to user input', asy
 
 test('Chanel years and measures reveal the corresponding filed values', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/#chanel');
   await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   await portrait.getByRole('button', { name: '2024 Decline' }).click();
@@ -99,7 +99,7 @@ test('Chanel years and measures reveal the corresponding filed values', async ({
 
 test('Chanel playback advances through decline and return and stops on selection', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await page.goto('/#chanel');
   await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   await portrait.scrollIntoViewIfNeeded();

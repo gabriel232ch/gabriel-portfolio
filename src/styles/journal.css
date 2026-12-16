@@ -15,7 +15,7 @@
   text-decoration: none;
 }
 .report-topline__tools a, .inquiry-page__back {
-  font: 500 .95rem/1.2 var(--font-numeric);
+  font: 500 .95rem/1.2 var(--font-reading);
   letter-spacing: -.01em;
   text-transform: none;
   text-decoration: none;
@@ -45,8 +45,8 @@
 .report-page .report-title, .inquiry-page h1 {
   max-width: 21ch;
   font-size: clamp(3rem,5.6vw,6.2rem);
-  letter-spacing: -.045em;
-  font-weight: 450;
+  letter-spacing: -.035em;
+  font-weight: 500;
   line-height: .99;
   text-wrap: balance;
 }
@@ -54,7 +54,7 @@
   margin: 1.6rem 0;
   max-width: 56ch;
   color: var(--ink-muted);
-  font: clamp(1.1rem,1.45vw,1.4rem)/1.5 var(--font-numeric);
+  font: clamp(1.1rem,1.45vw,1.4rem)/1.5 var(--font-reading);
 }
 .report-brief, .inquiry-brief {
   border: 0;

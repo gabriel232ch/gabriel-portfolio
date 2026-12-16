@@ -1,50 +1,59 @@
-/* Public pages share a type family, numeric baseline and neutral surfaces.
-   The historical type specimens in /lab keep their own tokens. */
+/* Public editorial faces follow tokens.css. Only digits and financial signs
+   fall through to this subset, including in a sentence or a chart label. */
+@font-face {
+  font-family: 'Portfolio figures';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0025, U+0024, U+00A3, U+00A5, U+20AC;
+  size-adjust: 90%;
+}
 html:root {
-  --paper: #fff;
-  --paper-raised: #fff;
-  --surface: #f7f8fb;
-  --wash: #f7f8fc;
-  --ink: #101116;
-  --ink-muted: #545b68;
-  --hairline: #dce0e8;
-  --surface-soft: #15244808;
-  --accent: #123fda;
-  --accent-strong: #0835c9;
-  --accent-soft: #144fff11;
-  --focus-ring: #1449df;
-  --font-display: var(--font-numeric);
-  --font-reading: var(--font-numeric);
-  --font-metadata: var(--font-numeric);
-  --font-size-body: clamp(1.06rem, 1.32vw, 1.21rem);
-  --line-height-reading: 1.62;
+  --paper: #f8f7f3;
+  --paper-raised: #fffefb;
+  --surface: #f1efea;
+  --ink: #211e20;
+  --ink-muted: #625e5a;
+  --hairline: #24222626;
+  --accent: #8b412a;
+  --accent-strong: #763621;
+  --accent-soft: #9a482511;
+  --focus-ring: #884327;
+  --font-display: 'Portfolio figures', 'Cormorant Garamond Variable', Georgia, serif;
+  --font-reading: 'Portfolio figures', Baskerville, 'Libre Baskerville', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-metadata: 'Portfolio figures', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-size-body: clamp(1.13rem, 1.37vw, 1.35rem);
   font-variant-numeric: lining-nums proportional-nums;
 }
 html:root[data-theme='dark'] {
-  --paper: #101217;
-  --paper-raised: #1a1e26;
-  --surface: #191e2a;
-  --wash: #141925;
-  --ink: #f6f7fb;
-  --ink-muted: #b6bdca;
-  --hairline: #373f50;
-  --surface-soft: #ffffff08;
-  --accent: #94afff;
-  --accent-strong: #adc3ff;
-  --accent-soft: #719aff24;
-  --focus-ring: #9fb6ff;
+  --paper: #171617;
+  --paper-raised: #211f20;
+  --surface: #242224;
+  --ink: #f7f4ea;
+  --ink-muted: #bfbab4;
+  --hairline: #f8f6ee31;
+  --accent: #edba93;
+  --accent-strong: #ffcca5;
+  --accent-soft: #e7ae801a;
+  --focus-ring: #efbfa6;
 }
-/* Font shorthands in report components reset inherited figure settings. */
 html:root body :is(h1,h2,h3,h4,p,dt,dd,li,figcaption,.result,.observations strong,.receipt strong) {
   font-variant-numeric: lining-nums proportional-nums;
 }
-html:root body :is(table, td, th, output, .review-group strong, .trajectory-story__readout strong, .review-group, .olist-kpis, .olist-window, .market-matrix, .trajectory-story__readout, .chanel-experience__reading) {
+html:root body :is(table,td,th,output,.review-group strong,.trajectory-story__readout strong,.review-group,.olist-kpis,.olist-window,.market-matrix,.trajectory-story__readout,.chanel-experience__reading,.ledger b) {
   font-variant-numeric: lining-nums tabular-nums;
 }
-:is(.report-page, .inquiry-page) :is(h1,h2,h3,h4,.report-claim) {
-  letter-spacing: -.045em;
-  font-weight: 500;
-  line-height: 1.1;
+html:root body a:any-link, html:root body a:any-link:hover { text-decoration: none; }
+html:root :is(a,button,summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
 }
-:is(.report-page, .inquiry-page) .data-copy { letter-spacing: .035em; }
-:is(.report-page, .inquiry-page) :is(p,li,dt,dd) { overflow-wrap: anywhere; }
+html:root summary:focus-visible { outline:none; color:var(--accent-strong); }
+html:root summary:focus-visible::after { outline:2px solid var(--focus-ring); outline-offset:3px; }
+html:root summary:focus-visible { box-shadow:inset 3px 0 var(--focus-ring); padding-left:.8rem; }
+:is(.report-page,.inquiry-page) :is(h1,h2,h3,h4,.report-claim) {letter-spacing: -.028em; font-weight: 500; line-height: 1.1;}
+:is(.report-page,.inquiry-page) .data-copy { letter-spacing: .035em; }
+:is(.report-page,.inquiry-page) :is(p,li,dt,dd) { overflow-wrap: anywhere; }
+:is(.report-page,.inquiry-page) :is(p,li,dd,td) a:any-link {color:var(--accent-strong);font-weight:600;}
+:is(.report-page,.inquiry-page) :is(p,dd) a:any-link:hover {background:var(--accent-soft);}

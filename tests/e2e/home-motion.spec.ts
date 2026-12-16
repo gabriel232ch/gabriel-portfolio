@@ -17,10 +17,10 @@ test('reduced motion preserves all Home information without displacement', async
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
-  const art = page.locator('.fan-item, .intro h1 svg, .receipt');
+  const art = page.locator('.flight, .flight img, .intro-copy, .room, .demo, .receipt');
   const transforms = () => art.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transform));
   const before = await transforms();
-  expect(before).toHaveLength(7);
+  expect(before).toHaveLength(6);
   await page.locator('#work').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('.masthead')?.classList.contains('compact'));
   expect(await transforms()).toEqual(before);
@@ -28,9 +28,12 @@ test('reduced motion preserves all Home information without displacement', async
     getComputedStyle(node).animationName === 'none' && getComputedStyle(node).opacity === '1'));
   expect(statics).toBe(true);
   await expect(page.locator('[data-home-ambient]')).toHaveCount(0);
-  await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();
+
   await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
-  await expect(page.locator('[data-home-chapter="smaller-companies"]')).toBeVisible();
+  for (const id of ['chanel', 'smaller-companies']) {
+    await page.locator('.research-top a[href="#' + id + '"]').click();
+    await expect(page.locator('#' + id)).toBeVisible();
+  }
 });
 
 test('unsupported IntersectionObserver browsers enter Home stages immediately', async ({ page }) => {
