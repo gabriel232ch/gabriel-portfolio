@@ -101,11 +101,15 @@ if (existsSync(indexPath)) {
   }
 }
 
-// Validate all image candidates, including every responsive image candidate.
+// Validate the document head, responsive image sources and local anchor targets.
 for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
   const file = resolve(distDir, route);
   if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8');
+  const earlyHead = html.split(/<link\b[^>]*\brel=["']stylesheet["']|<\/head>/i, 1)[0];
+  if (!/@view-transition\s*\{\s*navigation:\s*auto\b/.test(earlyHead)) {
+    errors.push(`Missing early cross-document transition opt-in on ${route}`);
+  }
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     for (const [, sources] of tag.matchAll(/\s(?:src|srcset)="([^"]+)"/g)) {
       for (const candidate of sources.split(',')) {

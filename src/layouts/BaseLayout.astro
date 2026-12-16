@@ -24,6 +24,12 @@ const buildInfo = getBuildInfo();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <style is:inline>
+      /* The destination must opt in before a slow external stylesheet can block it. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <meta name="description" content={description} />
     <meta name="build-commit" content={buildInfo.shortCommit} />
     {noindex && <meta name="robots" content="noindex" />}
