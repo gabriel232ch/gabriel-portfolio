@@ -1,4 +1,21 @@
-/* Keep the opening journey available alongside a direct path to both demos. */
+/* Align the cover, quote and ledger without adding a scroll-only intro. */
+.opening {isolation:isolate;}
+#work, .featured #price-check {position:relative;display:flow-root;}
+.price-stage {position:relative;}
+.price-iris {overflow:clip;}
+.price-paper {position:relative;transform-origin:0 0;background:color-mix(in oklab,var(--paper) 93%,#86a3ff);}
+.price-links {margin-top:1rem;}
+.price-links .read {margin:0;}
+.price-links .read:first-child {color:var(--accent-strong);}
+.featured .price-case {min-height:calc(100svh - var(--bar));padding-block:clamp(2.1rem,5svh,5rem) 1.65rem;row-gap:1.2rem;}
+@media (max-width:54rem) {
+  .featured .price-case {padding-block:2.75rem 1.8rem;row-gap:1.85rem;}
+  .price-links {margin-top:.45rem;}
+  .price-copy .price-links .read {margin:0;}
+}
+@media (max-width:24rem) {
+  .cover-actions .demo-link,.cover-actions .jump {font-size:.81rem;}
+}
 .cover-actions,.demo-link,.market-next,.price-end a,.yuye-link,.notes-list a,.case-footer a {
   display:flex;align-items:center;gap:.6rem;min-height:44px;
   font:520 clamp(1rem,1.16vw,1.25rem)/1.25 var(--font-numeric);letter-spacing:-.015em;

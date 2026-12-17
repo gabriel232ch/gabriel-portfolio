@@ -1,0 +1,84 @@
+---
+const steps = [
+  { name: 'Market', title: 'South China', note: 'I combined internal sales files of up to a million rows with AVC and GfK market data to compare sales by price band.', unit: 'Refrigerator market' },
+  { name: 'Price', title: '¥8,000–10,000', note: 'I focused on ¥8,000–10,000. How did the capacity of Samsung’s refrigerators compare with rival bestsellers at that price?', unit: 'Price band in RMB' },
+  { name: 'Capacity', title: '550–600 L', note: 'Rival bestsellers in the ¥8,000–10,000 band clustered at 550–600 L. Samsung had no model in that price and capacity range.', unit: 'Gap in the lineup' },
+];
+---
+<article class="market" id="samsung" aria-labelledby="market-title" data-home-motion>
+  <div class="exposure">
+    <div class="room-frame" aria-hidden="true">
+      <div class="landscape">
+        <img class="room" src="/pearl-river.webp" alt="" width="1881" height="836" loading="lazy" decoding="async" />
+      </div>
+    </div>
+    <div class="case-frame frame">
+      <div class="case-copy">
+        <p class="eyebrow">Samsung <span>/</span> Sales operations</p>
+        <h2 id="market-title">A gap in<br/> the lineup.</h2>
+        <p class="case-dek">Why was Samsung losing share in South China’s refrigerator market? I compared sales and product specs by price band.</p>
+        <div class="case-path" role="group" aria-label="Explore the sales analysis" hidden>
+          {steps.map((step, i) => <button type="button" aria-pressed={i === 2 ? 'true':'false'}>{step.name}</button>)}
+        </div>
+        <div class="case-answer" aria-live="polite">
+          {steps.map((step,i) => <p hidden={i!==2}>{step.note}</p>)}
+        </div>
+        <details class="market-notes">
+          <summary>Two reports for regional reviews <span aria-hidden="true"></span></summary>
+          <div>
+            <p>I documented the gap in two reports. The HQ lead forwarded both to regional general managers for business reviews.</p>
+            <small>Sales Operations Support Intern · Home Appliances · Jun–Sep 2025</small>
+          </div>
+        </details>
+        <a class="market-next" href="#research">Explore more research ↓</a>
+      </div>
+      <div class="measure" aria-hidden="true">
+        {steps.map((step,i) => <div hidden={i!==2}><strong>{step.title}</strong><small>{step.unit}</small></div>)}
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  const market = document.querySelector<HTMLElement>('#samsung')!;
+  const path = market.querySelector<HTMLElement>('.case-path')!;
+  const buttons = path.querySelectorAll('button');
+  const notes = market.querySelectorAll<HTMLElement>('.case-answer p');
+  const captions = market.querySelectorAll<HTMLElement>('.measure div');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let selected = 2;
+  let chosen = false;
+
+  function show(index: number) {
+    if (selected === index) return;
+    selected = index;
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      captions[i].hidden = notes[i].hidden = i !== index;
+    });
+  }
+  path.hidden = false;
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    chosen = true;
+    show(index);
+  }));
+
+  // Advance the comparison as the study enters, without pinning it or
+  // overriding an explicit selection. Direct visits start at the finding.
+  function followScroll() {
+    if (chosen) return;
+    const top = market.getBoundingClientRect().top / innerHeight;
+    show(reduced.matches || top < .24 ? 2 : top < .48 ? 1 : 0);
+  }
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        followScroll();
+        addEventListener('scroll', followScroll, {passive:true});
+      } else {
+        removeEventListener('scroll', followScroll);
+      }
+    }).observe(market);
+    reduced.addEventListener('change', followScroll);
+  }
+</script>

@@ -5,7 +5,7 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — Portfolio',
     summary:
-      'Gabriel Chen builds AI products and tests what buyers see in AI search. Try two demos, explore his sales analysis at Samsung and see how he works with AI.',
+      'Try Gabriel Chen’s AI price checker and YUYE ledger. See how he tests AI answers, designs for user review and reaches prospective users.',
     path: '/',
   },
   {
@@ -46,7 +46,7 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品作品集',
-    summary: '体验 AI 报价核查和余页记账，了解我在三星做过的销售运营分析，以及我与 AI 协作的方式。',
+    summary: '体验陈文涛的 AI 报价核查工具和余页账本，了解我如何评测 AI 回答、设计人工确认流程并接触潜在用户。',
   },
   'ai-price-check': {
     title: '如何核查 AI 推荐里的报价',

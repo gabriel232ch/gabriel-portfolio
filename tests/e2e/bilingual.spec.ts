@@ -100,3 +100,34 @@ test('Samsung separates the market share analysis from pricing and weekly report
     await expect(experience).toContainText(zh ? '自己每次制作周报' : 'my prep time');
   }
 });
+
+test('both home pages link directly to the ledger and the first product’s market test', async ({page}) => {
+  for (const prefix of ['', '/zh']) {
+    await page.goto(prefix + '/');
+    await expect(page.locator('.demo-link')).toBeInViewport();
+    await expect(page.locator('.jump')).toBeInViewport();
+    await page.locator('.jump').click();
+    await expect(page.locator('#product-title')).toBeInViewport();
+    await expect(page).toHaveURL(/#yuye$/);
+    const outreach = page.locator('.price-links a[href$="#outreach"]');
+    await expect(outreach).toHaveAttribute('href', prefix + '/work/ai-price-check/#outreach');
+    await outreach.click();
+    await expect(page.locator('#outreach')).toBeInViewport();
+    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在用户' : 'prospective users');
+  }
+});
+
+test('a language change at the end of the lens keeps the first demo ready to use', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/#price-check');
+  await expect(page.locator('.price-iris')).toHaveCSS('opacity', '1');
+  await page.locator('.prompt-picker button').last().click();
+  await switchInPlace(page);
+  await expect(page).toHaveURL(/\/zh\/#price-check$/);
+  await expect(page.locator('.price-iris')).toHaveCSS('clip-path', 'none');
+  await expect(page.locator('.price-iris')).toHaveCSS('opacity', '1');
+  await expect(page.locator('[data-fee]')).toHaveText('$120');
+  await expect(page.locator('.prompt-picker')).toBeInViewport();
+  await page.locator('.prompt-picker button').first().click();
+  await expect(page.locator('[data-fee]')).toHaveText('$84');
+});

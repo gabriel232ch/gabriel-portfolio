@@ -3,7 +3,7 @@
 const link = document.querySelector<HTMLAnchorElement>('[data-language]')!;
 const key = 'portfolio:language-switch';
 const all = <T extends Element>(selector:string) => [...document.querySelectorAll<T>(selector)];
-const sections = () => all<HTMLElement>('main :is(section, article, .demo, .price-lab, .build-notes, figure, details, h2, h3)');
+const sections = () => all<HTMLElement>('main :is(section:not(.intro), article, .demo, .price-lab, .build-notes, figure, details, h2, h3)');
 const buttons = () => all<HTMLButtonElement>('main button[aria-pressed]:not([data-theme-toggle])');
 const sliders = () => all<HTMLInputElement>('main input[type="range"]');
 const toggles = () => all<HTMLInputElement>('main input:is([type="checkbox"],[type="radio"])');
@@ -13,7 +13,8 @@ const category = document.querySelector<HTMLSelectElement>('.ticket select');
 function snapshot() {
   let anchor = -1;
   let offset = 0;
-  if (scrollY > 10) {
+  const cover = document.querySelector<HTMLElement>('.intro[data-lens]');
+  if (scrollY > 10 && (!cover || scrollY >= cover.offsetHeight * .4)) {
     let distance = Infinity;
     sections().forEach((node, index) => {
       const box = node.getBoundingClientRect();
@@ -68,7 +69,11 @@ function restore() {
   const anchor = sections()[state.anchor];
   function align() {
     if (anchor?.getBoundingClientRect().height) {
-      scrollBy({top: anchor.getBoundingClientRect().top - state.offset, behavior:'instant'});
+      // During the lens transition the price sheet is pinned, so its
+      // viewport position alone cannot identify the end of the opening.
+      const cover = anchor.closest('#work') ? document.querySelector<HTMLElement>('.intro[data-lens]') : null;
+      const y = scrollY + anchor.getBoundingClientRect().top - state.offset;
+      scrollTo({top: Math.max(cover?.offsetHeight ?? 0, y), behavior:'instant'});
     } else if (state.anchor === -1) scrollTo({top:0, behavior:'instant'});
   }
   align();
