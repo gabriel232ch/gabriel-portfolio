@@ -70,8 +70,7 @@ const buildInfo = getBuildInfo();
         }
       }
       @supports (scroll-target-group: auto) {
-        .report-index a:target-current,
-        .inquiry-toc a:target-current {
+        html :is(.report-index, .inquiry-toc) li a:any-link:target-current {
           color: var(--accent-strong);
           padding-left: 0.7rem;
           border-left: 2px solid var(--accent);
@@ -80,11 +79,12 @@ const buildInfo = getBuildInfo();
         }
       }
       @supports not (scroll-target-group: auto) {
-        .report-index a:is([data-active='true'], [aria-current='location']),
-        .inquiry-toc a:is([data-active='true'], [aria-current='location']) {
+        html :is(.report-index, .inquiry-toc) li a:any-link:is([data-active='true'], [aria-current='location']) {
           color: var(--accent-strong);
           padding-left: 0.7rem;
           border-left: 2px solid var(--accent);
+          border-color: currentColor;
+          background: none;
         }
       }
     </style>

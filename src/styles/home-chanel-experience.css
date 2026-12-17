@@ -14,7 +14,7 @@
 .chanel-experience__number i { font-size: clamp(1.5rem, 2vw, 2rem); font-style: normal; margin-left: .2rem; }
 .chanel-experience__reading > span:not(.chanel-experience__number), .chanel-experience__reading small { display: block; color: var(--ink-muted); font-family: var(--font-metadata); font-size: .75rem; line-height: 1.6; }
 .chanel-experience__reading > span:not(.chanel-experience__number) { margin-top: 1.25rem; }
-.chanel-experience__insight { min-height: 3.1em; max-width: 42rem; margin: 1.5rem 0 0; font-size: var(--font-size-secondary-reading); line-height: 1.45; }
+.chanel-experience__insight { min-height: 4.6em; max-width: 42rem; margin: 1.5rem 0 0; font-size: var(--font-size-secondary-reading); line-height: 1.45; }
 
 /* Horizontal Recovery Gap Tracks SVG */
 .chanel-experience__plot { margin-top: 1.5rem; }
