@@ -62,9 +62,15 @@ test('the lens hands off to the market analysis and keeps a manual choice', asyn
     window.scrollTo({top: height * p, behavior: 'instant'});
   }, progress);
   const selected = page.locator('.case-path [aria-pressed=true]');
-  await sample(.32);
-  await expect(page.locator('.exposure')).toHaveCSS('clip-path', /^circle\([1-9]/);
+  const aperture = page.locator('.room-frame');
+  await sample(.36);
+  await expect(aperture).toHaveCSS('border-radius', '50%');
+  await expect(aperture).toHaveCSS('opacity', '1');
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '0');
+  await expect(page.locator('.exposure')).toHaveCSS('position', 'sticky');
   await sample(.63);
+  await expect(aperture).toHaveCSS('transform', 'none');
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '1');
   await expect(selected).toHaveText('Market');
   await expect(page.locator('.measure div:visible')).toContainText('South China');
   await sample(.79);
@@ -76,7 +82,11 @@ test('the lens hands off to the market analysis and keeps a manual choice', asyn
   await page.locator('.case-path button').first().click();
   await sample(.81);
   await expect(selected).toHaveText('Market');
-  await expect(page.locator('.exposure')).toHaveCSS('clip-path', 'none');
+  await expect(aperture).toHaveCSS('transform', 'none');
+  await sample(0);
+  await expect(page.locator('.intro-copy')).toHaveCSS('opacity', '1');
+  await expect(aperture).toHaveCSS('opacity', '0');
+  await expect(page.locator('.jump')).toBeInViewport();
 });
 
 test('reduced motion keeps the finding and both examples directly accessible', async ({page}) => {
@@ -92,4 +102,42 @@ test('reduced motion keeps the finding and both examples directly accessible', a
   await page.locator('.sample-pick button').first().click();
   await expect(page.locator('.impact b')).toHaveText('+€3.50');
   await expect(page.locator('[data-phase]')).toHaveText('Preview');
+});
+
+test('the opening allows reading time and releases both scenes when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const copy = page.locator('.intro-copy');
+  const stage = page.locator('.room-frame');
+  await page.evaluate(() => window.scrollTo({top: window.innerHeight * .3, behavior: 'instant'}));
+  await expect.poll(async () => Number(await copy.evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(.8);
+  await expect.poll(async () => Number(await copy.evaluate(el => getComputedStyle(el).opacity))).toBeGreaterThan(.4);
+  await expect(stage).toHaveCSS('opacity', '0');
+  await page.evaluate(() => window.scrollTo({top: window.innerHeight, behavior: 'instant'}));
+  await expect(stage).toHaveCSS('border-radius', '50%');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(copy).toHaveCSS('opacity', '1');
+  await expect(page.locator('.seek')).toHaveCSS('transform', 'none');
+  await expect(stage).toHaveCSS('transform', 'none');
+  await expect(page.locator('.exposure')).toHaveCSS('position', 'relative');
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.case-path [aria-pressed=true]')).toHaveText('Capacity');
+});
+
+test('the cover link plays through to the finding and yields to manual scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const jump = page.locator('.jump');
+  const stage = page.locator('.room-frame');
+  await jump.click();
+  await page.waitForFunction(() => document.querySelector<HTMLElement>('.room-frame')?.style.borderRadius === '50%');
+  await page.mouse.wheel(0, -3600);
+  await expect(stage).toHaveCSS('opacity', '0');
+  await expect(page.locator('.intro-copy')).toHaveCSS('opacity', '1');
+  await expect(jump).toBeInViewport();
+  await jump.click();
+  await expect(page.locator('#work')).toBeFocused();
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.case-path [aria-pressed=true]')).toHaveText('Capacity');
 });
