@@ -7,7 +7,7 @@
 .chanel-experience figcaption { padding-bottom: 1.25rem; }
 .chanel-experience__moment { display: grid; grid-template-columns: 1fr 1.15fr; align-items: end; column-gap: 1.5rem; margin-top: 2rem; }
 .chanel-experience__phase { margin: 0 0 1rem; color: var(--ink-muted); font-family: var(--font-metadata); font-size: .8rem; letter-spacing: .08em; }
-.chanel-experience__moment h3 { max-width: 12ch; margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: .98; letter-spacing: -.035em; }
+.chanel-experience__moment h3 { max-width: 12ch; min-height: 2.05em; margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: .98; letter-spacing: -.035em; }
 .chanel-experience__reading { min-width: 0; }
 .chanel-experience__number { display: flex; align-items: baseline; color: var(--active-color); font-family: var(--font-numeric); font-variant-numeric: lining-nums; }
 .chanel-experience__number b { display: block; font-weight: 500; font-size: clamp(3.5rem, 6.4vw, 6.5rem); line-height: .88; letter-spacing: -.04em; font-variant-numeric: tabular-nums lining-nums; }
