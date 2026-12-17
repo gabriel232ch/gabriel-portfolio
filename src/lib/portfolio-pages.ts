@@ -5,7 +5,7 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — Portfolio',
     summary:
-      'Gabriel Chen builds AI products and tests what buyers see in AI search. Try two demos, explore his research at Samsung and see how he works with AI.',
+      'Gabriel Chen builds AI products and tests what buyers see in AI search. Try two demos, explore his sales analysis at Samsung and see how he works with AI.',
     path: '/',
   },
   {
@@ -46,7 +46,7 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品作品集',
-    summary: '体验 AI 报价核查和余页记账，了解我在三星做过的市场研究，以及我与 AI 协作的方式。',
+    summary: '体验 AI 报价核查和余页记账，了解我在三星做过的销售运营分析，以及我与 AI 协作的方式。',
   },
   'ai-price-check': {
     title: '如何核查 AI 推荐里的报价',

@@ -18,7 +18,7 @@ const { alsoBuilt, experience, stack } = capabilities;
     {[experience[1],experience[0],experience[2]].map(item =>
       <details>
         <summary><span>{item.org}<small>{item.role}</small></span><time>{item.period}</time></summary>
-        <p>{item.impact}</p>
+        {(typeof item.impact === 'string' ? [item.impact] : item.impact).map(paragraph => <p>{paragraph}</p>)}
       </details>
     )}
     <h3>Projects</h3>
