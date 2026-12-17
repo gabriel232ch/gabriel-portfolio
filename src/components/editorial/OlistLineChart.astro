@@ -59,13 +59,22 @@ const endOffsets = series.map((_, si) => {
   data-chart-records={JSON.stringify(records)}
   data-chart-rows={JSON.stringify(months.map((_, i) => readout(i)))}
 >
-  <figcaption class="olist-chart__header">
-    <div>
-      <span class="olist-eyebrow">PURCHASE COHORTS / JAN–AUG</span>
-      <h3>{title}</h3>
-    </div>
-    <div class="olist-chart__month-pill data-copy" data-chart-month-badge>{months[initialMonth]}</div>
+  <figcaption class="olist-chart__caption">
+    <span class="olist-eyebrow">PURCHASE COHORTS / JAN–AUG</span>
   </figcaption>
+  <div class="olist-chart__header">
+    <div class="olist-chart__title-block">
+      <h3>{title}</h3>
+      <span class="olist-chart__active-month data-copy" data-chart-month-badge>{months[initialMonth]}</span>
+    </div>
+    <div class="olist-chart__ticks anchor-tabs" role="group" aria-label="Jump to purchase month">
+      {months.map((month, i) => (
+        <button type="button" class="olist-chart__tick" data-chart-tick={i} aria-pressed={i === initialMonth ? 'true' : 'false'}>
+          {month}
+        </button>
+      ))}
+    </div>
+  </div>
 
   {/* DeepMind / Stripe live KPI callout strip */}
   <div class:list={['olist-chart__kpis', { 'olist-chart__kpis--single': !isComparison }]}>
@@ -124,6 +133,9 @@ const endOffsets = series.map((_, si) => {
     {series.map((s, si) => (
       <g class:list={['olist-chart__series', { 'olist-chart__series--second': si === 1 }]}>
         <path class="olist-chart__line" d={s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(' ')} />
+        {s.values.map((v, i) => (
+          <circle class="olist-chart__point" cx={x(i)} cy={y(v)} r="3" />
+        ))}
         <circle
           class="olist-chart__focus"
           cx={x(initialMonth)}
@@ -152,20 +164,7 @@ const endOffsets = series.map((_, si) => {
     </g>
   </svg>
 
-  <div class="olist-chart__ticks anchor-tabs" role="group" aria-label="Jump to purchase month">
-    {months.map((month, i) => (
-      <button type="button" class="olist-chart__tick" data-chart-tick={i} aria-pressed={i === initialMonth ? 'true' : 'false'}>
-        {month}
-      </button>
-    ))}
-  </div>
-
-  <div class="olist-chart__explore">
-    <label for={`${id}-month`}>Month</label>
-    <input id={`${id}-month`} class="editorial-slider" type="range" min="0" max="7" value={initialMonth} step="1" aria-valuetext={months[initialMonth]} data-chart-range />
-  </div>
-
-  <p class="olist-chart__readout" aria-live="polite" data-chart-readout>{readout(initialMonth)}</p>
+  <p class="sr-status" aria-live="polite" data-chart-readout>{readout(initialMonth)}</p>
   <p class="olist-chart__note">{note}</p>
 
   <details class="olist-data-details">

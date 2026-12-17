@@ -89,7 +89,6 @@ interface OlistChartRecord {
 document.querySelectorAll<HTMLElement>('[data-line-chart]').forEach((chart) => {
   const records: OlistChartRecord[] = JSON.parse(chart.dataset.chartRecords ?? '[]');
   const rows: string[] = JSON.parse(chart.dataset.chartRows ?? '[]');
-  const range = chart.querySelector<HTMLInputElement>('[data-chart-range]');
   const readout = chart.querySelector<HTMLElement>('[data-chart-readout]');
   const guide = chart.querySelector<SVGLineElement>('[data-chart-guide]');
   const monthBadge = chart.querySelector<HTMLElement>('[data-chart-month-badge]');
@@ -102,10 +101,6 @@ document.querySelectorAll<HTMLElement>('[data-line-chart]').forEach((chart) => {
     const rec = records[month];
     if (readout && (rec?.readout || rows[month])) readout.textContent = rec?.readout ?? rows[month];
     if (monthBadge && rec) monthBadge.textContent = rec.month;
-    if (range) {
-      range.value = String(month);
-      range.setAttribute('aria-valuetext', rec?.readout ?? rows[month] ?? '');
-    }
     const xPos = String(rec ? rec.x : 44 + month * 76);
     guide?.setAttribute('x1', xPos);
     guide?.setAttribute('x2', xPos);
@@ -143,11 +138,6 @@ document.querySelectorAll<HTMLElement>('[data-line-chart]').forEach((chart) => {
     }
   };
 
-  range?.addEventListener('input', () => {
-    clearHover();
-    selectedMonth = Number(range.value);
-    update(selectedMonth);
-  });
   chart.querySelectorAll<SVGElement>('[data-chart-month]').forEach((point) => {
     const idx = Number(point.dataset.chartMonth);
     point.addEventListener('pointerenter', (event) => {
