@@ -43,12 +43,21 @@ let distance = 1, width = 1, height = 1;
 let originX = 0, originY = 0, radius = 0, pictureHeight = 0;
 let progress = 0, previousTime = 0, frame = 0;
 let needsMeasure = true;
+let previousY = window.scrollY;
+let shortCover = reduced.matches;
 let journey: { start: number; from: number } | null = null;
 
 // Read the untransformed geometry only when sizes change. The lens centre
 // and radius are relative to the square artwork, independent of screen size.
 function measure() {
-  distance = intro.offsetHeight;
+  // Once the opening is behind the reader, changing motion preferences
+  // must not move the section they are reading by the full sticky travel.
+  const nextDistance = intro.offsetHeight;
+  if (shortCover !== reduced.matches && previousY >= distance) {
+    window.scrollTo({ top: previousY + nextDistance - distance, behavior: 'instant' });
+  }
+  shortCover = reduced.matches;
+  distance = nextDistance;
   width = scene.offsetWidth;
   height = scene.offsetHeight;
   pictureHeight = room.offsetHeight;
@@ -122,6 +131,7 @@ function render(now: number) {
       schedule();
     }
   }
+  previousY = y;
   masthead.classList.toggle('compact', y > 16);
   const target = reduced.matches ? 1 : Math.max(0, Math.min(1, y / distance));
   // Link navigation goes directly to the finding, without flashing past

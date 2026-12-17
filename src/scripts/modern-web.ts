@@ -44,6 +44,9 @@ if ('onpagereveal' in window) {
     try {
       const fromPath = new URL(nav.activation.from.url).pathname;
       const toPath = new URL(nav.activation.entry.url).pathname;
+      if (fromPath.startsWith('/work/') && toPath.startsWith('/work/') && fromPath !== toPath && !scrollY) {
+        event.viewTransition.types.add('next-study');
+      }
       const fromDepth = fromPath.split('/').filter(Boolean).length;
       const toDepth = toPath.split('/').filter(Boolean).length;
       event.viewTransition.types.add(toDepth < fromDepth ? 'back' : 'forward');

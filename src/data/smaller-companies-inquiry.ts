@@ -27,6 +27,8 @@ export interface SystemizationNode {
 }
 
 export interface InquiryFinding {
+  count: number;
+  total: number;
   observation: string;
   scope: string;
   archiveHref: string;
@@ -239,6 +241,7 @@ export const SMALLER_COMPANIES_INQUIRY = {
   evaluation: {
     findings: [
       {
+        count: 7, total: 30,
         observation:
           'The company appeared spontaneously in 7 of 30 outputs to prompts that did not name it: six Discovery outputs and one contextual Consideration mention.',
         scope:
@@ -246,6 +249,7 @@ export const SMALLER_COMPANIES_INQUIRY = {
         archiveHref: evaluationUrl,
       },
       {
+        count: 13, total: 60,
         observation:
           '13 of 60 outputs were coded as citing an official company source with a URL; all 13 also mentioned the company.',
         scope:
@@ -253,6 +257,7 @@ export const SMALLER_COMPANIES_INQUIRY = {
         archiveHref: evaluationUrl,
       },
       {
+        count: 40, total: 60,
         observation:
           '40 of 60 outputs were manually coded as expressing at least one information limitation; each positive code had an explanatory note.',
         scope:

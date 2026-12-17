@@ -1,4 +1,6 @@
 ---
+import NextStudy from '../../components/editorial/NextStudy.astro';
+import StudyScene from '../../components/editorial/StudyScene.astro';
 import StudyHeader from '../../components/home/StudyHeader.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -56,11 +58,13 @@ import '../../styles/journal.css';
     <StudyHeader chapter="chanel"/>
     <div class="report-progress" aria-hidden="true"><span data-report-progress></span></div>
 
+    <StudyScene study="chanel">
+      <p class="report-kicker editorial"><em>Chanel · FY2023–FY2025</em></p>
+      <h1 id="report-title" class="report-title" data-vt-name="work-chanel-title">How Chanel Navigated the Luxury Slowdown</h1>
+      <p class="report-lede">In 2025, sales nearly regained their 2023 level. Operating profit and free cash flow still had much further to go.</p>
+    </StudyScene>
     <section class="report-hero" aria-labelledby="report-title">
       <div class="report-hero__main">
-        <p class="report-kicker editorial"><em>Chanel · FY2023–FY2025</em></p>
-        <h1 id="report-title" class="report-title" data-vt-name="work-chanel-title">How Chanel Navigated the Luxury Slowdown</h1>
-        <p class="report-lede">In 2025, sales nearly regained their 2023 level. Operating profit and free cash flow still had much further to go.</p>
         <dl class="report-brief" aria-label="Executive brief">
           <div><dt>TWO COMPARISONS</dt><dd>Comparable revenue grew 1.8% over FY2024. Reported dollar revenue reached 97.6% of FY2023. <a href="#performance">Compare the years ↓</a></dd></div>
           <div><dt>THE PROFIT GAP</dt><dd>Operating profit reached 73.5% of FY2023, free cash flow 70.5%. Lower gross profit and higher SG&amp;A explain the bulk of the operating profit gap.</dd></div>
@@ -208,6 +212,7 @@ import '../../styles/journal.css';
         <section id="products-pricing" tabindex="-1" class="report-section">
           <p class="report-section__number data-copy">04 / PRODUCTS &amp; PRICING</p>
           <h2>What did Chanel offer customers during the slowdown?</h2>
+          <StudyScene study="chanel" detail />
           <p>The annual disclosures identify updates in handbags, makeup, fragrance and skincare. To assess their relevance to FY2025, the first requirement is timing: the product had to be available in the sales year.</p>
           <h3>Which products could participate in FY2025 sales?</h3>
           <div class="report-table-wrap"><table>
@@ -497,6 +502,7 @@ import '../../styles/journal.css';
         <a class="data-copy" href="/#chanel">BACK TO WORK ↑</a>
       </div>
     </footer>
+    <NextStudy study="inquiry" />
   </main>
 </BaseLayout>
 

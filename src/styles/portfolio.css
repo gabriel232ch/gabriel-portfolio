@@ -170,12 +170,15 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .delay-pick label { display:inline-block; position:relative; cursor:pointer; }
 .delay-pick input { position:absolute; width:100%; height:100%; margin:0; cursor:pointer; opacity:0; }
 .delay-pick :focus-visible + span { outline:2px solid var(--focus-ring); outline-offset:3px; }
-/* The artwork is blank. The live readout and caption share its coordinate system. */
-.receipt {
-  position:relative; container-type:inline-size; width:min(88%,52svh); justify-self:center;
-  color:#101216; transform:rotate(7deg); pointer-events:none; margin-left:-7%!important;
+/* Hit testing stays in the flat stage, independent of the angle of the paper. */
+.receipt-stage {
+  width:min(88%,52svh); justify-self:center; margin-left:-7%; --rest:7deg;
 }
-.receipt img { display:block; width:100%; height:auto; }
+.receipt {
+  position:relative; container-type:inline-size; width:100%;
+  color:#101216; transform:rotate(var(--rest)); pointer-events:none;
+}
+.receipt .paper { display:block; width:100%; height:auto; overflow:visible; }
 .receipt figcaption { position:absolute; left:14.2%; top:45%; width:73%; transform:translateY(-50%); }
 .receipt strong { display:flex; align-items:baseline; font-weight:550; color:#093edd; font-size:26cqw; letter-spacing:-.084em; line-height:1.04; }
 .receipt small { font-size:.44em; letter-spacing:-.07em; margin-left:.09em; }
@@ -185,10 +188,14 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .receipt .split i {display:block;height:100%;width:var(--fraction);background:#093edd;}
 .receipt .split small {font-size:1em;letter-spacing:-.02em;margin:0;}
 @media (prefers-reduced-motion:no-preference) {
-  .receipt .split i {transition:width .65s var(--ease-cinematic);}
-  .receipt[data-motion-state="entered"] img {animation:print-receipt .9s var(--ease-cinematic);}
-  @keyframes print-receipt {from {clip-path:inset(0 0 82%);} to {clip-path:inset(0);}}
-  .receipt[data-motion-state="entered"] figcaption {animation:ink-in .52s .18s var(--ease-cinematic) backwards;}
+  .receipt .split i {transition:width 1s var(--ease-cinematic);}
+  .receipt-stage[data-awake] .receipt {
+    animation:suspended 8.4s ease-in-out infinite;
+  }
+  @keyframes suspended {
+    0%,100% {translate:0 0;rotate:0deg;}
+    50% {translate:0 -1.7%;rotate:-1.6deg;}
+  }
 }
 .ledger figcaption,.observations a { color:var(--ink-muted); font-size:clamp(1rem,1.5vw,1.48rem); }
 .ledger figcaption { padding-bottom:1.2rem; }
@@ -309,7 +316,7 @@ html:has(.viewer[open]) {overflow:hidden;}
   .study-notes > * {width:100%;max-width:44rem;margin-inline:auto!important;}
   .study-notes .chanel-experience__moment {grid-template-columns:1fr 1fr;}
   .study-cover {padding-inline:0;}
-  .receipt {width:min(96%,52svh);}
+  .receipt-stage {width:min(96%,52svh);}
   .home-contact__links {gap:.2rem 1rem;}
 }
 @media (max-width:47.99rem) {
@@ -328,7 +335,7 @@ html:has(.viewer[open]) {overflow:hidden;}
   .study-text h2 {font-size:clamp(2.7rem,11.6vw,4.5rem);}
   .study-text .result {max-width:37ch;}
   .delay-pick {margin-top:.75rem;}
-  .receipt {width:min(78%,18rem);margin:0 auto!important;transform:rotate(4deg);}
+  .receipt-stage {width:min(78%,18rem);margin:0 auto;--rest:4deg;}
   .read {margin-top:.86rem;}
   .study-extra>summary span {display:none;}
   .study-notes {padding-block:2.2rem;}

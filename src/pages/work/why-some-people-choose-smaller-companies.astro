@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextStudy from '../../components/editorial/NextStudy.astro';
+import StudyScene from '../../components/editorial/StudyScene.astro';
 import StudyHeader from '../../components/home/StudyHeader.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import {
@@ -62,7 +64,13 @@ import '../../styles/journal.css';
     <div class="site-progress" aria-hidden="true"><span data-scroll-progress></span></div>
     <StudyHeader chapter="smaller-companies"/>
 
-    <div class="inquiry-page__shell">
+    <article>
+      <StudyScene study="inquiry">
+        <p class="report-kicker">AI search · Candidate research</p>
+        <h1 data-vt-name="work-inquiry-title">{inquiry.title}</h1>
+        <p class="inquiry-page__dek">{inquiry.dek}</p>
+      </StudyScene>
+      <div class="inquiry-page__shell">
       <aside class="inquiry-toc" aria-label="On this page">
         <p class="data-copy">THE EVOLUTION</p>
         <ol>
@@ -77,10 +85,8 @@ import '../../styles/journal.css';
         </ol>
       </aside>
 
-      <article class="inquiry-page__article">
+      <div class="inquiry-page__article">
         <header class="inquiry-page__hero">
-          <h1 data-vt-name="work-inquiry-title">{inquiry.title}</h1>
-          <p class="inquiry-page__dek">{inquiry.dek}</p>
           <p class="inquiry-page__opening">{inquiry.opening}</p>
 
           <dl class="inquiry-brief" aria-label="Executive brief and AI workflows">
@@ -168,6 +174,7 @@ import '../../styles/journal.css';
                     <h2 id={'chapter-' + stage.chapter.id + '-title'}>{stage.chapter.heading}</h2>
                   </header>
 
+                  {stage.chapter.id === 'information-gap' && <StudyScene study="inquiry" detail />}
                   <p class="inquiry-page__question-label data-copy">The question I was asking</p>
                   <blockquote class="inquiry-page__question">
                     <p>{stage.chapter.questionBefore}</p>
@@ -203,6 +210,14 @@ import '../../styles/journal.css';
                       <ol>
                         {inquiry.evaluation.findings.map((finding, index) => (
                           <li>
+                            <div class="evidence-count" aria-hidden="true">
+                              <strong>{finding.count}</strong> / {finding.total}
+                              <div class="tally">
+                                {Array.from({length: finding.total}, (_, n) => (
+                                  <i class:list={{marked: n < finding.count}} style={`--n:${n}`}></i>
+                                ))}
+                              </div>
+                            </div>
                             <p class="inquiry-page__finding-observation">{finding.observation}</p>
                             <p class="inquiry-page__finding-scope data-copy">Scope: {finding.scope}</p>
                             <a
@@ -316,8 +331,10 @@ import '../../styles/journal.css';
             </a>
           </div>
         </footer>
-      </article>
-    </div>
+      </div>
+      </div>
+    </article>
+    <NextStudy study="olist" />
   </main>
 </BaseLayout>
 
