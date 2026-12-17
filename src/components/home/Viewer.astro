@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog aria-label="Photographs" class="viewer">
+  <form method="dialog"><button aria-label="Close photograph" autofocus><Icon name="close"/></button></form>
+  <img alt="" />
+  <div class="viewer-tools">
+    <button aria-label="Previous photograph"><Icon name="left"/></button>
+    <p aria-live="polite"></p>
+    <button aria-label="Next photograph"><Icon name="right"/></button>
+  </div>
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const image = viewer.querySelector('img')!;
+  const caption = viewer.querySelector('p')!;
+  const [prev, next] = viewer.querySelectorAll<HTMLButtonElement>('.viewer-tools button');
+  let current = 0;
+  let album: HTMLAnchorElement[] = [];
+  function show(index: number) {
+    current = (index + album.length) % album.length;
+    const link = album[current];
+    image.src = link.href;
+    image.alt = link.querySelector('img')!.alt;
+    caption.textContent = link.dataset.caption + '  ·  ' + (current + 1) + ' / ' + album.length;
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-album] a.snapshot').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+      event.preventDefault();
+      album = Array.from(link.closest('[data-album]')!.querySelectorAll('a.snapshot'));
+      show(album.indexOf(link));
+      viewer.showModal();
+    });
+  });
+  prev.onclick = () => show(current-1);
+  next.onclick = () => show(current+1);
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current-1);
+    if (event.key === 'ArrowRight') show(current+1);
+  });
+  let start = 0;
+  image.addEventListener('touchstart', e => { start = e.touches[0].clientX; }, { passive: true });
+  image.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - start;
+    if (Math.abs(dx) > 60 && e.touches.length === 0) show(current + (dx < 0 ? 1 : -1));
+  });
+</script>

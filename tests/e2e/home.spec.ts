@@ -1,20 +1,71 @@
 import { expect, test } from '@playwright/test';
 
-test('Home opens with Gabriel identity and remote analytics positioning', async ({ page }) => {
+test('Home leads from Gabriel to the three studies and personal sections', async ({ page }) => {
   await page.goto('/');
-
-  await expect(page.getByRole('link', { name: 'WORK', exact: true })).toHaveAttribute('href', '#work');
-  await expect(page.getByRole('link', { name: 'CAPABILITIES', exact: true })).toHaveAttribute('href', '#capabilities');
-  await expect(page.getByRole('link', { name: 'CONTACT', exact: true })).toHaveAttribute('href', '#contact');
-  await expect(page.getByRole('link', { name: 'NOW', exact: true })).toHaveAttribute('href', '#about');
   await expect(page.getByRole('heading', { level: 1, name: 'Gabriel Chen' })).toBeVisible();
-  await expect(page.locator('[data-signature-reveal] svg')).toHaveCount(1);
-  await expect(page.getByText(
-    'I like following questions until they become clearer — and building things that help me think better.',
-  )).toBeVisible();
-  await expect(page.getByText('DATA & COMMERCIAL ANALYST · AI WORKFLOWS · EN / ZH')).toBeVisible();
-  await expect(page.locator('.home-hero__actions a[href="#contact"]')).toBeVisible();
-  await expect(page.locator('.folio-number')).toHaveCount(0);
+  await expect(page.locator('h1')).toContainText('Go-to-market');
+  await expect(page.locator('h1')).toContainText('AI products');
+  await expect(page.locator('.intro-copy p')).toContainText(/Samsung.*YUYE/);
+  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'About', 'Contact']);
+  await expect(page.locator('.jump')).toHaveAttribute('href', '#work');
+  await page.locator('.jump').click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(page.locator('#market-title')).toBeInViewport();
+  expect(await page.locator('main > [id], #work > article, #research > section').evaluateAll(nodes =>
+    nodes.map(n => n.id))).toEqual(['work', 'samsung', 'yuye', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
+  await expect(page.locator('#research .read')).toHaveCount(3);
+  await expect(page.locator('.study-extra[open]')).toHaveCount(0);
+});
+
+test('the receipt changes with the sample, including a minority before delivery', async ({ page }) => {
+  await page.goto('/#olist');
+  await expect(page.locator('[data-headline]')).toBeVisible();
+  const controls = page.locator('.delay-pick');
+  for (const [band, percent, counts] of [
+    ['1–2', '10.91%', '91 of 834'],
+    ['3–7', '71.54%', '1,028 of 1,437'],
+    ['8+', '97.39%', '1,678 of 1,723'],
+  ]) {
+    const input = controls.getByRole('radio', { name: band });
+    await input.focus();
+    await page.keyboard.press('Space');
+    await expect(input).toBeChecked();
+    await expect(page.locator('[data-answer]')).toContainText(counts);
+    await expect(page.locator('.receipt strong')).toHaveText(percent);
+    await expect(page.locator('[data-headline]')).toBeVisible({ visible: band === '8+' });
+    await expect(page.locator('.mobile-question')).toBeVisible({ visible: band !== '8+' });
+  }
+});
+
+test('the Chanel comparison and AI sample are qualified on the cover', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#chanel .result')).toContainText('1.8% over FY2024');
+  await expect(page.locator('.ledger figcaption')).toHaveText('FY2025 as a share of FY2023');
+  await expect(page.locator('.ledger b')).toHaveText(['97.6%', '73.5%', '70.5%']);
+  await expect(page.locator('.observations strong')).toHaveText('40 of 60');
+  await expect(page.locator('.observations figcaption')).toContainText('information gap');
+  await expect(page.locator('#smaller-companies')).not.toContainText(/JoinQuant|聚宽/);
+});
+
+test('Now keeps personal moments and keyboard navigation returns to the photograph', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#about');
+  await expect(page.locator('[data-personal-snapshot]')).toHaveCount(2);
+  await expect(page.locator('[data-personal-moment]')).toHaveCount(9);
+  await expect(page.locator('[data-now-item]')).toHaveCount(4);
+  const first = page.locator('#about .snapshot').first();
+  await first.focus();
+  await page.keyboard.press('Enter');
+  const viewer = page.getByRole('dialog', { name: 'Photographs' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('p')).toContainText('1 / 11');
+  await page.keyboard.press('ArrowLeft');
+  await expect(viewer.locator('p')).toContainText('11 / 11');
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer.locator('p')).toContainText('1 / 11');
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(first).toBeFocused();
 });
 
 test('Capabilities and Contact sections surface stack, experience, and direct links', async ({ page, request }) => {
@@ -36,19 +87,19 @@ test('Capabilities and Contact sections surface stack, experience, and direct li
     'href',
     'mailto:gabrielchen060@gmail.com',
   );
-  await expect(contact.getByRole('link', { name: 'Resume PDF (EN) ↓' })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: 'Resume PDF (EN)' })).toHaveAttribute(
     'href',
     '/resume/Gabriel-Chen-Resume-EN.pdf',
   );
-  await expect(contact.getByRole('link', { name: 'Resume PDF (ZH) ↓' })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: 'Resume PDF (ZH)' })).toHaveAttribute(
     'href',
     '/resume/Gabriel-Chen-Resume-ZH.pdf',
   );
-  await expect(contact.getByRole('link', { name: 'LinkedIn ↗' })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/wentao-chen-476155367',
   );
-  await expect(contact.getByRole('link', { name: 'GitHub ↗' })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/gabriel232ch',
   );
@@ -60,124 +111,10 @@ test('Capabilities and Contact sections surface stack, experience, and direct li
   }
 });
 
-test('Chanel preserves the operating-recovery narrative and evidence boundaries', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const chanel = page.locator('[data-home-chapter="chanel"]');
-
-  await expect(chanel).toBeVisible();
-  await expect(chanel.getByRole('heading', {
-    level: 2,
-    name: 'Luxury Was Slowing. Why Did Chanel Look Different?',
-  })).toBeVisible();
-  await expect(chanel.locator('.chanel-chapter__visible')).toBeVisible();
-  await expect(chanel.getByRole('heading', { name: 'What actually recovered?' })).toBeVisible();
-  await expect(chanel.locator('.chanel-chapter__turn')).toBeVisible();
-  await expect(chanel.getByRole('heading', { name: 'Where did revenue return?' })).toBeVisible();
-  await expect(chanel.locator('[data-recovery-portrait]')).toBeVisible();
-  await expect(chanel.locator('.chanel-chapter__current')).toBeVisible();
-  await expect(chanel.locator('.recovery-portrait__value')).toHaveText(['97.6', '73.5', '70.5']);
-  await expect(chanel.getByRole('link', { name: 'Values & sources ↗' })).toHaveAttribute(
-    'href', '/work/luxury-handbag-pricing-architecture/#performance',
-  );
-  await expect(chanel.getByRole('link', { name: 'Explore the research →' })).toHaveAttribute(
-    'href',
-    '/work/luxury-handbag-pricing-architecture/',
-  );
-});
-
-test('Home typography uses Baskerville body, DM Sans metrics, and editorial display', async ({ page }) => {
-  await page.goto('/');
-
-  const narrativeStyles = await page.locator('.body-copy:not(.chanel-chapter__return .body-copy)').evaluateAll((nodes) =>
-    nodes.map((node) => {
-      const style = getComputedStyle(node);
-      return {
-        family: style.fontFamily,
-        weight: style.fontWeight,
-        size: Number.parseFloat(style.fontSize),
-        lineHeight: Number.parseFloat(style.lineHeight),
-      };
-    }),
-  );
-
-  expect(narrativeStyles.length).toBeGreaterThan(0);
-  expect(narrativeStyles.every((style) => style.family.includes('Baskerville'))).toBe(true);
-  expect(narrativeStyles.every((style) => style.weight === '400')).toBe(true);
-  expect(narrativeStyles.every((style) => style.size >= 20 && style.size <= 22)).toBe(true);
-  expect(narrativeStyles.every((style) => style.lineHeight / style.size >= 1.5)).toBe(true);
-
-  await expect(page.locator('.chanel-chapter__opening h2')).toHaveCSS(
-    'font-family',
-    /Cormorant Garamond Variable/,
-  );
-
-  const majorMetrics = await page.locator(
-    '.olist-chapter__tension strong',
-  ).evaluateAll((nodes) => nodes.map((node) => {
-    const style = getComputedStyle(node);
-    return {
-      family: style.fontFamily,
-      weight: style.fontWeight,
-      featureSettings: style.fontFeatureSettings,
-      variant: style.fontVariantNumeric,
-      letterSpacing: style.letterSpacing,
-      lineHeight: style.lineHeight,
-    };
-  }));
-
-  expect(majorMetrics.length).toBeGreaterThan(0);
-  expect(majorMetrics.every((style) => style.family.includes('DM Sans Variable'))).toBe(true);
-  expect(majorMetrics.every((style) => style.weight === '400')).toBe(true);
-  expect(majorMetrics.every((style) => style.featureSettings.includes('lnum'))).toBe(true);
-  expect(majorMetrics.every((style) => style.variant.includes('lining-nums'))).toBe(true);
-  expect(majorMetrics.every((style) => style.variant.includes('proportional-nums'))).toBe(true);
-  expect(majorMetrics.every((style) => style.letterSpacing !== 'normal')).toBe(true);
-});
-
-test('Olist leads the work section with decision-focused diagnostics', async ({ page }) => {
-  await page.goto('/');
-  const olist = page.locator('[data-home-chapter="olist"]');
-
-  await expect(olist.getByText('POSTGRESQL · PYTHON · TABLEAU · POWER BI')).toBeVisible();
-  await expect(olist.getByRole('heading', {
-    level: 2,
-    name: 'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
-  })).toBeVisible();
-  await expect(olist.getByText('97.39% of 8+ day late reviews were written before the parcel even arrived.')).toBeVisible();
-  await expect(olist.locator('[data-olist-data-map]')).toBeVisible();
-  await expect(olist.locator('[data-olist-tension]')).toContainText('R$2.99M');
-  await expect(olist.locator('[data-olist-tension]')).toContainText('R$7.22M');
-  await expect(olist.locator('[data-olist-tension]')).toContainText('96.50%');
-  await expect(olist.locator('[data-olist-tension]')).toContainText('92.27%');
-  await expect(olist.getByRole('link', { name: 'Explore the analysis →' })).toHaveAttribute(
-    'href',
-    '/work/olist-marketplace-analysis/',
-  );
-});
-
-test('smaller-company chapter highlights AI workflows while protecting employer details', async ({ page }) => {
-  await page.goto('/');
-  const inquiry = page.locator('[data-home-chapter="smaller-companies"]');
-
-  await expect(inquiry.getByRole('heading', {
-    level: 2,
-    name: 'Why Do Some People Choose Smaller Companies?',
-  })).toBeVisible();
-  await expect(inquiry).toContainText('a quantitative investment firm');
-  await expect(inquiry).toContainText('From ad-hoc inquiry to reusable AI workflows.');
-  await expect(inquiry.getByRole('link', { name: 'Explore the research & workflows →' })).toHaveAttribute(
-    'href',
-    '/work/why-some-people-choose-smaller-companies/',
-  );
-  await expect(inquiry).not.toContainText('JoinQuant');
-  await expect(inquiry).not.toContainText('聚宽');
-});
-
 test('Case detail pages render executive briefs, decision protocols, and theme tokens', async ({ page }) => {
   const themes = {
-    light: { background: 'rgb(244, 243, 246)', ink: 'rgb(36, 27, 41)' },
-    dark: { background: 'rgb(20, 16, 22)', ink: 'rgb(242, 238, 245)' },
+    light: { background: 'rgb(248, 247, 243)', ink: 'rgb(33, 30, 32)' },
+    dark: { background: 'rgb(23, 22, 23)', ink: 'rgb(247, 244, 234)' },
   } as const;
 
   for (const [theme, colors] of Object.entries(themes)) {
@@ -212,60 +149,9 @@ test('Case detail pages render executive briefs, decision protocols, and theme t
   }
 });
 
-test('Now preserves the human life section after Contact and ends warmly', async ({ page }) => {
-  await page.goto('/');
-  const now = page.locator('#about');
-
-  await expect(now.locator('[data-now-item]')).toHaveCount(4);
-  await expect(now).toContainText('Learning');
-  await expect(now).toContainText('Italian');
-  await expect(now).toContainText('Playing');
-  await expect(now).toContainText('Baldur’s Gate 3');
-  await expect(now.locator('[data-personal-snapshot]')).toHaveCount(2);
-
-  const closing = page.locator('[data-home-closing]');
-  await expect(closing).toContainText('I’ll keep adding things here as I go.');
-  await expect(closing.getByRole('link', { name: 'Email' })).toHaveAttribute(
-    'href',
-    'mailto:gabrielchen060@gmail.com',
-  );
-  await expect(closing.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
-    'href',
-    'https://www.linkedin.com/in/wentao-chen-476155367',
-  );
-  await expect(closing.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
-    'href',
-    'https://github.com/gabriel232ch',
-  );
-});
-
-test('Home preserves the analytics-first landmark order', async ({ page }) => {
-  await page.goto('/');
-
-  const landmarks = page.locator('main > header, main > section, main > footer');
-  await expect(landmarks).toHaveCount(9);
-  await expect(landmarks.nth(0)).toHaveClass(/home-navigation/);
-  await expect(landmarks.nth(1)).toHaveClass(/home-hero/);
-  await expect(landmarks.nth(2)).toHaveAttribute('data-home-capabilities', '');
-  await expect(landmarks.nth(3)).toHaveAttribute('data-home-chapter', 'olist');
-  await expect(landmarks.nth(4)).toHaveAttribute('data-home-chapter', 'chanel');
-  await expect(landmarks.nth(5)).toHaveAttribute('data-home-chapter', 'smaller-companies');
-  await expect(landmarks.nth(6)).toHaveAttribute('data-home-contact', '');
-  await expect(landmarks.nth(7)).toHaveId('about');
-  await expect(landmarks.nth(8)).toHaveAttribute('data-home-closing', '');
-
-  const slugs = await page.locator('[data-work-slug]').evaluateAll((nodes) =>
-    nodes.map((node) => node.getAttribute('data-work-slug')),
-  );
-  expect(slugs.slice(0, 3)).toEqual([
-    'olist-marketplace-analysis',
-    'luxury-handbag-pricing-architecture',
-    'competitive-positioning-against-giants',
-  ]);
-});
-
 test('mobile Chanel recovery chart stays within the viewport', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#chanel');
+  await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   for (const width of [375, 390]) {
     await page.setViewportSize({ width, height: 900 });
@@ -298,7 +184,11 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
 test('Home has no viewport overflows', async ({ page }) => {
   await page.goto('/');
 
-  for (const width of [390, 768, 1024, 1440]) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => {
+    document.querySelectorAll('details').forEach(node => { node.open = true; });
+  });
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     const overflow = await page.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
@@ -308,8 +198,11 @@ test('Home has no viewport overflows', async ({ page }) => {
 });
 
 test('smaller-company research link can be reached with a keyboard', async ({ page }) => {
-  await page.goto('/');
-  const link = page.getByRole('link', { name: 'Explore the research & workflows →' });
+  await page.goto('/#research');
+  const select = page.locator('.research-top a[href="#smaller-companies"]');
+  await select.focus();
+  await page.keyboard.press('Enter');
+  const link = page.locator('#smaller-companies a.read');
 
   const focusableCount = await page.locator('a[href], button, input, summary').count();
   for (let tab = 0; tab < focusableCount + 2; tab += 1) {
@@ -320,4 +213,40 @@ test('smaller-company research link can be reached with a keyboard', async ({ pa
   await expect(link).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/work\/why-some-people-choose-smaller-companies\/$/);
+});
+
+test('the YUYE example distinguishes spending from moving money without a server', async ({ page, context }) => {
+  await page.goto('/#yuye');
+  const demo = page.locator('[data-demo]');
+  await expect(demo).toBeVisible();
+  const writes: string[] = [];
+  page.on('request', request => { if (request.method() !== 'GET') writes.push(request.method()); });
+  await context.setOffline(true);
+  try {
+    await demo.click();
+    await expect(page.locator('.draft')).toContainText('€3.50 spent');
+    await demo.click();
+    await expect(page.locator('.entry')).toContainText('Transfer');
+    await expect(page.locator('.entry')).toContainText('$50.00');
+    await demo.click();
+    await expect(page.locator('.draft')).toContainText('Spending unchanged');
+    await demo.click();
+    await expect(page.locator('.entry')).toContainText('Coffee');
+    expect(writes).toEqual([]);
+  } finally {
+    await context.setOffline(false);
+  }
+});
+
+test('each study opens individually and returns to the selected study', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#research');
+  for (const id of ['chanel', 'smaller-companies', 'olist']) {
+    await page.locator('.research-top a[href="#' + id + '"]').click();
+    await expect(page.locator('.study:visible')).toHaveCount(1);
+    await page.locator('#' + id + ' .read').click();
+    await page.getByRole('link', {name: '← Back to work', exact: true}).first().click();
+    await expect(page.locator('.study:visible')).toHaveAttribute('id', id);
+    await expect(page.locator('.research-top')).toBeInViewport();
+  }
 });

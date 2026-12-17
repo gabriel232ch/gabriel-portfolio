@@ -1,0 +1,10 @@
+---
+import out from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw';
+import down from '@phosphor-icons/core/assets/regular/arrow-down.svg?raw';
+import left from '@phosphor-icons/core/assets/regular/arrow-left.svg?raw';
+import right from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
+import close from '@phosphor-icons/core/assets/regular/x.svg?raw';
+const glyphs = { out, down, left, right, close };
+interface Props { name: keyof typeof glyphs }
+---
+<span class="glyph" aria-hidden="true" set:html={glyphs[Astro.props.name]} />

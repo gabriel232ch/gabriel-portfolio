@@ -1,0 +1,17 @@
+---
+import { HOME_STATE } from '../../data/home';
+
+const studies = {
+  chanel: { href: HOME_STATE.projects.chanel.href, title: 'Chanel and the luxury slowdown' },
+  inquiry: { href: HOME_STATE.projects.smallerCompanies.href, title: 'Why choose a smaller company?' },
+  olist: { href: HOME_STATE.projects.olist.href, title: 'Delivery and reviews at Olist' },
+};
+interface Props { study: keyof typeof studies }
+const { study } = Astro.props;
+const { href, title } = studies[study];
+---
+<a class="next-study" href={href}>
+  <span class="next-art"><img src={`/studies/${study}.webp`} width="1254" height="625" loading="lazy" alt="" /></span>
+  <span><small>Next study</small>{title}</span>
+  <span aria-hidden="true">→</span>
+</a>

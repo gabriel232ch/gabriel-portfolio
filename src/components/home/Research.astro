@@ -1,0 +1,49 @@
+---
+import OlistChapter from './OlistChapter.astro';
+import ChanelChapter from './ChanelChapter.astro';
+import SmallerCompaniesChapter from './SmallerCompaniesChapter.astro';
+import { HOME_STATE } from '../../data/home';
+---
+<section id="research" class="frame research" aria-labelledby="research-title">
+  <div class="research-top">
+    <h2 id="research-title">Research</h2>
+    <nav aria-label="Research studies">
+      <a href="#olist">Olist</a><a href="#chanel">Chanel</a><a href="#smaller-companies">AI search</a>
+    </nav>
+  </div>
+  <OlistChapter copy={HOME_STATE.projects.olist} />
+  <ChanelChapter copy={HOME_STATE.projects.chanel} />
+  <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
+</section>
+<script>
+  const group = document.querySelector<HTMLElement>('.research')!;
+  const chapters = Array.from(group.querySelectorAll<HTMLElement>('.study'));
+  const nav = Array.from(group.querySelectorAll<HTMLAnchorElement>('.research-top a'));
+  // These remain ordinary fragment links with all chapters present without JS.
+  function display(chapter: HTMLElement) {
+    for (const [index, entry] of chapters.entries()) {
+      entry.hidden = entry !== chapter;
+      if (entry === chapter) nav[index].setAttribute('aria-current', 'location');
+      else nav[index].removeAttribute('aria-current');
+    }
+  }
+  function restore() {
+    const target = document.getElementById(location.hash.slice(1));
+    const chapter = target?.closest<HTMLElement>('.study');
+    if (!chapter || !chapters.includes(chapter)) return;
+    display(chapter);
+    if (target === chapter) group.scrollIntoView({behavior:'instant'});
+    else target?.scrollIntoView({behavior:'instant'});
+  }
+  display(chapters[0]);
+  restore();
+  for (const [index, link] of nav.entries()) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      display(chapters[index]);
+      history.replaceState(history.state, '', link.hash);
+    });
+  }
+  addEventListener('hashchange', restore);
+</script>

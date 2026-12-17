@@ -155,8 +155,8 @@ test('keeps private employer material out of rendered page text', async ({ page 
 
 test('uses the existing paper and ink tokens in light and dark themes', async ({ page }) => {
   const themes = {
-    light: { background: 'rgb(244, 243, 246)', ink: 'rgb(36, 27, 41)' },
-    dark: { background: 'rgb(20, 16, 22)', ink: 'rgb(242, 238, 245)' },
+    light: { background: 'rgb(248, 247, 243)', ink: 'rgb(33, 30, 32)' },
+    dark: { background: 'rgb(23, 22, 23)', ink: 'rgb(247, 244, 234)' },
   } as const;
 
   for (const [theme, expected] of Object.entries(themes)) {

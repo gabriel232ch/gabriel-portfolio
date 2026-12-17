@@ -87,7 +87,8 @@ describe('production typography source contract', () => {
 
   test('uses semantic family roles for every production declaration', () => {
     const violations = runtimeFiles.flatMap((path) => {
-      const source = readFileSync(path, 'utf8');
+      // @font-face registers a font. Only actual element styles use semantic tokens.
+      const source = readFileSync(path, 'utf8').replace(/@font-face\s*\{[^}]*\}/g, '');
       const declarations = source.match(/font-family\s*:\s*[^;]+/g) ?? [];
 
       return declarations.flatMap((declaration) => {
