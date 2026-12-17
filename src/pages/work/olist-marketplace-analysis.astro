@@ -2,6 +2,8 @@
 import OlistDataMap from '../../components/home/OlistDataMap.astro';
 import ReviewSplit from '../../components/editorial/ReviewSplit.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextStudy from '../../components/editorial/NextStudy.astro';
+import StudyScene from '../../components/editorial/StudyScene.astro';
 import StudyHeader from '../../components/home/StudyHeader.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import OlistLineChart from '../../components/editorial/OlistLineChart.astro';
@@ -24,11 +26,13 @@ import '../../styles/journal.css';
 <main class="report-page olist-report">
   <StudyHeader chapter="olist"/>
   <div class="report-progress" aria-hidden="true"><span data-olist-progress></span></div>
+  <StudyScene study="olist">
+    <p class="report-kicker editorial"><em>Olist · Brazil</em></p>
+    <h1 id="olist-title" class="report-title" data-vt-name="work-olist-title">Which deliveries needed a closer look?</h1>
+    <p class="report-lede">Eight months of orders flagged six markets. Following them month by month changed where I’d start.</p>
+  </StudyScene>
   <section class="report-hero" aria-labelledby="olist-title">
     <div class="report-hero__main">
-      <p class="report-kicker editorial"><em>Olist · Brazil</em></p>
-      <h1 id="olist-title" class="report-title" data-vt-name="work-olist-title">Which deliveries needed a closer look?</h1>
-      <p class="report-lede">Eight months of orders flagged six markets. Following them month by month changed where I’d start.</p>
       <dl class="report-brief" aria-label="Executive brief">
         <div><dt>THE SCREEN</dt><dd>Of 104 qualifying markets, six combined high sales with weak delivery or review scores. The shortlist depends on the thresholds.</dd></div>
         <div><dt>WHAT CHANGED</dt><dd>Watches and gifts in Rio improved from 65.54% to 95.88% on time. Office furniture in São Paulo slipped from 94.78% to 91.45%. <a href="#markets">Compare periods ↓</a></dd></div>
@@ -81,6 +85,7 @@ import '../../styles/journal.css';
         <p>The intersection is large for bed_bath_table and watches_gifts, but only 33 of 76 late computers_accessories orders contained an SP seller. A shared customer state does not imply one route mechanism. Orders may involve several sellers; these records do not identify the carrier or which item caused the delay.</p>
         <p class="olist-source"><a href={evidence+'candidate_SP_origin.csv'}>Order-intersection counts / CSV</a> · <a href={original+'dashboard/data/route.csv'}>Route evidence ↗</a> · <a href={original+'sql/12_opportunity_diagnostics.sql'}>Diagnostic definitions ↗</a></p>
         <h3 class="editorial">When was the customer answering?</h3>
+        <StudyScene study="olist" detail />
         <p>Low-review incidence rises from 9.90% for deliveries between six days early and the estimated day, to 64.79% for final delays of 3–7 days and 80.21% for final delays of 8+ days. The association persists in limited comparisons stratified separately by category, single-seller route, seller or purchase month.</p>
         <figure class="olist-chart olist-timing-chart" data-olist-reveal>
           <figcaption>
@@ -176,6 +181,7 @@ import '../../styles/journal.css';
       <footer class="report-footer"><span>GABRIEL CHEN / OLIST RESEARCH</span><div class="report-footer__links"><a href="/#contact">WORK WITH ME →</a><a href="/#work">BACK TO WORK ↑</a></div></footer>
     </article>
   </div>
+  <NextStudy study="chanel" />
 </main>
 </BaseLayout>
 <script>
