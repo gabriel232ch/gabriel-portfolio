@@ -4,23 +4,27 @@ import book from '@phosphor-icons/core/assets/regular/book-open.svg?raw';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
 // Fictional transactions. The demo never reads or writes an account.
+const chinese = Astro.url.pathname.startsWith('/zh/');
 const samples = [
   {
-    input: ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
+    input: chinese ? ['在米兰买', '咖啡', '花了', '€3.50', '。'] : ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
     kind: 'Coffee', detail: 'Food & drink', amount: '€3.50',
-    before: 'Ready for your review', after: 'Confirmed · €3.50 spent',
+    before: chinese ? '请核对这笔记录' : 'Ready for your review',
+    after: chinese ? '已确认 · 支出 €3.50' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: '+€3.50',
   },
   {
-    input: ['A ', 'metro ride', ' for ', '€2.20', '.'],
+    input: chinese ? ['坐', '地铁', '花了', '€2.20', '。'] : ['A ', 'metro ride', ' for ', '€2.20', '.'],
     kind: 'Metro', detail: 'Shopping', amount: '€2.20',
-    before: 'Wrong category? Change it before saving.', after: 'Confirmed · €2.20 spent',
+    before: chinese ? '分类不对？保存前可以改成「交通」。' : 'Wrong category? Change it before saving.',
+    after: chinese ? '已确认 · 支出 €2.20' : 'Confirmed · €2.20 spent',
     impact: 'Expense', result: '+€2.20',
   },
   {
-    input: ['Move ', '$50', ' into ', 'savings', '.'],
+    input: chinese ? ['把', '$50', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
     kind: 'Transfer', detail: 'Checking → Savings', amount: '$50.00',
-    before: 'Between your accounts · No expense', after: 'Confirmed · Spending unchanged',
+    before: chinese ? '本人账户间转账，不计入支出。' : 'Between your accounts · No expense',
+    after: chinese ? '已确认 · 支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: '$0.00',
   },
 ];
@@ -51,7 +55,7 @@ const samples = [
             <strong>{samples[0].amount}</strong>
           </div>
           <label class="draft-category" hidden>Category
-            <select>{['Food & drink','Shopping','Transport','Other'].map(category => <option>{category}</option>)}</select>
+            <select>{['Food & drink','Shopping','Transport','Other'].map(category => <option value={category}>{category}</option>)}</select>
           </label>
           <div class="impact">Change in spending <b>{samples[0].result}</b></div>
           <p data-state>{samples[0].before}</p>
@@ -72,6 +76,7 @@ const samples = [
   </div>
 </article>
 <script>
+  const zh = document.documentElement.lang === 'zh-CN';
   const ticket = document.querySelector<HTMLElement>('.ticket')!;
   const samples = JSON.parse(ticket.dataset.samples!) as {
     input: string[]; kind: string; detail: string; amount: string;
@@ -130,18 +135,20 @@ const samples = [
     ticket.dataset.kind = sample.kind;
     choices.forEach((choice,i) => choice.setAttribute('aria-pressed', String(i===index)));
     prompt.forEach((part,i) => {part.textContent = sample.input[i];});
-    write('[data-impact]', sample.impact);
-    write('[data-phase]', confirmed ? 'Confirmed' : 'Preview');
-    write('[data-type]', sample.kind);
+    write('[data-impact]', zh ? (sample.impact === 'Expense' ? '支出' : '转账') : sample.impact);
+    write('[data-phase]', zh ? (confirmed ? '已确认' : '预览') : (confirmed ? 'Confirmed' : 'Preview'));
+    write('[data-type]', choices[index].textContent!);
     const expense = sample.impact === 'Expense';
     if (!confirmed && expense) category.value = sample.detail;
     categoryField.hidden = confirmed || !expense;
     detail.hidden = !categoryField.hidden;
-    write('.entry small', expense ? category.value : sample.detail);
+    write('.entry small', expense ? category.selectedOptions[0].text : (zh ? '活期账户 → 储蓄账户' : sample.detail));
     write('.entry strong', sample.amount);
     write('.impact b', sample.result);
     write('[data-state]', confirmed ? sample.after : sample.before);
-    write('[data-demo] span', confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm sample');
+    write('[data-demo] span', zh
+      ? (confirmed ? (expense ? '试试转账' : '重新体验') : '确认这笔示例')
+      : confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm sample');
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     if (!reduce.matches) {
       if (!confirmed) matchFields(25);
@@ -155,8 +162,8 @@ const samples = [
   }
   button.hidden = picker.hidden = false;
   category.addEventListener('change', () => {
-    write('[data-state]', 'Draft updated · ' + category.value);
-    write('.entry small', category.value);
+    write('[data-state]', (zh ? '已更新草稿 · ' : 'Draft updated · ') + category.selectedOptions[0].text);
+    write('.entry small', category.selectedOptions[0].text);
   });
   categoryField.hidden = false;
   category.value = samples[0].detail;

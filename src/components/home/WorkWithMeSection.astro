@@ -42,14 +42,14 @@ const { profile } = Astro.props;
       if (!email) return;
       try {
         await navigator.clipboard.writeText(email);
-        button.textContent = 'Copied';
+        button.textContent = document.documentElement.lang === 'zh-CN' ? '已复制' : 'Copied';
       } catch {
         const range = document.createRange();
         range.selectNodeContents(document.querySelector('.home-contact__email')!);
         const selection = window.getSelection();
         selection?.removeAllRanges();
         selection?.addRange(range);
-        button.textContent = 'Copy manually';
+        button.textContent = document.documentElement.lang === 'zh-CN' ? '请手动复制' : 'Copy manually';
       } finally {
         clearTimeout(reset);
         reset = window.setTimeout(() => { button.textContent = original; }, 2500);

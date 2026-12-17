@@ -1,0 +1,78 @@
+html a[data-language] {
+  font: 550 .91rem/1.2 var(--font-numeric),sans-serif;
+  min-height: 44px;
+  min-width: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  letter-spacing: .025em;
+  text-decoration: none;
+}
+html a[data-language]::before {
+  content: '';
+  height: 1.1em;
+  border-inline-start: 1px solid var(--hairline);
+  margin-inline-end: clamp(.55rem,1.6vw,1.5rem);
+}
+html:root:lang(zh) {
+  --zh-sans: 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif;
+  --font-display: 'Portfolio figures','Cormorant Garamond Variable','Songti SC','Noto Serif CJK SC','SimSun',serif;
+  --font-reading: 'Portfolio figures',var(--zh-sans);
+  --font-numeric: 'DM Sans Variable',var(--zh-sans);
+  --font-metadata: 'Portfolio figures','IBM Plex Mono',var(--zh-sans);
+  line-break: strict;
+  text-spacing-trim: trim-start;
+}
+html:lang(zh) body :is(h1,h2,h3) {
+  line-height:1.25;
+  letter-spacing:0;
+  text-wrap:balance;
+}
+html:lang(zh) body :is(h1,h2,h3) em {font-style:normal;letter-spacing:0;}
+html:lang(zh) .intro-copy h1 em {color:var(--accent-strong);}
+html:lang(zh) body .portfolio :is(.intro-copy p,.case-dek,.try-it,.result,.decision p) {line-height:1.72;letter-spacing:0;}
+html:lang(zh) body .portfolio :is(.price-copy,.product,.study-cover,.market) :is(h1,h2) {
+  font-size:clamp(2.45rem,4.9vw,5.7rem);line-height:1.2;letter-spacing:-.02em;
+}
+html:lang(zh) body .portfolio :is(.case-dek,.try-it) {text-wrap:pretty;}
+html:lang(zh) body :is(.report-section,.inquiry-stage) p {line-height:1.75;}
+@media (max-width: 48rem) {
+  html:lang(zh) .portfolio .intro-copy p {max-width:min(81vw,26em);font-size:1rem;}
+  html .masthead-inner,html .masthead nav {gap:clamp(.55rem,2.5vw,.95rem);}
+  html a[data-language]::before {display:none;}
+  html .masthead-inner a[data-language],html .study-header a[data-language] {font-size:.875rem;}
+}
+@media (max-width: 28rem) {
+  html .masthead .brand svg,html .study-header .study-signature svg {width:clamp(4.45rem,23vw,6rem);}
+  html .masthead nav a {font-size:.9rem;}
+  html .study-header nav a {font-size:.82rem;}
+}
+@media (max-width: 23.5rem) {
+  html .masthead nav a[href="#capabilities"] {display:none;}
+  html .study-header {gap:.3rem;}
+}
+
+/* Keep the switch and the theme button separate even when a scoped
+   page stylesheet loads after the shared header. */
+html body .study-header button[data-theme-toggle] {
+  position:static;flex:0 0 44px;min-height:44px;display:grid;place-items:center;
+}
+html body .study-header .glyph {width:1.35rem;height:1.35rem;}
+html:lang(zh) .study-opening .scene-copy h1 {
+  font-size:clamp(2rem,4.55vw,5rem);line-height:1.2;letter-spacing:0;
+}
+html:lang(zh) .portfolio .ticket .request {
+  font-size:clamp(1.54rem,2.62vw,2.8rem);letter-spacing:0;line-height:1.42;
+}
+html:lang(zh) .portfolio .ticket .request .token {white-space:nowrap;}
+html:lang(zh) .portfolio .response-pair .model-quote {
+  font-size:clamp(1.55rem,2.53vw,3rem);line-height:1.28;text-wrap:balance;
+}
+html:lang(zh) .portfolio .response-pair .model-quote [data-reply] {text-wrap:balance;}
+html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(2.5rem,min(8.05vw,15svh),9.25rem);line-height:1.18;}
+html:lang(zh) .portfolio .intro-copy p {text-wrap:balance;}
+@media (max-width:48rem) {
+  html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(2.45rem,11.05vw,5rem);}
+  html:lang(zh) .study-opening .scene-copy h1 {font-size:clamp(1.9rem,8.6vw,3.4rem);}
+}

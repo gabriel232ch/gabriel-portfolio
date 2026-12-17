@@ -40,6 +40,16 @@ const finding = reviewPrice(example.fee, pricePage, pricePage);
 </article>
 <script>
   import { questions, pricePage, oldPrice, reviewPrice } from '../../lib/price-review';
+  const zh = document.documentElement.lang === 'zh-CN';
+  const prompts = [
+    { prompt:'每年预算不到 100 美元，有什么修图软件值得选？', reply:'推荐 Pico Plum，年费', citation:'2024 年发布公告' },
+    { prompt:'Pico Plum 的年费是多少？', reply:'Pico Plum 的年费为', citation:'2026 年定价页' },
+  ];
+  const findings = {
+    hold: {label:'向团队核实', action:'两个官方页面的价格不一致。先向定价负责人确认年费，再判断 AI 的回答是否准确。'},
+    match: {label:'报价正确', action:'两处最新资料都支持这个报价。接下来试试让 AI 按预算推荐。'},
+    stale: {label:'引用了旧价', action:'现价已超出买家的预算。建议先给旧公告补上最新价格，再用原问题复测。'},
+  };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
   const find = (selector:string) => sheet.querySelector<HTMLElement>(selector)!;
   const buttons = sheet.querySelectorAll<HTMLButtonElement>('.prompt-picker button');
@@ -47,18 +57,20 @@ const finding = reviewPrice(example.fee, pricePage, pricePage);
   let selected = 0;
   function refresh() {
     const q = questions[selected];
+    const answer = zh ? prompts[selected] : q;
     const help = mismatch.checked ? oldPrice : pricePage;
     const decision = reviewPrice(q.fee, pricePage, help);
+    const message = zh ? findings[decision.kind] : decision;
     buttons.forEach((el,i) => el.setAttribute('aria-pressed', String(selected === i)));
-    find('[data-question]').textContent = q.prompt;
-    find('[data-reply]').textContent = q.reply;
+    find('[data-question]').textContent = answer.prompt;
+    find('[data-reply]').textContent = answer.reply;
     find('[data-fee]').textContent = '$' + q.fee;
-    find('[data-citation]').textContent = q.citation;
-    find('[data-help]').textContent = '$' + help + ' / yr';
+    find('[data-citation]').textContent = answer.citation;
+    find('[data-help]').textContent = zh ? '每年 ' + help + ' 美元' : '$' + help + ' / yr';
     const verdict = find('.verdict');
     verdict.dataset.verdict = decision.kind;
-    find('.verdict strong').textContent = decision.label;
-    find('.verdict p').textContent = decision.action;
+    find('.verdict strong').textContent = message.label;
+    find('.verdict p').textContent = message.action;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     for (const el of [verdict, find('[data-fee]'), find('[data-help]')]) {
       el.getAnimations().forEach(a => a.cancel());
