@@ -80,3 +80,23 @@ test('research panels, month labels and chapter links follow the language', asyn
   await expect(page.locator('#chanel')).toBeVisible();
   await expect(page.locator('[data-portrait-title]')).toHaveText('All three measures fell.');
 });
+
+test('Samsung separates the market share analysis from pricing and weekly reporting', async ({page}) => {
+  for (const zh of [false, true]) {
+    await page.goto(zh ? '/zh/#samsung' : '/#samsung');
+    const story = page.locator('#samsung');
+    await expect(story.locator('.case-dek')).toContainText(zh ? '市场份额' : 'losing share');
+    await expect(story.locator('.case-answer p:visible')).toContainText('550–600');
+    await story.locator('.case-path button').first().click();
+    await expect(story.locator('.case-answer p:visible')).toContainText('GfK');
+    await story.locator('summary').click();
+    await expect(story.locator('details p')).toContainText(zh ? '总部负责人' : 'HQ lead');
+    await expect(story.locator('details p')).toContainText(zh ? '区域分公司总经理' : 'regional general managers');
+    const experience = page.locator('.background details').filter({hasText:zh ? '三星' : 'Samsung'});
+    await experience.locator('summary').click();
+    await expect(experience).toContainText('4–5');
+    await expect(experience).toContainText(zh ? '建议零售价' : 'recommended retail price');
+    await expect(experience).toContainText(zh ? '经销商' : 'dealers');
+    await expect(experience).toContainText(zh ? '自己每次制作周报' : 'my prep time');
+  }
+});

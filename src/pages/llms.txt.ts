@@ -19,7 +19,9 @@ export function GET(): Response {
 - AI search evaluation — I tested four types of questions on four platforms for one product. Two recommendation responses cited a previous price. I launched an English sample report and began outreach.
 - YUYE — I simplified the web trial after friends found my personal setup too busy. My own ledger connects to ChatGPT via MCP and requires approval before saving.
 - Candidate research — I interviewed six employees, evaluated 60 answers and designed a nine-page recruiting prototype.
-- Market research — I compared Samsung’s assortment with competitors in South China. My other studies cover Olist delivery timing and Chanel pricing.
+- Samsung sales operations — I investigated falling refrigerator market share in South China. Comparing sales and model specifications by price band revealed a 550–600 L gap at RMB 8,000–10,000. The HQ lead forwarded my two reports to regional general managers for business reviews.
+- Channel operations — I reviewed price exceptions, tracked dealer targets and used Power Query to cut my own preparation time for four-channel weekly reports from about two hours to one per run.
+- Market research — My other studies cover Olist delivery timing and Chanel pricing.
 
 ## Contact
 

@@ -71,8 +71,12 @@ export const HOME_STATE = {
         org: 'Samsung · Home Appliances',
         role: 'Sales Operations Support Intern',
         period: '2025',
-        impact:
-          'I combined AVC/GfK data with internal sales records to identify a gap in 550–600 L refrigerators in South China. Two reports reached regional managers. I also audited price deviations above 40% and used Power Query to halve weekly reporting time from about two hours to one.',
+        impact: [
+          'I identified a gap in Samsung’s South China refrigerator lineup. The HQ lead shared my two reports with regional general managers for business reviews.',
+          'Each week I reviewed 4–5 transactions where the sale price differed from the recommended retail price by over 40%. I traced them to stores and sales reps and checked for subsidies, display units and promotions on older models. After reviewing my recommendations, management agreed to tighten oversight and avoid blanket commission cuts.',
+          'I tracked regional dealers’ weekly and monthly sales targets. For VP-level reviews, I summarized why dealers missed targets and what support they needed from HQ.',
+          'With Power Query, I streamlined how I cleaned, matched and summarized data for four channels’ weekly reports. That cut my prep time from about two hours to one per run.',
+        ],
       },
       {
         org: 'Quantitative Investment Firm',
@@ -158,7 +162,7 @@ export const HOME_STATE = {
       context: 'POSTGRESQL · PYTHON · TABLEAU · POWER BI',
       title: 'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
       samsung:
-        'At Samsung I worked with large sales files in Excel and Power Query. Olist gave me a different challenge. With nine files and 1.55 million rows, which problems would I ask an operations team to tackle first?',
+        'At Samsung, I used Power Query to prepare weekly sales reports across four channels. Olist gave me a different challenge. With nine files and 1.55 million rows, which problems would I ask an operations team to tackle first?',
       learning:
         'Six markets looked risky when I pooled eight months of orders. I split them by month, then checked the delivery and review timestamps. That last check changed what I thought a low score meant.',
       highlight: 'For orders that arrived at least eight days late, 1,678 of 1,723 selected reviews came in before delivery (97.39%).',
