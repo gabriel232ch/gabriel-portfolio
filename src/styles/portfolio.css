@@ -188,13 +188,18 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .receipt .split i {display:block;height:100%;width:var(--fraction);background:#093edd;}
 .receipt .split small {font-size:1em;letter-spacing:-.02em;margin:0;}
 @media (prefers-reduced-motion:no-preference) {
-  .receipt .split i {transition:width 1s var(--ease-cinematic);}
+  .receipt .split i {transition:width .48s var(--ease-editorial);}
   .receipt-stage[data-awake] .receipt {
-    animation:suspended 8.4s ease-in-out infinite;
+    animation:suspended 10s ease-in-out infinite;
+    backface-visibility:hidden;
+  }
+  .receipt-stage[data-interacting] .receipt {
+    animation-play-state:paused;
+    will-change:transform;
   }
   @keyframes suspended {
     0%,100% {translate:0 0;rotate:0deg;}
-    50% {translate:0 -1.7%;rotate:-1.6deg;}
+    50% {translate:0 -.6%;rotate:-.45deg;}
   }
 }
 .ledger figcaption,.observations a { color:var(--ink-muted); font-size:clamp(1rem,1.5vw,1.48rem); }
@@ -289,27 +294,28 @@ html:has(.viewer[open]) {overflow:hidden;}
   .intro[data-lens] ~ .featured .exposure {position:sticky;top:var(--bar);}
   .intro[data-lens] ~ .featured .reel {pointer-events:none;margin-top:calc(-1 * var(--journey));}
   .intro[data-lens] ~ .featured .reel::after {content:'';display:block;height:var(--journey);}
-  .intro[data-lens] ~ .featured :is(.room-frame,.landscape),
-  .intro[data-lens] :is(.seek,.flight,.intro-copy) {will-change:transform,opacity;}
-  .masthead,.jump,.research-top a,.case-path button,.sample-pick button {transition:background .24s,color .24s;}
-  .intro-copy .line,.intro-copy p,.jump {animation:ink-in 1.15s cubic-bezier(.22,.65,.24,1) backwards;}
-  .intro-copy .line + .line {animation-delay:.09s;}
-  .intro-copy p {animation-delay:.19s;}
-  .jump {animation-delay:.28s;}
-  .flight img {animation:release 1.8s cubic-bezier(.25,.65,.25,1) backwards;}
-  .measure div:not([hidden]),.case-answer p:not([hidden]) {animation:ink-in .74s var(--ease-editorial);}
-  .study:not([hidden]) .study-cover,.market-notes[open] div {animation:ink-in .6s var(--ease-cinematic);}
-  .demo[data-motion-state="entered"] .ticket {animation:unfold .9s var(--ease-cinematic) backwards;}
-  .demo[data-motion-state="entered"] .impact {animation:ink-in .55s .92s var(--ease-cinematic) backwards;}
-  .gallery .snapshot img,.read .glyph,.more .glyph,.jump .glyph,.market-notes summary span,.filaments {transition:transform .55s var(--ease-cinematic);}
+  .intro[data-lens][data-opening-active] ~ .featured :is(.room-frame,.landscape),
+  .intro[data-lens][data-opening-active] :is(.seek,.flight,.intro-copy) {will-change:transform,opacity;}
+  .masthead,.jump,.research-top a,.case-path button,.sample-pick button {transition:background .22s var(--ease-editorial),color .22s var(--ease-editorial),border-color .22s var(--ease-editorial);}
+  .intro-copy .line,.intro-copy p,.jump {animation:ink-in .85s var(--ease-cinematic) backwards;}
+  .intro-copy .line + .line {animation-delay:.07s;}
+  .intro-copy p {animation-delay:.14s;}
+  .jump {animation-delay:.2s;}
+  .flight img {animation:release 1.15s var(--ease-cinematic) backwards;}
+  .measure div:not([hidden]),.case-answer p:not([hidden]) {animation:settle-in .38s var(--ease-editorial);}
+  .study:not([hidden]) .study-cover,.market-notes[open] div {animation:settle-in .38s var(--ease-editorial);}
+  .demo[data-motion-state="entered"] .ticket {animation:ticket-in .56s var(--ease-cinematic) backwards;}
+  .demo[data-motion-state="entered"] .impact {animation:settle-in .36s .18s var(--ease-editorial) backwards;}
+  .gallery .snapshot img,.read .glyph,.more .glyph,.jump .glyph,.market-notes summary span,.filaments {transition:transform .38s var(--ease-editorial);}
   .product:has(.confirmed) .filaments {transform:scaleY(.64);}
   .product:has([data-kind="Transfer"]:not(.confirmed)) .filaments {transform:rotate(5deg) scaleX(1.2);}
   .gallery .snapshot:is(:hover,:focus-visible) img {transform:scale(1.04);}
   .jump:hover .glyph,.more:hover .glyph {transform:translateY(.2em);}
   .read:hover .glyph {transform:translate(.15em,-.15em);}
-  @keyframes unfold {from{transform:perspective(80rem) translateY(6%) rotateX(-18deg);clip-path:inset(0 46% round 1.5rem);}to{clip-path:inset(0 0 round 1.1rem);}}
-  @keyframes release {from{opacity:0;transform:translate(-6%,5%) rotate(4deg);}}
-  @keyframes ink-in {from{opacity:0;transform:translateY(1.6rem);}}
+  @keyframes ticket-in {from{opacity:0;transform:translate3d(0,14px,0) scale(.985);}}
+  @keyframes release {from{opacity:0;transform:translate3d(-4%,3%,0) rotate(2.5deg);}}
+  @keyframes settle-in {from{opacity:.2;transform:translate3d(0,.45rem,0);}}
+  @keyframes ink-in {from{opacity:0;transform:translate3d(0,1rem,0);}}
 }
 @media (max-width:66rem) {
   .study-notes {grid-template-columns:1fr;}

@@ -102,14 +102,16 @@
   transform:none;
 }
 .inquiry-toc .inquiry-toc__num {color:inherit;}
-:is(.report-index,.inquiry-toc) li a:any-link:is(:hover,:focus-visible,[aria-current="location"]) {
+:is(.report-index,.inquiry-toc) li a:any-link:is(:hover,:focus-visible) {
   color:var(--accent-strong);border-color:currentColor;background:none;
 }
-:is(.report-index,.inquiry-toc) li a:any-link:target-current {
-  color:var(--accent-strong);border-color:currentColor;
+@supports not (scroll-target-group: auto) {
+  :is(.report-index,.inquiry-toc) li a:any-link[aria-current="location"] {
+    color:var(--accent-strong);border-color:currentColor;background:none;
+  }
 }
 @media (prefers-reduced-motion:no-preference) {
-  :is(.report-index,.inquiry-toc) li a:any-link {transition:color .38s,border-color .55s;}
+  :is(.report-index,.inquiry-toc) li a:any-link {transition:color .22s var(--ease-editorial),border-color .22s var(--ease-editorial);}
 }
 
 /* The opening and the later close-up share one camera. Anchor the subject
@@ -201,13 +203,13 @@
   .scene-art .leaves {opacity:.2; animation:branch 7s ease-in-out infinite alternate;transform-origin:19% 0;}
   .scene-art .steam {animation:vapour 5.1s ease-out infinite;}
   [data-painting]:not([data-in-view]) .scene-art svg * {animation-play-state:paused;}
-  .study-opening .scene-art {animation:establish 3.4s cubic-bezier(.22,.7,.24,1) both;}
+  .study-opening .scene-art {animation:establish 1.1s var(--ease-cinematic) both;}
+  :root:active-view-transition-type(next-study) .study-opening .scene-art {animation:none;}
   .scene-copy .report-kicker,.scene-copy p:last-child {
-    animation:set-copy 1.35s var(--ease-cinematic) backwards;
+    animation:set-copy .65s var(--ease-editorial) backwards;
   }
-  .scene-copy p:last-child {animation-delay:.23s;}
-  .study-plate[data-seen] .scene-art {animation:establish 2.9s var(--ease-cinematic) both;}
-  .study-plate[data-seen] {animation:open-frame 1.65s var(--ease-cinematic) both;}
+  .scene-copy p:last-child {animation-delay:.12s;}
+  .study-plate[data-seen] .scene-art {animation:establish .8s var(--ease-cinematic) both;}
   @supports (animation-timeline:view()) and (animation-range:exit) {
     .study-opening {view-timeline:--cover;}
     .study-opening .scene-camera {
@@ -222,11 +224,10 @@
       animation-timeline:--detail;
     }
   }
-  @keyframes establish {from {transform:scale(1.105);} to {transform:scale(1);}}
-  @keyframes set-copy {from {opacity:0;transform:translateY(1rem);} }
-  @keyframes open-frame {from {clip-path:inset(8% 8% round 1rem);} to {clip-path:inset(0 round 1rem);} }
-  @keyframes leave-scene {to {transform:translateY(13%) scale(1.06);} }
-  @keyframes cross-frame {from {transform:translateY(-4%) scale(1.09);} to {transform:translateY(4%) scale(1.09);} }
+  @keyframes establish {from {transform:scale(1.035);} to {transform:scale(1);}}
+  @keyframes set-copy {from {opacity:0;transform:translate3d(0,.6rem,0);} }
+  @keyframes leave-scene {to {transform:translate3d(0,6%,0) scale(1.02);} }
+  @keyframes cross-frame {from {transform:translate3d(0,-2%,0) scale(1.04);} to {transform:translate3d(0,2%,0) scale(1.04);} }
   @keyframes wavelet {0%,75%,100% {opacity:0;transform:scaleX(.1);} 38% {opacity:1;transform:scaleX(1.4);} }
   @keyframes glint {0%,24%,100% {opacity:0;transform:rotate(-25deg) scale(.25);} 11% {opacity:.95;transform:rotate(16deg) scale(1);} }
   @keyframes lamplight {0%,25%,100% {opacity:0;} 36%,73% {opacity:.86;} }
@@ -278,41 +279,40 @@
   @keyframes mark-output {from {transform:scaleY(.16);opacity:.35;}}
   .review-split[data-seen] .review-track div {
     transform-origin:left;
-    animation:mark-share 1.15s var(--ease-cinematic) backwards;
+    animation:mark-share .7s var(--ease-cinematic) backwards;
   }
   @keyframes mark-share {from {transform:scaleX(0);}}
   .chanel-recovery .chanel-recovery__bar {animation:none;}
   .chanel-recovery[data-chanel-visible=true] .chanel-recovery__bar {
-    animation:mark-share 1.35s var(--chanel-ease) backwards;
+    animation:mark-share .75s var(--chanel-ease) backwards;
   }
-  .chanel-recovery .chanel-recovery__row:nth-child(2) .chanel-recovery__bar {animation-delay:.11s;}
-  .chanel-recovery .chanel-recovery__row:nth-child(3) .chanel-recovery__bar {animation-delay:.22s;}
-  .chanel-recovery .chanel-recovery__row:nth-child(n+4) .chanel-recovery__bar {animation-delay:.33s;}
-  .chanel-report .recovery-rail span {transition-duration:.86s;}
+  .chanel-recovery .chanel-recovery__row:nth-child(2) .chanel-recovery__bar {animation-delay:.07s;}
+  .chanel-recovery .chanel-recovery__row:nth-child(3) .chanel-recovery__bar {animation-delay:.14s;}
+  .chanel-recovery .chanel-recovery__row:nth-child(n+4) .chanel-recovery__bar {animation-delay:.21s;}
+  .chanel-report .recovery-rail span {transition-duration:.28s;}
   .chanel-report [data-chanel-visible='false'] .recovery-selected,
   .chanel-report [data-chanel-visible='false'] .recovery-gap {left:var(--low);}
   .chanel-report [data-chanel-visible='false'] .recovery-rise {right:calc(100% - var(--low));}
-  .chanel-report .chanel-trajectory__line {transition-duration:1.7s;}
-  .next-study[data-seen] .next-art {animation:open-frame 1.55s var(--ease-cinematic) both;}
-  .next-art img,.next-study > [aria-hidden] {transition:transform 1.2s var(--ease-cinematic);}
-  .next-study:is(:hover,:focus-visible) img {transform:scale(1.09);}
+  .chanel-report .chanel-trajectory__line {transition-duration:.95s;}
+  .next-art img,.next-study > [aria-hidden] {transition:transform .38s var(--ease-editorial);}
+  .next-study:is(:hover,:focus-visible) img {transform:scale(1.04);}
   .next-study:is(:hover,:focus-visible) > [aria-hidden] {transform:translateX(.15em);}
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:45.01rem) {
-  /* Transition the whole composition, including its contrast layer and type.
+  /* Transition the whole composition cleanly without aspect-ratio ghosting.
      The separate Home title transition still applies when arriving from Home. */
   .next-study:is(:hover,:active,:focus) .next-art,
   :root:active-view-transition-type(next-study) .study-opening {view-transition-name:study-art;}
   :root:active-view-transition-type(next-study) .study-opening [data-vt-name] {view-transition-name:none;}
   ::view-transition-group(study-art) {
-    animation-duration:.96s;animation-timing-function:cubic-bezier(.22,.7,.24,1);
+    animation-duration:.46s;animation-timing-function:var(--ease-editorial);
     overflow:clip;border-radius:1rem;
   }
   ::view-transition-old(study-art), ::view-transition-new(study-art) {
-    height:100%;object-fit:cover;object-position:center;
+    width:100%;height:100%;object-fit:cover;object-position:center;
   }
-  ::view-transition-old(study-art) {animation:retire-art .88s ease-in both;}
-  ::view-transition-new(study-art) {animation:receive-art .86s ease-out both;}
-  @keyframes retire-art {0%,20% {opacity:1;}100% {opacity:0;}}
-  @keyframes receive-art {0%,20% {opacity:0;}100% {opacity:1;}}
+  ::view-transition-old(study-art) {animation:retire-art .26s ease-out both;}
+  ::view-transition-new(study-art) {animation:receive-art .36s var(--ease-editorial) both;}
+  @keyframes retire-art {from {opacity:1;}to {opacity:0;}}
+  @keyframes receive-art {from {opacity:0;}to {opacity:1;}}
 }

@@ -26,14 +26,14 @@
 .chanel-experience .recovery-portrait__series[data-muted='true'] { opacity: .34; }
 .recovery-portrait__track-name { fill: var(--ink); font-family: var(--font-reading); font-size: 13.5px; pointer-events: none; }
 .recovery-portrait__rail { fill: color-mix(in oklab, var(--ink) 8%, transparent); pointer-events: none; }
-.recovery-portrait__fill { fill: var(--series-color); opacity: .88; pointer-events: none; transition: width 620ms var(--ease-cinematic); }
+.recovery-portrait__fill { fill: var(--series-color); opacity: .88; pointer-events: none; transition: width 340ms var(--ease-editorial); }
 .recovery-portrait__gap {
   fill: color-mix(in oklab, var(--ink) 8%, transparent);
   stroke: color-mix(in oklab, var(--ink) 28%, transparent);
   stroke-width: 1;
   stroke-dasharray: 3 3;
   pointer-events: none;
-  transition: x 620ms var(--ease-cinematic), width 620ms var(--ease-cinematic);
+  transition: x 340ms var(--ease-editorial), width 340ms var(--ease-editorial);
 }
 .recovery-portrait__gap[data-deep='true'] {
   fill: color-mix(in oklab, var(--chart-negative) 20%, transparent);
@@ -51,7 +51,7 @@
   stroke: var(--paper);
   stroke-width: 2.5;
   pointer-events: none;
-  transition: cx 620ms var(--ease-cinematic);
+  transition: cx 340ms var(--ease-editorial);
 }
 .chanel-experience .recovery-portrait__value {
   fill: var(--series-color);
@@ -177,7 +177,7 @@
   .chanel-experience__moment { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 3rem; margin: 0; }
   .chanel-experience__moment h3 { font-size: clamp(2.5rem, 3.5vw, 3.75rem); }
   .chanel-experience__number b { font-size: clamp(4rem, 6vw, 6rem); }
-  .chanel-experience__insight { grid-column: 1; grid-row: 3; align-self: start; margin-top: 2rem; min-height: 0; }
+  .chanel-experience__insight { grid-column: 1; grid-row: 3; align-self: start; margin-top: 2rem; min-height: 4.5em; }
   .chanel-experience__plot { grid-column: 2; grid-row: 2 / span 2; margin: 0; align-self: center; }
   .chanel-experience__timeline { grid-column: 2; grid-row: 4; margin-top: 1rem; }
   .chanel-experience .recovery-portrait__legend { grid-column: 2; grid-row: 5; margin-top: 1rem; }
