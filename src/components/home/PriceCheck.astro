@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import { questions, pricePage, oldPrice, reviewPrice } from '../../lib/price-review';
+const { standalone = false } = Astro.props;
+const Title = standalone ? 'h1' : 'h2';
+const example = questions[0];
+const finding = reviewPrice(example.fee, pricePage, pricePage);
+---
+<article class="price-case frame" id="price-check" aria-labelledby="price-title">
+  <div class="price-copy">
+    <p class="eyebrow">AI search <span>/</span> Sample report live</p>
+    <Title id="price-title">Same product.<br/><em>Two prices.</em></Title>
+    <p class="case-dek">I tested one product on four AI platforms. All four got the annual fee right when I asked directly. Two quoted an old price when I asked for recommendations.</p>
+    <p class="try-it">My report shows teams which sources to check. Try changing the question or the price on the help page.</p>
+    {!standalone && <a class="read" href="/work/ai-price-check/">Why I paused the launch <Icon name="out"/></a>}
+  </div>
+  <div class="price-lab" data-home-motion>
+    <div class="proof-sheet" data-proof>
+      <div class="sheet-meta"><span>Price review</span><span>Fictional demo</span></div>
+      <div hidden class="prompt-picker" role="group" aria-label="Choose a buyer question">
+        {questions.map((q,i) => <button type="button" aria-pressed={i===0 ? 'true':'false'}>{q.label}</button>)}
+      </div>
+      <div aria-live="polite" aria-atomic="true" class="response-pair">
+        <p data-question>{example.prompt}</p>
+        <p class="model-quote"><span data-reply>{example.reply}</span> <strong data-fee>${example.fee}</strong> a year.</p>
+        <small>Answer cites <span data-citation>{example.citation}</span></small>
+      </div>
+      <dl class="proof-sources">
+        <div><dt>Pricing page</dt><dd>${pricePage} / yr</dd></div>
+        <div><dt>Help center</dt><dd data-help>${pricePage} / yr</dd></div>
+      </dl>
+      <label class="mismatch" hidden><input type="checkbox"/> Set the help page to ${oldPrice}</label>
+      <div class="verdict" aria-live="polite" aria-atomic="true" data-verdict={finding.kind}>
+        <strong>{finding.label}</strong><p>{finding.action}</p>
+      </div>
+    </div>
+    <noscript>In the direct question example the answer quotes $120. If the help page still lists $84, the review goes to the pricing owner.</noscript>
+  </div>
+  {!standalone && <div class="price-end"><a href="#yuye">Next demo · YUYE <Icon name="down"/></a></div>}
+</article>
+<script>
+  import { questions, pricePage, oldPrice, reviewPrice } from '../../lib/price-review';
+  const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
+  const find = (selector:string) => sheet.querySelector<HTMLElement>(selector)!;
+  const buttons = sheet.querySelectorAll<HTMLButtonElement>('.prompt-picker button');
+  const mismatch = sheet.querySelector('input')!;
+  let selected = 0;
+  function refresh() {
+    const q = questions[selected];
+    const help = mismatch.checked ? oldPrice : pricePage;
+    const decision = reviewPrice(q.fee, pricePage, help);
+    buttons.forEach((el,i) => el.setAttribute('aria-pressed', String(selected === i)));
+    find('[data-question]').textContent = q.prompt;
+    find('[data-reply]').textContent = q.reply;
+    find('[data-fee]').textContent = '$' + q.fee;
+    find('[data-citation]').textContent = q.citation;
+    find('[data-help]').textContent = '$' + help + ' / yr';
+    const verdict = find('.verdict');
+    verdict.dataset.verdict = decision.kind;
+    find('.verdict strong').textContent = decision.label;
+    find('.verdict p').textContent = decision.action;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const el of [verdict, find('[data-fee]'), find('[data-help]')]) {
+      el.getAnimations().forEach(a => a.cancel());
+      el.animate([{ opacity:.4, transform:'translateY(5px)' }, { opacity:1, transform:'none' }],
+        { duration:330, easing:'cubic-bezier(.22,.8,.2,1)' });
+    }
+  }
+  buttons.forEach((button,i) => button.addEventListener('click', () => { selected = i; refresh(); }));
+  mismatch.addEventListener('change', refresh);
+  mismatch.checked = false;
+  find('.prompt-picker').hidden = find('.mismatch').hidden = false;
+</script>

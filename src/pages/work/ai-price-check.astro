@@ -1,0 +1,34 @@
+---
+import ProductCase from '../../layouts/ProductCase.astro';
+import PriceCheck from '../../components/home/PriceCheck.astro';
+---
+<ProductCase product="ai-price-check">
+  <PriceCheck standalone slot="demo"/>
+  <section id="release">
+    <div><p class="eyebrow">01 / Release decision</p><h2>Why I paused <em>the launch.</em></h2></div>
+    <div>
+      <p>When an AI assistant quotes an old price, which page should the team fix? To answer it, my report had to show the exact claim, where it came from and what the company currently says.</p>
+      <p>Before publishing, I asked for the original responses from all four platforms. The first sample used simulated answers. I stopped the release, arranged fresh sessions and had the answers collected again with browser assistance.</p>
+      <p>I set the questions and the evidence requirements. AI helped research alternatives, write code and run checks. For the new report, I checked the answers and citations against the collection records.</p>
+    </div>
+  </section>
+  <section id="evaluation">
+    <div><p class="eyebrow">02 / Field test</p><h2>How a buyer <em>asks.</em></h2></div>
+    <div>
+      <p>I tested one product on four platforms with four kinds of questions. Each combination ran once. These two prompts show why I kept buyer intent in the report.</p>
+      <dl class="comparison">
+        <div><dt>Direct price question</dt><dd><strong>4 of 4</strong> quoted the current annual fee</dd></div>
+        <div><dt>Open recommendation</dt><dd><strong>2 of 4</strong> cited a previous price</dd></div>
+      </dl>
+      <p>A team testing only its own product name could miss the error a buyer meets while building a shortlist. I kept the original wording and citation beside each finding. When official pages conflicted, I marked the fee for confirmation.</p>
+      <p class="method-note">One 16-answer sample. The figures describe the annual fee in that run. The demo above uses an invented product and prices.</p>
+    </div>
+  </section>
+  <section id="outreach">
+    <div><p class="eyebrow">03 / Go-to-market</p><h2>What would you <em>check first?</em></h2></div>
+    <div>
+      <p>I published an English site and sample report, then started emailing prospective users. I lead with a problem they can check for themselves and ask for feedback.</p>
+      <p>Next I’ll track how many readers can pick a claim, find its source and decide what to do without a walkthrough. If they can spot the discrepancy but can’t locate the page to change, I’ll improve the source links before adding more platforms.</p>
+    </div>
+  </section>
+</ProductCase>

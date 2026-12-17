@@ -75,7 +75,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
   text-transform:uppercase;letter-spacing:.07em;
 }
 .eyebrow span {margin:0 .65em;opacity:.75;}
-.market .case-copy h2,.product .frame h2 {font-size:clamp(4rem,7.7vw,9rem);letter-spacing:-.036em;line-height:.86;margin:.32em 0 .28em;}
+.market .case-copy h2,.product .frame :is(h1,h2) {font-size:clamp(4rem,7.7vw,9rem);letter-spacing:-.036em;line-height:.86;margin:.32em 0 .28em;}
 .case-dek {font:440 clamp(1.1rem,1.47vw,1.6rem)/1.4 var(--font-numeric);max-width:34ch;text-wrap:pretty;letter-spacing:-.022em;}
 .measure {translate:0 44%;justify-self:center;position:relative;margin-right:14%;text-align:center;text-shadow:0 2px 14px #001521ba;}
 .measure strong {display:block;font:460 clamp(2rem,4.15vw,5.6rem)/1.15 var(--font-numeric);letter-spacing:-.07em;}
@@ -104,7 +104,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .market-notes p {margin:1em 0;}
 .market-notes small {text-transform:none;letter-spacing:0;display:block;}
 .product {background:#153adf;color:#fffdf5;--focus-ring:#fff5df;text-align:center;padding:clamp(4rem,7.5vw,9rem) 0 clamp(3rem,5vw,7rem);overflow:clip;}
-.product .frame h2 {font-size:clamp(4rem,7.4vw,9.25rem);line-height:.97;}
+.product .frame :is(h1,h2) {font-size:clamp(4rem,7.4vw,9.25rem);line-height:.97;}
 .product .case-dek {max-width:44ch;margin-inline:auto;text-wrap:balance;}
 .demo {display:grid;place-items:center;position:relative;margin:clamp(2.7rem,5vw,5.75rem) 0 1.6rem;}
 .filaments {position:absolute;inset:-30% auto;width:115vw;height:162%;color:#dde5ff;opacity:.49;z-index:-1;}
@@ -401,7 +401,7 @@ html:has(.viewer[open]) {overflow:hidden;}
   .landscape::after {height:clamp(21rem,88vw,30rem);background:linear-gradient(transparent 18%,#06263622 34%,#062636a8 53%,#062636ee 76%,#062636 96%);}
 }
 @media (max-width:47.99rem) {
-  .product .frame h2 {font-size:clamp(3.1rem,13vw,5rem);text-wrap:balance;margin:.42em auto;}
+  .product .frame :is(h1,h2) {font-size:clamp(3.1rem,13vw,5rem);text-wrap:balance;margin:.42em auto;}
   .product .case-dek {margin:auto;}
   .demo {margin:2rem 0 1.4rem;}
   .filaments {inset:-8% auto;height:116%;width:180vw;}
@@ -459,5 +459,5 @@ html:has(.viewer[open]) {overflow:hidden;}
 @media (min-width:48rem) and (max-height:820px) {
   .product {padding-top:4rem;}
   .demo {margin-top:2.5rem;}
-  .product .frame h2 {font-size:min(7.4vw,13svh);}
+  .product .frame :is(h1,h2) {font-size:min(7.4vw,13svh);}
 }

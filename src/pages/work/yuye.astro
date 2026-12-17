@@ -1,0 +1,40 @@
+---
+import ProductCase from '../../layouts/ProductCase.astro';
+import YuyeDemo from '../../components/home/YuyeDemo.astro';
+---
+<ProductCase product="yuye">
+  <YuyeDemo standalone slot="demo"/>
+  <section>
+    <div><p class="eyebrow">01 / User feedback</p><h2>My everyday view was <em>too much.</em></h2></div>
+    <div>
+      <p>I built YUYE because I was juggling accounts in several currencies. I wanted to send ChatGPT a screenshot of a purchase and ask what I had left to spend.</p>
+      <p>Friends trying my setup found it cluttered. I was showing them everything I used to reconcile accounts before they’d recorded a single purchase. I cut the web trial down to a first task. Type one sentence, check the amount and category, then save.</p>
+      <dl class="comparison">
+        <div><dt>My daily ledger</dt><dd>ChatGPT interprets a screenshot or text. MCP connects the draft to my ledger. I approve each write.</dd></div>
+        <div><dt>Web trial</dt><dd>Local rules prepare an editable draft. AI can help with harder inputs. The basic flow works without setting up an assistant.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="rules">
+    <div><p class="eyebrow">02 / Product rules</p><h2>What counts as <em>spending?</em></h2></div>
+    <div>
+      <p>Moving $50 to savings changes two balances and adds nothing to spending. A prepaid purchase moves cash today, but I want the cost to show up when I use the credit. I made those rules explicit in my personal ledger.</p>
+      <p>The preview shows how the entry affects the budget. If the same confirmation request is retried, the ledger records it once. Two separately approved drafts stay separate because two identical purchases can both be real.</p>
+      <p class="method-note">The demo combines an editable category with a transfer example using fictional entries. It runs locally and resets on reload.</p>
+    </div>
+  </section>
+  <section id="handoff">
+    <div><p class="eyebrow">03 / Delivery</p><h2>A feature went <em>missing.</em></h2></div>
+    <div>
+      <p>I worked with Codex across several branches. A version mismatch dropped features I had already tested. I restored the account breakdown, mobile daily chart and natural language entry, then wrote down a release check for future sessions.</p>
+      <p>Start from the current code. Check earlier flows alongside the new one. Compare the tested version with the one that ships. I keep a handoff note so a fresh session can check what still needs work.</p>
+    </div>
+  </section>
+  <section>
+    <div><p class="eyebrow">04 / Next user test</p><h2>Can I stay <em>quiet?</em></h2></div>
+    <div>
+      <p>I’ll ask a returning tester to record a metro ride, correct its category and save it without a walkthrough. I’ll watch where they pause, whether they need a hint and which category ends up in the ledger.</p>
+      <p>If they miss the wrong category, I’ll make the draft easier to check before I try to make entry faster.</p>
+    </div>
+  </section>
+</ProductCase>
