@@ -1,15 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-test('Home interactive Olist constellation and clickable market matrix work smoothly', async ({ page }) => {
-  await page.goto('/');
-
+test('the methods page explains joins once and the six-market matrix responds to clicks', async ({ page }) => {
+  await page.goto('/work/olist-marketplace-analysis/#appendix');
   const map = page.locator('[data-olist-data-map]');
-  await map.scrollIntoViewIfNeeded();
-  await map.getByRole('button', { name: 'reviews', exact: true }).click();
-  await expect(map.locator('[data-map-readout]')).toContainText('97.39% before-receipt');
-  await expect(map.locator('[data-map-edge="reviews"]')).toHaveAttribute('data-active', 'true');
-
-  await page.getByText('Explore all six markets', { exact: false }).click();
+  await map.locator('summary').click();
+  await expect(map.locator('dt')).toHaveCount(7);
+  await expect(map).toContainText('orders → order_items → products');
+  await expect(map).toContainText('orders → order_items → sellers');
+  await page.goto('/#olist');
+  await page.locator('#olist-chart > summary').click();
   const matrix = page.locator('[data-market-matrix]');
   await matrix.locator('[data-matrix-cell="1"]').first().click();
   await expect(matrix.locator('[data-matrix-output]')).toHaveText('February 2018');
@@ -37,14 +36,23 @@ test('Chanel case study supports popovers, sortable tables, brand filter, waterf
   await fy25Header.locator('button').click();
   await expect(fy25Header).toHaveAttribute('aria-sort', 'descending');
 
-  // Hovering a trajectory observation column stays stable without oscillating back to FY2025
+  // Hovering or tapping a year updates the measure and the recovery gap together
   const trajectory = page.locator('[data-chanel-trajectory]').first();
   await trajectory.scrollIntoViewIfNeeded();
   const fy23Zone = trajectory.locator('[data-trajectory-observation="0"]');
-  await fy23Zone.hover();
+  if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+    await fy23Zone.hover();
+  } else {
+    await fy23Zone.tap();
+  }
   await page.waitForTimeout(450);
   await expect(trajectory.locator('[data-trajectory-year="0"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(trajectory.locator('[data-trajectory-label]')).toHaveText('FY2023');
+  await expect(trajectory.locator('[data-track-end]')).toHaveText(Array(3).fill('100.0 · Baseline'));
+  await trajectory.getByRole('button', { name: 'FY2025', exact: true }).click();
+  await expect(trajectory.locator('[data-track-end]')).toHaveText([
+    '97.6 · −2.4 pts', '73.5 · −26.5 pts', '70.5 · −29.5 pts',
+  ]);
 
   // Waterfall SVG bar click syncs readout
   const bridge = page.locator('.chanel-bridge');

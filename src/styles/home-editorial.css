@@ -27,9 +27,9 @@
 .olist-chapter__intro > .body-copy,.olist-chapter__progression > .body-copy { max-width:42rem; }
 .olist-chapter__highlight { margin-block:2rem; }
 .olist-decision {
-  --paper:#211727; --paper-raised:#2a2030; --surface:#2a2030; --ink:#f2eef5;
-  --ink-muted:#bdb0c4; --hairline:rgb(242 238 245 / 18%); --accent:#baa0c5;
-  --accent-strong:#d6bce0; --chart-primary:#60a5fa; --chart-secondary:#34d399;
+  --paper:#102d2c; --paper-raised:#193938; --surface:#193938; --ink:#f8f6ee;
+  --ink-muted:#c2d2ce; --hairline:rgb(242 238 245 / 18%); --accent:#ffac83;
+  --accent-strong:#ffbea0; --chart-primary:#60a5fa; --chart-secondary:#34d399;
   --chart-tertiary:#fb923c; --chart-negative:#fb7185;
   min-width:0; margin-inline:calc(-1 * var(--gutter)); padding:clamp(2.5rem,6vw,6rem) var(--gutter);
   background:var(--paper); color:var(--ink); row-gap:clamp(2.5rem,4vw,4rem);

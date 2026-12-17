@@ -5,28 +5,28 @@ export const PORTFOLIO_PAGES = [
     slug: 'home',
     title: 'Gabriel Chen — Portfolio',
     summary:
-      'Bilingual (EN/ZH) data & commercial analyst and AI workflow builder: Olist marketplace analytics, Chanel slowdown & pricing research, AI research workflows, and remote collaboration.',
+      'Go-to-market and AI product work by Gabriel Chen, including market research at Samsung, the YUYE personal ledger and studies of Olist, Chanel and AI search.',
     path: '/',
   },
   {
     slug: 'chanel',
     title: 'How Chanel Navigated the Luxury Slowdown',
     summary:
-      'A public-source case examining Chanel’s FY2023–FY2025 performance, where recovery occurred, and what products, pricing, and client experience can explain.',
+      'Chanel’s sales, profit and cash flow from FY2023 to FY2025, with a separate August 2026 comparison of listed handbag prices.',
     path: '/work/luxury-handbag-pricing-architecture/',
   },
   {
     slug: 'olist',
     title: 'Olist Marketplace Analysis',
     summary:
-      'A marketplace study tracing growth, changing delivery risk, and review timing into conditional market priorities.',
+      'A study of which delivery problems persisted, when customers submitted reviews and which interventions merit a test.',
     path: '/work/olist-marketplace-analysis/',
   },
   {
     slug: 'smaller-companies',
     title: 'Why Do Some People Choose Smaller Companies?',
     summary:
-      'An ongoing inquiry into what information helps someone decide whether a smaller company is right for them.',
+      'An anonymized study of candidate questions, employee interviews and gaps in 60 AI answers across five platforms.',
     path: '/work/why-some-people-choose-smaller-companies/',
   },
 ] as const;

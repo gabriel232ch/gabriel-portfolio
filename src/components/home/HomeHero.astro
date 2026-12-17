@@ -1,61 +1,26 @@
 ---
-import type { HOME_STATE } from '../../data/home';
-import { GABRIEL_SIGNATURE_GLYPHS } from '../../data/signature';
-
-interface Props {
-  state: typeof HOME_STATE;
-}
-
-const { state } = Astro.props;
+import Icon from './Icon.astro';
 ---
-
-<section class="home-hero home-hero--photographic editorial-grid" aria-labelledby="home-title">
-  <div class="home-hero__identity">
-    <h1 id="home-title" class="home-hero__name" aria-label="Gabriel Chen">
-      <span class="home-hero__signature" data-signature-reveal>
-        <svg viewBox="0 0 1000 260" role="img" aria-label="Gabriel Chen" focusable="false">
-          {GABRIEL_SIGNATURE_GLYPHS.map((glyph) => (
-            <g style={`--signature-index: ${glyph.index};`}>
-              <path
-                class="home-hero__signature-draw"
-                d={glyph.path}
-                transform={glyph.transform}
-                pathLength="1"
-                aria-hidden="true"
-              />
-              <path
-                class="home-hero__signature-fill"
-                d={glyph.path}
-                transform={glyph.transform}
-                aria-hidden="true"
-              />
-            </g>
-          ))}
-        </svg>
-      </span>
-    </h1>
+<section class="intro" aria-labelledby="home-title">
+  <div class="cover">
+    <div class="intro-copy">
+      <h1 id="home-title">
+        <span class="sr-only">Gabriel Chen · </span>
+        <span class="line">Go-to-market</span>
+        <span class="line"><em>&amp; AI products.</em></span>
+      </h1>
+      <p>I’m Gabriel Chen. I found a gap in Samsung’s refrigerator lineup and built YUYE, an AI-assisted personal ledger.</p>
+      <a class="jump" href="#work">Selected work <Icon name="down"/></a>
+    </div>
+    <div class="seek" aria-hidden="true">
+      <img src="/looking-glass.webp" width="1120" height="1120" alt="" fetchpriority="high" />
+    </div>
+    <div class="flight" aria-hidden="true">
+      <img src="/flight.webp" width="850" height="567" alt="" fetchpriority="high" />
+    </div>
   </div>
-
-  <div class="home-hero__context">
-    <p class="home-hero__eyebrow data-copy">{state.profile.eyebrow}</p>
-    <p class="home-hero__intro editorial">{state.intro.statement}</p>
-    <p class="home-hero__role">{state.profile.roleNote}</p>
-    <nav class="home-hero__actions data-copy" aria-label="Primary actions">
-      <a class="home-hero__cta home-hero__cta--primary" href="#work">Explore work ↓</a>
-      <a class="home-hero__cta" href="#contact">Work with me →</a>
-    </nav>
-  </div>
-
-  <figure class="home-hero__portrait">
-    <img
-      src={state.intro.portrait.src}
-      width={state.intro.portrait.width}
-      height={state.intro.portrait.height}
-      alt={state.intro.portrait.alt}
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <figcaption>{state.intro.portrait.caption}</figcaption>
-  </figure>
 </section>
+
+<script>
+  import '../../scripts/home-opening';
+</script>

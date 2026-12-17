@@ -1,0 +1,63 @@
+/* Public editorial faces follow tokens.css. Only digits and financial signs
+   fall through to this subset, including in a sentence or a chart label. */
+@font-face {
+  font-family: 'Portfolio figures';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0025, U+0024, U+00A3, U+00A5, U+20AC;
+  size-adjust: 90%;
+}
+html:root {
+  --paper: #f8f7f3;
+  --paper-raised: #fffefb;
+  --surface: #f1efea;
+  --ink: #211e20;
+  --ink-muted: #625e5a;
+  --hairline: #24222626;
+  --accent: #143be0;
+  --accent-strong: #1133c7;
+  --accent-soft: #1640d610;
+  --focus-ring: #143be0;
+  --font-display: 'Portfolio figures', 'Cormorant Garamond Variable', Georgia, serif;
+  --font-reading: 'Portfolio figures', Baskerville, 'Libre Baskerville', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-metadata: 'Portfolio figures', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-size-body: clamp(1.13rem, 1.37vw, 1.35rem);
+  font-variant-numeric: lining-nums proportional-nums;
+}
+html:root[data-theme='dark'] {
+  --paper: #171617;
+  --paper-raised: #211f20;
+  --surface: #242224;
+  --ink: #f7f4ea;
+  --ink-muted: #bfbab4;
+  --hairline: #f8f6ee31;
+  --accent: #99b6ff;
+  --accent-strong: #b8ccff;
+  --accent-soft: #8091ff22;
+  --focus-ring: #bcd1ff;
+}
+html:root body :is(h1,h2,h3,h4,p,dt,dd,li,figcaption,.result,.observations strong,.receipt strong) {
+  font-variant-numeric: lining-nums proportional-nums;
+}
+html:root body :is(table,td,th,output,.review-group strong,.trajectory-story__readout strong,.review-group,.olist-kpis,.olist-window,.market-matrix,.trajectory-story__readout,.chanel-experience__reading,.ledger b) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html:root body a:any-link, html:root body a:any-link:hover { text-decoration: none; }
+html:root :is(a,button,summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+html:root summary:focus-visible { outline:none; color:var(--accent-strong); }
+html:root summary:focus-visible::after { outline:2px solid var(--focus-ring); outline-offset:3px; }
+html:root summary:focus-visible { box-shadow:inset 3px 0 var(--focus-ring); padding-left:.8rem; }
+:is(.report-page,.inquiry-page) :is(h1,h2,h3,h4,.report-claim) {letter-spacing: -.028em; font-weight: 500; line-height: 1.1;}
+:is(.report-page,.inquiry-page) .data-copy { letter-spacing: .035em; }
+:is(.report-page,.inquiry-page) :is(p,li,dt,dd) { overflow-wrap: anywhere; }
+:is(.report-page,.inquiry-page) :is(p,li,dd,td) a:any-link {color:var(--accent-strong);font-weight:600;}
+:is(.report-page,.inquiry-page) :is(p,dd) a:any-link:hover {background:var(--accent-soft);}
+
+@media (prefers-reduced-motion:no-preference) {
+  .study-signature,.masthead .brand {view-transition-name:signature;}
+}

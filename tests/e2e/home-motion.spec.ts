@@ -4,7 +4,7 @@ test('Home narrative stages enter once they reach the viewport', async ({ page }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
 
-  const stages = page.locator('[data-home-motion]');
+  const stages = page.locator('[data-home-motion]:visible');
   expect(await stages.count()).toBeGreaterThan(0);
 
   for (const stage of await stages.all()) {
@@ -17,34 +17,23 @@ test('reduced motion preserves all Home information without displacement', async
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
-  const states = await page.locator('[data-home-motion]').evaluateAll((nodes) =>
-    nodes.map((node) => ({
-      opacity: Number(getComputedStyle(node).opacity),
-      transform: getComputedStyle(node).transform,
-    })),
-  );
-
-  expect(states.length).toBeGreaterThan(0);
-  expect(states.every((state) => state.opacity > 0)).toBe(true);
-  expect(states.every((state) => state.transform === 'none')).toBe(true);
-  const signatureState = await page.locator('[data-signature-reveal]').evaluate((node) => ({
-    drawCount: node.querySelectorAll('.home-hero__signature-draw').length,
-    drawOffset: getComputedStyle(node.querySelector('.home-hero__signature-draw')!).strokeDashoffset,
-    drawAnimation: getComputedStyle(node.querySelector('.home-hero__signature-draw')!).animationName,
-    fillCount: node.querySelectorAll('.home-hero__signature-fill').length,
-    fillOpacity: getComputedStyle(node.querySelector('.home-hero__signature-fill')!).opacity,
-    fillAnimation: getComputedStyle(node.querySelector('.home-hero__signature-fill')!).animationName,
-  }));
-  expect(signatureState.drawCount).toBe(11);
-  expect(signatureState.drawOffset).toBe('0px');
-  expect(signatureState.drawAnimation).toBe('none');
-  expect(signatureState.fillCount).toBe(11);
-  expect(signatureState.fillOpacity).toBe('1');
-  expect(signatureState.fillAnimation).toBe('none');
+  const art = page.locator('.flight, .flight img, .intro-copy, .room, .demo, .receipt');
+  const transforms = () => art.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transform));
+  const before = await transforms();
+  expect(before).toHaveLength(6);
+  await page.locator('#work').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.masthead')?.classList.contains('compact'));
+  expect(await transforms()).toEqual(before);
+  const statics = await art.evaluateAll(nodes => nodes.every(node =>
+    getComputedStyle(node).animationName === 'none' && getComputedStyle(node).opacity === '1'));
+  expect(statics).toBe(true);
   await expect(page.locator('[data-home-ambient]')).toHaveCount(0);
-  await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();
+
   await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
-  await expect(page.locator('[data-home-chapter="smaller-companies"]')).toBeVisible();
+  for (const id of ['chanel', 'smaller-companies']) {
+    await page.locator('.research-top a[href="#' + id + '"]').click();
+    await expect(page.locator('#' + id)).toBeVisible();
+  }
 });
 
 test('unsupported IntersectionObserver browsers enter Home stages immediately', async ({ page }) => {
@@ -62,4 +51,93 @@ test('unsupported IntersectionObserver browsers enter Home stages immediately', 
   for (const stage of await stages.all()) {
     await expect(stage).toHaveAttribute('data-motion-state', 'entered');
   }
+});
+
+test('the lens hands off to the market analysis and keeps a manual choice', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const sample = (progress: number) => page.evaluate(p => {
+    const height = document.querySelector<HTMLElement>('.intro')!.offsetHeight;
+    window.scrollTo({top: height * p, behavior: 'instant'});
+  }, progress);
+  const selected = page.locator('.case-path [aria-pressed=true]');
+  const aperture = page.locator('.room-frame');
+  await sample(.36);
+  await expect(aperture).toHaveCSS('border-radius', '50%');
+  await expect(aperture).toHaveCSS('opacity', '1');
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '0');
+  await expect(page.locator('.exposure')).toHaveCSS('position', 'sticky');
+  await sample(.63);
+  await expect(aperture).toHaveCSS('transform', 'none');
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '1');
+  await expect(selected).toHaveText('Market');
+  await expect(page.locator('.measure div:visible')).toContainText('South China');
+  await sample(.79);
+  await expect(selected).toHaveText('Price');
+  await expect(page.locator('.measure div:visible')).toContainText('8,000–10,000');
+  await sample(1);
+  await expect(selected).toHaveText('Capacity');
+  await expect(page.locator('.measure div:visible')).toContainText('550–600 L');
+  await page.locator('.case-path button').first().click();
+  await sample(.81);
+  await expect(selected).toHaveText('Market');
+  await expect(aperture).toHaveCSS('transform', 'none');
+  await sample(0);
+  await expect(page.locator('.intro-copy')).toHaveCSS('opacity', '1');
+  await expect(aperture).toHaveCSS('opacity', '0');
+  await expect(page.locator('.jump')).toBeInViewport();
+});
+
+test('reduced motion keeps the finding and both examples directly accessible', async ({page}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#samsung');
+  await expect(page.locator('.exposure')).toHaveCSS('clip-path', 'none');
+  await expect(page.locator('.case-answer p:visible')).toContainText('550–600 L');
+  await page.locator('.sample-pick button').last().click();
+  await expect(page.locator('.entry')).toContainText('Checking → Savings');
+  await expect(page.locator('.impact b')).toHaveText('$0.00');
+  await page.locator('[data-demo]').click();
+  await expect(page.locator('[data-state]')).toContainText('Spending unchanged');
+  await page.locator('.sample-pick button').first().click();
+  await expect(page.locator('.impact b')).toHaveText('+€3.50');
+  await expect(page.locator('[data-phase]')).toHaveText('Preview');
+});
+
+test('the opening allows reading time and releases both scenes when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const copy = page.locator('.intro-copy');
+  const stage = page.locator('.room-frame');
+  await page.evaluate(() => window.scrollTo({top: window.innerHeight * .3, behavior: 'instant'}));
+  await expect.poll(async () => Number(await copy.evaluate(el => getComputedStyle(el).opacity))).toBeLessThan(.8);
+  await expect.poll(async () => Number(await copy.evaluate(el => getComputedStyle(el).opacity))).toBeGreaterThan(.4);
+  await expect(stage).toHaveCSS('opacity', '0');
+  await page.evaluate(() => window.scrollTo({top: window.innerHeight, behavior: 'instant'}));
+  await expect(stage).toHaveCSS('border-radius', '50%');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(copy).toHaveCSS('opacity', '1');
+  await expect(page.locator('.seek')).toHaveCSS('transform', 'none');
+  await expect(stage).toHaveCSS('transform', 'none');
+  await expect(page.locator('.exposure')).toHaveCSS('position', 'relative');
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.case-path [aria-pressed=true]')).toHaveText('Capacity');
+});
+
+test('the cover link plays through to the finding and yields to manual scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const jump = page.locator('.jump');
+  const stage = page.locator('.room-frame');
+  await jump.click();
+  await page.waitForFunction(() => document.querySelector<HTMLElement>('.room-frame')?.style.borderRadius === '50%');
+  await page.mouse.wheel(0, -3600);
+  await expect(stage).toHaveCSS('opacity', '0');
+  await expect(page.locator('.intro-copy')).toHaveCSS('opacity', '1');
+  await expect(jump).toBeInViewport();
+  await jump.click();
+  await expect(page.locator('#work')).toBeFocused();
+  await expect(page.locator('.case-frame')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.case-path [aria-pressed=true]')).toHaveText('Capacity');
 });

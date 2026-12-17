@@ -1,6 +1,10 @@
 ---
+import OlistDataMap from '../../components/home/OlistDataMap.astro';
+import ReviewSplit from '../../components/editorial/ReviewSplit.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ThemeToggle from '../../components/system/ThemeToggle.astro';
+import NextStudy from '../../components/editorial/NextStudy.astro';
+import StudyScene from '../../components/editorial/StudyScene.astro';
+import StudyHeader from '../../components/home/StudyHeader.astro';
 import EvidencePopover from '../../components/system/EvidencePopover.astro';
 import OlistLineChart from '../../components/editorial/OlistLineChart.astro';
 import { olistResearch as data } from '../../data/olist-research';
@@ -16,25 +20,24 @@ const timing = data['review_timing.csv'].filter(r => r.band.startsWith('late'));
 const bandLabel: Record<string,string> = {late1_2:'1–2 days late', late3_7:'3–7 days late', late8plus:'8+ days late'};
 const format = (value: number) => `${(value * 100).toFixed(2)}%`;
 const sections = [['performance','Scale and service'],['markets','Markets over time'],['diagnosis','Routes and reviews'],['actions','Priorities to validate'],['answer','What this establishes'],['appendix','Evidence and methods']];
+import '../../styles/journal.css';
 ---
 <BaseLayout title="Olist: Growth, Delivery and Marketplace Priorities — Gabriel Chen" description="An Olist study tracing marketplace growth, changing delivery risk and the timing of customer reviews into conditional market priorities." noindex={false}>
 <main class="report-page olist-report">
-  <div class="report-topline-wrap">
-    <header class="report-topline"><a class="report-topline__identity" href="/"><span>GABRIEL CHEN</span><span>WORK / RESEARCH</span></a><div class="report-topline__tools"><a href="/#olist">← BACK TO WORK</a><ThemeToggle /></div></header>
-  </div>
+  <StudyHeader chapter="olist"/>
   <div class="report-progress" aria-hidden="true"><span data-olist-progress></span></div>
+  <StudyScene study="olist">
+    <p class="report-kicker editorial"><em>Olist · Brazil</em></p>
+    <h1 id="olist-title" class="report-title" data-vt-name="work-olist-title">Which deliveries needed a closer look?</h1>
+    <p class="report-lede">Eight months of orders flagged six markets. Following them month by month changed where I’d start.</p>
+  </StudyScene>
   <section class="report-hero" aria-labelledby="olist-title">
-    <div class="report-hero__label"><p class="olist-eyebrow">01 / MARKETPLACE ANALYTICS</p><p class="editorial">Olist<br />Brazil</p></div>
     <div class="report-hero__main">
-      <p class="report-kicker editorial"><em>Decision science &amp; fulfillment diagnostics</em></p>
-      <h1 id="olist-title" class="report-title" data-vt-name="work-olist-title">Growth, delivery &amp; marketplace priorities</h1>
-      <p class="report-lede">Which markets still need operational intervention, and what should be tested before further growth?</p>
-      <p class="report-hero__summary">Built across 1.55M raw records and 19 reproducible PostgreSQL scripts, this study traces rising order volume, diverging monthly delivery trajectories, and review-answer timestamps into a conditional operational triage and experiment plan.</p>
       <dl class="report-brief" aria-label="Executive brief">
-        <div><dt>BUSINESS QUESTION</dt><dd>Across 104 qualified category × state markets, where should operations fix fulfillment first versus test controlled growth?</dd></div>
-        <div><dt>KEY FINDING</dt><dd>99.40% of +141.13% GMV growth came from order volume; monthly paths diverged across the six historical Fix markets; 97.39% of 8+ day late reviews were written before delivery arrived.</dd></div>
-        <div><dt>DECISION IMPLICATION</dt><dd>Replace static cumulative labels with a 3-tier monthly triage and A/B test proactive delay alerts plus post-delivery review timing before scaling.</dd></div>
-        <div><dt>STACK &amp; DELIVERABLES</dt><dd>PostgreSQL 18.4 (19 SQL scripts) · Python independent validation · Tableau workbook · Power BI assets · Reproducible CSV exports.</dd></div>
+        <div><dt>THE SCREEN</dt><dd>Of 104 qualifying markets, six combined high sales with weak delivery or review scores. The shortlist depends on the thresholds.</dd></div>
+        <div><dt>WHAT CHANGED</dt><dd>Watches and gifts in Rio improved from 65.54% to 95.88% on time. Office furniture in São Paulo slipped from 94.78% to 91.45%. <a href="#markets">Compare periods ↓</a></dd></div>
+        <div><dt>THE SURPRISE</dt><dd>For orders delivered at least eight days late, 97.39% of selected reviews came in before delivery. <a href="#review-split">Check the denominator ↓</a></dd></div>
+        <div><dt>MY RECOMMENDATION</dt><dd>Check recent service first. Test delay alerts separately from changes to review timing. <a href="#actions">See the proposed test ↓</a></dd></div>
       </dl>
       <p class="report-meta data-copy">POSTGRESQL · PYTHON · TABLEAU · POWER BI <span aria-hidden="true">/</span> OBSERVATION: JAN–AUG 2017 &amp; 2018</p>
     </div>
@@ -45,7 +48,7 @@ const sections = [['performance','Scale and service'],['markets','Markets over t
       <section id="performance" tabindex="-1" class="report-section">
         <p class="report-section__number data-copy">01 / CONFIRM THE CHANGE</p><h2>More orders. Uneven service.</h2>
         <p class="report-claim">Delivered merchandise value more than doubled, while the matched-period on-time rate fell and low-review incidence rose.</p>
-        <p>At Samsung, I had worked with large sales datasets in Excel. SQL exercises usually supplied the question. With Olist, I began by understanding the available records: orders, items, sellers, customers, delivery dates and reviews. Comparing commercial scale with service outcomes gave the research its direction.</p>
+        <p>At Samsung, I had worked with large sales datasets in Excel. Here I used 19 PostgreSQL scripts to work through 1.55 million source rows and checked the headline results in Python. SQL exercises usually supplied the question. With Olist, I began by understanding the available records: orders, items, sellers, customers, delivery dates and reviews. Comparing commercial scale with service outcomes gave the research its direction.</p>
         <dl class="olist-kpis" data-olist-reveal><div><dt>DELIVERED GMV PROXY</dt><dd>R$2.99M → R$7.22M</dd><small>+141.13% · item prices, excluding freight</small></div><div><dt>ON-TIME DELIVERY</dt><dd>96.50% → 92.27%</dd><small>Relative to the estimated delivery date</small></div><div><dt>LOW-REVIEW INCIDENCE</dt><dd>10.59% → 13.37%</dd><small>Scores 1–2 among selected reviewed orders</small></div></dl>
         <p>Delivered orders rose from 21,998 to 52,783; average merchandise value per order changed by just 0.49%. A <EvidencePopover id="popover-olist-decomp" label="symmetric decomposition" eyebrow="ARITHMETIC DECOMPOSITION" body="Splits the total merchandise-value change cleanly into order-volume and average-order-value terms with zero residual: 99.40% belongs to the volume term." caveat="Arithmetic identity only — does not identify acquisition channel, marketing spend, or demand causation." href={original+'sql/10_marketplace_baseline.sql'} linkLabel="Baseline SQL definitions ↗" /> allocates 99.40% of the GMV increase to the order-volume term. This describes the arithmetic of growth, rather than identifying its acquisition or demand mechanism.</p>
         <p class="olist-source">Matched Jan–Aug purchase cohorts, delivered orders. GMV is a merchandise-value proxy, not platform revenue or profit. <a href={original+'dashboard/data/executive_kpis.csv'}>Baseline data ↗</a> · <a href={original+'sql/10_marketplace_baseline.sql'}>Definitions and decomposition ↗</a></p>
@@ -82,6 +85,7 @@ const sections = [['performance','Scale and service'],['markets','Markets over t
         <p>The intersection is large for bed_bath_table and watches_gifts, but only 33 of 76 late computers_accessories orders contained an SP seller. A shared customer state does not imply one route mechanism. Orders may involve several sellers; these records do not identify the carrier or which item caused the delay.</p>
         <p class="olist-source"><a href={evidence+'candidate_SP_origin.csv'}>Order-intersection counts / CSV</a> · <a href={original+'dashboard/data/route.csv'}>Route evidence ↗</a> · <a href={original+'sql/12_opportunity_diagnostics.sql'}>Diagnostic definitions ↗</a></p>
         <h3 class="editorial">When was the customer answering?</h3>
+        <StudyScene study="olist" detail />
         <p>Low-review incidence rises from 9.90% for deliveries between six days early and the estimated day, to 64.79% for final delays of 3–7 days and 80.21% for final delays of 8+ days. The association persists in limited comparisons stratified separately by category, single-seller route, seller or purchase month.</p>
         <figure class="olist-chart olist-timing-chart" data-olist-reveal>
           <figcaption>
@@ -118,8 +122,7 @@ const sections = [['performance','Scale and service'],['markets','Markets over t
           </div>
           <p class="olist-chart__note">2018 Jan–Aug purchase cohorts. Review answer timestamp compared with the recorded customer delivery timestamp.</p>
         </figure>
-        <p>For final delays of 8+ days, 97.39% of selected reviews were answered before receipt. The 80.21% rate therefore mostly describes feedback while customers were still waiting, rather than satisfaction after delivery. Waiting, communication and expectations are plausible investigation paths; the data does not establish what caused each rating.</p>
-        <p>Among the 45 reviews answered after receipt in that delay group, 10 were low scores (22.22%). These are different orders, not the same customers measured before and after delivery. Their difference cannot estimate the effect of receiving a parcel.</p>
+        <ReviewSplit />
         <p class="olist-source"><a href={evidence+'review_timing.csv'}>Review timing / CSV</a> · <a href={evidence+'review_before_delivery.csv'}>Before-receipt subgroup / CSV</a> · <a href={evidence+'review_after_delivery.csv'}>After-receipt subgroup / CSV</a> · <a href={original+'dashboard/data/delay_band.csv'}>All five delay bands ↗</a></p>
       </section>
       <section id="actions" tabindex="-1" class="report-section">
@@ -129,53 +132,56 @@ const sections = [['performance','Scale and service'],['markets','Markets over t
         <p>The exact shortlist depends on the screening rule. Moving the commercial-scale threshold from P75 to P70 expands Fix from six to eight and moves both Grow candidates into Defend; moving it to P80 leaves three Fix candidates. Small, separate changes to delivery and review percentiles preserved the original Fix and Grow members in the checks performed. Changing a scale label does not remove an underlying service problem.</p>
         <div class="report-protocol">
           <p class="data-copy report-protocol__kicker">DECISION PROTOCOL / IF I WERE RUNNING OPERATIONS</p>
-          <h3>Proposed 3-tier triage and validation experiment</h3>
+          <h3>What I would check, and what I would test</h3>
           <div class="report-protocol__grid">
             <div>
-              <p class="data-copy">OPERATIONAL TRIAGE</p>
+              <p class="data-copy">WHERE TO LOOK FIRST</p>
               <ul class="report-bullets">
-                <li><strong>Verify recovery before lifting caps:</strong> <code>watches_gifts × RJ</code> (65.54% → 95.88%) and <code>computers_accessories × RJ</code> (73.57% → 99.05%) stabilized in Apr–Aug; confirm carrier/promise changes rather than spending fix capacity on solved issues.</li>
-                <li><strong>Audit corridor &amp; promise logic:</strong> <code>bed_bath_table × RJ/MG</code> and <code>sports_leisure × RJ</code> overlap heavily with SP→RJ; separate seller handling delays from optimistic promise windows.</li>
-                <li><strong>Escalate recent deterioration:</strong> <code>office_furniture × SP</code> slipped from 94.78% to 91.45%, and August dipped in <code>health_beauty × SP</code> (87.84%) and <code>stationery × SP</code> (87.21%) — prioritize seller capacity and SLA checks now.</li>
+                <li><strong>Check persistence.</strong> Watches and gifts and computer accessories in Rio improved in April–August. Compare recent weeks and changes in promised dates before concluding the underlying service improved.</li>
+                <li><strong>Separate destinations.</strong> Among late bed, bath and table orders, 103 of 106 in Rio and 51 of 53 in Minas Gerais included a São Paulo seller. Inspect SP→RJ and SP→MG separately. A seller address alone cannot identify the carrier at fault.</li>
+                <li><strong>Check the small samples.</strong> São Paulo office furniture had 13 eligible August orders. Two were late. Check a longer window and the mix of sellers before committing resources.</li>
               </ul>
             </div>
             <div>
-              <p class="data-copy">PROPOSED A/B EXPERIMENT (REVIEW TIMING)</p>
+              <p class="data-copy">PROPOSED TEST · DELAY NOTICES</p>
               <ul class="report-bullets">
-                <li><strong>Hypothesis:</strong> Because 97.39% of 8+ day late reviews were submitted before receipt, pairing proactive delay alerts with a review prompt deferred to 24h post-delivery may separate waiting anxiety from post-receipt satisfaction.</li>
-                <li><strong>Metrics:</strong> Primary = <code>low_review_rate</code> on 3+ day late orders; Guardrails = <code>review_coverage</code>, customer-support ticket rate, and 90-day repeat orders.</li>
-                <li><strong>Stopping rule:</strong> Run across a randomized 4-week cohort; pause immediately if review coverage drops &gt;15pp or inbound support contacts rise significantly.</li>
+                <li><strong>Eligibility.</strong> Enrol customers at their first missed promise date with an undelivered parcel. Final delay is unknown at that point. Randomize by customer between the existing process and one additional status update. Keep review requests identical.</li>
+                <li><strong>Outcome.</strong> Compare the share of all assigned customers making a delivery enquiry within seven days. Track complaints, cancellations, review coverage and low scores alongside it. Fewer enquiries alone cannot establish satisfaction.</li>
+                <li><strong>Decision.</strong> Set the minimum worthwhile reduction from message and support costs, size the test using baseline rates and agree on harm limits in advance. Expand only if the effect clears that threshold with adequate precision and guardrails hold.</li>
               </ul>
             </div>
           </div>
+          <p>In a separate test, randomize review invitation timing while holding messages constant. Track response rates and who responds. A higher average rating among a different set of reviewers could reflect selection alone.</p>
         </div>
         <p>These are proposed diagnostic and test priorities. Cost, capacity, inventory and treatment records are needed to evaluate net returns and choose a real resource allocation.</p>
       </section>
       <section id="answer" tabindex="-1" class="report-section">
         <p class="report-section__number data-copy">05 / THE RESEARCH ANSWER</p><h2>Priorities change when the timeline is visible.</h2>
-        <p class="report-claim">Static screening rules misallocate effort; combining monthly trajectories with review timestamps yields an actionable 3-tier sequence.</p>
-        <p>Several historical Fix markets had already stabilized by spring, while newer deterioration appeared inside SP segments. Linking markets to seller-origin corridors narrowed where delays cluster, and checking review timestamps reframed 8+ day late low scores as pre-delivery anxiety rather than post-receipt dissatisfaction.</p>
-        <p>That turns a generic risk shortlist into three immediate operating moves—verify recovered RJ corridors before lifting growth caps, escalate deteriorating SP segments, and run the controlled review-timing A/B test—while specifying the internal carrier, promise-logic, and unit-cost records needed to size net ROI.</p>
+        <p class="report-claim">The same historical label can lead to different follow-up questions.</p>
+        <p>For Rio, I’d ask whether improved on-time rates persisted under comparable promises. For office furniture in São Paulo, I’d look for repeated slippage across more orders. The review timestamps identify when customers answered. Their reasons remain unknown.</p>
+        <p>These records support a plan for investigation. To rank interventions by expected return I would need current volumes, fulfilment costs, available capacity and a credible estimate of each intervention’s effect.</p>
       </section>
       <section id="appendix" tabindex="-1" class="report-section">
         <p class="report-section__number data-copy">06 / EVIDENCE AND METHODS</p><h2>Trace the observations.</h2>
         <div id="olist-appendix-group" class="olist-appendix-group">
           <div class="accordion-toolbar">
-            <span class="data-copy">4 METHOD &amp; REPRODUCTION NOTES</span>
+            <span class="data-copy">5 METHOD &amp; REPRODUCTION NOTES</span>
             <button type="button" class="accordion-toggle-all" commandfor="olist-appendix-group" command="--toggle-all" aria-expanded="false">
               <span class="toggle-expand">Expand all</span>
               <span class="toggle-collapse">Collapse all</span>
             </button>
           </div>
+          <OlistDataMap/>
           <details class="olist-data-details"><summary>Populations, grain and metric definitions</summary><p>Commercial measures use delivered, item-bearing orders in matched Jan–Aug purchase cohorts. Item GMV excludes freight. On-time eligibility requires delivery and estimate timestamps and a delivery timestamp no earlier than purchase; on-time compares their calendar dates. Low reviews are scores 1–2, using one selected review per order: latest answer timestamp, then creation date and review ID.</p><p>Category-state counts use a distinct category-order bridge; one multi-category order can appear in several markets. Seller, route and market order exposures can overlap and must not be added. A route is seller state → customer state, not a carrier or actual transport path.</p><p><a href={original+'sql/08_create_measurement_foundations.sql'}>Measurement foundations ↗</a> · <a href={original+'sql/16_headline_validation.sql'}>Original headline validation ↗</a></p></details>
           <details class="olist-data-details"><summary>Screening rules and their sensitivity</summary><p>Original ranked category-state markets require at least 100 current orders and 95% review coverage. Peer GMV P75 defines high scale. Weak execution means on-time below P25 or low-review above P75; strong execution uses the on-time and low-review medians. The ordered rules also include Investigate supply, Monitor, Deprioritize and Not ranked. Sample-volume confidence labels are not causal confidence.</p><p>The CSV export contained 104 qualified markets. Rebuilding all labels matched the original output. Increasing the order floor to 125 reduced Fix to four, because the changed peer population raised the scale threshold; the original six markets themselves still had enough orders. Reducing qualification floors requires the excluded population and was not part of that exported-table sensitivity check. New monthly peer thresholds were not estimated.</p><p><a href={original+'dashboard/data/category_state.csv'}>Original qualified markets ↗</a> · <a href={original+'sql/14_create_priority_portfolios.sql'}>Ordered classification rules ↗</a></p></details>
           <details class="olist-data-details"><summary>Composition and conditional comparisons</summary><p>State decomposition uses mutually exclusive customer-state order groups. With w denoting each state's share of eligible orders and r its on-time rate, the within-state term is Σ[(w₀+w₁)/2 × (r₁−r₀)]; the mix term is Σ[(r₀+r₁)/2 × (w₁−w₀)]. They exactly reconcile to the overall change. A separate month decomposition cannot be added to this one.</p><p>Review comparisons contrast on-time orders with final delays of at least three days, excluding 1–2 day delays. Each retained stratum needs five reviewed orders in both groups; rates are standardized to the pooled stratum distribution. Category comparisons use unique-category orders; seller and route comparisons use single-seller orders. These are descriptive checks. Joint category-route-month conditioning limited to after-receipt reviews retained only two strata and 11 severely late orders, too narrow for a stable conclusion.</p><p><a href={evidence+'state_decomposition.csv'}>State decomposition / CSV</a> · <a href={evidence+'conditional_review_comparison.csv'}>Conditional comparisons and retained samples / CSV</a></p></details>
           <details class="olist-data-details"><summary>Source, reproduction and evidence status</summary><p>The source is the Brazilian E-Commerce Public Dataset by Olist. Nine supplied raw-file hashes matched the original project manifest. An independent Python validation followed the existing SQL measurement rules and exactly reproduced the matched-period headline counts and merchandise value, five delay-band counts, and selected candidate aggregates. This was a targeted validation, not an audit of every SQL script.</p><p>Supplemental aggregate evidence and its reproducible validation are preserved with this website's source. No raw orders, identifiers or review text are redistributed here. The dataset lacks complete costs, inventory, capacity, carrier identity and experiment assignment. Recommendations have no implemented outcome evidence.</p><p><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Original dataset ↗</a> · <a href="https://github.com/gabriel232ch/olist-marketplace-analytics/tree/84819c37b79ab7fcf7982e2f7063124432fee0cc">Original research snapshot ↗</a> · <a href="https://github.com/gabriel232ch/gabriel-portfolio/tree/main/docs/research/olist">Supplemental research and validation ↗</a></p></details>
         </div>
       </section>
-      <footer class="report-footer"><span>GABRIEL CHEN / OLIST RESEARCH</span><div class="report-footer__links"><a href="/#contact">WORK WITH ME →</a><a href="/#olist">BACK TO WORK ↑</a></div></footer>
+      <footer class="report-footer"><span>GABRIEL CHEN / OLIST RESEARCH</span><div class="report-footer__links"><a href="/#contact">WORK WITH ME →</a><a href="/#work">BACK TO WORK ↑</a></div></footer>
     </article>
   </div>
+  <NextStudy study="chanel" />
 </main>
 </BaseLayout>
 <script>

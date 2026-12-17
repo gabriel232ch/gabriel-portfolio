@@ -1,0 +1,64 @@
+---
+interface Props {
+  study: 'olist' | 'chanel' | 'inquiry';
+  detail?: boolean;
+}
+const { study, detail = false } = Astro.props;
+const images = {
+  olist: ['A yellow van descends a hillside in Rio de Janeiro.', 'A parcel on a doorstep in the afternoon sun.'],
+  chanel: ['A quilted bag against the Paris skyline.', 'Tailoring shears and a camellia on a cutting table.'],
+  inquiry: ['A conversation in a lit office at dusk.', 'Two cups, a recorder and a notebook at an interview table.'],
+};
+const title = images[study][Number(detail)];
+// Coordinates are relative to each painting, including when cropped on a phone.
+const reflections = [[612,157,11],[645,161,5],[670,143,7],[739,172,15],[766,185,6],[693,205,9],[782,155,8],[712,162,6]];
+const windows = [[476,114],[486,118],[447,272],[452,298],[469,422],[553,324],[493,207],[532,411]];
+const metal = detail ? [[242,200],[410,204],[635,156],[826,104]] : [[640,180],[720,219],[803,218],[887,170],[880,277],[837,362]];
+---
+<div class={detail ? 'study-plate' : 'study-opening'} data-painting={study}>
+  <div class="scene-window">
+    <div class="scene-camera">
+      <div class="scene-art">
+        <img src={'/studies/' + study + (detail ? '-detail' : '') + '.webp'}
+          width="1254" height="625" alt={'Illustration. ' + title}
+          loading={detail ? 'lazy' : 'eager'} fetchpriority={detail ? 'low' : 'high'} />
+        <svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {study === 'olist' && !detail && reflections.map(([x,y,width], i) =>
+            <path class="bay-light" d={`M${x} ${y}l${width} -1`} stroke="#fffde2" stroke-width="2" stroke-linecap="round" style={`animation-delay:${-i*.73}s`} />)}
+          {study === 'chanel' && metal.map(([x,y], i) =>
+            <g transform={`translate(${x} ${y})`}>
+              <path class="gold-light" fill="#fffadd" d="M0-13 Q1-1 10 0 Q1 1 0 13 Q-1 1-10 0 Q-1-1 0-13" style={`animation-delay:${i*.48}s`}/>
+            </g>)}
+          {study === 'inquiry' && !detail && windows.map(([x,y], i) =>
+            <rect class="city-light" x={x} y={y} width="5" height="9" rx="1" fill="#ffdc8b" style={`animation-delay:${-i*1.12}s`}/>)}
+          {study === 'olist' && detail &&
+            <g class="leaves" fill="#042242" opacity=".21">
+              {[-36,-15,6,28,51,76,101].map((turn,i) => (
+                <path transform={`translate(190 5) rotate(${turn}) scale(${1+i*.08})`}
+                  d="M0 0 Q129 15 198 168 Q143 92 84 78 L92 67 Q29 49 0 0"/>
+              ))}
+            </g>}
+          {study === 'inquiry' && detail && [311,646].map((x,i) =>
+            <g transform={`translate(${x} 274)`}>
+              {[0,1,2].map(n => <path class="steam" d="M0 0 C-34-46 42-43 1-99" fill="none" stroke="#fff3da" stroke-width="4" stroke-linecap="round" style={`animation-delay:${-1.7*n-i*.91}s`}/>)}
+            </g>)}
+        </svg>
+      </div>
+    </div>
+  </div>
+  {!detail && <div class="scene-copy"><slot /></div>}
+</div>
+
+<script>
+  // Pause even the small highlights while reading a long report.
+  const scenes = document.querySelectorAll<HTMLElement>('[data-painting], .evidence-count, .review-split, .next-study');
+  if (typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
+        if (entry.isIntersecting) entry.target.setAttribute('data-seen', '');
+      }
+    });
+    scenes.forEach(scene => observer.observe(scene));
+  }
+</script>

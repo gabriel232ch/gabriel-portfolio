@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('market matrix follows the selected month with exact rates and denominators', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('Explore all six markets', { exact: false }).click();
+  await page.locator('#olist-chart > summary').click();
   const matrix = page.locator('[data-market-matrix]');
   const watches = matrix.locator('[data-matrix-row]').first();
   await expect(watches.locator('[data-matrix-rate]')).toHaveText('94.87%');
@@ -20,7 +20,8 @@ test('market matrix follows the selected month with exact rates and denominators
 });
 
 test('Chanel measure emphasis can be selected and cleared with the keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#chanel');
+  await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   const profit = portrait.getByRole('button', { name: 'Operating profit', exact: true });
   await profit.focus();
@@ -34,7 +35,8 @@ test('Chanel measure emphasis can be selected and cleared with the keyboard', as
 });
 
 test('selected inquiry turns reveal evidence and link to the source chapter', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#smaller-companies');
+  await page.locator('#smaller-companies .study-extra > summary').click();
   const map = page.locator('.question-map');
   await map.locator('summary').last().click();
   await map.getByRole('link', { name: 'Follow this question ↗' }).click();
@@ -45,8 +47,9 @@ test('selected inquiry turns reveal evidence and link to the source chapter', as
 test('main Olist trajectory moves the guide and rates with keyboard months', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await page.locator('#olist .study-extra > summary').click();
   const story = page.locator('[data-trajectory-story]');
-  await expect(page.locator('[data-market-matrix]')).not.toBeVisible();
+  await expect(page.locator('[data-market-matrix]')).toBeVisible();
   const slider = story.getByRole('slider');
   await slider.focus();
   await page.keyboard.press('Home');
@@ -60,6 +63,7 @@ test('main Olist trajectory moves the guide and rates with keyboard months', asy
 test('chart entry animation advances observations and yields to user input', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
+  await page.locator('#olist .study-extra > summary').click();
   const story = page.locator('[data-trajectory-story]');
   await story.scrollIntoViewIfNeeded();
   await expect(story).toHaveAttribute('data-motion-state', 'entered');
@@ -77,7 +81,8 @@ test('chart entry animation advances observations and yields to user input', asy
 
 test('Chanel years and measures reveal the corresponding filed values', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/#chanel');
+  await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   await portrait.getByRole('button', { name: '2024 Decline' }).click();
   await expect(portrait.locator('[data-portrait-title]')).toHaveText('All three measures fell.');
@@ -94,7 +99,8 @@ test('Chanel years and measures reveal the corresponding filed values', async ({
 
 test('Chanel playback advances through decline and return and stops on selection', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await page.goto('/#chanel');
+  await page.locator('#chanel .study-extra > summary').click();
   const portrait = page.locator('[data-recovery-portrait]');
   await portrait.scrollIntoViewIfNeeded();
   await portrait.getByRole('button', { name: 'Play the recovery' }).click();

@@ -3,7 +3,7 @@ import { HOME_STATE, HOME_WORK_SLUGS } from '../../src/data/home';
 import { LUXURY_FLAGSHIP } from '../../src/data/luxury';
 
 describe('Home content contract', () => {
-  it('keeps the analytics-first project order', () => {
+  it('keeps the research project order', () => {
     expect(HOME_WORK_SLUGS).toEqual([
       'olist-marketplace-analysis',
       'luxury-handbag-pricing-architecture',
@@ -11,7 +11,7 @@ describe('Home content contract', () => {
     ]);
   });
 
-  it('preserves the Hero identity statement alongside remote positioning', () => {
+  it('preserves the original personal statement and public contact details', () => {
     expect(HOME_STATE.intro.statement).toBe(
       'I like following questions until they become clearer — and building things that help me think better.',
     );
@@ -43,7 +43,7 @@ describe('Home content contract', () => {
   it('exposes capabilities, AI workflows, and real contact links', () => {
     expect(HOME_STATE.capabilities.pillars).toHaveLength(3);
     expect(HOME_STATE.capabilities.experience).toHaveLength(3);
-    expect(HOME_STATE.workWithMe.modes).toHaveLength(2);
+    expect(HOME_STATE.profile.eyebrow).toContain('GO-TO-MARKET · AI PRODUCTS');
     expect(HOME_STATE.profile.resumeEnUrl).toBe('/resume/Gabriel-Chen-Resume-EN.pdf');
     expect(HOME_STATE.profile.resumeZhUrl).toBe('/resume/Gabriel-Chen-Resume-ZH.pdf');
     expect(HOME_STATE.closing.links).toEqual([

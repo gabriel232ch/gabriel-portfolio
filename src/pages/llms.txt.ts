@@ -12,7 +12,7 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> Bilingual (EN/ZH) Data & Commercial Analyst and AI Workflow Builder. Open to remote full-time analyst roles and focused project engagements.
+> Go-to-market research and AI products. Gabriel studied refrigerator assortment gaps at Samsung and built YUYE, a multi-currency ledger that asks for confirmation before saving an AI-prepared entry.
 
 ## Core capabilities
 
