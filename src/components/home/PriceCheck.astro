@@ -6,13 +6,18 @@ const Title = standalone ? 'h1' : 'h2';
 const example = questions[0];
 const finding = reviewPrice(example.fee, pricePage, pricePage);
 ---
-<article class="price-case frame" id="price-check" aria-labelledby="price-title">
+<article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
   <div class="price-copy">
-    <p class="eyebrow">AI search <span>/</span> Sample report live</p>
+    <p class="eyebrow">AI search <span>/</span> 4 platforms · 16 answers</p>
     <Title id="price-title">Same product.<br/><em>Two prices.</em></Title>
     <p class="case-dek">I tested one product on four AI platforms. All four got the annual fee right when I asked directly. Two quoted an old price when I asked for recommendations.</p>
-    <p class="try-it">My report shows teams which sources to check. Try changing the question or the price on the help page.</p>
-    {!standalone && <a class="read" href="/work/ai-price-check/">Why I paused the launch <Icon name="out"/></a>}
+    <p class="try-it">I paired each quote with its source so teams could find the page to update. Try switching the question or changing the help page price.</p>
+    {!standalone && (
+      <div class="price-links">
+        <a class="read" href="/work/ai-price-check/#release">Why I paused the launch <Icon name="out"/></a>
+        <a class="read" href="/work/ai-price-check/#outreach">How I approached potential users <Icon name="out"/></a>
+      </div>
+    )}
   </div>
   <div class="price-lab" data-home-motion>
     <div class="proof-sheet" data-proof>

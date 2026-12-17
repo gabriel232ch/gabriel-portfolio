@@ -12,13 +12,16 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> I build AI products. Try the AI price review and YUYE demos to see how I decide what an assistant can do and where a person needs to step in.
+> I build AI products. Try the AI price checker and YUYE ledger, then explore the evaluation, release and go-to-market decisions behind them.
 
 ## Product work
 
 - AI search evaluation — I tested four types of questions on four platforms for one product. Two recommendation responses cited a previous price. I launched an English sample report and began outreach.
 - YUYE — I simplified the web trial after friends found my personal setup too busy. My own ledger connects to ChatGPT via MCP and requires approval before saving.
 - Candidate research — I interviewed six employees, evaluated 60 answers and designed a nine-page recruiting prototype.
+
+## Market experience and research
+
 - Samsung sales operations — I investigated falling refrigerator market share in South China. Comparing sales and model specifications by price band revealed a 550–600 L gap at RMB 8,000–10,000. The HQ lead forwarded my two reports to regional general managers for business reviews.
 - Channel operations — I reviewed price exceptions, tracked dealer targets and used Power Query to cut my own preparation time for four-channel weekly reports from about two hours to one per run.
 - Market research — My other studies cover Olist delivery timing and Chanel pricing.

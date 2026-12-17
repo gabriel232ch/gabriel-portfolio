@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 
 test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', {name: 'Try the demos'}).click();
+  await page.getByRole('link', {name: 'Try the price check'}).click();
+  await expect(page.locator('#price-check')).toBeFocused();
   await expect(page.locator('#price-title')).toBeInViewport();
   const proof = page.locator('[data-proof]');
   const decision = proof.locator('[data-verdict]');

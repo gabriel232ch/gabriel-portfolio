@@ -287,15 +287,15 @@ html:has(.viewer[open]) {overflow:hidden;}
 .viewer button {border:0;background:none;color:inherit;min-width:48px;min-height:48px;display:grid;place-items:center;}
 .viewer button:hover {color:#a8baff;}
 @media (prefers-reduced-motion:no-preference) {
-  /* Give both sticky surfaces the same travel, without moving the anchors. */
-  .portfolio {--journey:max(252svh,99rem);}
-  .intro[data-lens] {height:var(--journey);}
-  .intro[data-lens] .cover,
-  .intro[data-lens] ~ .featured .exposure {position:sticky;top:var(--bar);}
-  .intro[data-lens] ~ .featured .reel {pointer-events:none;margin-top:calc(-1 * var(--journey));}
-  .intro[data-lens] ~ .featured .reel::after {content:'';display:block;height:var(--journey);}
-  .intro[data-lens][data-opening-active] ~ .featured :is(.room-frame,.landscape),
-  .intro[data-lens][data-opening-active] :is(.seek,.flight,.intro-copy) {will-change:transform,opacity;}
+  /* One cover of travel. The two links and native anchors still land at
+     the top of each product when this enhancement is off. */
+  .intro[data-lens], .intro[data-lens] ~ .featured .price-stage {position:sticky;top:var(--bar);}
+  .intro[data-lens] ~ .featured .price-track {margin-top:calc(-1 * var(--cover-height));pointer-events:none;}
+  .intro[data-lens] ~ .featured .price-track::after {content:'';display:block;height:var(--cover-height);}
+  .intro[data-lens] ~ .featured .price-stage {pointer-events:auto;}
+  .intro[data-opening-active] ~ .featured .price-iris {will-change:clip-path,opacity;}
+  .intro[data-opening-active] ~ .featured .price-paper,
+  .intro[data-opening-active] :is(.seek,.flight,.intro-copy) {will-change:transform,opacity;}
   .masthead,.jump,.research-top a,.case-path button,.sample-pick button {transition:background .22s var(--ease-editorial),color .22s var(--ease-editorial),border-color .22s var(--ease-editorial);}
   .intro-copy .line,.intro-copy p,.jump {animation:ink-in .85s var(--ease-cinematic) backwards;}
   .intro-copy .line + .line {animation-delay:.07s;}

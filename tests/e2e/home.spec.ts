@@ -1,18 +1,21 @@
 import { expect, test } from '@playwright/test';
 
-test('Home leads from Gabriel to the three studies and personal sections', async ({ page }) => {
+test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Gabriel Chen' })).toBeVisible();
   await expect(page.locator('h1')).toContainText('I build');
   await expect(page.locator('h1')).toContainText('AI products');
   await expect(page.locator('.intro-copy p')).toContainText(/outdated prices.*YUYE/);
   await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'About', 'Contact']);
-  await expect(page.locator('.jump')).toHaveAttribute('href', '#work');
-  await page.locator('.jump').click();
-  await expect(page).toHaveURL(/#work$/);
-  await expect(page.locator('#market-title')).toBeInViewport();
-  expect(await page.locator('main > [id], #work > article, #research > section').evaluateAll(nodes =>
-    nodes.map(n => n.id))).toEqual(['work', 'samsung', 'price-check', 'yuye', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
+  await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
+  await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
+  await page.locator('.demo-link').click();
+  await expect(page).toHaveURL(/#price-check$/);
+  await expect(page.locator('#price-check')).toBeFocused();
+  await expect(page.locator('#price-title')).toBeInViewport();
+  await expect(page.locator('#samsung')).not.toBeInViewport();
+  expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > section').evaluateAll(nodes =>
+    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'decisions', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
   await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });

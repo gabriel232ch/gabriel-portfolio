@@ -5,6 +5,7 @@ import HomeHero from '../components/home/HomeHero.astro';
 import CapabilitiesSection from '../components/home/CapabilitiesSection.astro';
 import FeaturedWork from '../components/home/FeaturedWork.astro';
 import BuildNotes from '../components/home/BuildNotes.astro';
+import SamsungStudy from '../components/home/SamsungStudy.astro';
 import Research from '../components/home/Research.astro';
 import WorkWithMeSection from '../components/home/WorkWithMeSection.astro';
 import NowSection from '../components/home/NowSection.astro';
@@ -26,9 +27,12 @@ import '../styles/products.css';
 >
   <main id="top" class="portfolio">
     <HomeNavigation />
-    <HomeHero />
-    <FeaturedWork />
+    <div class="opening">
+      <HomeHero />
+      <FeaturedWork />
+    </div>
     <BuildNotes />
+    <SamsungStudy />
     <Research />
     <CapabilitiesSection capabilities={HOME_STATE.capabilities} />
     <NowSection now={HOME_STATE.now} />
