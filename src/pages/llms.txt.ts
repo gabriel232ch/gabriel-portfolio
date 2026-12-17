@@ -12,13 +12,14 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> Go-to-market research and AI products. Gabriel studied refrigerator assortment gaps at Samsung and built YUYE, a multi-currency ledger that asks for confirmation before saving an AI-prepared entry.
+> I build AI products. Try the AI price review and YUYE demos to see how I decide what an assistant can do and where a person needs to step in.
 
-## Core capabilities
+## Product work
 
-- Marketplace & Operations Analytics: PostgreSQL / SQL, Python, Tableau, Power BI, Excel / Power Query, KPI decomposition, cohort timing diagnostics, experiment design.
-- Commercial, Financial & Pricing Research: Operating-profit bridges, competitive price architecture, bilingual (EN/ZH) market synthesis with explicit evidence boundaries.
-- AI Agent Workflows & Systems: Multi-agent research harnesses, Golden-Sample workflows, multi-platform LLM evaluation matrices, and MCP integrations.
+- AI search evaluation — I tested four types of questions on four platforms for one product. Two recommendation responses cited a previous price. I launched an English sample report and began outreach.
+- YUYE — I simplified the web trial after friends found my personal setup too busy. My own ledger connects to ChatGPT via MCP and requires approval before saving.
+- Candidate research — I interviewed six employees, evaluated 60 answers and designed a nine-page recruiting prototype.
+- Market research — I compared Samsung’s assortment with competitors in South China. My other studies cover Olist delivery timing and Chanel pricing.
 
 ## Contact
 

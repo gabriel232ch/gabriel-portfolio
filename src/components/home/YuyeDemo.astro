@@ -1,13 +1,21 @@
 ---
 import Icon from './Icon.astro';
 import book from '@phosphor-icons/core/assets/regular/book-open.svg?raw';
-// Two sample transactions. The demo never reads or writes an account.
+const { standalone = false } = Astro.props;
+const Title = standalone ? 'h1' : 'h2';
+// Fictional transactions. The demo never reads or writes an account.
 const samples = [
   {
     input: ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
-    kind: 'Coffee', detail: 'Milan · Food & drink', amount: '€3.50',
+    kind: 'Coffee', detail: 'Food & drink', amount: '€3.50',
     before: 'Ready for your review', after: 'Confirmed · €3.50 spent',
     impact: 'Expense', result: '+€3.50',
+  },
+  {
+    input: ['A ', 'metro ride', ' for ', '€2.20', '.'],
+    kind: 'Metro', detail: 'Shopping', amount: '€2.20',
+    before: 'Wrong category? Change it before saving.', after: 'Confirmed · €2.20 spent',
+    impact: 'Expense', result: '+€2.20',
   },
   {
     input: ['Move ', '$50', ' into ', 'savings', '.'],
@@ -19,9 +27,9 @@ const samples = [
 ---
 <article class="product" id="yuye" aria-labelledby="product-title" data-home-motion>
   <div class="frame">
-    <p class="eyebrow">YUYE <span>/</span> AI product</p>
-    <h2 id="product-title">A ledger that <em>asks first.</em></h2>
-    <p class="case-dek">I built YUYE to turn a sentence into a ledger entry. AI drafts it. You decide what gets saved.</p>
+    <p class="eyebrow">YUYE <span>/</span> Personal finance</p>
+    <Title id="product-title">A ledger that <em>asks first.</em></Title>
+    <p class="case-dek">Friends found my ledger cluttered. I simplified the web version to one sentence and an editable draft. Try moving the metro fare from Shopping to Transport.</p>
     <div class="demo" data-home-motion aria-label="YUYE sample transaction">
       <svg class="filaments" viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
         {Array.from({length:46}, (_,i) => <path d={`M-4 ${105+7*i} C280 ${775-12*i},450 ${-400+8*i},800 300 S1250 ${940-15*i},1604 ${170+6*i}`}/>)}
@@ -32,6 +40,7 @@ const samples = [
           <p class="request">{samples[0].input.map((part,i) => <span class:list={{token:i%2===1}}>{part}</span>)}</p>
           <div hidden class="sample-pick" role="group" aria-label="Choose an example">
             <button type="button" aria-pressed="true">Coffee</button>
+            <button type="button" aria-pressed="false">Metro</button>
             <button type="button" aria-pressed="false">Transfer</button>
           </div>
         </div>
@@ -41,18 +50,22 @@ const samples = [
             <span><span data-type>{samples[0].kind}</span><small>{samples[0].detail}</small></span>
             <strong>{samples[0].amount}</strong>
           </div>
+          <label class="draft-category" hidden>Category
+            <select>{['Food & drink','Shopping','Transport','Other'].map(category => <option>{category}</option>)}</select>
+          </label>
           <div class="impact">Change in spending <b>{samples[0].result}</b></div>
           <p data-state>{samples[0].before}</p>
           <button type="button" hidden data-demo><span>Confirm sample</span> <Icon name="right" /></button>
         </div>
       </div>
     </div>
-    <small class="disclaimer">Interactive example · No account connected</small>
+    <small class="disclaimer">Sample entries · Runs in your browser</small>
+    {!standalone && <a class="yuye-link" href="/work/yuye/">How I simplified the first entry <Icon name="out"/></a>}
     <details class="market-notes">
       <summary>Why I added a preview <span aria-hidden="true"></span></summary>
       <div>
         <p>Moving $50 into savings can look like a $50 expense. A coffee abroad can end up in the wrong currency. Both mistakes distort the budget.</p>
-        <p>I put the amount, currency and change in spending together so you can check all three before saving. YUYE also tracks budgets and prepaid purchases across currencies.</p>
+        <p>In my personal version, ChatGPT reads text or a screenshot and prepares a draft through MCP. I check the amount, currency and effect on spending before I approve the entry. The web trial starts with a rule-based draft and works without MCP.</p>
         <small>Personal project · Cloudflare Pages, D1 and MCP</small>
       </div>
     </details>
@@ -69,6 +82,9 @@ const samples = [
   const choices = picker.querySelectorAll('button');
   const prompt = ticket.querySelectorAll('.request span');
   const write = (selector:string, value:string) => {ticket.querySelector(selector)!.textContent = value;};
+  const category = ticket.querySelector('select')!;
+  const detail = ticket.querySelector<HTMLElement>('.entry small')!;
+  const categoryField = ticket.querySelector<HTMLElement>('.draft-category')!;
   let index = 0;
   let confirmed = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,7 +94,7 @@ const samples = [
   // Only the animation moves. The transaction stays readable without scripting.
   function matchFields(delay: number) {
     if (reduce.matches) return;
-    const mapping = index === 0 ? [0,1] : [1,0];
+    const mapping = samples[index].kind === 'Transfer' ? [1,0] : [0,1];
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     const offsets = fields.map((field,i) => {
       const from = words[mapping[i]].getBoundingClientRect();
@@ -117,11 +133,15 @@ const samples = [
     write('[data-impact]', sample.impact);
     write('[data-phase]', confirmed ? 'Confirmed' : 'Preview');
     write('[data-type]', sample.kind);
-    write('.entry small', sample.detail);
+    const expense = sample.impact === 'Expense';
+    if (!confirmed && expense) category.value = sample.detail;
+    categoryField.hidden = confirmed || !expense;
+    detail.hidden = !categoryField.hidden;
+    write('.entry small', expense ? category.value : sample.detail);
     write('.entry strong', sample.amount);
     write('.impact b', sample.result);
     write('[data-state]', confirmed ? sample.after : sample.before);
-    write('[data-demo] span', confirmed ? (index ? 'Start over' : 'Try a transfer') : 'Confirm sample');
+    write('[data-demo] span', confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm sample');
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     if (!reduce.matches) {
       if (!confirmed) matchFields(25);
@@ -134,6 +154,13 @@ const samples = [
     }
   }
   button.hidden = picker.hidden = false;
+  category.addEventListener('change', () => {
+    write('[data-state]', 'Draft updated · ' + category.value);
+    write('.entry small', category.value);
+  });
+  categoryField.hidden = false;
+  category.value = samples[0].detail;
+  detail.hidden = true;
   choices.forEach((choice,i) => choice.addEventListener('click', () => render(i)));
-  button.addEventListener('click', () => confirmed ? render(1-index) : render(index,true));
+  button.addEventListener('click', () => confirmed ? render(index === samples.length - 1 ? 0 : samples.length - 1) : render(index,true));
 </script>

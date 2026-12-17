@@ -41,5 +41,5 @@ it('uses answer timestamps and the selected-review denominator in every comparis
   ]);
   expect(reviewBands[2].sentence).toContain('1,678 of 1,723 selected reviews');
   expect(HOME_STATE.projects.smallerCompanies.shift).toContain('40 of 60 answers');
-  expect(HOME_STATE.projects.smallerCompanies.status).toContain('remains untested');
+  expect(HOME_STATE.projects.smallerCompanies.status).toContain('I’d test whether a reader can describe the job accurately');
 });

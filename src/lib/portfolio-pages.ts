@@ -5,8 +5,20 @@ export const PORTFOLIO_PAGES = [
     slug: 'home',
     title: 'Gabriel Chen — Portfolio',
     summary:
-      'Go-to-market and AI product work by Gabriel Chen, including market research at Samsung, the YUYE personal ledger and studies of Olist, Chanel and AI search.',
+      'Gabriel Chen builds AI products and tests what buyers see in AI search. Try two demos, explore his research at Samsung and see how he works with AI.',
     path: '/',
+  },
+  {
+    slug: 'ai-price-check',
+    title: 'Checking prices in AI recommendations',
+    summary: 'An interactive price review and the release decision behind a 16-answer test across four AI platforms. See how buyer intent and conflicting sources change the verdict.',
+    path: '/work/ai-price-check/',
+  },
+  {
+    slug: 'yuye',
+    title: 'YUYE, a ledger that asks first',
+    summary: 'How feedback from friends changed the first entry in YUYE. Edit a draft, compare a transfer with a purchase and explore the rules behind the ledger.',
+    path: '/work/yuye/',
   },
   {
     slug: 'chanel',

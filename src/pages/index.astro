@@ -4,6 +4,7 @@ import HomeNavigation from '../components/home/HomeNavigation.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import CapabilitiesSection from '../components/home/CapabilitiesSection.astro';
 import FeaturedWork from '../components/home/FeaturedWork.astro';
+import BuildNotes from '../components/home/BuildNotes.astro';
 import Research from '../components/home/Research.astro';
 import WorkWithMeSection from '../components/home/WorkWithMeSection.astro';
 import NowSection from '../components/home/NowSection.astro';
@@ -15,17 +16,19 @@ import '../styles/home-editorial.css';
 import '../styles/home-chanel-experience.css';
 import '../styles/reading.css';
 import '../styles/portfolio.css';
+import '../styles/products.css';
 ---
 
 <BaseLayout
-  title="Gabriel Chen — Go-to-market & AI products"
-  description="Gabriel Chen’s portfolio of go-to-market research and AI products, from a product range study at Samsung to YUYE, a personal ledger with a review step."
+  title="Gabriel Chen — AI Product Portfolio"
+  description="Try Gabriel Chen’s AI product demos. Check the price an assistant quotes to a buyer, correct a ledger entry and see how user feedback changed the design."
   noindex={false}
 >
   <main id="top" class="portfolio">
     <HomeNavigation />
     <HomeHero />
     <FeaturedWork />
+    <BuildNotes />
     <Research />
     <CapabilitiesSection capabilities={HOME_STATE.capabilities} />
     <NowSection now={HOME_STATE.now} />

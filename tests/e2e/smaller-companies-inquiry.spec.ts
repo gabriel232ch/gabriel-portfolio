@@ -80,12 +80,12 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
   await expect(positioning).toContainText('comparative research');
 
   const reality = article.locator('#reality');
-  await expect(reality).toContainText('could not substitute');
-  await expect(reality).toContainText('not a universal loop');
+  await expect(reality).toContainText('What a candidate can inspect');
+  await expect(reality).toContainText('research it has published');
 
   const informationGap = article.locator('#information-gap');
   await expect(informationGap).toContainText('role expectations');
-  await expect(informationGap).toContainText('not representative');
+  await expect(informationGap).toContainText('six interviews');
 
   const query = article.locator('#query');
   await expect(query).toContainText(
@@ -125,11 +125,11 @@ test('shows both systemization stages, bounded synthesis, prototype status, and 
 
   const crossroads = article.locator('#crossroads');
   await expect(crossroads).toContainText('interactive prototype');
-  await expect(crossroads).toContainText('has not shipped publicly');
-  await expect(crossroads).toContainText('not been validated through live candidate outcomes');
+  await expect(crossroads).toContainText('completed the prototype for internal review');
+  await expect(crossroads).toContainText('My next test would compare');
 
   await expect(article.locator('.inquiry-page__status')).toContainText(
-    'This is where the question has taken me so far.',
+    'The most useful question so far has been what a reader can verify on their own.',
   );
   await expect(article.locator('table')).toHaveCount(0);
 

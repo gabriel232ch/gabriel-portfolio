@@ -43,7 +43,7 @@ describe('Home content contract', () => {
   it('exposes capabilities, AI workflows, and real contact links', () => {
     expect(HOME_STATE.capabilities.pillars).toHaveLength(3);
     expect(HOME_STATE.capabilities.experience).toHaveLength(3);
-    expect(HOME_STATE.profile.eyebrow).toContain('GO-TO-MARKET · AI PRODUCTS');
+    expect(HOME_STATE.profile.eyebrow).toContain('AI PRODUCT DEVELOPMENT');
     expect(HOME_STATE.profile.resumeEnUrl).toBe('/resume/Gabriel-Chen-Resume-EN.pdf');
     expect(HOME_STATE.profile.resumeZhUrl).toBe('/resume/Gabriel-Chen-Resume-ZH.pdf');
     expect(HOME_STATE.closing.links).toEqual([

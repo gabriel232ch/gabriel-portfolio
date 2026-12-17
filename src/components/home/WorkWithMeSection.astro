@@ -15,7 +15,9 @@ const { profile } = Astro.props;
   aria-labelledby="contact-title"
   data-home-contact
 >
-  <h2 id="contact-title">Get in <em>touch</em></h2>
+  <div><h2 id="contact-title">Get in <em>touch</em></h2>
+    <p class="invitation">I’m looking for an AI product management role on a team building for international markets. I’d also love to hear from teams testing what AI tells their customers.</p>
+  </div>
   <div class="contact-ways">
     <div class="home-contact__email-row">
       <a class="home-contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>

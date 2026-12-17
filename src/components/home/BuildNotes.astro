@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="build-notes frame" aria-labelledby="notes-title">
+  <div>
+    <p class="eyebrow">Product decisions</p>
+    <h2 id="notes-title">How I work <em>with AI</em></h2>
+  </div>
+  <div class="notes-list">
+    <section>
+      <h3>Test the premise.</h3>
+      <p>When a brief is fuzzy, I ask AI to interview me. Who is making the decision? What would a bad answer cost them? Then I ask it to challenge my proposed solution before we build.</p>
+    </section>
+    <section>
+      <h3>Trace a claim back to its source.</h3>
+      <p>I paused a launch when I found that the first AI search report used simulated answers. I asked for fresh sessions and checked the report against the original responses. When I’m unsure, I ask another model to look for errors and check its objections against the evidence.</p>
+      <a href="/work/ai-price-check/#release">See the release decision <Icon name="out"/></a>
+    </section>
+    <section>
+      <h3>Give the editor a way to say no.</h3>
+      <p>I turned three reviewed interview drafts into a writing guide for AI. On the editorial board I built, drafting and fact-checking are separate steps. If the evidence is thin, the editor can send a story back for another interview.</p>
+      <a href="/work/why-some-people-choose-smaller-companies/#golden-samples-to-system">See the interview workflow <Icon name="out"/></a>
+    </section>
+    <section>
+      <h3>Check what actually shipped.</h3>
+      <p>When a release of YUYE lost earlier features, I wrote a handoff checklist for Codex. Before editing, check the working directory, branch and latest changes. At the end, verify the merged version, report test results and note what’s still open.</p>
+      <a href="/work/yuye/#handoff">See what I changed <Icon name="out"/></a>
+    </section>
+  </div>
+</section>

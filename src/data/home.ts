@@ -13,7 +13,7 @@ export interface HomeArchiveItem {
 
 export const HOME_STATE = {
   profile: {
-    eyebrow: 'GO-TO-MARKET · AI PRODUCTS · EN / ZH',
+    eyebrow: 'AI PRODUCT DEVELOPMENT · EN / ZH',
     email: 'gabrielchen060@gmail.com',
     linkedin: 'https://www.linkedin.com/in/wentao-chen-476155367',
     github: 'https://github.com/gabriel232ch',
@@ -79,14 +79,14 @@ export const HOME_STATE = {
         role: 'AI Brand Strategy Intern',
         period: '2026',
         impact:
-          'I compared 60 AI answers across 12 prompts and five platforms, interviewed employees and built a prototype to help candidates weigh their options.',
+          'I interviewed six employees, wrote six stories and designed a nine-page recruiting prototype around career decisions. I also checked how five AI platforms answered 12 candidate questions.',
       },
       {
         org: 'Avia Games',
         role: 'Business Development Intern',
         period: '2024–2025',
         impact:
-          'I organized 710+ quotes by location and venue features. During the project, negotiation success rose from about 30% to 50% and average exclusive booking costs fell by about 20%.',
+          'I contacted 650+ venues, visited 60+ and helped arrange shoots at over 70. I used 710+ quotes and partnership records to compare similar venues and negotiate off-peak bookings.',
       },
     ],
     alsoBuilt: [
@@ -116,7 +116,7 @@ export const HOME_STATE = {
       },
       {
         label: 'AI & WEB SYSTEMS',
-        value: 'AI Agent Workflows · LLM Evaluation Matrices · MCP Servers · Astro · Cloudflare Workers & D1',
+        value: 'AI Agent Workflows · Model evaluation · Codex · MCP · GitHub · Linear · Cloudflare',
       },
       {
         label: 'REMOTE & LANGUAGES',
@@ -204,8 +204,8 @@ export const HOME_STATE = {
         'An early search turned up scattered, inconsistent facts. I interviewed employees and drafted six stories. Later, I tested 12 prompts on five platforms. I marked 40 of 60 answers as acknowledging at least one information gap.',
       turn: 'From ad-hoc inquiry to reusable AI workflows.',
       research:
-        'I used three reviewed drafts as examples for an AI writing guide. For the next set of company studies, I built a shared research checklist so parallel agents would collect comparable evidence.',
-      status: 'The prototype lets candidates explore a choice. Its effect on their decisions remains untested.',
+        'I turned three reviewed drafts into a writing guide and separated drafting from fact-checking. For a second set of company studies, I gave parallel AI agents a common research checklist.',
+      status: 'The nine-page prototype starts with a career choice and pairs it with a relevant employee story. I’d test whether a reader can describe the job accurately afterwards.',
       cta: 'Explore the research & workflows →',
       href: '/work/why-some-people-choose-smaller-companies/',
     },
@@ -216,12 +216,12 @@ export const HOME_STATE = {
       'A few things I want to keep here alongside the work. A night above Florence, a concert in Hong Kong and a dog on a train.',
     items: [
       { id: 'learning', label: 'Learning', value: 'Italian' },
-      { id: 'working', label: 'Working on', value: 'gabrielchen.me & YUYE finance MCP' },
+      { id: 'working', label: 'Working on', value: 'Testing how AI describes products to buyers' },
       { id: 'playing', label: 'Playing', value: 'Baldur’s Gate 3' },
       {
         id: 'thinking',
         label: 'Thinking about',
-        value: 'How AI agents can make rigorous business research repeatable',
+        value: 'Which decisions I want an AI assistant to leave to me',
       },
     ],
     personalMoments: {

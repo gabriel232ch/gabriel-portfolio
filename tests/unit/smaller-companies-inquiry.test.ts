@@ -87,7 +87,7 @@ describe('smaller-companies inquiry public content', () => {
     expect(synthesis).toContain('information asymmetry');
     expect(synthesis).toContain('mutual selection');
     expect(synthesis).not.toContain('why people choose companies is');
-    expect(synthesis).toContain('not a universal theory');
+    expect(synthesis).toContain('concrete examples');
     expect(synthesis).not.toContain('is a universal theory');
   });
 
