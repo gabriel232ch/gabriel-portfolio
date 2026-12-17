@@ -21,13 +21,22 @@ interface CommandEventLike extends Event {
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+let activeViewTransition: { skipTransition?: () => void; finished?: Promise<unknown> } | null = null;
+
 export function runViewTransition(update: () => void) {
   if (
     !prefersReducedMotion() &&
     document.visibilityState === 'visible' &&
     typeof document.startViewTransition === 'function'
   ) {
-    return document.startViewTransition(update);
+    // Never allow overlapping document view transitions to double-expose or drop rapid clicks.
+    activeViewTransition?.skipTransition?.();
+    const transition = document.startViewTransition(update);
+    activeViewTransition = transition;
+    transition.finished?.finally(() => {
+      if (activeViewTransition === transition) activeViewTransition = null;
+    });
+    return transition;
   }
   update();
   return null;
@@ -97,7 +106,9 @@ const initScrollspy = () => {
     if (links.length === 0) return;
 
     if (supportsNative) {
+      let scrollFrame = 0;
       const syncAria = () => {
+        scrollFrame = 0;
         const current = container.querySelector<HTMLAnchorElement>('a:target-current');
         links.forEach((link) => {
           const active = link === current;
@@ -106,7 +117,11 @@ const initScrollspy = () => {
           else link.removeAttribute('aria-current');
         });
       };
+      const scheduleSync = () => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(syncAria);
+      };
       syncAria();
+      document.addEventListener('scroll', scheduleSync, { passive: true });
       document.addEventListener('scrollend', syncAria, { passive: true });
     } else if (typeof IntersectionObserver === 'function') {
       const sections = links

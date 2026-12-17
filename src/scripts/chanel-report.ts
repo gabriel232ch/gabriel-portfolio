@@ -1,4 +1,4 @@
-import { runViewTransition } from './modern-web';
+export {};
 
 const motionNodes = document.querySelectorAll<HTMLElement>('[data-report-motion]');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -136,17 +136,26 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
   };
 
   let selectedYear = records.length - 1;
+  let hoverTimer: ReturnType<typeof setTimeout> | null = null;
+  const clearHover = () => {
+    if (hoverTimer !== null) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+  };
   years.forEach((button, i) =>
     button.addEventListener('click', () => {
+      clearHover();
       selectedYear = i;
       activate(i);
     }),
   );
 
-  // Clicking or hovering mini-bars inside KPI cards also selects the year cleanly
+  // Clicking mini-bars inside KPI cards also selects the year cleanly
   chart.querySelectorAll<HTMLButtonElement>('[data-kpi-year]').forEach((barBtn) => {
     const idx = Number(barBtn.dataset.kpiYear);
     barBtn.addEventListener('click', () => {
+      clearHover();
       selectedYear = idx;
       activate(idx);
     });
@@ -158,10 +167,16 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
   chart.querySelectorAll<SVGElement | HTMLButtonElement>('[data-trajectory-observation]').forEach((zone) => {
     const idx = Number(zone.dataset.trajectoryObservation);
     zone.addEventListener('pointerenter', (event) => {
-      if (event instanceof PointerEvent && event.pointerType === 'mouse') activate(idx);
+      if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse') return;
+      clearHover();
+      hoverTimer = setTimeout(() => {
+        hoverTimer = null;
+        activate(idx);
+      }, 60);
     });
     if (isFinance) return;
     zone.addEventListener('click', () => {
+      clearHover();
       selectedYear = idx;
       activate(selectedYear);
     });
@@ -169,6 +184,7 @@ document.querySelectorAll<HTMLElement>('[data-chanel-trajectory]').forEach((char
 
   plot?.addEventListener('pointerleave', (event) => {
     if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse') return;
+    clearHover();
     const rect = plot.getBoundingClientRect();
     const stillInside =
       event.clientX >= rect.left &&
@@ -186,7 +202,7 @@ document.querySelectorAll<HTMLElement>('[data-chanel-recovery]').forEach((chart)
   let period = '2';
   const readout = chart.querySelector('[data-recovery-readout]');
 
-  const applyPanelState = () => {
+  const applyPanelState = (animate = false) => {
     const activeKey = `${group}-${period}`;
     chart.querySelectorAll<HTMLElement>('[data-recovery-panel]').forEach((panel) => {
       const isVisible = panel.dataset.recoveryPanel === activeKey;
@@ -194,6 +210,13 @@ document.querySelectorAll<HTMLElement>('[data-chanel-recovery]').forEach((chart)
         panel.removeAttribute('hidden');
         const first = panel.querySelector<HTMLButtonElement>('[data-recovery-row]');
         if (readout) readout.textContent = first?.dataset.readout || '';
+        if (animate && !reduceMotion) {
+          panel.getAnimations().forEach((a) => a.cancel());
+          panel.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+            duration: 180,
+            easing: 'cubic-bezier(0.22, 0.8, 0.2, 1)',
+          });
+        }
       } else if (supportsUntilFound) {
         panel.setAttribute('hidden', 'until-found');
       } else {
@@ -211,23 +234,18 @@ document.querySelectorAll<HTMLElement>('[data-chanel-recovery]').forEach((chart)
       .forEach((b) => b.setAttribute('aria-pressed', 'false'));
   };
 
-  const update = (animate = true) => {
-    if (animate) runViewTransition(applyPanelState);
-    else applyPanelState();
-  };
-
-  applyPanelState();
+  applyPanelState(false);
 
   chart.querySelectorAll<HTMLButtonElement>('[data-recovery-group]').forEach((b) =>
     b.addEventListener('click', () => {
       group = b.dataset.recoveryGroup || 'region';
-      update(true);
+      applyPanelState(true);
     }),
   );
   chart.querySelectorAll<HTMLButtonElement>('[data-recovery-period]').forEach((b) =>
     b.addEventListener('click', () => {
       period = b.dataset.recoveryPeriod || '2';
-      update(true);
+      applyPanelState(true);
     }),
   );
   chart.querySelectorAll<HTMLButtonElement>('[data-recovery-row]').forEach((b) =>
@@ -285,14 +303,28 @@ document.querySelectorAll<HTMLElement>('.chanel-bridge').forEach((chart) => {
   all?.addEventListener('click', showAll);
   buttons.forEach((button, i) => button.addEventListener('click', () => selectStep(i)));
 
-  // Direct SVG bar click & hover interaction synced with step buttons (plot-level leave prevents inter-bar flicker)
+  // Direct SVG bar click & hover interaction synced with step buttons (debounced hover prevents rapid flicker)
   let lockedIndex: number | null = null;
+  let bridgeHoverTimer: ReturnType<typeof setTimeout> | null = null;
+  const clearBridgeHover = () => {
+    if (bridgeHoverTimer !== null) {
+      clearTimeout(bridgeHoverTimer);
+      bridgeHoverTimer = null;
+    }
+  };
   const plotSvg = chart.querySelector<SVGSVGElement>('svg');
   steps.forEach((step, i) => {
-    step.addEventListener('pointerenter', () => {
-      if (lockedIndex === null) selectStep(i);
+    step.addEventListener('pointerenter', (event) => {
+      if (lockedIndex !== null) return;
+      if (event instanceof PointerEvent && event.pointerType !== 'mouse') return;
+      clearBridgeHover();
+      bridgeHoverTimer = setTimeout(() => {
+        bridgeHoverTimer = null;
+        if (lockedIndex === null) selectStep(i);
+      }, 60);
     });
     step.addEventListener('click', () => {
+      clearBridgeHover();
       if (lockedIndex === i) {
         lockedIndex = null;
         showAll();
@@ -303,14 +335,17 @@ document.querySelectorAll<HTMLElement>('.chanel-bridge').forEach((chart) => {
     });
   });
   plotSvg?.addEventListener('pointerleave', () => {
+    clearBridgeHover();
     if (lockedIndex === null) showAll();
   });
 
   all?.addEventListener('click', () => {
+    clearBridgeHover();
     lockedIndex = null;
   });
   buttons.forEach((button, i) => {
     button.addEventListener('click', () => {
+      clearBridgeHover();
       lockedIndex = i;
     });
   });

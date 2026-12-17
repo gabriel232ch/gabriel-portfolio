@@ -1,4 +1,4 @@
-import { runViewTransition } from './modern-web';
+export {};
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const revealNodes = document.querySelectorAll<HTMLElement>('[data-olist-reveal]');
@@ -36,7 +36,7 @@ const showPanel = (panel: HTMLElement) => {
   panel.removeAttribute('hidden');
 };
 
-const applyChoice = (index: string) => {
+const applyChoice = (index: string, animate = false) => {
   buttons.forEach((button) => {
     const active = button.dataset.candidateButton === index;
     button.setAttribute('aria-pressed', String(active));
@@ -48,23 +48,22 @@ const applyChoice = (index: string) => {
       panel.querySelectorAll<HTMLElement>('[data-olist-reveal]').forEach((node) => {
         node.dataset.revealState = 'entered';
       });
+      if (animate && !reduced.matches) {
+        panel.getAnimations().forEach((a) => a.cancel());
+        panel.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+          duration: 180,
+          easing: 'cubic-bezier(0.22, 0.8, 0.2, 1)',
+        });
+      }
     } else {
       hidePanel(panel);
     }
   });
 };
 
-const choose = (index: string, animate = true) => {
-  if (animate) {
-    runViewTransition(() => applyChoice(index));
-  } else {
-    applyChoice(index);
-  }
-};
-
-applyChoice('0');
+applyChoice('0', false);
 buttons.forEach((button) =>
-  button.addEventListener('click', () => choose(button.dataset.candidateButton ?? '0', true)),
+  button.addEventListener('click', () => applyChoice(button.dataset.candidateButton ?? '0', true)),
 );
 
 // Synchronize active tab when browser Find-in-Page reveals a hidden="until-found" panel
@@ -90,7 +89,6 @@ interface OlistChartRecord {
 document.querySelectorAll<HTMLElement>('[data-line-chart]').forEach((chart) => {
   const records: OlistChartRecord[] = JSON.parse(chart.dataset.chartRecords ?? '[]');
   const rows: string[] = JSON.parse(chart.dataset.chartRows ?? '[]');
-  const range = chart.querySelector<HTMLInputElement>('[data-chart-range]');
   const readout = chart.querySelector<HTMLElement>('[data-chart-readout]');
   const guide = chart.querySelector<SVGLineElement>('[data-chart-guide]');
   const monthBadge = chart.querySelector<HTMLElement>('[data-chart-month-badge]');
@@ -103,10 +101,6 @@ document.querySelectorAll<HTMLElement>('[data-line-chart]').forEach((chart) => {
     const rec = records[month];
     if (readout && (rec?.readout || rows[month])) readout.textContent = rec?.readout ?? rows[month];
     if (monthBadge && rec) monthBadge.textContent = rec.month;
-    if (range) {
-      range.value = String(month);
-      range.setAttribute('aria-valuetext', rec?.readout ?? rows[month] ?? '');
-    }
     const xPos = String(rec ? rec.x : 44 + month * 76);
     guide?.setAttribute('x1', xPos);
     guide?.setAttribute('x2', xPos);
@@ -136,21 +130,37 @@ document.querySelectorAll<HTMLElement>('[data-line-chart]').forEach((chart) => {
     });
   };
 
-  range?.addEventListener('input', () => {
-    selectedMonth = Number(range.value);
-    update(selectedMonth);
-  });
+  let hoverTimer: ReturnType<typeof setTimeout> | null = null;
+  const clearHover = () => {
+    if (hoverTimer !== null) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+  };
+
   chart.querySelectorAll<SVGElement>('[data-chart-month]').forEach((point) => {
     const idx = Number(point.dataset.chartMonth);
-    point.addEventListener('pointerenter', () => update(idx));
+    point.addEventListener('pointerenter', (event) => {
+      if (event instanceof PointerEvent && event.pointerType !== 'mouse') return;
+      clearHover();
+      hoverTimer = setTimeout(() => {
+        hoverTimer = null;
+        update(idx);
+      }, 60);
+    });
     point.addEventListener('click', () => {
+      clearHover();
       selectedMonth = idx;
       update(selectedMonth);
     });
   });
-  svg?.addEventListener('pointerleave', () => update(selectedMonth));
+  svg?.addEventListener('pointerleave', () => {
+    clearHover();
+    update(selectedMonth);
+  });
   chart.querySelectorAll<HTMLButtonElement>('[data-chart-tick]').forEach((tick) => {
     tick.addEventListener('click', () => {
+      clearHover();
       selectedMonth = Number(tick.dataset.chartTick);
       update(selectedMonth);
     });

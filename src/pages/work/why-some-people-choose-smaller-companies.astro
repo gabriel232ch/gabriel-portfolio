@@ -339,8 +339,6 @@ import '../../styles/journal.css';
 </BaseLayout>
 
 <script>
-  import { runViewTransition } from '../../scripts/modern-web';
-
   interface ArcItem {
     id: string;
     index: string;
@@ -349,11 +347,14 @@ import '../../styles/journal.css';
     reframe: string;
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   document.querySelectorAll<HTMLElement>('[data-inquiry-arc]').forEach((arc) => {
     const raw = arc.querySelector('[data-arc-data]')?.textContent;
     if (!raw) return;
     const items = JSON.parse(raw) as ArcItem[];
     const buttons = [...arc.querySelectorAll<HTMLButtonElement>('[data-arc-node]')];
+    const preview = arc.querySelector<HTMLElement>('.inquiry-arc__preview');
     const heading = arc.querySelector<HTMLElement>('[data-arc-heading]');
     const before = arc.querySelector<HTMLElement>('[data-arc-before]');
     const reframe = arc.querySelector<HTMLElement>('[data-arc-reframe]');
@@ -362,17 +363,21 @@ import '../../styles/journal.css';
     const select = (index: number) => {
       const item = items[index];
       if (!item) return;
-      const update = () => {
-        buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === index)));
-        if (heading) heading.textContent = item.heading;
-        if (before) before.textContent = item.questionBefore;
-        if (reframe) reframe.textContent = item.reframe;
-        if (jump) {
-          jump.setAttribute('href', `#${item.id}`);
-          jump.textContent = `Jump to Stage ${item.index} ↓`;
-        }
-      };
-      runViewTransition(update);
+      buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === index)));
+      if (heading) heading.textContent = item.heading;
+      if (before) before.textContent = item.questionBefore;
+      if (reframe) reframe.textContent = item.reframe;
+      if (jump) {
+        jump.setAttribute('href', `#${item.id}`);
+        jump.textContent = `Jump to Stage ${item.index} ↓`;
+      }
+      if (preview && !reducedMotion.matches) {
+        preview.getAnimations().forEach((a) => a.cancel());
+        preview.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+          duration: 180,
+          easing: 'cubic-bezier(0.22, 0.8, 0.2, 1)',
+        });
+      }
     };
 
     buttons.forEach((button, index) => {

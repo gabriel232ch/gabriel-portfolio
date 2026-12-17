@@ -8,8 +8,10 @@
 }
 .chanel-report .report-hero { position: relative; }
 .chanel-report .report-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 18%; height: 2px; background: var(--accent); }
-.chanel-report .report-index a { transition: color 220ms, padding-left 350ms var(--chanel-ease); }
-.chanel-report .report-index a[data-active='true'] { padding-left: .7rem; border-left: 2px solid var(--accent); }
+.chanel-report .report-index a { transition: color 220ms var(--ease-editorial), border-color 220ms var(--ease-editorial); }
+@supports not (scroll-target-group: auto) {
+  .chanel-report .report-index a[data-active='true'] { padding-left: .7rem; border-left: 2px solid var(--accent); }
+}
 .chanel-report .report-section > h2 { text-wrap: balance; }
 
 /* Flat, gallery-grade container: zero heavy shadows or radial glows */
@@ -346,7 +348,7 @@
   stroke-dasharray: 3 3;
   opacity: .75;
   pointer-events: none;
-  transition: x1 280ms var(--chanel-ease), x2 280ms var(--chanel-ease), y1 280ms var(--chanel-ease), y2 280ms var(--chanel-ease);
+  transition: x1 220ms var(--ease-editorial), x2 220ms var(--ease-editorial), y1 220ms var(--ease-editorial), y2 220ms var(--ease-editorial);
 }
 .chanel-slope__gap-label {
   fill: var(--accent-strong) !important;
@@ -370,7 +372,7 @@
   stroke: var(--paper-raised);
   stroke-width: 2.5;
   pointer-events: none;
-  transition: cx 280ms var(--chanel-ease), cy 280ms var(--chanel-ease);
+  transition: cx 220ms var(--ease-editorial), cy 220ms var(--ease-editorial);
 }
 .chanel-trajectory__end-tag { fill: var(--series-color) !important; font-weight: 600; font-size: 11.5px !important; }
 .chanel-trajectory__zone { fill: transparent; cursor: crosshair; }
@@ -397,7 +399,7 @@
 }
 .chanel-recovery__ticks { display: flex; justify-content: space-between; }
 .chanel-recovery__scale > span:last-child { text-align: right; }
-.chanel-recovery__rows { display: grid; gap: .25rem; }
+.chanel-recovery__rows { display: grid; gap: .25rem; min-height: 15.5rem; align-content: start; }
 .chanel-recovery__row {
   display: grid;
   grid-template-columns: 8.5rem minmax(0, 1fr) 5.5rem;
@@ -465,7 +467,7 @@
 
 .chanel-report .chanel-recovery__readout,
 .chanel-selection-readout {
-  min-height: 2.5rem;
+  min-height: 4.2rem;
   margin: 1rem 0 0;
   padding: .7rem .95rem;
   border-left: 2px solid var(--accent);

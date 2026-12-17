@@ -27,7 +27,7 @@ let x = 58;
       <stop stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="white" stop-opacity="0"/>
     </radialGradient>
     <filter id="penumbra" x="-25%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="6"/>
+      <feGaussianBlur stdDeviation="4"/>
     </filter>
     <path id="paper-outline" d={paper.front}/>
     <path id="blue-curl" d={paper.back}/>
@@ -61,40 +61,64 @@ let x = 58;
   const light = sheet.querySelector('#glaze')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
+  let hasEntered = false;
   let frame = 0;
   let last = 0;
   let pitch = 0, yaw = 0, lift = .62;
+  let vPitch = 0, vYaw = 0, vLift = 0;
+  let lastDrawnLift = .62;
   let x = 0, y = 0, pressure = 0;
-  let entrance = 0, flick = 0;
+  let entrance = -2000, flick = -2000;
+
+  // Critically damped second-order spring for silky, overshoot-free physical settle.
+  function damp(value: number, velocity: number, target: number, omega: number, dtSec: number) {
+    const delta = value - target;
+    const temp = (velocity + omega * delta) * dtSec;
+    const decay = Math.exp(-omega * dtSec);
+    return [
+      target + (delta + temp) * decay,
+      (velocity - omega * temp) * decay,
+    ] as const;
+  }
 
   // Keep the typed readout on the same plane as the paper. Only the empty
-  // lower corner bends. Time-based damping behaves the same at 60 and 120 Hz.
-  function draw() {
-    sheet.style.transform = `perspective(1000px) rotateX(${pitch.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) rotateZ(calc(var(--rest) + ${(yaw * .24).toFixed(2)}deg))`;
-    const paths = foldedPaper(lift);
-    front.setAttribute('d', paths.front);
-    back.setAttribute('d', paths.back);
-    shadow.setAttribute('transform', `translate(${2 + lift * 8} ${2 + lift * 11})`);
-    light.setAttribute('cx', String(.42 - yaw * .039));
-    light.setAttribute('cy', String(.35 + pitch * .03));
+  // lower corner bends. Only re-serialize SVG paths when curl visibly changes.
+  function draw(forcePaths = false) {
+    sheet.style.transform = `perspective(1000px) rotateX(${pitch.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) rotateZ(calc(var(--rest) + ${(yaw * .18).toFixed(2)}deg))`;
+    if (forcePaths || Math.abs(lift - lastDrawnLift) > .0015) {
+      lastDrawnLift = lift;
+      const paths = foldedPaper(lift);
+      front.setAttribute('d', paths.front);
+      back.setAttribute('d', paths.back);
+      shadow.setAttribute('transform', `translate(${(2 + lift * 8).toFixed(2)} ${(2 + lift * 11).toFixed(2)})`);
+    }
+    light.setAttribute('cx', (.42 - yaw * .032).toFixed(4));
+    light.setAttribute('cy', (.35 + pitch * .025).toFixed(4));
   }
 
   function step(now: number) {
     frame = 0;
-    const dt = Math.min(60, now - last);
+    const dtSec = Math.min(.04, Math.max(.004, (now - last) / 1000));
     last = now;
-    const ease = 1 - Math.exp(-dt / 180);
-    const settle = Math.max(0, 1 - (now - entrance) / 1850);
-    const turn = Math.max(0, 1 - (now - flick) / 1460);
-    const wave = Math.sin(turn * Math.PI * 2) * turn;
-    const nextPitch = -y * 10 - settle * 12 + wave * 12;
-    const nextYaw = x * 12 - settle * 9 - wave * 10;
-    const nextLift = Math.max(0, Math.min(1, .62 + (x+y)*.23 + pressure - settle * .55 - wave * .65));
-    pitch += (nextPitch - pitch) * ease;
-    yaw += (nextYaw - yaw) * ease;
-    lift += (nextLift - lift) * ease;
+    const settle = Math.max(0, 1 - (now - entrance) / 920);
+    const settleCurve = settle * settle;
+    const turn = Math.max(0, 1 - (now - flick) / 560);
+    // Single smooth tactile impulse rather than a rocking sine oscillation.
+    const pulse = Math.sin(turn * Math.PI) * turn;
+    const nextPitch = -y * 4.8 - settleCurve * 4.5 - pulse * 3.2;
+    const nextYaw = x * 5.8 - settleCurve * 3.5 + pulse * 3.5;
+    const nextLift = Math.max(.18, Math.min(.92, .62 + (x + y) * .15 + pressure * .22 - settleCurve * .28 - pulse * .22));
+
+    [pitch, vPitch] = damp(pitch, vPitch, nextPitch, 9.5, dtSec);
+    [yaw, vYaw] = damp(yaw, vYaw, nextYaw, 9.5, dtSec);
+    [lift, vLift] = damp(lift, vLift, nextLift, 10.5, dtSec);
     draw();
-    if (settle || turn || Math.abs(nextPitch-pitch) + Math.abs(nextYaw-yaw) + 30*Math.abs(nextLift-lift) > .02) {
+
+    const residual =
+      Math.abs(nextPitch - pitch) + Math.abs(vPitch) * .1 +
+      Math.abs(nextYaw - yaw) + Math.abs(vYaw) * .1 +
+      30 * (Math.abs(nextLift - lift) + Math.abs(vLift) * .1);
+    if (settle > 0 || turn > 0 || residual > .015) {
       frame = requestAnimationFrame(step);
     }
   }
@@ -108,28 +132,40 @@ let x = 58;
     const moving = visible && !document.hidden && !reduce.matches;
     stage.toggleAttribute('data-awake', moving);
     if (moving) {
-      entrance = performance.now();
-      flick = -2000;
-      pitch = -12; yaw = -9; lift = .07;
-      draw();
+      if (!hasEntered) {
+        hasEntered = true;
+        entrance = performance.now();
+        flick = -2000;
+        pitch = -4.5; yaw = -3.5; lift = .34;
+        vPitch = vYaw = vLift = 0;
+        draw(true);
+      }
       wake();
     } else {
       cancelAnimationFrame(frame);
       frame = 0;
-      pitch = yaw = x = y = pressure = 0;
+      stage.removeAttribute('data-interacting');
+      pitch = yaw = vPitch = vYaw = vLift = x = y = pressure = 0;
       lift = .62;
-      draw();
+      if (reduce.matches) hasEntered = false;
+      draw(true);
       sheet.style.removeProperty('transform');
     }
   }
   function point(event: PointerEvent) {
     if (!visible || reduce.matches) return;
     const rect = stage.getBoundingClientRect();
-    x = (event.clientX - rect.left) * 2 / rect.width - 1;
-    y = (event.clientY - rect.top) * 2 / rect.height - 1;
+    if (!rect.width || !rect.height) return;
+    x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) * 2) / rect.width - 1));
+    y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) * 2) / rect.height - 1));
+    stage.setAttribute('data-interacting', '');
     wake();
   }
-  function release() { x = y = pressure = 0; wake(); }
+  function release() {
+    x = y = pressure = 0;
+    stage.removeAttribute('data-interacting');
+    wake();
+  }
   function ripple() { flick = performance.now(); wake(); }
 
   stage.addEventListener('pointermove', point);
