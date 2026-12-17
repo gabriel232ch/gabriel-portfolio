@@ -369,7 +369,7 @@ import '../../styles/journal.css';
       if (reframe) reframe.textContent = item.reframe;
       if (jump) {
         jump.setAttribute('href', `#${item.id}`);
-        jump.textContent = `Jump to Stage ${item.index} ↓`;
+        jump.textContent = document.documentElement.lang === 'zh-CN' ? `跳至第 ${item.index} 阶段 ↓` : `Jump to Stage ${item.index} ↓`;
       }
       if (preview && !reducedMotion.matches) {
         preview.getAnimations().forEach((a) => a.cancel());

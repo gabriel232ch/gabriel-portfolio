@@ -9,17 +9,17 @@ export const questions = [
 
 export function reviewPrice(quote:number, pricing:number, help:number) {
   if (pricing !== help) return {
-    kind: 'hold',
+    kind: 'hold' as const,
     label: 'Check with the team',
     action: 'Two official pages disagree. Confirm the fee with the pricing owner before scoring the answer.',
   };
   if (quote === pricing) return {
-    kind: 'match',
+    kind: 'match' as const,
     label: 'Price confirmed',
     action: 'Both current sources support this price. Now ask for a recommendation on a budget.',
   };
   return {
-    kind: 'stale',
+    kind: 'stale' as const,
     label: 'Outdated price',
     action: 'The current fee is over budget. Flag the launch post for an update, then rerun the buyer’s question.',
   };

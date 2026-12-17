@@ -99,7 +99,7 @@ const y = (rate: number) => 228 - rate * 184;
       }
       if (index === selected) return;
       selected = index;
-      const label = months[index] + ' 2018';
+      const label = document.documentElement.lang === 'zh-CN' ? '2018 年 ' + (index+1) + ' 月' : months[index] + ' 2018';
       const x = 44 + index * 64;
       slider.value = String(index);
       slider.setAttribute('aria-valuetext', label);

@@ -33,6 +33,9 @@ const requiredRoutes = [
   'work/why-some-people-choose-smaller-companies/index.html',
 ];
 
+const mirrored = requiredRoutes.filter(route => route.endsWith('.html'));
+requiredRoutes.push(...mirrored.map(route => 'zh/' + route));
+
 for (const route of requiredRoutes) {
   checkFile(route);
 }
@@ -110,6 +113,18 @@ for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
   const file = resolve(distDir, route);
   if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8');
+  const lang = route.startsWith('zh/') ? 'zh-CN' : 'en';
+  if (!html.includes(`<html lang="${lang}"`) || !html.includes('data-language')) {
+    errors.push(`Missing language or switch on ${route}`);
+  }
+  if (!route.endsWith('404.html')) {
+    const path = '/' + route.replace(/^zh\//, '').replace(/index\.html$/, '');
+    for (const [locale, prefix] of [['en',''],['zh-CN','/zh']]) {
+      if (!html.includes(`hreflang="${locale}" href="https://gabrielchen.me${prefix}${path}"`)) {
+        errors.push(`Missing ${locale} alternate on ${route}`);
+      }
+    }
+  }
   const earlyHead = html.split(/<link\b[^>]*\brel=["']stylesheet["']|<\/head>/i, 1)[0];
   if (!/@view-transition\s*\{\s*navigation:\s*auto\b/.test(earlyHead)) {
     errors.push(`Missing early cross-document transition opt-in on ${route}`);
@@ -134,7 +149,7 @@ const publicPagesToScan = [
 ];
 const forbiddenPatterns = [/JoinQuant/i, /聚宽/];
 
-for (const relPath of publicPagesToScan) {
+for (const relPath of [...publicPagesToScan, ...publicPagesToScan.map(p => 'zh/' + p)]) {
   const fullPath = resolve(distDir, relPath);
   if (!existsSync(fullPath)) continue;
   const content = readFileSync(fullPath, 'utf8');
