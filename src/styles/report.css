@@ -165,10 +165,14 @@
   transition: color var(--motion-fast) var(--ease-editorial), transform var(--motion-fast) var(--ease-editorial);
 }
 
-.report-index a:hover,
-.report-index a[data-active='true'] {
+.report-index a:hover {
   color: var(--accent-strong);
-  transform: translateX(0.35rem);
+}
+
+@supports not (scroll-target-group: auto) {
+  .report-index a[data-active='true'] {
+    color: var(--accent-strong);
+  }
 }
 
 .report-body {

@@ -43,23 +43,31 @@
   background: var(--paper-raised);
   container-type: inline-size;
 }
+.olist-chart__caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
 .olist-chart__header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: .75rem 1rem;
+  gap: .85rem 1.25rem;
+  margin: .65rem 0 1.25rem;
 }
-.olist-chart h3 { margin: .45rem 0 0; font-family: var(--font-display); font-size: var(--font-size-statement); line-height: 1.08; font-weight: 400; }
-.olist-chart__month-pill {
-  padding: .22rem .65rem;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-metadata);
-  font-size: var(--font-size-micro);
-  font-weight: 600;
+.olist-chart__title-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1rem;
+}
+.olist-chart h3 { margin: 0; font-family: var(--font-display); font-size: var(--font-size-statement); line-height: 1.08; font-weight: 400; }
+.olist-chart__active-month {
+  color: var(--accent-strong);
+  font-size: .72rem;
+  letter-spacing: .09em;
 }
 
 /* Top KPI Callout Strip inside each trend chart */
@@ -142,52 +150,50 @@
 .olist-chart__line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .olist-chart__series:not(.olist-chart__series--second) .olist-chart__line { opacity: .65; stroke-dasharray: 5 4; }
 .olist-chart__kpis--single ~ svg .olist-chart__series .olist-chart__line { opacity: 1; stroke-dasharray: none; stroke-width: 2.5; }
+.olist-chart__point { fill: currentColor; stroke: var(--paper-raised); stroke-width: 1.5; pointer-events: none; }
 .olist-chart__focus { fill: currentColor; stroke: var(--paper-raised); stroke-width: 2.25; pointer-events: none; transition: cx 220ms var(--ease-editorial), cy 220ms var(--ease-editorial); }
 .olist-chart__end-label { fill: currentColor !important; font-weight: 600; }
 .olist-chart__month-text[data-selected='true'] { fill: var(--ink) !important; font-weight: 600; }
 .olist-chart__column-hit { fill: transparent; cursor: crosshair; }
 
-/* Minimal inline month ticks & slider */
+/* Compact header segmented month selector (matching Chanel trajectory header) */
 .olist-chart__ticks {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: .15rem;
-  margin-top: .75rem;
+  width: fit-content;
+  max-width: 100%;
   padding: .2rem;
   border: 1px solid var(--hairline);
   border-radius: 8px;
   background: color-mix(in oklab, var(--ink) 3%, var(--paper));
 }
 .olist-chart__tick {
-  min-height: 2rem;
-  padding: .2rem .1rem;
+  min-height: 1.95rem;
+  padding: .22rem .5rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-metadata);
-  font-size: var(--font-size-micro);
+  font-size: .7rem;
+  letter-spacing: .02em;
   cursor: pointer;
   transition: color var(--motion-fast) var(--ease-editorial);
 }
 .olist-chart__tick:hover { color: var(--ink); }
 .olist-chart__tick[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
-.olist-chart__explore { display: flex; align-items: center; gap: .85rem; margin-top: .5rem; font-family: var(--font-metadata); font-size: var(--font-size-micro); color: var(--ink-muted); }
-.olist-chart__explore input { flex: 1; min-width: 0; }
-.olist-report .olist-chart__readout {
+.olist-report .olist-chart__note {
+  margin: 1.15rem 0 0;
+  padding-top: .85rem;
+  border-top: 1px solid var(--hairline);
   font-family: var(--font-metadata);
   font-size: var(--font-size-micro);
-  min-height: 2.4em;
-  padding: .65rem .9rem;
-  border-left: 2px solid var(--olist-primary);
-  border-radius: 0 6px 6px 0;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.5;
-  margin-block: .65rem;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  line-height: 1.6;
 }
-.olist-report .olist-chart__note, .olist-report .olist-source { font-family: var(--font-metadata); font-size: var(--font-size-micro); color: var(--ink-muted); line-height: 1.6; }
+.olist-report .olist-source { font-family: var(--font-metadata); font-size: var(--font-size-micro); color: var(--ink-muted); line-height: 1.6; }
 .olist-source a { color: var(--accent-strong); }
 .olist-table-wrap { overflow-x: auto; margin-block: 1.5rem; }
 .olist-report table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--font-metadata); font-size: var(--font-size-micro); font-variant-numeric: tabular-nums; }
@@ -260,7 +266,8 @@
 @supports (animation-delay: calc(sibling-index() * 0.1s)) {
   .olist-report [data-reveal-state='entered'] .olist-timing-row .olist-timing-fill { transition-delay: calc((sibling-index() - 1) * 140ms); }
 }
-@container (max-width: 34rem) {
+@container (max-width: 36rem) {
+  .olist-chart__header { flex-direction: column; align-items: flex-start; }
   .olist-chart__kpis { grid-template-columns: 1fr; }
   .olist-window { grid-template-columns: 1fr; }
   .olist-timing-row { grid-template-columns: 1fr; gap: .5rem; }

@@ -193,7 +193,6 @@ const rowY = (i: number) => 46 + i * 60;
     let year = 2;
     let measure = 0;
     let locked: string | null = null;
-    let interacted = false;
     let timers: ReturnType<typeof setTimeout>[] = [];
 
     const stop = () => {
@@ -204,7 +203,6 @@ const rowY = (i: number) => 46 + i * 60;
 
     const move = (index: number, automatic = false, force = false) => {
       if (!automatic) {
-        interacted = true;
         stop();
       }
       const changed = index !== year;
@@ -251,17 +249,16 @@ const rowY = (i: number) => 46 + i * 60;
           el.getAnimations().forEach((a) => a.cancel());
           el.animate(
             [
-              { opacity: 0, transform: 'translateY(12px)' },
-              { opacity: 1, transform: 'translateY(0)' },
+              { opacity: 0.55 },
+              { opacity: 1 },
             ],
-            { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' },
+            { duration: 220, easing: 'cubic-bezier(.22,.8,.2,1)' },
           );
         }
       }
     };
 
     const select = (active: string | null) => {
-      interacted = true;
       stop();
       locked = active;
       measure = Number(active ?? 0);
@@ -278,8 +275,8 @@ const rowY = (i: number) => 46 + i * 60;
 
     const canvas = root.querySelector<SVGSVGElement>('[data-portrait-canvas]');
     root.querySelectorAll<SVGElement>('[data-portrait-line-hit]').forEach((rowHit) => {
-      rowHit.addEventListener('pointerenter', () => {
-        if (locked !== null) return;
+      rowHit.addEventListener('pointerenter', (event) => {
+        if (locked !== null || (event instanceof PointerEvent && event.pointerType !== 'mouse')) return;
         root.querySelectorAll<SVGGElement>('[data-portrait-series]').forEach((s) => {
           s.dataset.muted = String(s.dataset.portraitSeries !== rowHit.dataset.portraitLineHit);
         });
@@ -303,7 +300,6 @@ const rowY = (i: number) => 46 + i * 60;
         move(2);
         return;
       }
-      interacted = false;
       locked = null;
       measure = 0;
       root.dataset.activeMeasure = 'all';
@@ -312,14 +308,10 @@ const rowY = (i: number) => 46 + i * 60;
       root.style.setProperty('--active-color', 'var(--chart-primary)');
       root.dataset.playing = 'true';
       move(0, true);
-      timers.push(setTimeout(() => move(1, true), 850), setTimeout(() => move(2, true), 2100), setTimeout(() => (root.dataset.playing = 'false'), 3200));
+      timers.push(setTimeout(() => move(1, true), 850), setTimeout(() => move(2, true), 2100), setTimeout(() => (root.dataset.playing = 'false'), 3000));
     };
 
     root.querySelector('[data-portrait-replay]')!.addEventListener('click', play);
-    new MutationObserver(() => {
-      if (root.dataset.motionState === 'entered' && !interacted) play();
-    }).observe(root, { attributes: true, attributeFilter: ['data-motion-state'] });
-    if (root.dataset.motionState === 'entered' && !interacted) play();
     reduced.addEventListener('change', () => {
       if (reduced.matches) {
         stop();

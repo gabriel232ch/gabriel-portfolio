@@ -116,6 +116,7 @@ const y = (rate: number) => 228 - rate * 184;
       });
     };
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let replayRequested = false;
     const play = () => {
       stop();
       if (reduced.matches) {
@@ -123,20 +124,26 @@ const y = (rate: number) => 228 - rate * 184;
         return;
       }
       update(0, false);
-      for (let i = 1; i < 8; i++) timers.push(setTimeout(() => update(i, false), 300 + i * 240));
+      for (let i = 1; i < 8; i++) timers.push(setTimeout(() => update(i, false), 220 + i * 240));
     };
     const observer = new MutationObserver(() => {
-      if (root.dataset.motionState === 'entered') play();
-      else stop();
+      if (root.dataset.motionState === 'entered') {
+        if (replayRequested) {
+          replayRequested = false;
+          play();
+        }
+      } else {
+        stop();
+      }
     });
     observer.observe(root, { attributes: true, attributeFilter: ['data-motion-state'] });
-    if (root.dataset.motionState === 'entered') play();
     reduced.addEventListener('change', () => {
       stop();
       if (reduced.matches) update(7, false);
     });
     root.querySelector('[data-story-replay]')!.addEventListener('click', () => {
       stop();
+      replayRequested = true;
       root.dataset.interacting = 'false';
       root.dataset.motionState = 'pending';
       requestAnimationFrame(() => requestAnimationFrame(() => (root.dataset.motionState = 'entered')));
@@ -144,12 +151,19 @@ const y = (rate: number) => 228 - rate * 184;
     slider.addEventListener('input', () => update(Number(slider.value)));
     const hit = root.querySelector<SVGRectElement>('[data-story-hit]')!;
     const pointer = (event: PointerEvent) => {
-      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(canvas.getScreenCTM()!.inverse());
+      const ctm = canvas.getScreenCTM();
+      if (!ctm) return;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse());
       update(Math.max(0, Math.min(7, Math.round((point.x - 44) / 64))));
     };
-    hit.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'mouse' || event.buttons) pointer(event);
+    // Require click or drag on the plot so casual mouse movement over the page
+    // never makes the figures jump unpredictably.
+    hit.addEventListener('pointerdown', (event) => {
+      hit.setPointerCapture?.(event.pointerId);
+      pointer(event);
     });
-    hit.addEventListener('pointerdown', pointer);
+    hit.addEventListener('pointermove', (event) => {
+      if (event.buttons) pointer(event);
+    });
   });
 </script>

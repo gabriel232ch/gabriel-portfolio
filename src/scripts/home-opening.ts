@@ -20,6 +20,7 @@ const buttons = Array.from(path.querySelectorAll('button'));
 const notes = market.querySelectorAll<HTMLElement>('.case-answer p');
 const captions = market.querySelectorAll<HTMLElement>('.measure div');
 let chosen = false;
+let autoStage = -1;
 function show(index: number) {
   if (market.dataset.stage === String(index)) return;
   buttons.forEach((button, i) => {
@@ -27,6 +28,13 @@ function show(index: number) {
     captions[i].hidden = notes[i].hidden = i !== index;
   });
   market.dataset.stage = String(index);
+}
+function resolveAutoStage(t: number) {
+  if (journey) return 2;
+  if (autoStage === -1) return t >= .89 ? 2 : t >= .71 ? 1 : 0;
+  if (autoStage === 0) return t >= .89 ? 2 : t >= .71 ? 1 : 0;
+  if (autoStage === 1) return t >= .89 ? 2 : t < .685 ? 0 : 1;
+  return t < .685 ? 0 : t < .865 ? 1 : 2;
 }
 path.hidden = false;
 buttons.forEach((button, i) => button.addEventListener('click', () => {
@@ -57,9 +65,9 @@ function measure() {
     window.scrollTo({ top: previousY + nextDistance - distance, behavior: 'instant' });
   }
   shortCover = reduced.matches;
-  distance = nextDistance;
-  width = scene.offsetWidth;
-  height = scene.offsetHeight;
+  distance = Math.max(1, nextDistance);
+  width = Math.max(1, scene.offsetWidth);
+  height = Math.max(1, scene.offsetHeight);
   pictureHeight = room.offsetHeight;
   originX = lens.offsetLeft + lens.offsetWidth * .632;
   originY = lens.offsetTop + lens.offsetWidth * .357;
@@ -73,27 +81,29 @@ function paint(t: number) {
   const open = ease(t, .295, .565);
   const enter = ease(t, .445, .625);
 
-  copy.style.opacity = String(1 - leave);
-  copy.style.transform = `translate3d(0,${-leave * 9}%,0) scale(${1 - leave * .05})`;
+  intro.toggleAttribute('data-opening-active', t > 0 && t < 1);
+
+  copy.style.opacity = (1 - leave).toFixed(4);
+  copy.style.transform = leave === 0 ? '' : `translate3d(0,${(-leave * 9).toFixed(3)}%,0) scale(${(1 - leave * .05).toFixed(4)})`;
   cover.style.pointerEvents = t > .2 ? 'none' : '';
-  plane.style.transform = `translate3d(${fly * 145}%,${-fly * 77}%,0) rotate(${-fly * 6}deg)`;
-  plane.style.opacity = String(1 - ease(t, .14, .29));
+  plane.style.transform = fly === 0 ? '' : `translate3d(${(fly * 145).toFixed(2)}%,${(-fly * 77).toFixed(2)}%,0) rotate(${(-fly * 6).toFixed(3)}deg)`;
+  plane.style.opacity = (1 - ease(t, .14, .29)).toFixed(4);
 
   const cx = originX + (width / 2 - originX) * travel;
   const cy = originY + (height / 2 - originY) * travel;
   const size = 1 + 2.35 * ease(t, .095, .445);
-  lens.style.transform = `translate3d(${cx - originX}px,${cy - originY}px,0) scale(${size})`;
-  lens.style.opacity = String(1 - ease(t, .285, .355));
+  lens.style.transform = travel === 0 && size === 1 ? '' : `translate3d(${(cx - originX).toFixed(2)}px,${(cy - originY).toFixed(2)}px,0) scale(${size.toFixed(4)})`;
+  lens.style.opacity = (1 - ease(t, .285, .355)).toFixed(4);
 
   // An expanding round window, with an inverse transform on the painting.
   // The picture stays proportional. No animated mask or text re-rasterization.
   const reveal = ease(t, .26, .32);
-  iris.style.opacity = String(reveal);
+  iris.style.opacity = reveal.toFixed(4);
   if (reveal > 0 && open < 1) {
-    const r = radius * size + open * (Math.hypot(width, height) * .51 - radius * size);
+    const r = radius * size + open * (Math.hypot(width, height) * .54 - radius * size);
     const dx = cx - width / 2, dy = cy - height / 2;
-    const sx = 2 * r / width, sy = 2 * r / height;
-    iris.style.transform = `translate3d(${dx}px,${dy}px,0) scale(${sx},${sy})`;
+    const sx = Math.max(.002, (2 * r) / width), sy = Math.max(.002, (2 * r) / height);
+    iris.style.transform = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${sx.toFixed(5)},${sy.toFixed(5)})`;
     iris.style.borderRadius = '50%';
     // Pull back from the window. On phones the artwork only covers the
     // upper part of the panel, so follow it upwards as the window opens.
@@ -106,12 +116,12 @@ function paint(t: number) {
     const shiftY = pictureHeight < height
       ? (zoom - 1) * height / 2 + Math.max(0, Math.min(cy - r, cy - pictureHeight * zoom * .32))
       : height * .13 * (zoom - 1);
-    landscape.style.transform = `scale(${1 / sx},${1 / sy}) translate3d(${shiftX - dx}px,${shiftY - dy}px,0) scale(${zoom})`;
+    landscape.style.transform = `scale(${(1 / sx).toFixed(5)},${(1 / sy).toFixed(5)}) translate3d(${(shiftX - dx).toFixed(2)}px,${(shiftY - dy).toFixed(2)}px,0) scale(${zoom.toFixed(5)})`;
   } else {
     iris.style.transform = iris.style.borderRadius = landscape.style.transform = '';
   }
-  panel.style.opacity = String(enter);
-  panel.style.transform = enter === 1 ? '' : `translate3d(0,${32 * (1 - enter)}px,0)`;
+  panel.style.opacity = enter.toFixed(4);
+  panel.style.transform = enter === 1 ? '' : `translate3d(0,${(32 * (1 - enter)).toFixed(2)}px,0)`;
   scene.style.pointerEvents = enter > .6 ? '' : 'none';
 }
 
@@ -134,23 +144,33 @@ function render(now: number) {
   previousY = y;
   masthead.classList.toggle('compact', y > 16);
   const target = reduced.matches ? 1 : Math.max(0, Math.min(1, y / distance));
-  // Link navigation goes directly to the finding, without flashing past
-  // the intermediate copy. Each comparison remains manually selectable.
-  if (!chosen) show(journey || target >= .89 ? 2 : target >= .71 ? 1 : 0);
-  if (!needsMeasure && target === progress) return;
+  if (!needsMeasure && target === progress) {
+    if (!chosen) {
+      autoStage = resolveAutoStage(progress);
+      show(autoStage);
+    }
+    return;
+  }
 
-  // Time-based damping works equally on 60 and 120 Hz displays. Never delay
-  // anchor jumps, focus navigation, or the release from sticky positioning.
-  const dt = Math.max(0, Math.min(34, now - previousTime));
+  // Time-based damping works equally on 60 and 120 Hz displays without sluggish lag
+  // or abrupt snapping near the end of sticky travel.
+  const dt = Math.max(4, Math.min(24, now - previousTime));
   previousTime = now;
-  if (needsMeasure || journey || target >= .92 || Math.abs(target - progress) < .00025) {
+  if (needsMeasure || journey || target === 0 || target === 1 || Math.abs(target - progress) < .0004) {
     progress = target;
   } else {
-    progress += (target - progress) * (1 - Math.exp(-dt / 95));
+    progress += (target - progress) * (1 - Math.exp(-dt / 40));
     schedule();
+  }
+  // Link navigation goes directly to the finding, without flashing past
+  // the intermediate copy. Each comparison remains manually selectable.
+  if (!chosen) {
+    autoStage = resolveAutoStage(needsMeasure ? target : progress);
+    show(autoStage);
   }
   needsMeasure = false;
   if (reduced.matches) {
+    intro.removeAttribute('data-opening-active');
     for (const layer of [cover, copy, plane, lens, iris, landscape, panel, scene]) {
       for (const name of ['transform', 'opacity', 'border-radius', 'pointer-events']) {
         layer.style.removeProperty(name);
@@ -162,7 +182,10 @@ function render(now: number) {
 }
 
 function schedule() {
-  if (!frame) frame = requestAnimationFrame(render);
+  if (!frame) {
+    previousTime = performance.now();
+    frame = requestAnimationFrame(render);
+  }
 }
 function resize() {
   needsMeasure = true;

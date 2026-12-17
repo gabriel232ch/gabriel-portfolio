@@ -168,23 +168,23 @@ h3,
 
     @keyframes mwg-stage-enter {
       from {
-        opacity: 0.12;
-        transform: translateY(34px) scale(0.985);
+        opacity: 0.85;
+        transform: translate3d(0, 12px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: none;
       }
     }
 
     @keyframes mwg-heading-sweep {
       from {
-        opacity: 0.18;
-        transform: translateY(26px);
+        opacity: 0.75;
+        transform: translate3d(0, 10px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
     }
 
@@ -349,7 +349,7 @@ details:not([open])::details-content {
 
 @media (prefers-reduced-motion: no-preference) {
   .anchor-tabs::before {
-    transition: inset 300ms var(--ease-spring-editorial);
+    transition: inset 220ms var(--ease-editorial);
   }
 }
 
@@ -858,11 +858,13 @@ input[type='range'].editorial-slider:focus-visible {
   scroll-target-group: auto;
 }
 
-.report-index a:is([data-active='true'], [aria-current='location']),
-.inquiry-toc a:is([data-active='true'], [aria-current='location']) {
-  color: var(--accent-strong);
-  padding-left: 0.7rem;
-  border-left: 2px solid var(--accent);
+@supports not (scroll-target-group: auto) {
+  .report-index a:is([data-active='true'], [aria-current='location']),
+  .inquiry-toc a:is([data-active='true'], [aria-current='location']) {
+    color: var(--accent-strong);
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--accent);
+  }
 }
 
 /* 12. Scroll-Position-Aware Back-to-Top Floating Action */
