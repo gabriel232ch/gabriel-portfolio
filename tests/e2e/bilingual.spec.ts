@@ -129,6 +129,20 @@ test('each home page opens with two product demos and links to the first market 
   }
 });
 
+test('switching during the opening follows the selected product', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.locator('.demo-link').click();
+  await expect(page).toHaveURL(/#price-check$/);
+  // Freeze the scroll partway through so this also exercises fast devices.
+  await page.keyboard.press('Shift');
+  await page.locator('.intro').evaluate(el => window.scrollTo({top:el.clientHeight / 3, behavior:'instant'}));
+  await switchInPlace(page);
+  await expect(page).toHaveURL(/\/zh\/#price-check$/);
+  await expect(page.locator('.price-iris')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.prompt-picker')).toBeInViewport();
+});
+
 test('a language change at the end of the lens keeps the first demo ready to use', async ({page}) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/#price-check');
