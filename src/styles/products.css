@@ -80,6 +80,16 @@
 .notes-list section+section {margin-top:2.1rem;padding-top:2.1rem;border-top:1px solid var(--hairline);}
 .notes-list p,.decision p:not(.eyebrow),.invitation {max-width:53ch;color:var(--ink-muted);line-height:1.55;text-wrap:pretty;}
 .notes-list a {width:fit-content;margin-top:.4rem;}
+.workflow-steps {margin:1.65rem 0 .8rem;border-bottom:1px solid var(--hairline);}
+.workflow-steps details {border-top:1px solid var(--hairline);}
+.workflow-steps summary {
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8em;padding:1.1em 0;
+  font:550 clamp(1rem,1.36vw,1.45rem)/1.4 var(--font-numeric);list-style:none;
+}
+.workflow-steps summary span {font:500 .8em/1 var(--font-metadata);color:var(--accent-strong);}
+.workflow-steps summary::after {content:"+";color:var(--accent-strong);font-size:1.22em;line-height:1;}
+.workflow-steps details[open] summary::after {content:"−";}
+.workflow-steps p {padding-bottom:1.3em;}
 .portfolio .invitation {margin-top:1.4rem;max-width:37ch;}
 .case-study .price-case {padding-bottom:clamp(4rem,7vw,9rem);}
 .decision section,.case-footer {border-top:1px solid var(--hairline);}

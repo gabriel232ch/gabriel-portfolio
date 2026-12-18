@@ -5,7 +5,7 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — Portfolio',
     summary:
-      'Try Gabriel Chen’s AI price checker and YUYE ledger. See how he tests AI answers, designs for user review and reaches prospective users.',
+      'Explore AI search evaluation, a ledger connected to ChatGPT via MCP, and multi-agent research. See how Gabriel tests assumptions and reaches prospective users.',
     path: '/',
   },
   {
@@ -46,7 +46,7 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品作品集',
-    summary: '陈文涛的两个 AI 产品。试着查出 AI 报错价格的原因，或用余页记一笔账，看看用户反馈让我改了哪些设计。',
+    summary: '陈文涛的 AI 产品作品集。体验 AI 搜索评测和余页记账，查看多 Agent 调研分工、产品决策和用户反馈。',
   },
   'ai-price-check': {
     title: 'AI 推荐产品时，为什么会报错价？',

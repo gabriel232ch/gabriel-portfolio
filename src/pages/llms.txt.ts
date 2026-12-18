@@ -12,12 +12,13 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> AI Price Check traces outdated prices in AI answers to their sources. YUYE Ledger turns text or screenshots into entries for review. Both projects have interactive demos.
+> AI product management projects informed by international business. Try an AI search evaluation and a ledger prototype, or explore how I coordinate research agents.
 
 ## Product work
 
 - AI search evaluation — I tested four types of questions on four platforms for one product. Two recommendation responses cited a previous price. I launched an English sample report and began outreach.
 - YUYE — I simplified the web trial after friends found my personal setup too busy. My own ledger connects to ChatGPT via MCP and requires approval before saving.
+- Agent orchestration — After three case studies, I used a shared brief and evidence requirements to run two more in parallel. See https://gabrielchen.me/#workflow for the review steps.
 - Candidate research — I interviewed six employees, evaluated 60 answers and designed a nine-page recruiting prototype.
 
 ## Market experience and research
