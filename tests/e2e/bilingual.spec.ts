@@ -97,7 +97,7 @@ test('Samsung separates the market share analysis from pricing and weekly report
     await expect(experience).toContainText('4–5');
     await expect(experience).toContainText(zh ? '建议零售价' : 'recommended retail price');
     await expect(experience).toContainText(zh ? '经销商' : 'dealers');
-    await expect(experience).toContainText(zh ? '自己每次制作周报' : 'my prep time');
+    await expect(experience).toContainText(zh ? '我每次准备四大渠道的销售周报' : 'my prep time');
   }
 });
 
@@ -130,4 +130,28 @@ test('a language change at the end of the lens keeps the first demo ready to use
   await expect(page.locator('.prompt-picker')).toBeInViewport();
   await page.locator('.prompt-picker button').first().click();
   await expect(page.locator('[data-fee]')).toHaveText('$84');
+});
+
+test('Chinese demo copy stays consistent when cycling through each example', async ({page}) => {
+  await page.goto('/zh/#price-check');
+  const quote = page.locator('[data-proof]');
+  const question = quote.locator('[data-question], [data-reply], [data-citation], .verdict p');
+  const initial = await question.allTextContents();
+  await quote.getByRole('button', {name:'直接问价'}).click();
+  await expect(quote.locator('[data-fee]')).toHaveText('$120');
+  await quote.getByRole('button', {name:'请 AI 推荐'}).click();
+  await expect(question).toHaveText(initial);
+  await expect(quote.locator('[data-fee]')).toHaveText('$84');
+
+  const ledger = page.locator('#yuye');
+  const save = ledger.getByRole('button', {name:'确认入账'});
+  await expect(save).toBeVisible();
+  await ledger.getByRole('button', {name:'地铁'}).click();
+  await expect(ledger.locator('[data-state]')).toContainText('交通');
+  await ledger.getByRole('combobox').selectOption({label:'交通'});
+  await save.click();
+  await expect(ledger.locator('.entry small')).toHaveText('交通');
+  await ledger.getByRole('button', {name:'再试试转账'}).click();
+  await expect(ledger.locator('[data-state]')).toContainText('不计入支出');
+  await expect(save).toBeVisible();
 });
