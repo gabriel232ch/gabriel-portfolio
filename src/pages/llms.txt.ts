@@ -12,7 +12,7 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> I build AI products. Try the AI price checker and YUYE ledger, then explore the evaluation, release and go-to-market decisions behind them.
+> I study international business at Renmin University. Try two tools I built, an AI price checker and the YUYE ledger. Each case explains the decisions behind the product.
 
 ## Product work
 

@@ -104,6 +104,10 @@ test('Samsung separates the market share analysis from pricing and weekly report
 test('both home pages link directly to the ledger and the first product’s market test', async ({page}) => {
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
+    if (prefix) {
+      await expect(page.locator('#home-title .line')).toHaveText(['你好，我是', '陈文涛']);
+      await expect(page.locator('.intro-copy p')).toContainText(/国际商务.*AI 报价.*余页/);
+    }
     await expect(page.locator('.demo-link')).toBeInViewport();
     await expect(page.locator('.jump')).toBeInViewport();
     await page.locator('.jump').click();
