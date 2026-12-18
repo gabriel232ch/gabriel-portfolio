@@ -40,7 +40,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .intro-copy {width:min(50vw,60rem);position:relative;z-index:1;}
 .intro-copy h1 {
   display:flex;align-items:center;gap:.85em;color:var(--accent-strong);
-  font:560 clamp(1rem,1.2vw,1.3rem)/1.35 var(--font-numeric);letter-spacing:.015em;
+  font:620 clamp(1.075rem,1.4vw,1.45rem)/1.3 var(--font-display);letter-spacing:.005em;
 }
 .intro-copy h1::before {content:"";width:2em;height:1px;background:currentColor;}
 .cover-product {
