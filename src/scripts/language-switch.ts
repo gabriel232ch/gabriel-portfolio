@@ -17,6 +17,8 @@ function snapshot() {
   if (scrollY > 10 && (!cover || scrollY >= cover.offsetHeight * .4)) {
     let distance = Infinity;
     sections().forEach((node, index) => {
+      // The sticky cover still has layout boxes after its titles fade away.
+      if (cover?.contains(node)) return;
       const box = node.getBoundingClientRect();
       if (!box.height || box.bottom <= 0 || box.top > innerHeight) return;
       const d = Math.abs(box.top - innerHeight * .24);

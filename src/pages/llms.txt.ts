@@ -12,7 +12,7 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> I study international business at Renmin University. Try two tools I built, an AI price checker and the YUYE ledger. Each case explains the decisions behind the product.
+> AI Price Check traces outdated prices in AI answers to their sources. YUYE Ledger turns text or screenshots into entries for review. Both projects have interactive demos.
 
 ## Product work
 
