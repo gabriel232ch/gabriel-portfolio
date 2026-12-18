@@ -47,13 +47,13 @@ const finding = reviewPrice(example.fee, pricePage, pricePage);
   import { questions, pricePage, oldPrice, reviewPrice } from '../../lib/price-review';
   const zh = document.documentElement.lang === 'zh-CN';
   const prompts = [
-    { prompt:'每年预算不到 100 美元，有什么修图软件值得选？', reply:'推荐 Pico Plum，年费', citation:'2024 年发布公告' },
-    { prompt:'Pico Plum 的年费是多少？', reply:'Pico Plum 的年费为', citation:'2026 年定价页' },
+    { prompt:'一年预算不到 100 美元，推荐哪款修图软件？', reply:'推荐 Pico Plum，年费', citation:'2024 年的产品公告' },
+    { prompt:'Pico Plum 的年费是多少？', reply:'Pico Plum 每年', citation:'2026 年定价页' },
   ];
   const findings = {
-    hold: {label:'向团队核实', action:'两个官方页面的价格不一致。先向定价负责人确认年费，再判断 AI 的回答是否准确。'},
-    match: {label:'报价正确', action:'两处最新资料都支持这个报价。接下来试试让 AI 按预算推荐。'},
-    stale: {label:'引用了旧价', action:'现价已超出买家的预算。建议先给旧公告补上最新价格，再用原问题复测。'},
+    hold: {label:'向团队核实', action:'定价页和帮助中心写的价格不一样。先找定价负责人确认，再判断 AI 有没有报错。'},
+    match: {label:'报价正确', action:'两个页面的价格都和 AI 说的一样。换成请 AI 按预算推荐，看看它会怎么答。'},
+    stale: {label:'引用了旧价', action:'按现价算，这款软件已经超出预算。可以先在旧公告里注明最新价格，再用同样的问题问一次。'},
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
   const find = (selector:string) => sheet.querySelector<HTMLElement>(selector)!;
