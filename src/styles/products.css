@@ -13,18 +13,10 @@
   .price-links {margin-top:.45rem;}
   .price-copy .price-links .read {margin:0;}
 }
-@media (max-width:24rem) {
-  .cover-actions .demo-link,.cover-actions .jump {font-size:.81rem;}
-}
-.cover-actions,.demo-link,.market-next,.price-end a,.yuye-link,.notes-list a,.case-footer a {
+.market-next,.price-end a,.yuye-link,.notes-list a,.case-footer a {
   display:flex;align-items:center;gap:.6rem;min-height:44px;
   font:520 clamp(1rem,1.16vw,1.25rem)/1.25 var(--font-numeric);letter-spacing:-.015em;
 }
-.cover-actions {margin-top:clamp(1.6rem,4svh,3rem);justify-content:center;gap:1.6rem;}
-.cover-actions .jump {background:none;color:inherit;padding:0;margin:0;gap:.47em;}
-.portfolio .cover-actions .jump:hover {background:none;color:var(--accent);}
-.demo-link {color:white;background:#153cf0;border-radius:4rem;min-height:3.15rem;padding:.85em 1.26em;}
-.portfolio .demo-link:hover {color:white;background:#0929c8;}
 .market-next {width:fit-content;margin-top:.35rem;}
 .portfolio .market-next:hover,.portfolio .yuye-link:hover {color:white;box-shadow:inset 0 -1px currentColor;}
 .price-case {padding-block:clamp(4.25rem,8.3vw,10rem) clamp(2.3rem,4.2vw,5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5.3vw,7.5rem);}
@@ -101,7 +93,6 @@
 .comparison strong {display:block;font-size:2.35em;color:var(--accent-strong);font-weight:480;line-height:1.08;letter-spacing:-.045em;}
 .case-footer {display:flex;flex-wrap:wrap;justify-content:space-between;padding:2rem 0 4rem;gap:1rem;}
 @media (prefers-reduced-motion:no-preference) {
-  .cover-actions .demo-link {animation:ink-in .85s .2s var(--ease-cinematic) backwards;}
   .price-lab[data-motion-state="entered"] .proof-sheet {animation:settle-in .6s var(--ease-editorial);}
   .price-lab::before,.price-lab::after {transition:transform .8s var(--ease-editorial);}
   .price-lab[data-motion-state="pending"]::before,.price-lab[data-motion-state="pending"]::after {transform:rotate(0);}
@@ -131,18 +122,12 @@
   .decision section {padding-block:3rem;}
 }
 @media (max-width:47.99rem) {
-  .cover-actions {gap:.9rem;margin-top:1.3rem;}
-  .demo-link,.cover-actions .jump {font-size:.93rem;min-height:46px;gap:.4em;}
-  .demo-link {padding-inline:1rem;}
   .market-next {margin-top:0;font-size:.95rem;}
   .ticket .sample-pick button {padding-inline:.85rem;}
   .price-end a {font-size:.96rem;}
   .yuye-link {font-size:1rem;}
 }
 @media (max-width:24rem) {
-  .cover-actions {gap:.6rem;}
-  .demo-link,.cover-actions .jump {font-size:.86rem;}
-  .demo-link {padding-inline:.82rem;}
   .ticket .sample-pick button {padding-inline:.62rem;font-size:.86rem;}
   .proof-sheet {padding:1.1rem .94rem;}
   .prompt-picker:not([hidden]) {gap:.75em;}

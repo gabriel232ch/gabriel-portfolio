@@ -30,15 +30,16 @@ html:lang(zh) body :is(h1,h2,h3) {
   text-wrap:balance;
 }
 html:lang(zh) body :is(h1,h2,h3) em {font-style:normal;letter-spacing:0;}
-html:lang(zh) .intro-copy h1 em {color:var(--accent-strong);}
-html:lang(zh) body .portfolio :is(.intro-copy p,.case-dek,.try-it,.result,.decision p) {line-height:1.72;letter-spacing:0;}
+html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(2rem, min(5.1vw, 9svh), 6.25rem);line-height:1.16;}
+html:lang(zh) .portfolio .cover-product p {letter-spacing:0;}
+html:lang(zh) body .portfolio :is(.case-dek,.try-it,.result,.decision p) {line-height:1.72;letter-spacing:0;}
 html:lang(zh) body .portfolio :is(.price-copy,.product,.study-cover,.market) :is(h1,h2) {
   font-size:clamp(2.45rem,4.9vw,5.7rem);line-height:1.2;letter-spacing:-.02em;
 }
 html:lang(zh) body .portfolio :is(.case-dek,.try-it) {text-wrap:pretty;}
 html:lang(zh) body :is(.report-section,.inquiry-stage) p {line-height:1.75;}
 @media (max-width: 48rem) {
-  html:lang(zh) .portfolio .intro-copy p {max-width:min(81vw,26em);font-size:1rem;}
+  html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(1.8rem,min(8.3vw,9.5svh),3.2rem);}
   html .masthead-inner,html .masthead nav {gap:clamp(.55rem,2.5vw,.95rem);}
   html a[data-language]::before {display:none;}
   html .masthead-inner a[data-language],html .study-header a[data-language] {font-size:.875rem;}
@@ -71,10 +72,7 @@ html:lang(zh) .portfolio .response-pair .model-quote {
   font-size:clamp(1.55rem,2.53vw,3rem);line-height:1.28;text-wrap:balance;
 }
 html:lang(zh) .portfolio .response-pair .model-quote [data-reply] {text-wrap:balance;}
-html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(2.5rem,min(8.05vw,15svh),9.25rem);line-height:1.18;}
-html:lang(zh) .portfolio .intro-copy p {text-wrap:balance;}
 @media (max-width:48rem) {
-  html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(2.45rem,11.05vw,5rem);}
   html:lang(zh) .study-opening .scene-copy h1 {font-size:clamp(1.64rem,8.4vw,3.4rem);}
 }
 

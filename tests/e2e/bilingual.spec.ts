@@ -101,15 +101,23 @@ test('Samsung separates the market share analysis from pricing and weekly report
   }
 });
 
-test('both home pages link directly to the ledger and the first product’s market test', async ({page}) => {
+test('each home page opens with two product demos and links to the first market test', async ({page}) => {
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
-    if (prefix) {
-      await expect(page.locator('#home-title .line')).toHaveText(['你好，我是', '陈文涛']);
-      await expect(page.locator('.intro-copy p')).toContainText(/国际商务.*AI 报价.*余页/);
+    const cover = page.locator('.intro-copy');
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? '最近在做' : 'Current projects');
+    await expect(cover).not.toContainText(/Gabriel Chen|陈文涛|University|大学/);
+    const products = cover.getByRole('link');
+    await expect(products).toHaveCount(2);
+    await expect(products.locator('h2')).toHaveText(prefix
+      ? ['AI 报价核查', '余页 · AI 记账']
+      : ['AI Price Check', 'YUYE Ledger']);
+    await expect(products.locator('p')).toHaveText(prefix
+      ? [/现价.*来源/, /截图.*确认/]
+      : [/source.*price/, /screenshots.*review/]);
+    for (const product of await products.all()) {
+      await expect(product).toBeInViewport({ratio:1});
     }
-    await expect(page.locator('.demo-link')).toBeInViewport();
-    await expect(page.locator('.jump')).toBeInViewport();
     await page.locator('.jump').click();
     await expect(page.locator('#product-title')).toBeInViewport();
     await expect(page).toHaveURL(/#yuye$/);

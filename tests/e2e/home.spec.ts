@@ -2,9 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Gabriel Chen' })).toBeVisible();
-  await expect(page.locator('#home-title .line')).toHaveText(['Hi, I’m', 'Gabriel Chen.']);
-  await expect(page.locator('.intro-copy p')).toContainText(/international business.*AI recommendations.*YUYE/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Current projects' })).toBeVisible();
   await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'About', 'Contact']);
   await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
   await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
@@ -170,7 +168,7 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
   const page = await context.newPage();
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: 'Gabriel Chen' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Current projects' })).toBeVisible();
     await expect(page.locator('[data-home-capabilities]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();
