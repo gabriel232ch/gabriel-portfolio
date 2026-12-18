@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Current projects' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
   await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'About', 'Contact']);
   await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
   await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
@@ -12,7 +12,7 @@ test('Home presents two demos and product decisions before the Samsung study', a
   await expect(page.locator('#price-title')).toBeInViewport();
   await expect(page.locator('#samsung')).not.toBeInViewport();
   expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > section').evaluateAll(nodes =>
-    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'decisions', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
+    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'decisions', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
   await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });
@@ -168,7 +168,7 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
   const page = await context.newPage();
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: 'Current projects' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
     await expect(page.locator('[data-home-capabilities]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();

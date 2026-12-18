@@ -105,16 +105,17 @@ test('each home page opens with two product demos and links to the first market 
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
-    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? '最近在做' : 'Current projects');
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /从商业问题到\s*AI 产品/ : 'Building AI products');
     await expect(cover).not.toContainText(/Gabriel Chen|陈文涛|University|大学/);
+    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /大模型.*GitHub/ : /model releases.*GitHub/);
     const products = cover.getByRole('link');
-    await expect(products).toHaveCount(2);
+    await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
-      ? ['AI 报价核查', '余页 · AI 记账']
-      : ['AI Price Check', 'YUYE Ledger']);
+      ? ['AI 搜索评测', '余页 · AI 记账', '多 Agent 协作']
+      : ['AI Search Evaluation', 'YUYE Ledger', 'Multi-agent Research']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/现价.*来源/, /截图.*确认/]
-      : [/source.*price/, /screenshots.*review/]);
+      ? [/4 个平台.*16 条回答/, /MCP.*确认/, /Canva.*GitLab/]
+      : [/16 answers.*platforms/, /MCP.*approval/, /Canva.*GitLab/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -127,6 +128,21 @@ test('each home page opens with two product demos and links to the first market 
     await expect(page.locator('#outreach')).toBeInViewport();
     await expect(page.locator('#outreach')).toContainText(prefix ? '潜在用户' : 'prospective users');
   }
+});
+
+test('the agent workflow keeps the chosen step across languages and opens the project evidence', async ({page}) => {
+  await page.goto('/zh/');
+  await page.locator('.intro-copy a[href="#workflow"]').click();
+  const steps = page.locator('#workflow details');
+  await expect(steps.first()).toBeInViewport();
+  await steps.nth(1).locator('summary').click();
+  await expect(steps.nth(1).locator('p')).toContainText(/Canva.*GitLab/);
+  await switchInPlace(page);
+  await expect(page).toHaveURL(/\/#workflow$/);
+  await expect(steps.nth(1).locator('p')).toBeVisible();
+  await expect(steps.nth(1).locator('p')).toContainText(/Canva.*GitLab/);
+  await page.locator('#workflow .notes-list a').click();
+  await expect(page.locator('#manual-cases-to-harness')).toBeInViewport();
 });
 
 test('switching during the opening follows the selected product', async ({page}) => {

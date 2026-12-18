@@ -1,25 +1,59 @@
 ---
 import Icon from './Icon.astro';
 ---
+<section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
+  <div>
+    <p class="eyebrow">Agent orchestration</p>
+    <h2 id="workflow-title">How I run <em>parallel research</em></h2>
+  </div>
+  <div class="notes-list">
+    <h3>Research across five companies</h3>
+    <p>How much can a candidate learn about a job from a company website? After three case studies, I wrote a common brief so separate agents could research Canva and GitLab in parallel.</p>
+    <div class="workflow-steps">
+      <details open>
+        <summary><span>01</span>Set the evidence standard</summary>
+        <p>Each agent had to cite a primary source and explain what a candidate could verify. A company saying it welcomes new ideas tells a candidate less than an example of how a proposal was reviewed.</p>
+      </details>
+      <details>
+        <summary><span>02</span>Run two cases in parallel</summary>
+        <p>One agent mapped the information Canva provides at each hiring stage. Another traced how GitLab documents its working practices. I compared which questions each source could answer.</p>
+      </details>
+      <details>
+        <summary><span>03</span>Decide what to use</summary>
+        <p>A handbook explains how a process should work. A candidate asking what happened to a new hire’s idea needs a specific example. In my recruiting prototype, readers can start with a question and go straight to a story from six employee interviews.</p>
+      </details>
+    </div>
+    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the research protocol <Icon name="out"/></a>
+  </div>
+</section>
 <section class="build-notes frame" aria-labelledby="notes-title">
   <div>
     <p class="eyebrow">Product decisions</p>
-    <h2 id="notes-title">How I work <em>with AI</em></h2>
+    <h2 id="notes-title">From idea <em>to launch</em></h2>
   </div>
   <div class="notes-list">
     <section>
-      <h3>Test the premise.</h3>
-      <p>When a brief is fuzzy, I ask AI to interview me. Who is making the decision? What would a bad answer cost them? Then I ask it to challenge my proposed solution before we build.</p>
+      <h3>Ask what a buyer would actually do.</h3>
+      <p>I ask AI to challenge my assumptions before I build. For the pricing test, asking about a product by name left out buyers who were still comparing options. I added recommendation questions to see what they would hear.</p>
     </section>
     <section>
-      <h3>Trace a claim back to its source.</h3>
-      <p>I paused a launch when I found that the first AI search report used simulated answers. I asked for fresh sessions and checked the report against the original responses. When I’m unsure, I ask another model to look for errors and check its objections against the evidence.</p>
+      <h3>Decide when a report is ready.</h3>
+      <p>I paused publication when I learned the first report used simulated answers. I repeated the test in fresh sessions and checked all 16 responses against their sources. I bring in other models to question uncertain findings, then check the evidence myself.</p>
       <a href="/work/ai-price-check/#release">See the release decision <Icon name="out"/></a>
     </section>
     <section>
-      <h3>Give the editor a way to say no.</h3>
-      <p>I turned three reviewed interview drafts into a writing guide for AI. On the editorial board I built, drafting and fact-checking are separate steps. If the evidence is thin, the editor can send a story back for another interview.</p>
+      <h3>What does the source actually show?</h3>
+      <p>The price on a page can change after its scripts run. I used the open-source tool Crawl4AI to compare the initial HTML with the rendered page. If the pricing page and help center list different amounts, the report shows both and asks the team to confirm.</p>
+    </section>
+    <section>
+      <h3>Turn editorial judgment into a skill.</h3>
+      <p>I turned three reviewed interviews into a writing skill and built an editorial board that keeps drafting separate from fact-checking. When a claim lacks detail, an editor can send it back for another interview.</p>
       <a href="/work/why-some-people-choose-smaller-companies/#golden-samples-to-system">See the interview workflow <Icon name="out"/></a>
+    </section>
+    <section>
+      <h3>Test the first minute of use.</h3>
+      <p>Friends trying YUYE found my daily dashboard overwhelming. I simplified the web trial to one sentence and an editable preview. It needs no MCP setup. I kept the approval step because a transfer mistaken for spending changes the budget.</p>
+      <a href="/work/yuye/#first-entry">See the first-entry redesign <Icon name="out"/></a>
     </section>
     <section>
       <h3>Check what actually shipped.</h3>

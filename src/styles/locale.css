@@ -30,16 +30,21 @@ html:lang(zh) body :is(h1,h2,h3) {
   text-wrap:balance;
 }
 html:lang(zh) body :is(h1,h2,h3) em {font-style:normal;letter-spacing:0;}
-html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(2rem, min(5.1vw, 9svh), 6.25rem);line-height:1.16;}
-html:lang(zh) .portfolio .cover-product p {letter-spacing:0;}
+html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(2rem,min(5.2vw,9svh),6.2rem);line-height:1.23;}
+html:lang(zh) .portfolio .intro-copy h1 em {margin-left:.2em;}
+html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(1.65rem,min(2.7vw,5svh),3.35rem);line-height:1.25;}
+html:lang(zh) .portfolio .intro-copy p {letter-spacing:0;}
+html:lang(zh) .portfolio .cover-lead {max-width:27em;text-wrap:balance;}
+html:lang(zh) .portfolio .cover-product p {text-wrap:balance;}
 html:lang(zh) body .portfolio :is(.case-dek,.try-it,.result,.decision p) {line-height:1.72;letter-spacing:0;}
 html:lang(zh) body .portfolio :is(.price-copy,.product,.study-cover,.market) :is(h1,h2) {
   font-size:clamp(2.45rem,4.9vw,5.7rem);line-height:1.2;letter-spacing:-.02em;
 }
 html:lang(zh) body .portfolio :is(.case-dek,.try-it) {text-wrap:pretty;}
 html:lang(zh) body :is(.report-section,.inquiry-stage) p {line-height:1.75;}
-@media (max-width: 48rem) {
-  html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(1.8rem,min(8.3vw,9.5svh),3.2rem);}
+@media (max-width: 47.99rem) {
+  html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(1.6rem,min(8.8vw,8svh),3.65rem);}
+  html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(1.22rem,min(5.8vw,5.9svh),2rem);}
   html .masthead-inner,html .masthead nav {gap:clamp(.55rem,2.5vw,.95rem);}
   html a[data-language]::before {display:none;}
   html .masthead-inner a[data-language],html .study-header a[data-language] {font-size:.875rem;}
@@ -82,6 +87,7 @@ html:lang(zh) .portfolio .decision h2 {
   font-size:clamp(2rem,4.6vw,4.8rem);
 }
 html:lang(zh) .portfolio :is(.decision h2,.build-notes h2,#product-title) em {display:block;}
+html:lang(zh) .portfolio .build-notes h2 {max-width:none;font-size:clamp(2.35rem,4.5vw,5rem);}
 html:lang(zh) .portfolio .notes-list h3 {font-size:clamp(1.45rem,2.4vw,2.65rem);}
 html:lang(zh) .portfolio .notes-list p {line-height:1.75;}
 @media (max-width:48rem) {
