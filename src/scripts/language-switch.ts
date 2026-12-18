@@ -14,7 +14,9 @@ function snapshot() {
   let anchor = -1;
   let offset = 0;
   const cover = document.querySelector<HTMLElement>('.intro[data-lens]');
-  if (scrollY > 10 && (!cover || scrollY >= cover.offsetHeight * .4)) {
+  // A visitor who chose the price demo can switch languages mid-transition.
+  // Honor that destination even before the lens has finished opening.
+  if (scrollY > 10 && (!cover || scrollY >= cover.offsetHeight * .4 || location.hash === '#price-check')) {
     let distance = Infinity;
     sections().forEach((node, index) => {
       // The sticky cover still has layout boxes after its titles fade away.
