@@ -34,16 +34,15 @@ test('each Chinese page has a direct English counterpart and localized in-site l
 
 test('switching languages keeps the chosen quote and the conflicting source', async ({page}) => {
   await page.goto('/work/ai-price-check/');
-  await page.locator('.prompt-picker button').last().click();
-  await page.locator('.mismatch input').check();
+  await page.locator('.prompt-picker button').nth(2).click();
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
-  await expect(page.locator('[data-question]')).toContainText('年费是多少');
-  await expect(page.locator('.verdict strong')).toHaveText('向团队核实');
-  await page.locator('.mismatch input').uncheck();
-  await expect(page.locator('.verdict strong')).toHaveText('报价正确');
+  await expect(page.locator('[data-question]')).toContainText('每年多少钱');
+  await expect(page.locator('.verdict strong')).toContainText('交人裁定');
+  await page.locator('.prompt-picker button').nth(1).click();
+  await expect(page.locator('.verdict strong')).toContainText('报价准确');
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('.verdict strong')).toHaveText('引用了旧价');
+  await expect(page.locator('.verdict strong')).toContainText('引用旧价');
 });
 
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
@@ -179,14 +178,16 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const quote = page.locator('[data-proof]');
   const question = quote.locator('[data-question], [data-reply], [data-citation], .verdict p');
   const initial = await question.allTextContents();
-  await quote.getByRole('button', {name:'直接问价'}).click();
+  await quote.getByRole('button', {name:'② 直接问价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$120');
-  await quote.getByRole('button', {name:'请 AI 推荐'}).click();
+  await quote.getByRole('button', {name:'③ 官网冲突'}).click();
+  await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
+  await quote.getByRole('button', {name:'① 按预算推荐'}).click();
   await expect(question).toHaveText(initial);
   await expect(quote.locator('[data-fee]')).toHaveText('$84');
 
   const ledger = page.locator('#yuye');
-  const save = ledger.getByRole('button', {name:'确认入账'});
+  const save = ledger.getByRole('button', {name:'收入这页账单'});
   await expect(save).toBeVisible();
   await ledger.getByRole('button', {name:'地铁'}).click();
   await expect(ledger.locator('[data-state]')).toContainText('交通');

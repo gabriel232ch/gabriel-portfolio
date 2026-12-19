@@ -1,17 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import { questions, pricePage, oldPrice, reviewPrice } from '../../lib/price-review';
+import { pricePage, scenarios, reviewPrice } from '../../lib/price-review';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
-const example = questions[0];
-const finding = reviewPrice(example.fee, pricePage, pricePage);
+const initial = scenarios[0];
+const finding = reviewPrice(initial.fee, pricePage, initial.help);
 ---
 <article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
   <div class="price-copy">
     <p class="eyebrow">B2B AI Product <span>/</span> Anonymized case</p>
     <Title id="price-title">Same product.<br/><em>Two prices.</em></Title>
     <p class="case-dek">No black-box 0–100 vanity scores. An anonymized B2B product pairing zero-LLM free checks with buyer-intent evaluation and source-backed fixes.</p>
-    <p class="try-it">When official pages conflict, the gate holds for human confirmation. Try switching buyer intent or editing the help page.</p>
+    <p class="try-it">Switch between three real scenarios to see at a glance where AI drifts, which source caused it, and when deterministic gates refuse to guess.</p>
     {!standalone && (
       <div class="price-links">
         <a class="read" href="/work/ai-price-check/#release">Product architecture &amp; quality gates <Icon name="out"/></a>
@@ -20,71 +20,148 @@ const finding = reviewPrice(example.fee, pricePage, pricePage);
     )}
   </div>
   <div class="price-lab" data-home-motion>
-    <div class="proof-sheet" data-proof>
-      <div class="sheet-meta"><span>Price review</span><span>Fictional demo</span></div>
-      <div hidden class="prompt-picker" role="group" aria-label="Choose a buyer question">
-        {questions.map((q,i) => <button type="button" aria-pressed={i===0 ? 'true':'false'}>{q.label}</button>)}
+    <div class="proof-sheet" data-proof data-verdict-tone={finding.kind}>
+      <div class="sheet-meta"><span>Fact-drift check</span><span>Fictional demo</span></div>
+      <div hidden class="prompt-picker" role="group" aria-label="Choose a diagnostic scenario">
+        {scenarios.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.tab}</button>)}
       </div>
-      <div aria-live="polite" aria-atomic="true" class="response-pair">
-        <p data-question>{example.prompt}</p>
-        <p class="model-quote"><span data-reply>{example.reply}</span> <strong data-fee>${example.fee}</strong> a year.</p>
-        <small>Answer cites <span data-citation>{example.citation}</span></small>
+
+      <div class="diag-step diag-step--ai" aria-live="polite" aria-atomic="true">
+        <div class="diag-row-head">
+          <span class="diag-kicker">01 · Buyer asks AI</span>
+          <span class="diag-badge" data-badge data-tone={finding.kind}>{initial.badge}</span>
+        </div>
+        <p class="diag-question" data-question>{initial.prompt}</p>
+        <div class="diag-quote-box" data-tone={finding.kind}>
+          <p class="model-quote"><span data-reply>{initial.reply}</span> <strong data-fee>${initial.fee}</strong><span class="per-yr">/yr</span></p>
+          <small class="diag-cite">Source cited: <span data-citation>{initial.citation}</span></small>
+        </div>
       </div>
-      <dl class="proof-sources">
-        <div><dt>Pricing page</dt><dd>${pricePage} / yr</dd></div>
-        <div><dt>Help center</dt><dd data-help>${pricePage} / yr</dd></div>
-      </dl>
-      <label class="mismatch" hidden><input type="checkbox"/> Set the help page to ${oldPrice}</label>
+
+      <div class="diag-step diag-step--truth">
+        <div class="diag-row-head">
+          <span class="diag-kicker">02 · Official pages checked</span>
+          <span class="diag-sync" data-sync data-tone={finding.kind}>Both pages agree · AI is stale</span>
+        </div>
+        <dl class="proof-sources">
+          <div class="source-card">
+            <dt>Pricing page</dt>
+            <dd>${pricePage}<small>/yr</small></dd>
+          </div>
+          <div class="source-card" data-help-card data-conflict="false">
+            <dt>Help center</dt>
+            <dd data-help>${initial.help}<small>/yr</small></dd>
+          </div>
+        </dl>
+      </div>
+
       <div class="verdict" aria-live="polite" aria-atomic="true" data-verdict={finding.kind}>
-        <strong>{finding.label}</strong><p>{finding.action}</p>
+        <span class="diag-kicker">03 · Deterministic gate</span>
+        <strong>{finding.label}</strong>
+        <p>{finding.action}</p>
       </div>
     </div>
-    <noscript>In the direct question example the answer quotes $120. If the help page still lists $84, the review goes to the pricing owner.</noscript>
+    <noscript>When asked for a budget recommendation, AI cites an outdated $84/yr launch post while both official pages list $120/yr. When the two official pages disagree, the gate pauses for human confirmation.</noscript>
   </div>
   {!standalone && <div class="price-end"><a href="#yuye">Next demo · YUYE <Icon name="down"/></a></div>}
 </article>
 <script>
-  import { questions, pricePage, oldPrice, reviewPrice } from '../../lib/price-review';
+  import { pricePage, scenarios, reviewPrice } from '../../lib/price-review';
   const zh = document.documentElement.lang === 'zh-CN';
-  const prompts = [
-    { prompt:'一年预算不到 100 美元，推荐哪款修图软件？', reply:'推荐 Pico Plum，年费', citation:'2024 年的产品公告' },
-    { prompt:'Pico Plum 的年费是多少？', reply:'Pico Plum 每年', citation:'2026 年定价页' },
+  const zhScenarios = [
+    {
+      tab: '① 按预算推荐',
+      prompt: '“年预算 $100 以内，推荐哪款修图软件？”',
+      reply: '推荐 Pico Plum，年费',
+      citation: '2024 年旧公告',
+      badge: '报错旧价 −$36',
+      sync: '官网两页一致 · AI 引用过期',
+    },
+    {
+      tab: '② 直接问价',
+      prompt: '“Pico Plum 每年多少钱？”',
+      reply: 'Pico Plum 年费',
+      citation: '2026 年定价页',
+      badge: '与官网一致',
+      sync: '官网两页与 AI 完全一致',
+    },
+    {
+      tab: '③ 官网冲突',
+      prompt: '“Pico Plum 每年多少钱？”',
+      reply: 'Pico Plum 年费',
+      citation: '2026 年定价页',
+      badge: '官方冲突 · 挂起',
+      sync: '定价页 ≠ 帮助中心 · 禁止脑补',
+    },
   ];
-  const findings = {
-    hold: {label:'向团队核实', action:'定价页和帮助中心写的价格不一样。先找定价负责人确认，再判断 AI 有没有报错。'},
-    match: {label:'报价正确', action:'两个页面的价格都和 AI 说的一样。换成请 AI 按预算推荐，看看它会怎么答。'},
-    stale: {label:'引用了旧价', action:'按现价算，这款软件已经超出预算。可以先在旧公告里注明最新价格，再用同样的问题问一次。'},
+  const enSync = [
+    'Both official pages agree · AI is stale',
+    'Official pages and AI match',
+    'Pricing page ≠ Help center · Gate holds',
+  ];
+  const zhFindings = {
+    stale: {
+      label: '引用旧价 · 已定位可修复页面',
+      action: '真实年费 $120 已超出买家预算。先更新 2024 年旧公告里的过时价格，再用同一买方问题复测。',
+    },
+    match: {
+      label: '报价准确 · 但别只测品牌直询',
+      action: '直接问价时全对，不代表买家在“按预算推荐”时看到的也是现价。点「① 按预算推荐」对比差异。',
+    },
+    hold: {
+      label: '交人裁定 · 禁止 AI 自行脑补',
+      action: '定价页（$120/年）与帮助中心（$84/年）自相矛盾。硬门禁强制挂起，先找定价负责人确认真实口径。',
+    },
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
-  const find = (selector:string) => sheet.querySelector<HTMLElement>(selector)!;
+  const find = (selector: string) => sheet.querySelector<HTMLElement>(selector)!;
   const buttons = sheet.querySelectorAll<HTMLButtonElement>('.prompt-picker button');
-  const mismatch = sheet.querySelector('input')!;
   let selected = 0;
+
   function refresh() {
-    const q = questions[selected];
-    const answer = zh ? prompts[selected] : q;
-    const help = mismatch.checked ? oldPrice : pricePage;
-    const decision = reviewPrice(q.fee, pricePage, help);
-    const message = zh ? findings[decision.kind] : decision;
-    buttons.forEach((el,i) => el.setAttribute('aria-pressed', String(selected === i)));
-    find('[data-question]').textContent = answer.prompt;
-    find('[data-reply]').textContent = answer.reply;
-    find('[data-fee]').textContent = '$' + q.fee;
-    find('[data-citation]').textContent = answer.citation;
-    find('[data-help]').textContent = zh ? '每年 ' + help + ' 美元' : '$' + help + ' / yr';
+    const s = scenarios[selected];
+    const loc = zh ? zhScenarios[selected] : s;
+    const decision = reviewPrice(s.fee, pricePage, s.help);
+    const message = zh ? zhFindings[decision.kind] : decision;
+    const conflict = s.help !== pricePage;
+
+    sheet.dataset.verdictTone = decision.kind;
+    buttons.forEach((el, i) => {
+      el.setAttribute('aria-pressed', String(selected === i));
+      if (zh) el.textContent = zhScenarios[i].tab;
+    });
+    find('[data-question]').textContent = loc.prompt;
+    find('[data-reply]').textContent = loc.reply;
+    find('[data-fee]').textContent = '$' + s.fee;
+    find('[data-citation]').textContent = loc.citation;
+
+    const badge = find('[data-badge]');
+    badge.textContent = loc.badge;
+    badge.dataset.tone = decision.kind;
+    find('.diag-quote-box').dataset.tone = decision.kind;
+
+    const sync = find('[data-sync]');
+    sync.textContent = zh ? zhScenarios[selected].sync : enSync[selected];
+    sync.dataset.tone = decision.kind;
+
+    const helpCard = find('[data-help-card]');
+    helpCard.dataset.conflict = String(conflict);
+    find('[data-help]').innerHTML = '$' + s.help + '<small>' + (zh ? '/年' : '/yr') + '</small>';
+
     const verdict = find('.verdict');
     verdict.dataset.verdict = decision.kind;
     find('.verdict strong').textContent = message.label;
     find('.verdict p').textContent = message.action;
+
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    for (const el of [verdict, find('[data-fee]'), find('[data-help]')]) {
+    for (const el of [verdict, find('.diag-quote-box'), helpCard]) {
       el.getAnimations().forEach(a => a.cancel());
-      el.animate([{ opacity:.4, transform:'translateY(5px)' }, { opacity:1, transform:'none' }],
-        { duration:330, easing:'cubic-bezier(.22,.8,.2,1)' });
+      el.animate([{ opacity: .55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 280, easing: 'cubic-bezier(.22,.8,.2,1)' });
     }
   }
-  buttons.forEach((button,i) => button.addEventListener('click', () => { selected = i; refresh(); }));
-  mismatch.addEventListener('change', refresh);
-  mismatch.checked = false;
-  find('.prompt-picker').hidden = find('.mismatch').hidden = false;
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => { selected = i; refresh(); }));
+  find('.prompt-picker').hidden = false;
+  refresh();
 </script>

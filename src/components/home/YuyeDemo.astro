@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import book from '@phosphor-icons/core/assets/regular/book-open.svg?raw';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
 // Fictional transactions. The demo never reads or writes an account.
@@ -9,87 +8,95 @@ const samples = [
   {
     input: chinese ? ['在米兰喝', '咖啡', '花了 ', '€3.50', '。'] : ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
     kind: 'Coffee', detail: 'Food & drink', amount: '€3.50',
-    before: chinese ? '请核对这笔记录' : 'Ready for your review',
-    after: chinese ? '已确认 · 支出 €3.50' : 'Confirmed · €3.50 spent',
+    before: chinese ? '生成余页明信片草稿 · 确认后才入账' : 'Postcard draft ready · Approval required',
+    after: chinese ? '已盖章入账 · 支出 €3.50' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: '+€3.50',
+    art: '/work/yuye/vignette-coffee.webp',
+    artLabel: 'Espresso & Sorrento Lemon',
   },
   {
     input: chinese ? ['坐', '地铁', '花了', '€2.20', '。'] : ['A ', 'metro ride', ' for ', '€2.20', '.'],
     kind: 'Metro', detail: 'Shopping', amount: '€2.20',
-    before: chinese ? '地铁费怎么成了“购物”？试着改成“交通”。' : 'Wrong category? Change it before saving.',
-    after: chinese ? '已确认 · 支出 €2.20' : 'Confirmed · €2.20 spent',
+    before: chinese ? '地铁费被预判为“购物”？点分类改成“交通”再入账。' : 'Wrong category? Switch it to Transport before saving.',
+    after: chinese ? '已盖章入账 · 支出 €2.20' : 'Confirmed · €2.20 spent',
     impact: 'Expense', result: '+€2.20',
+    art: '/work/yuye/vignette-transit.webp',
+    artLabel: 'Coastal Vespa & Sea Breeze',
   },
   {
     input: chinese ? ['把', '$50', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
     kind: 'Transfer', detail: 'Checking → Savings', amount: '$50.00',
-    before: chinese ? '转给自己的钱，不计入支出。' : 'Between your accounts · No expense',
-    after: chinese ? '已确认 · 支出不变' : 'Confirmed · Spending unchanged',
+    before: chinese ? '转给自己的钱只变余额，不计入支出。' : 'Between your accounts · No expense',
+    after: chinese ? '已盖章入账 · 支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: '$0.00',
+    art: '/work/yuye/vignette-transfer.webp',
+    artLabel: 'Amalfi Lemon Blossom',
   },
 ];
 ---
-<article class="product" id="yuye" aria-labelledby="product-title" data-home-motion>
+<article class="product product--amalfi" id="yuye" aria-labelledby="product-title" data-home-motion>
   <div class="frame">
     <p class="eyebrow">YUYE <span>/</span> Full-stack AI product</p>
     <Title id="product-title">A ledger that <em>asks first.</em></Title>
-    <p class="case-dek">A multi-currency personal ledger on Cloudflare Pages + D1 with WebAuthn Passkey login and an independent ChatGPT MCP server. Redesigned around an Italian coastal gallery and a single-sentence postcard—always previewing budget impact before writing.</p>
-    <div class="demo" data-home-motion aria-label="YUYE sample transaction">
-      <svg class="filaments" viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
-        {Array.from({length:46}, (_,i) => <path d={`M-4 ${105+7*i} C280 ${775-12*i},450 ${-400+8*i},800 300 S1250 ${940-15*i},1604 ${170+6*i}`}/>)}
-      </svg>
-      <div class="ticket" data-samples={JSON.stringify(samples)}>
-        <div class="source">
-          <div class="ticket-top"><span class="glyph" aria-hidden="true" set:html={book}/> YUYE</div>
-          <p class="request">{samples[0].input.map((part,i) => <span class:list={{token:i%2===1}}>{part}</span>)}</p>
+    <p class="case-dek">A multi-currency personal ledger on Cloudflare Pages + D1 with WebAuthn Passkey login and an independent ChatGPT MCP server. Redesigned in December 2026 as an Italian coastal gallery postcard—always previewing budget impact before writing.</p>
+
+    <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
+      <div class="ticket yuye-postcard" data-samples={JSON.stringify(samples)}>
+        <header class="postcard-bar">
+          <div class="ticket-top">
+            <span class="yuye-wordmark">YUYE</span>
+            <span class="yuye-zh-mark">余页</span>
+          </div>
           <div hidden class="sample-pick" role="group" aria-label="Choose an example">
             <button type="button" aria-pressed="true">Coffee</button>
             <button type="button" aria-pressed="false">Metro</button>
             <button type="button" aria-pressed="false">Transfer</button>
           </div>
-        </div>
-        <div class="draft" aria-live="polite">
-          <div class="draft-head"><span data-impact>{samples[0].impact}</span><span data-phase>Preview</span></div>
-          <div class="entry">
-            <span><span data-type>{samples[0].kind}</span><small>{samples[0].detail}</small></span>
-            <strong>{samples[0].amount}</strong>
+        </header>
+
+        <div class="postcard-body">
+          <div class="source">
+            <figure class="postcard-art">
+              <img
+                data-art
+                src={samples[0].art}
+                width="420"
+                height="420"
+                loading="lazy"
+                decoding="async"
+                alt="Watercolor illustration of an espresso cup and Sorrento lemon from YUYE's Italian gallery theme."
+              />
+              <figcaption data-art-label>{samples[0].artLabel}</figcaption>
+            </figure>
+            <div class="nl-bubble">
+              <span class="nl-label">One-sentence entry</span>
+              <p class="request">{samples[0].input.map((part, i) => <span class:list={{ token: i % 2 === 1 }}>{part}</span>)}</p>
+            </div>
           </div>
-          <label class="draft-category" hidden>Category
-            <select>{['Food & drink','Shopping','Transport','Other'].map(category => <option value={category}>{category}</option>)}</select>
-          </label>
-          <div class="impact">Change in spending <b>{samples[0].result}</b></div>
-          <p data-state>{samples[0].before}</p>
-          <button type="button" hidden data-demo><span>Confirm sample</span> <Icon name="right" /></button>
+
+          <div class="draft" aria-live="polite">
+            <div class="draft-head">
+              <span class="pill-tag" data-impact>{samples[0].impact}</span>
+              <span class="phase-pill" data-phase>Preview</span>
+            </div>
+            <div class="entry">
+              <span><span data-type>{samples[0].kind}</span><small>{samples[0].detail}</small></span>
+              <strong>{samples[0].amount}</strong>
+            </div>
+            <label class="draft-category" hidden>
+              <span>Category</span>
+              <select>{['Food & drink', 'Shopping', 'Transport', 'Other'].map(category => <option value={category}>{category}</option>)}</select>
+            </label>
+            <div class="impact">Change in spending <b>{samples[0].result}</b></div>
+            <p class="postcard-note" data-state>{samples[0].before}</p>
+            <button type="button" hidden data-demo><span class="lemon-dot" aria-hidden="true"></span><span data-demo-label>Confirm sample</span> <Icon name="right" /></button>
+          </div>
         </div>
       </div>
     </div>
-    <small class="disclaimer">Interactive browser demo · Try switching Metro to Transport or confirming a transfer</small>
-    {!standalone && (
-      <figure class="yuye-showcase" aria-label="YUYE December 2026 live interface preview">
-        <div class="yuye-frames">
-          <img
-            class="yuye-shot yuye-shot--desktop"
-            src="/work/yuye/yuye-gallery-desktop.webp"
-            width="1600"
-            height="711"
-            loading="lazy"
-            decoding="async"
-            alt="YUYE desktop interface in an Italian coastal gallery theme with a Venetian plaster spending card, natural-language entry bar, and an Amalfi terrace illustration."
-          />
-          <img
-            class="yuye-shot yuye-shot--mobile"
-            src="/work/yuye/yuye-gallery-mobile.webp"
-            width="780"
-            height="1688"
-            loading="lazy"
-            decoding="async"
-            alt="YUYE mobile iOS interface showing the coastal terrace header, monthly spending summary, natural-language input, and bottom navigation bar."
-          />
-        </div>
-        <figcaption>Live UI redesign (Dec 2026) · Italian coastal gallery, hero natural-language postcard &amp; streamlined iOS layout (synthetic demo data)</figcaption>
-      </figure>
-    )}
-    {!standalone && <a class="yuye-link" href="/work/yuye/">Explore architecture, MCP safety &amp; Dec 2026 redesign <Icon name="out"/></a>}
+
+    <small class="disclaimer">Interactive YUYE postcard demo · Try switching Metro to Transport or confirming a transfer (runs locally in your browser)</small>
+    {!standalone && <a class="yuye-link" href="/work/yuye/">Explore full-stack architecture, Passkey &amp; Dec 2026 redesign <Icon name="out"/></a>}
     <details class="market-notes">
       <summary>Why preview-before-write matters <span aria-hidden="true"></span></summary>
       <div>
@@ -106,12 +113,15 @@ const samples = [
   const samples = JSON.parse(ticket.dataset.samples!) as {
     input: string[]; kind: string; detail: string; amount: string;
     before: string; after: string; impact: string; result: string;
+    art: string; artLabel: string;
   }[];
   const button = ticket.querySelector<HTMLButtonElement>('[data-demo]')!;
   const picker = ticket.querySelector<HTMLElement>('.sample-pick')!;
   const choices = picker.querySelectorAll('button');
   const prompt = ticket.querySelectorAll('.request span');
-  const write = (selector:string, value:string) => {ticket.querySelector(selector)!.textContent = value;};
+  const artImg = ticket.querySelector<HTMLImageElement>('[data-art]')!;
+  const artLabel = ticket.querySelector<HTMLElement>('[data-art-label]')!;
+  const write = (selector: string, value: string) => { ticket.querySelector(selector)!.textContent = value; };
   const category = ticket.querySelector('select')!;
   const detail = ticket.querySelector<HTMLElement>('.entry small')!;
   const categoryField = ticket.querySelector<HTMLElement>('.draft-category')!;
@@ -120,48 +130,51 @@ const samples = [
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fields = [ticket.querySelector<HTMLElement>('[data-type]')!, ticket.querySelector<HTMLElement>('.entry strong')!];
   const words = ticket.querySelectorAll<HTMLElement>('.token');
-  // Follow the two highlighted pieces of the sentence into their draft fields.
-  // Only the animation moves. The transaction stays readable without scripting.
+
   function matchFields(delay: number) {
     if (reduce.matches) return;
-    const mapping = samples[index].kind === 'Transfer' ? [1,0] : [0,1];
+    const mapping = samples[index].kind === 'Transfer' ? [1, 0] : [0, 1];
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
-    const offsets = fields.map((field,i) => {
+    const offsets = fields.map((field, i) => {
       const from = words[mapping[i]].getBoundingClientRect();
       const to = field.getBoundingClientRect();
       return [
-        (from.left - to.left + (from.width - to.width) / 2) * .45,
-        (from.top - to.top + (from.height - to.height) / 2) * .45,
+        (from.left - to.left + (from.width - to.width) / 2) * .35,
+        (from.top - to.top + (from.height - to.height) / 2) * .35,
       ];
     });
-    fields.forEach((field,i) => {
-      const [dx,dy] = offsets[i];
+    fields.forEach((field, i) => {
+      const [dx, dy] = offsets[i];
       field.animate([
-        {transform:`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(.94)`, opacity:.25},
-        {opacity:1, transform:'none'}
-      ], {duration:440, delay:delay + i*75, fill:'backwards', easing:'cubic-bezier(.22,.8,.2,1)'});
+        { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(.95)`, opacity: .3 },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 420, delay: delay + i * 70, fill: 'backwards', easing: 'cubic-bezier(.22,.8,.2,1)' });
     });
   }
+
   let observer: IntersectionObserver | undefined;
   if (typeof IntersectionObserver === 'function' && !reduce.matches) {
     observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer?.disconnect();
       matchFields(90);
-    }, {threshold:.18});
+    }, { threshold: .18 });
     observer.observe(ticket);
   }
-  function render(next:number, commit = false) {
+
+  function render(next: number, commit = false) {
     observer?.disconnect();
     index = next;
     confirmed = commit;
     const sample = samples[index];
     ticket.classList.toggle('confirmed', confirmed);
     ticket.dataset.kind = sample.kind;
-    choices.forEach((choice,i) => choice.setAttribute('aria-pressed', String(i===index)));
-    prompt.forEach((part,i) => {part.textContent = sample.input[i];});
+    choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));
+    prompt.forEach((part, i) => { part.textContent = sample.input[i]; });
+    artImg.src = sample.art;
+    artLabel.textContent = sample.artLabel;
     write('[data-impact]', zh ? (sample.impact === 'Expense' ? '支出' : '转账') : sample.impact);
-    write('[data-phase]', zh ? (confirmed ? '已确认' : '预览') : (confirmed ? 'Confirmed' : 'Preview'));
+    write('[data-phase]', zh ? (confirmed ? '已入账' : '明信片预览') : (confirmed ? 'Confirmed' : 'Preview'));
     write('[data-type]', choices[index].textContent!);
     const expense = sample.impact === 'Expense';
     if (!confirmed && expense) category.value = sample.detail;
@@ -171,20 +184,21 @@ const samples = [
     write('.entry strong', sample.amount);
     write('.impact b', sample.result);
     write('[data-state]', confirmed ? sample.after : sample.before);
-    write('[data-demo] span', zh
-      ? (confirmed ? (expense ? '再试试转账' : '再记一笔') : '确认入账')
+    write('[data-demo-label]', zh
+      ? (confirmed ? (expense ? '再试试转账' : '再记一笔') : '收入这页账单')
       : confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm sample');
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     if (!reduce.matches) {
       if (!confirmed) matchFields(25);
-      const parts = ticket.querySelectorAll<HTMLElement>(confirmed ? '.draft-head, .impact, [data-state]' : '.token,.impact');
-      parts.forEach((part,i) => {
+      const parts = ticket.querySelectorAll<HTMLElement>(confirmed ? '.draft-head, .impact, [data-state]' : '.postcard-art, .token, .impact');
+      parts.forEach((part, i) => {
         part.getAnimations().forEach(a => a.cancel());
-        part.animate([{opacity:.35, transform:'translate3d(0,6px,0)'},{opacity:1, transform:'none'}],
-          {fill:'backwards', delay:i*55, duration:300, easing:'cubic-bezier(.22,.8,.2,1)'});
+        part.animate([{ opacity: .45, transform: 'translate3d(0,5px,0)' }, { opacity: 1, transform: 'none' }],
+          { fill: 'backwards', delay: i * 50, duration: 300, easing: 'cubic-bezier(.22,.8,.2,1)' });
       });
     }
   }
+
   button.hidden = picker.hidden = false;
   category.addEventListener('change', () => {
     write('[data-state]', (zh ? '已更新草稿 · ' : 'Draft updated · ') + category.selectedOptions[0].text);
@@ -193,6 +207,6 @@ const samples = [
   categoryField.hidden = false;
   category.value = samples[0].detail;
   detail.hidden = true;
-  choices.forEach((choice,i) => choice.addEventListener('click', () => render(i)));
-  button.addEventListener('click', () => confirmed ? render(index === samples.length - 1 ? 0 : samples.length - 1) : render(index,true));
+  choices.forEach((choice, i) => choice.addEventListener('click', () => render(i)));
+  button.addEventListener('click', () => confirmed ? render(index === samples.length - 1 ? 0 : samples.length - 1) : render(index, true));
 </script>

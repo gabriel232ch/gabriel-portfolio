@@ -9,14 +9,13 @@ test('the first CTA leads to an interactive review with independent source confl
   const decision = proof.locator('[data-verdict]');
   await expect(proof).toContainText('Fictional demo');
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await proof.getByRole('button',{name:'Direct question'}).click();
+  await proof.getByRole('button',{name:'2. Direct query'}).click();
   await expect(proof.locator('[data-fee]')).toHaveText('$120');
   await expect(decision).toHaveAttribute('data-verdict','match');
-  await proof.getByRole('checkbox').check();
+  await proof.getByRole('button',{name:'3. Official conflict'}).click();
   await expect(decision).toHaveAttribute('data-verdict','hold');
-  await proof.getByRole('button',{name:'Recommendation'}).click();
-  await expect(decision).toHaveAttribute('data-verdict','hold');
-  await proof.getByRole('checkbox').uncheck();
+  await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
+  await proof.getByRole('button',{name:'1. Budget query'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
   await page.getByRole('link', { name:'Product architecture & quality gates' }).click();
   await expect(page.locator('#release')).toContainText('zero LLM API calls');
@@ -65,7 +64,7 @@ test.describe('without scripting', () => {
   test('answers and reasons remain available without inactive controls',async ({page}) => {
     await page.goto('/work/ai-price-check/');
     await expect(page.locator('.verdict')).toContainText('Outdated price');
-    await expect(page.locator('.mismatch')).toBeHidden();
+    await expect(page.locator('.prompt-picker')).toBeHidden();
     await page.goto('/work/yuye/');
     await expect(page.locator('.entry small')).toBeVisible();
     await expect(page.locator('select')).toBeHidden();
