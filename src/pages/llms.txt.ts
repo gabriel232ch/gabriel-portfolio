@@ -12,7 +12,7 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> AI Product Manager with an international business & GTM background. I define buyer-facing AI products, deterministic guardrails, and multi-agent workflows—and ship them to production.
+> AI Product Manager combining commercial & sales-operations analysis with full-stack AI execution. I define buyer-facing AI products, deterministic guardrails, and multi-agent workflows—and ship them to production.
 
 ## AI product work
 
