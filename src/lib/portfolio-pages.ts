@@ -5,7 +5,7 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'AI product portfolio combining buyer-facing AI products, deterministic guardrails, ChatGPT MCP architecture, and multi-agent workflows grounded in commercial & GTM analysis.',
+      'AI product portfolio combining buyer-facing AI products, deterministic guardrails, ChatGPT MCP architecture, and multi-agent workflows grounded in commercial analysis.',
     path: '/',
   },
   {

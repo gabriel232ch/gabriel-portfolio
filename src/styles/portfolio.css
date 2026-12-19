@@ -38,7 +38,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
   display:grid; place-items:center;
 }
 .intro-copy {width:min(52vw,60rem);position:relative;z-index:1;}
-.intro-copy h1 {font-size:clamp(3rem,min(6vw,10svh),7rem);line-height:1.08;}
+.intro-copy h1 {font-size:clamp(3rem,min(6vw,10svh),7rem);line-height:1.08;margin-bottom:clamp(1.35rem,3.6svh,2.8rem);}
 .intro-copy h1 em {color:var(--accent-strong);white-space:nowrap;}
 .intro-copy p {font:440 clamp(1rem,1.18vw,1.3rem)/1.48 var(--font-numeric);letter-spacing:-.012em;color:var(--ink-muted);text-wrap:pretty;}
 .intro-copy .cover-lead {
