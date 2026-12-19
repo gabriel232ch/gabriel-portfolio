@@ -3,21 +3,21 @@ export const PORTFOLIO_ORIGIN = 'https://gabrielchen.me';
 const englishPages = [
   {
     slug: 'home',
-    title: 'Gabriel Chen — Portfolio',
+    title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'Explore AI search evaluation, a ledger connected to ChatGPT via MCP, and multi-agent research. See how Gabriel tests assumptions and reaches prospective users.',
+      'AI product portfolio combining buyer-facing AI products, deterministic guardrails, ChatGPT MCP architecture, and multi-agent workflows grounded in commercial & GTM analysis.',
     path: '/',
   },
   {
     slug: 'ai-price-check',
-    title: 'Checking prices in AI recommendations',
-    summary: 'An interactive price review and the release decision behind a 16-answer test across four AI platforms. See how buyer intent and conflicting sources change the verdict.',
+    title: 'AI search diagnostics & deterministic guardrails',
+    summary: 'Anonymized B2B AI product case: zero-LLM free diagnostics, buyer-intent evaluation, conflict-arbitration gates, and adversarial cross-agent QA.',
     path: '/work/ai-price-check/',
   },
   {
     slug: 'yuye',
-    title: 'YUYE, a ledger that asks first',
-    summary: 'How feedback from friends changed the first entry in YUYE. Edit a draft, compare a transfer with a purchase and explore the rules behind the ledger.',
+    title: 'YUYE — AI ledger with MCP safety & gallery redesign',
+    summary: 'Full-stack personal finance app on Cloudflare Pages + D1 with WebAuthn Passkey, ChatGPT MCP preview-before-write safety, and a Dec 2026 Italian coastal gallery redesign.',
     path: '/work/yuye/',
   },
   {
@@ -45,16 +45,16 @@ const englishPages = [
 
 const chinesePages = {
   home: {
-    title: '陈文涛 Gabriel Chen｜AI 产品作品集',
-    summary: '陈文涛的 AI 产品作品集。体验 AI 搜索评测和余页记账，查看多 Agent 调研分工、产品决策和用户反馈。',
+    title: '陈文涛 Gabriel Chen｜AI 产品经理作品集',
+    summary: '陈文涛的 AI 产品经理作品集：匿名脱敏的出海 B2B AI 搜索诊断产品、余页 YUYE 全栈 AI 账本（MCP + 意式画廊改版），以及多 Agent 协作与商业分析实践。',
   },
   'ai-price-check': {
-    title: 'AI 推荐产品时，为什么会报错价？',
-    summary: '直接问年费，四个平台都答对了。换成请 AI 推荐产品，有两个报了旧价。我从 16 条回答中追查报价的出处。',
+    title: '海外 B2B AI 搜索诊断与确定性防幻觉（脱敏）',
+    summary: '拒绝黑盒 0–100 虚荣分：零 LLM 免费诊断、按买方意图评测、官方冲突人工裁定门禁，以及跨 Agent 对抗质检。',
   },
   yuye: {
-    title: '余页｜AI 帮你记账，确认后再保存',
-    summary: '地铁费被错分到购物，给自己转账又该怎么算？在余页试着记两笔，看看我为什么坚持让用户先确认。',
+    title: '余页 YUYE｜MCP 安全写入与意式画廊改版',
+    summary: '部署于 Cloudflare Pages + D1 的多币种个人账本：WebAuthn Passkey、ChatGPT MCP 先预览后入账，以及 2026 年 12 月意式画廊与明信片体验重构。',
   },
   chanel: {
     title: '香奈儿的营收回升了，利润呢？',

@@ -143,13 +143,12 @@ for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
 }
 
 // Anonymization guard on public pages
-const publicPagesToScan = [
-  'index.html',
-  'work/why-some-people-choose-smaller-companies/index.html',
+const publicFilesToScan = [
+  ...requiredRoutes.filter(route => route.endsWith('.html') || route === 'llms.txt' || route === 'api/portfolio.json'),
 ];
 const forbiddenPatterns = [/JoinQuant/i, /聚宽/];
 
-for (const relPath of [...publicPagesToScan, ...publicPagesToScan.map(p => 'zh/' + p)]) {
+for (const relPath of publicFilesToScan) {
   const fullPath = resolve(distDir, relPath);
   if (!existsSync(fullPath)) continue;
   const content = readFileSync(fullPath, 'utf8');

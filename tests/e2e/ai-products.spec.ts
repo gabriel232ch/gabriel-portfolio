@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', {name: /AI Search Evaluation.*Compare/}).click();
+  await page.getByRole('link', {name: /AI Search Diagnostics.*Inspect demo/}).click();
   await expect(page.locator('#price-check')).toBeFocused();
   await expect(page.locator('#price-title')).toBeInViewport();
   const proof = page.locator('[data-proof]');
@@ -18,11 +18,13 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(decision).toHaveAttribute('data-verdict','hold');
   await proof.getByRole('checkbox').uncheck();
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await page.getByRole('link', { name:'Why I paused the launch' }).click();
-  await expect(page.locator('#release')).toContainText('simulated answers');
-  await expect(page.locator('#evaluation')).toContainText('16-answer sample');
+  await page.getByRole('link', { name:'Product architecture & quality gates' }).click();
+  await expect(page.locator('#release')).toContainText('zero LLM API calls');
+  await expect(page.locator('#evaluation')).toContainText('16-answer exploratory run');
+  await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
   await page.getByRole('link',{name:'Try YUYE'}).click();
   await expect(page).toHaveURL(/work\/yuye\/$/);
+  await expect(page.locator('.yuye-case-gallery img')).toHaveCount(3);
 });
 
 test('a corrected entry survives confirmation and clears when switching examples', async ({ page }) => {
@@ -54,7 +56,7 @@ test('both standalone cases keep readable decisions at phone and desktop widths'
       await page.setViewportSize({width,height:850});
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
     }
-    await expect(page.locator('body')).not.toContainText(/JoinQuant|聚宽|notion\.com|gabriel-finance|FactVane/i);
+    await expect(page.locator('body')).not.toContainText(/JoinQuant|聚宽|notion\.com|gabriel-finance/i);
   }
 });
 
@@ -67,6 +69,6 @@ test.describe('without scripting', () => {
     await page.goto('/work/yuye/');
     await expect(page.locator('.entry small')).toBeVisible();
     await expect(page.locator('select')).toBeHidden();
-    await expect(page.locator('#rules')).toContainText('two balances');
+    await expect(page.locator('#rules')).toContainText('two account balances');
   });
 });

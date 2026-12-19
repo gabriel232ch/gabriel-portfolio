@@ -12,14 +12,14 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> AI product management projects informed by international business. Try an AI search evaluation and a ledger prototype, or explore how I coordinate research agents.
+> AI Product Manager with an international business & GTM background. I define buyer-facing AI products, deterministic guardrails, and multi-agent workflows—and ship them to production.
 
-## Product work
+## AI product work
 
-- AI search evaluation — I tested four types of questions on four platforms for one product. Two recommendation responses cited a previous price. I launched an English sample report and began outreach.
-- YUYE — I simplified the web trial after friends found my personal setup too busy. My own ledger connects to ChatGPT via MCP and requires approval before saving.
-- Agent orchestration — After three case studies, I used a shared brief and evidence requirements to run two more in parallel. See https://gabrielchen.me/#workflow for the review steps.
-- Candidate research — I interviewed six employees, evaluated 60 answers and designed a nine-page recruiting prototype.
+- B2B AI search diagnostics (anonymized) — Independent overseas B2B product built around verifiable claims instead of black-box 0–100 scores. Combines a zero-LLM free entry check (protecting unit economics), four-platform buyer-intent evaluation, deterministic verbatim & first-party conflict gates, and adversarial cross-agent QA. Brand, niche, pricing figures, and exact stack are anonymized.
+- YUYE (full-stack AI ledger) — Production multi-currency personal finance app on Cloudflare Pages + D1 with WebAuthn Passkey auth, an independent ChatGPT MCP server (v1.3+) enforcing preview-before-write and idempotency, prepaid-entitlement accounting rules, and a December 2026 Italian coastal gallery & natural-language postcard redesign.
+- AI-native workflow & agent governance — Red-team-first product specs, adversarial cross-agent QA, reusable editorial skills with gold examples and regression checks, a multi-gate research harness validated on Canva and GitLab, and single-source Markdown/Linear/Git release governance. See https://gabrielchen.me/#workflow.
+- Candidate information research — Six employee interviews, 60 cross-platform AI answer evaluations, and a nine-page decision-driven recruiting prototype.
 
 ## Market experience and research
 

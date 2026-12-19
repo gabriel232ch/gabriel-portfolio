@@ -5,30 +5,37 @@ import PriceCheck from '../../components/home/PriceCheck.astro';
 <ProductCase product="ai-price-check">
   <PriceCheck standalone slot="demo"/>
   <section id="release">
-    <div><p class="eyebrow">01 / Release decision</p><h2>Why I paused <em>the launch.</em></h2></div>
+    <div><p class="eyebrow">01 / Product definition</p><h2>Reject black-box scores. <em>Ship checkable proof.</em></h2></div>
     <div>
-      <p>When an AI assistant quotes an old price, which page should the team fix? To answer it, my report had to show the exact claim, where it came from and what the company currently says.</p>
-      <p>Before publishing, I asked for the original responses from all four platforms. The first sample used simulated answers. I stopped the release, arranged fresh sessions and had the answers collected again with browser assistance.</p>
-      <p>I set the questions and the evidence requirements. AI helped research alternatives, write code and run checks. For the new report, I checked the answers and citations against the collection records.</p>
+      <p>When an AI assistant quotes an outdated price to a prospective buyer, which exact page should the product team fix? Most tools in this category either sell expensive enterprise dashboards around opaque 0–100 vanity scores, or track brand mentions without checking factual accuracy.</p>
+      <p>I designed and shipped an independent B2B web product around two product principles: unit economics first, and verifiable evidence over scores. The public entry check runs with zero LLM API calls so burst traffic never breaks unit economics, while deep evaluation focuses on buyer-intent questions paired with concrete, source-linked fixes.</p>
+      <p class="method-note">Disclosure boundary: brand identity, specific niche cut, pricing figures, and exact open-source stack are anonymized here to protect an active commercial exploration.</p>
     </div>
   </section>
   <section id="evaluation">
-    <div><p class="eyebrow">02 / Field test</p><h2>How a buyer <em>asks.</em></h2></div>
+    <div><p class="eyebrow">02 / Reliability &amp; guardrails</p><h2>Buyer intent &amp; <em>deterministic gates.</em></h2></div>
     <div>
-      <p>I tested one product on four platforms with four kinds of questions. Each combination ran once. These two prompts show why I kept buyer intent in the report.</p>
+      <p>Testing only a brand’s own name misses the error a buyer meets while building a shortlist. In an early four-platform, four-intent sample (one run per slot), changing how the buyer asked immediately exposed the drift:</p>
       <dl class="comparison">
         <div><dt>Direct price question</dt><dd><strong>4 of 4</strong> quoted the current annual fee</dd></div>
         <div><dt>Open recommendation</dt><dd><strong>2 of 4</strong> cited a previous price</dd></div>
       </dl>
-      <p>A team testing only its own product name could miss the error a buyer meets while building a shortlist. I kept the original wording and citation beside each finding. When official pages conflicted, I marked the fee for confirmation.</p>
-      <p class="method-note">One 16-answer sample. The figures describe the annual fee in that run. The demo above uses an invented product and prices.</p>
+      <p>To prevent model hallucinations from leaking into deliverables, I specified hard deterministic quality gates: comparing raw static HTML against browser-rendered pages to catch client-side pricing blindness, enforcing verbatim quote matching against captured answers, supporting honest zero-issue reports, and forcing human arbitration whenever first-party official pages contradict each other.</p>
+      <p class="method-note">Single-brand 16-answer exploratory run illustrating why prompt intent matters. The interactive sheet above uses an invented product and prices.</p>
+    </div>
+  </section>
+  <section id="qa-gtm">
+    <div><p class="eyebrow">03 / Adversarial QA &amp; pricing</p><h2>Catching what <em>green tests miss.</em></h2></div>
+    <div>
+      <p>The hardest PM decisions happened before launch—by refusing to trust fluent AI outputs at face value. When auditing the initial sample report, I requested the raw platform captures, discovered the agent had generated simulated answers, halted publication, and forced fresh clean-session collection across all four platforms.</p>
+      <p>I then brought in an independent coding agent to play both a skeptical B2B buyer and a code red-team auditor. Even with 100% of local unit tests passing, adversarial review uncovered cloud database payload limits and payment webhook edge cases before real checkout traffic could hit them. On the commercial side, I caught a multi-tier pricing inversion, collapsed the offer into a single low-friction SKU, and rewrote developer-heavy copy into plain buyer-loss language.</p>
     </div>
   </section>
   <section id="outreach">
-    <div><p class="eyebrow">03 / Go-to-market</p><h2>What would you <em>check first?</em></h2></div>
+    <div><p class="eyebrow">04 / Commercialization &amp; GTM</p><h2>Real compliance, <em>honest validation.</em></h2></div>
     <div>
-      <p>I published an English site and sample report, then started emailing prospective users. I lead with a problem they can check for themselves and ask for feedback.</p>
-      <p>Next I’ll track how many readers can pick a claim, find its source and decide what to do without a walkthrough. If they can spot the discrepancy but can’t locate the page to change, I’ll improve the source links before adding more platforms.</p>
+      <p>Shipping an overseas B2B product meant navigating real payment-provider compliance boundaries between pure self-serve software and human-in-the-loop verification. After adapting the checkout architecture and launching a live English site with an interactive sample report, I started direct outreach to prospective teams—leading with a concrete issue they can verify themselves.</p>
+      <p>Next I’m tracking whether readers can inspect a claim, locate the underlying page, and decide on a fix without a walkthrough. Paid conversion and retention are not yet established and are deliberately not claimed as outcomes.</p>
     </div>
   </section>
 </ProductCase>
