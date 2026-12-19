@@ -12,13 +12,20 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> Go-to-market research and AI products. Gabriel studied refrigerator assortment gaps at Samsung and built YUYE, a multi-currency ledger that asks for confirmation before saving an AI-prepared entry.
+> AI Product Manager combining commercial & sales-operations analysis with full-stack AI execution. I define buyer-facing AI products, deterministic guardrails, and multi-agent workflows—and ship them to production.
 
-## Core capabilities
+## AI product work
 
-- Marketplace & Operations Analytics: PostgreSQL / SQL, Python, Tableau, Power BI, Excel / Power Query, KPI decomposition, cohort timing diagnostics, experiment design.
-- Commercial, Financial & Pricing Research: Operating-profit bridges, competitive price architecture, bilingual (EN/ZH) market synthesis with explicit evidence boundaries.
-- AI Agent Workflows & Systems: Multi-agent research harnesses, Golden-Sample workflows, multi-platform LLM evaluation matrices, and MCP integrations.
+- B2B AI search diagnostics (anonymized) — Independent overseas B2B product built around verifiable claims instead of black-box 0–100 scores. Combines a zero-LLM free entry check (protecting unit economics), four-platform buyer-intent evaluation, deterministic verbatim & first-party conflict gates, and adversarial cross-agent QA. Brand, niche, pricing figures, and exact stack are anonymized.
+- YUYE (full-stack AI ledger) — Production multi-currency personal finance app on Cloudflare Pages + D1 with WebAuthn Passkey auth, an independent ChatGPT MCP server (v1.3+) enforcing preview-before-write and idempotency, prepaid-entitlement accounting rules, and a December 2026 Italian coastal gallery & natural-language postcard redesign.
+- AI-native workflow & agent governance — Red-team-first product specs, adversarial cross-agent QA, reusable editorial skills with gold examples and regression checks, a multi-gate research harness validated on Canva and GitLab, and single-source Markdown/Linear/Git release governance. See https://gabrielchen.me/#workflow.
+- Candidate information research — Six employee interviews, 60 cross-platform AI answer evaluations, and a nine-page decision-driven recruiting prototype.
+
+## Market experience and research
+
+- Samsung sales operations — I investigated falling refrigerator market share in South China. Comparing sales and model specifications by price band revealed a 550–600 L gap at RMB 8,000–10,000. The HQ lead forwarded my two reports to regional general managers for business reviews.
+- Channel operations — I reviewed price exceptions, tracked dealer targets and used Power Query to cut my own preparation time for four-channel weekly reports from about two hours to one per run.
+- Market research — My other studies cover Olist delivery timing and Chanel pricing.
 
 ## Contact
 

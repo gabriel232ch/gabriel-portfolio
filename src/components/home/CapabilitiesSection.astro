@@ -8,8 +8,9 @@ const { alsoBuilt, experience, stack } = capabilities;
 <section id="capabilities" class="profile frame" aria-labelledby="capabilities-title" data-home-capabilities>
   <div class="profile-lead">
     <h2 id="capabilities-title">About <em>me</em></h2>
-    <p>I studied English and international business, with a semester at Bocconi in Milan. I’m interested in how consumer products find a market abroad and where AI can make a task easier.</p>
-    <p>{HOME_STATE.intro.statement}</p>
+    <p>My edge as an AI product manager comes from combining commercial &amp; sales-operations analysis with full-stack AI execution. Before shipping my own AI products, I uncovered a South China refrigerator lineup gap at Samsung (forwarded by HQ to regional GMs) and built a 710+ venue pricing database across 650+ outreach calls at Avia Games.</p>
+    <p>That commercial grounding shapes every AI system I design: start from the real buyer decision, protect unit economics with deterministic architecture where LLMs aren’t needed, enforce verifiable guardrails against hallucination, and govern coding agents with adversarial QA.</p>
+    <p>I work fluently in English (TOEFL 105) and Mandarin, studied for a semester at Bocconi in Milan, and thrive on international AI product teams.</p>
     <a href="#about" class="more">Life lately <Icon name="down"/></a>
   </div>
   <div class="background">
@@ -17,12 +18,14 @@ const { alsoBuilt, experience, stack } = capabilities;
     {[experience[1],experience[0],experience[2]].map(item =>
       <details>
         <summary><span>{item.org}<small>{item.role}</small></span><time>{item.period}</time></summary>
-        <p>{item.impact}</p>
+        {(typeof item.impact === 'string' ? [item.impact] : item.impact).map(paragraph => <p>{paragraph}</p>)}
       </details>
     )}
-    <h3>More work</h3>
+    <h3>Projects</h3>
     <nav class="project-links" aria-label="More projects">
-      <a href="#yuye">YUYE · Personal ledger <Icon name="out"/></a>
+      <a href="/work/ai-price-check/">AI search · Buyer decisions <Icon name="out"/></a>
+      <a href="/work/yuye/">YUYE · Personal ledger <Icon name="out"/></a>
+      <a href="#workflow">Multi-agent research <Icon name="out"/></a>
       <a href={alsoBuilt[1].href} target="_blank" rel="noreferrer">USAspending · Federal IT accounts <Icon name="out"/></a>
       <a href={alsoBuilt[2].href} target="_blank" rel="noreferrer">This site and its read-only MCP <Icon name="out"/></a>
     </nav>

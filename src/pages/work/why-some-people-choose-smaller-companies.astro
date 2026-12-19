@@ -91,16 +91,16 @@ import '../../styles/journal.css';
 
           <dl class="inquiry-brief" aria-label="Executive brief and AI workflows">
             <div>
-              <dt class="data-copy">ENGAGEMENT CONTEXT</dt>
-              <dd>Six-week applied strategy and AI-visibility research project at a quantitative investment firm (details anonymized).</dd>
+              <dt class="data-copy">MY ROLE</dt>
+              <dd>As an AI brand strategy intern at a quantitative investment firm, I researched candidate questions and built a nine-page prototype.</dd>
             </div>
             <div>
               <dt class="data-copy">WHAT I OBSERVED</dt>
-              <dd>I logged one answer for each of 12 prompts on five platforms. I coded 40 of 60 as acknowledging an information gap. Search settings and models varied. <a href="#evaluation">See the coding limits ↓</a></dd>
+              <dd>I logged one answer for each of 12 prompts on five platforms. I coded 40 of 60 as acknowledging an information gap. Search settings and models varied. <a href="#evaluation">How I coded the answers ↓</a></dd>
             </div>
             <div>
-              <dt class="data-copy">DECISION REFRAMING</dt>
-              <dd>I built a prototype around the choices candidates face. To learn whether it helps, I’d compare how accurately people describe a role after using each version. <a href="#crossroads">View prototype status ↓</a></dd>
+              <dt class="data-copy">WHAT I CHANGED</dt>
+              <dd>I built a prototype around the choices candidates face. To learn whether it helps, I’d compare how accurately people describe a role after using each version. <a href="#crossroads">Explore the design ↓</a></dd>
             </div>
           </dl>
 
@@ -198,13 +198,13 @@ import '../../styles/journal.css';
                       aria-labelledby="evaluation-findings-title"
                     >
                       <div class="inquiry-page__findings-head">
-                        <h3 id="evaluation-findings-title">What the later matrix recorded</h3>
+                        <h3 id="evaluation-findings-title">What I found in 60 answers</h3>
                         <EvidencePopover
                           id="popover-inquiry-matrix"
-                          label="Method boundary"
+                          label="How I counted"
                           eyebrow="EVALUATION SCOPE"
-                          body="These counts summarize one exploratory matrix across 12 prompts and five platforms. Each cell reflects a single captured check rather than repeated independent trials."
-                          caveat="Descriptive observation only — not statistical significance or causal attribution."
+                          body="I ran 12 prompts on five platforms, recording one answer per combination."
+                          caveat="Each count answers a different question. The groups can overlap."
                         />
                       </div>
                       <ol>
@@ -297,20 +297,20 @@ import '../../styles/journal.css';
         </div>
 
         <section class="inquiry-protocol" aria-labelledby="inquiry-protocol-title">
-          <p class="data-copy inquiry-protocol__kicker">APPLIED PLAYBOOK / DEPLOYING THIS WORKFLOW FOR CLIENT TEAMS</p>
-          <h2 id="inquiry-protocol-title">How I turn ambiguous research into a repeatable AI system</h2>
+          <p class="data-copy inquiry-protocol__kicker">NEXT TEST</p>
+          <h2 id="inquiry-protocol-title">Would the new pages help a candidate?</h2>
           <ol class="inquiry-protocol__steps">
             <li>
-              <p class="data-copy">01 / BASELINE &amp; SOURCE-OF-TRUTH AUDIT</p>
-              <p class="body-copy">List the questions candidates actually ask. For each, record verified facts and sources before checking model answers. Code accuracy, omissions and citation presence separately. A missing citation alone does not tell us why a model missed a fact.</p>
+              <p class="data-copy">01 / PICK A TASK</p>
+              <p class="body-copy">Ask a reader to find out how a researcher gets an idea tested. Prepare a short list of facts the team has verified in advance.</p>
             </li>
             <li>
-              <p class="data-copy">02 / GOLDEN SAMPLES TO REUSABLE WORKFLOW</p>
-              <p class="body-copy">Produce 2–3 high-judgment reference outputs manually, codify the evidence standards and structure into reusable prompts and checklists, and keep human review gates where nuance matters.</p>
+              <p class="data-copy">02 / COMPARE TWO DESIGNS</p>
+              <p class="body-copy">Give one group the original page and another the prototype. Ask each reader to explain the process and point to the passage they relied on. Score correct details and unsupported claims separately.</p>
             </li>
             <li>
-              <p class="data-copy">03 / PARALLEL RESEARCH HARNESS &amp; RE-EVALUATION</p>
-              <p class="body-copy">Run the same questions repeatedly with recorded model versions, search settings and dates. Have a second reviewer code a sample independently. Compare new and unchanged topics, and track human review time and corrections alongside elapsed time.</p>
+              <p class="data-copy">03 / REPEAT THE AI CHECK</p>
+              <p class="body-copy">After publication, rerun the questions with recorded model versions, search settings and dates. Ask a second reviewer to check a sample independently. Compare changes in answers separately from changes in reader understanding.</p>
             </li>
           </ol>
         </section>
@@ -369,7 +369,7 @@ import '../../styles/journal.css';
       if (reframe) reframe.textContent = item.reframe;
       if (jump) {
         jump.setAttribute('href', `#${item.id}`);
-        jump.textContent = `Jump to Stage ${item.index} ↓`;
+        jump.textContent = document.documentElement.lang === 'zh-CN' ? `跳至第 ${item.index} 阶段 ↓` : `Jump to Stage ${item.index} ↓`;
       }
       if (preview && !reducedMotion.matches) {
         preview.getAnimations().forEach((a) => a.cancel());

@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+---
+<section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
+  <div>
+    <p class="eyebrow">Agent systems</p>
+    <h2 id="workflow-title">Turning judgment into <em>reusable workflows</em></h2>
+  </div>
+  <div class="notes-list">
+    <h3>Skills &amp; gated research harnesses</h3>
+    <p>Good AI workflows don’t rely on clever one-off prompts. After running three manual company studies, I encoded the evidence criteria into a structured multi-gate workflow—separating Orchestrator, Verifier, and Red-Team roles—so parallel agents could investigate Canva and GitLab under the same standard.</p>
+    <div class="workflow-steps">
+      <details open>
+        <summary><span>01</span>Encode epistemic standards &amp; gates</summary>
+        <p>Every consequential claim had to carry a primary source and an explicit tag—Fact, Interpretation, Hypothesis, or Limit. Separately, I distilled reviewed employee interviews into a reusable writing skill with gold examples, regression checks, and an editorial board that splits drafting from fact-checking.</p>
+      </details>
+      <details>
+        <summary><span>02</span>Run parallel agents on Canva &amp; GitLab</summary>
+        <p>One agent mapped what Canva exposes at each hiring stage; another traced how GitLab documents working practices in its handbook. Keeping the contract fixed let me compare which candidate questions public sources actually answer.</p>
+      </details>
+      <details>
+        <summary><span>03</span>Convert evidence into product entry points</summary>
+        <p>A handbook explains policy, not what happens when a new hire challenges an assumption. In the nine-page recruiting prototype, readers start from a concrete career trade-off and jump straight to verified stories from six employee interviews.</p>
+      </details>
+    </div>
+    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the research protocol &amp; skill workflow <Icon name="out"/></a>
+  </div>
+</section>
+<section class="build-notes frame" aria-labelledby="notes-title">
+  <div>
+    <p class="eyebrow">AI-Native PM OS</p>
+    <h2 id="notes-title">How I manage <em>AI teams</em></h2>
+  </div>
+  <div class="notes-list">
+    <section>
+      <h3>Red-team assumptions before writing code.</h3>
+      <p>I stop 20-minute “one-shot AI prototypes” cold. Before building, I explicitly instruct models to attack my product thesis, surface counter-evidence, and test real buyer behavior—which is how I caught that direct brand queries miss buyers comparing options in open recommendations.</p>
+    </section>
+    <section>
+      <h3>Run adversarial cross-agent QA.</h3>
+      <p>Never let the same agent grade its own work. I caught simulated answers before launch by auditing raw collection records, then brought in an independent coding agent as a hostile buyer and code red-team—exposing cloud database payload limits and webhook edge cases that passed 100% of local tests.</p>
+      <a href="/work/ai-price-check/#release">See the product &amp; QA decisions <Icon name="out"/></a>
+    </section>
+    <section>
+      <h3>Design deterministic guardrails &amp; clean OSS boundaries.</h3>
+      <p>I put deterministic code where LLM cost or hallucination would break trust: zero-LLM free tiers to protect unit economics, static-vs-rendered page comparison, verbatim quote verification, human arbitration on first-party conflicts, and strict permissive open-source license boundaries (MIT/Apache-2.0 only).</p>
+    </section>
+    <section>
+      <h3>Enforce single-source handoff &amp; release discipline.</h3>
+      <p>Across long multi-session builds, I coordinate Git, Linear, and single-source Markdown progress specs so fresh agent sessions never drift. After an early multi-branch regression in YUYE, I locked down pre-edit branch verification, test parity, and post-merge live checks.</p>
+      <a href="/work/yuye/#handoff">See the delivery &amp; release discipline <Icon name="out"/></a>
+    </section>
+  </div>
+</section>

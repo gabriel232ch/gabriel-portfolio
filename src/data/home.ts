@@ -13,7 +13,7 @@ export interface HomeArchiveItem {
 
 export const HOME_STATE = {
   profile: {
-    eyebrow: 'GO-TO-MARKET · AI PRODUCTS · EN / ZH',
+    eyebrow: 'AI PRODUCT DEVELOPMENT · EN / ZH',
     email: 'gabrielchen060@gmail.com',
     linkedin: 'https://www.linkedin.com/in/wentao-chen-476155367',
     github: 'https://github.com/gabriel232ch',
@@ -71,22 +71,26 @@ export const HOME_STATE = {
         org: 'Samsung · Home Appliances',
         role: 'Sales Operations Support Intern',
         period: '2025',
-        impact:
-          'I combined AVC/GfK data with internal sales records to identify a gap in 550–600 L refrigerators in South China. Two reports reached regional managers. I also audited price deviations above 40% and used Power Query to halve weekly reporting time from about two hours to one.',
+        impact: [
+          'I identified a gap in Samsung’s South China refrigerator lineup. The HQ lead shared my two reports with regional general managers for business reviews.',
+          'Each week I reviewed 4–5 transactions where the sale price differed from the recommended retail price by over 40%. I traced them to stores and sales reps and checked for subsidies, display units and promotions on older models. After reviewing my recommendations, management agreed to tighten oversight and avoid blanket commission cuts.',
+          'I tracked regional dealers’ weekly and monthly sales targets. For VP-level reviews, I summarized why dealers missed targets and what support they needed from HQ.',
+          'With Power Query, I streamlined how I cleaned, matched and summarized data for four channels’ weekly reports. That cut my prep time from about two hours to one per run.',
+        ],
       },
       {
         org: 'Quantitative Investment Firm',
         role: 'AI Brand Strategy Intern',
         period: '2026',
         impact:
-          'I compared 60 AI answers across 12 prompts and five platforms, interviewed employees and built a prototype to help candidates weigh their options.',
+          'I interviewed six employees, wrote six stories and designed a nine-page recruiting prototype around career decisions. I also checked how five AI platforms answered 12 candidate questions.',
       },
       {
         org: 'Avia Games',
         role: 'Business Development Intern',
         period: '2024–2025',
         impact:
-          'I organized 710+ quotes by location and venue features. During the project, negotiation success rose from about 30% to 50% and average exclusive booking costs fell by about 20%.',
+          'I contacted 650+ venues, visited 60+ and helped arrange shoots at over 70. I used 710+ quotes and partnership records to compare similar venues and negotiate off-peak bookings.',
       },
     ],
     alsoBuilt: [
@@ -116,7 +120,7 @@ export const HOME_STATE = {
       },
       {
         label: 'AI & WEB SYSTEMS',
-        value: 'AI Agent Workflows · LLM Evaluation Matrices · MCP Servers · Astro · Cloudflare Workers & D1',
+        value: 'AI Agent Workflows · Model evaluation · Codex · MCP · GitHub · Linear · Cloudflare',
       },
       {
         label: 'REMOTE & LANGUAGES',
@@ -158,7 +162,7 @@ export const HOME_STATE = {
       context: 'POSTGRESQL · PYTHON · TABLEAU · POWER BI',
       title: 'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
       samsung:
-        'At Samsung I worked with large sales files in Excel and Power Query. Olist gave me a different challenge. With nine files and 1.55 million rows, which problems would I ask an operations team to tackle first?',
+        'At Samsung, I used Power Query to prepare weekly sales reports across four channels. Olist gave me a different challenge. With nine files and 1.55 million rows, which problems would I ask an operations team to tackle first?',
       learning:
         'Six markets looked risky when I pooled eight months of orders. I split them by month, then checked the delivery and review timestamps. That last check changed what I thought a low score meant.',
       highlight: 'For orders that arrived at least eight days late, 1,678 of 1,723 selected reviews came in before delivery (97.39%).',
@@ -204,8 +208,8 @@ export const HOME_STATE = {
         'An early search turned up scattered, inconsistent facts. I interviewed employees and drafted six stories. Later, I tested 12 prompts on five platforms. I marked 40 of 60 answers as acknowledging at least one information gap.',
       turn: 'From ad-hoc inquiry to reusable AI workflows.',
       research:
-        'I used three reviewed drafts as examples for an AI writing guide. For the next set of company studies, I built a shared research checklist so parallel agents would collect comparable evidence.',
-      status: 'The prototype lets candidates explore a choice. Its effect on their decisions remains untested.',
+        'I turned three reviewed drafts into a writing guide and separated drafting from fact-checking. For a second set of company studies, I gave parallel AI agents a common research checklist.',
+      status: 'The nine-page prototype starts with a career choice and pairs it with a relevant employee story. I’d test whether a reader can describe the job accurately afterwards.',
       cta: 'Explore the research & workflows →',
       href: '/work/why-some-people-choose-smaller-companies/',
     },
@@ -216,12 +220,12 @@ export const HOME_STATE = {
       'A few things I want to keep here alongside the work. A night above Florence, a concert in Hong Kong and a dog on a train.',
     items: [
       { id: 'learning', label: 'Learning', value: 'Italian' },
-      { id: 'working', label: 'Working on', value: 'gabrielchen.me & YUYE finance MCP' },
+      { id: 'working', label: 'Working on', value: 'Testing how AI describes products to buyers' },
       { id: 'playing', label: 'Playing', value: 'Baldur’s Gate 3' },
       {
         id: 'thinking',
         label: 'Thinking about',
-        value: 'How AI agents can make rigorous business research repeatable',
+        value: 'Which decisions I want an AI assistant to leave to me',
       },
     ],
     personalMoments: {

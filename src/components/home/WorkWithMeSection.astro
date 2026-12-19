@@ -15,7 +15,9 @@ const { profile } = Astro.props;
   aria-labelledby="contact-title"
   data-home-contact
 >
-  <h2 id="contact-title">Get in <em>touch</em></h2>
+  <div><h2 id="contact-title">Get in <em>touch</em></h2>
+    <p class="invitation">I’m looking for an AI Product Manager or AI Agent PM role—especially on teams building commercial, globally oriented AI products. Happy to walk through my shipped systems, evaluation gates, or live demos.</p>
+  </div>
   <div class="contact-ways">
     <div class="home-contact__email-row">
       <a class="home-contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -40,14 +42,14 @@ const { profile } = Astro.props;
       if (!email) return;
       try {
         await navigator.clipboard.writeText(email);
-        button.textContent = 'Copied';
+        button.textContent = document.documentElement.lang === 'zh-CN' ? '已复制' : 'Copied';
       } catch {
         const range = document.createRange();
         range.selectNodeContents(document.querySelector('.home-contact__email')!);
         const selection = window.getSelection();
         selection?.removeAllRanges();
         selection?.addRange(range);
-        button.textContent = 'Copy manually';
+        button.textContent = document.documentElement.lang === 'zh-CN' ? '请手动复制' : 'Copy manually';
       } finally {
         clearTimeout(reset);
         reset = window.setTimeout(() => { button.textContent = original; }, 2500);

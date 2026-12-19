@@ -45,159 +45,118 @@ const evaluationUrl =
 
 export const SMALLER_COMPANIES_INQUIRY = {
   title: 'Why Do Some People Choose Smaller Companies?',
-  dek: 'An inquiry into AI visibility became a question about the information candidates need to decide—and the evidence companies can make easier to inspect.',
+  dek: 'I interviewed six employees and checked 60 AI answers. Then I designed a recruiting prototype around the decisions candidates face.',
   opening:
-    'I started by asking how AI described a company. Over roughly six weeks, that question kept changing.',
+    'Would a candidate find the firm in AI search? Over six weeks, that question kept changing. By the end, I wanted to know whether they could picture the work.',
   chapters: [
     {
       id: 'geo',
       heading: 'I first thought this was a GEO problem',
-      questionBefore:
-        'Would relevant AI answers mention the company, describe it accurately, and surface the facts it wanted candidates to know?',
-      evidenceOrProblem:
-        'I was new to GEO. I learned through practical examples and research, then ran an exploratory prompt test about mentions, descriptions, and the information shaping the answers.',
-      reframe:
-        'The early test was a way to learn what to investigate. It was not a clean numerical baseline.',
+      questionBefore: 'Would an AI assistant mention the firm when a candidate asked where to work?',
+      evidenceOrProblem: 'I ran an exploratory prompt test to see how AI described the employer and which sources it used.',
+      reframe: 'Could I verify the description myself?',
       body: [
-        'I used AI-assisted orientation, practical examples, and authoritative research to build an initial model of GEO before testing it.',
-        'The exploratory test asked what AI said about the company, whether those descriptions seemed accurate, and which sources or information appeared to shape the answer. I treated each response as a lead to inspect.',
+        'The goal of generative engine optimization (GEO) was visibility. But even a prominent mention was of little help if a reader had no way to check the details.',
       ],
       archiveHref: `${timelineUrl}#early-inquiry-geo-and-information-quality`,
     },
     {
       id: 'source-truth',
       heading: 'Which facts could a candidate verify?',
-      questionBefore:
-        'If an answer was absent or inaccurate, was the prompt the only thing that needed work?',
-      evidenceOrProblem:
-        'The early exploration and a review of available company information surfaced facts that were dispersed, inconsistent, or difficult to verify.',
-      reframe:
-        'Before optimizing what AI said, I needed to understand what information existed, how consistent it was, and which facts could be trusted.',
+      questionBefore: 'If the assistant gave two different answers, where could a candidate settle the question?',
+      evidenceOrProblem: 'The available company information was scattered. Some sources disagreed.',
+      reframe: 'Which facts mattered enough to affect someone’s decision to apply?',
       body: [
-        'I could see gaps in model answers and in the available company material. I couldn’t isolate whether the gaps came from the sources, the retrieval process or the model.',
-        'The work therefore moved from GEO output optimization toward information quality and a more dependable source of truth. This was an accumulation of signals, not a conclusion drawn from one test.',
+        'I began organizing a source of truth for the role. This gave me a way to separate gaps in public information from claims that needed checking against the original material.',
       ],
       archiveHref: `${timelineUrl}#early-inquiry-geo-and-information-quality`,
     },
     {
       id: 'positioning',
-      heading: 'Accurate facts still did not answer why anyone should care',
-      questionBefore:
-        'If the facts were clear, what might actually make a smaller organization compelling to the people it wanted to attract?',
-      evidenceOrProblem:
-        'A source of truth could improve consistency, but it could not establish what employees valued or what made a smaller organization compelling.',
-      reframe:
-        'The inquiry split into employee interviews and comparative research on smaller, high-impact organizations.',
+      heading: 'What drew people to a smaller firm?',
+      questionBefore: 'What made someone consider a role at a less familiar company?',
+      evidenceOrProblem: 'I combined employee interviews with comparative research on smaller organizations. My website review covered 71 pages across five employers.',
+      reframe: 'What could an outsider actually see?',
       body: [
-        'I began looking both inside and outside the organization. Interviews could help compare public claims with employees’ lived experience; external research could explore how smaller organizations built meaningful impact and attracted specialized talent.',
-        'The two directions asked different questions, but both challenged the assumption that a sharper positioning statement would be enough.',
+        'I interviewed six people about what they wanted to know before joining. In parallel, I looked for concrete examples of other firms showing the work their teams do.',
       ],
       archiveHref: smallCompanyResearchUrl,
     },
     {
       id: 'reality',
-      heading: 'A better story could not substitute for a stronger reality',
-      questionBefore:
-        'Could a clearer story make a company compelling if the underlying work and organization did not support it?',
-      evidenceOrProblem:
-        'The selected smaller organizations appeared compelling through capabilities, visible output, specialized leverage, reputation, or talent density—not narrative alone.',
-      reframe:
-        'Brand could amplify organizational reality, but the research did not support treating it as a substitute or a universal causal formula.',
+      heading: 'What a candidate can inspect',
+      questionBefore: 'What would count as evidence of a strong team?',
+      evidenceOrProblem: 'In the cases I reviewed, a candidate could inspect technical work, research output or the way a team organized its work.',
+      reframe: 'What did employees wish they had seen before applying?',
       body: [
-        'The comparison made me less confident in a positioning-first explanation. The organizations studied had concrete strengths that candidates could inspect, such as technical capability, visible output, or a focused operating model.',
-        'I began to think about attraction as part of a longer relationship between organizational reality, employee experience, reputation, and future output. That was a working pattern from selected cases, not a universal loop.',
+        'I used those examples to guide my search for evidence. A technical team, for instance, can let a candidate read the research it has published.',
       ],
       archiveHref: smallCompanyResearchUrl,
     },
     {
       id: 'information-gap',
-      heading: 'The interviews exposed an information-gap problem',
-      questionBefore:
-        'What had people wanted to know before they decided whether a role was worth pursuing?',
-      evidenceOrProblem:
-        'Interview evidence suggested that some people had lacked useful information about the real work, role expectations, work style, or internal environment before joining.',
-      reframe:
-        'Employee stories could help future candidates inspect reality and reduce avoidable information gaps.',
+      heading: 'What employees wished they had known',
+      questionBefore: 'Which questions were hard to answer from outside?',
+      evidenceOrProblem: 'Employees recalled uncertainty about role expectations, working habits and how projects moved forward.',
+      reframe: 'How quickly could a reader find the part of a story that answered their question?',
       body: [
-        'Some interview evidence suggested that clearer job information had helped people decide whether to apply. These accounts are not representative of every employee or candidate.',
-        'That changed the role of employee content in my mind. It was not only a way to prove a positioning; it could offer evidence that helps someone understand what a role may actually involve.',
+        'The six interviews gave me concrete topics. I could write about the experience of changing fields or getting a research idea tested.',
       ],
     },
     {
       id: 'query',
-      heading: 'If people search with questions, structure the content around questions',
-      questionBefore:
-        'How should the information be organized around the uncertainties candidates actually express?',
-      evidenceOrProblem:
-        'Candidates ask about specific concerns; an employee-story format does not necessarily answer those questions directly.',
-      reframe:
-        'The content unit shifted from an employee story to a candidate question supported by employee evidence.',
+      heading: 'Put the question first',
+      questionBefore: 'How would someone considering a career change find the relevant part of an interview?',
+      evidenceOrProblem: 'A profile organized by employee name makes the reader guess who faced a similar choice.',
+      reframe: 'What would an AI assistant tell someone asking the same question?',
       body: [
-        'I organized the content logic as Candidate Query → Direct Answer → Employee Evidence → Full Story.',
-        'That structure starts with the question a candidate is trying to resolve, then uses employee evidence to make the answer more concrete. The private interview material and story text remain private.',
+        'I used a consistent order for six stories. Candidate Query → Direct Answer → Employee Evidence → Full Story.',
+        'A reader can start with a question about changing fields, read the short answer and follow it to the experience behind it.',
       ],
       archiveHref: methodUrl,
     },
     {
       id: 'evaluation',
-      heading: 'Creating content was not enough; I needed to evaluate what models surfaced',
-      questionBefore:
-        'After making candidate-query-oriented content, what would models actually mention, cite, omit, or still fail to answer?',
-      evidenceOrProblem:
-        'The later baseline followed employee interviews, query-oriented content design, Golden Samples, a reusable writing process, and six story drafts.',
-      reframe:
-        'The evaluation tested a later content stage and had a different purpose from the early exploratory GEO test.',
+      heading: 'What did the answers leave out?',
+      questionBefore: 'When a candidate asked about the firm, what did the answer cite, omit or leave unresolved?',
+      evidenceOrProblem: 'With six story drafts ready, I built a comparison of model answers to candidate questions.',
+      reframe: 'How could a candidate get to the original evidence in a few steps?',
       body: [
-        'Once six story drafts existed, the question was no longer simply whether AI could mention the company. I wanted to inspect what answers surfaced, cited, omitted, or could not verify.',
-        'This later structured evaluation used multiple prompts and platforms. Its raw dataset remains private, and the observations are a diagnostic snapshot rather than proof that the content changed model behavior.',
-        'The early GEO exploration and this later query-content evaluation are separate research moments. The early test and information review contributed to the Source-of-Truth shift; the later matrix evaluated candidate-oriented content.',
-        'The matrix contains 12 prompts across five platforms, with one recorded row per prompt/platform cell. Model labels, web-search settings, and rerun status varied, so these are descriptive observations from a mixed-condition snapshot, not repeated independent trials or evidence that the content caused model behavior.',
+        'The initial exploration and this later check were separate research moments. Here I recorded one answer for each of 12 prompts across five platforms.',
+        'Model versions and search settings varied. The counts below describe that run, not repeated independent trials.',
       ],
       archiveHref: evaluationUrl,
     },
     {
       id: 'case-studies',
-      heading: 'A second round of external cases changed the question again',
-      questionBefore:
-        'How do companies make organizational reality legible enough for a candidate to judge what joining could mean?',
-      evidenceOrProblem:
-        'A later five-case employer-brand research program asked how evidence about work and organizational mechanisms reaches candidates.',
-      reframe:
-        'The focus shifted from finding a compelling claim toward making relevant evidence easier to inspect.',
+      heading: 'How other employers showed their work',
+      questionBefore: 'Where did candidates have to look for evidence?',
+      evidenceOrProblem: 'In a five-case study, I looked for evidence beyond recruiting pages. Technical articles, open-source projects and operating documents all showed different parts of the work.',
+      reframe: 'Which piece of evidence would be useful at the point of a decision?',
       body: [
-        'I kept this five-case study separate from the earlier research on smaller, high-impact organizations. The earlier work asked what made selected organizations compelling; this later set asked how companies made their operating reality legible to candidates.',
-        'The five cases were selected as a planned set, not assembled later to disprove earlier work. Their evidence appeared in many places, including research, technical output, open-source work, and operating documentation.',
-        'More information did not always make a decision easier. It could still be stale, hard to navigate, inconsistent, or poorly maintained.',
+        'I compared the paths to a source. A useful document can still be hard to find from the careers page, and an older one can describe a process that has since changed.',
       ],
       archiveHref: caseStudyUrl,
     },
     {
       id: 'decision-support',
-      heading: 'The working synthesis moved from persuasion toward decision support',
-      questionBefore:
-        'Could employer information help candidates judge fit instead of simply encouraging them to join?',
-      evidenceOrProblem:
-        'The cross-case synthesis made the candidate’s decision context more central, while leaving many choices personal and situational.',
-      reframe:
-        'A company can make relevant evidence easier to inspect; it cannot decide for a candidate what should matter.',
+      heading: 'Let candidates judge the fit',
+      questionBefore: 'Would a prospective researcher know how an idea moves into practice?',
+      evidenceOrProblem: 'A general claim about the culture leaves out who tests an idea, who reviews it and what happens if it fails.',
+      reframe: 'What if the first screen asked about a choice the reader was already making?',
       body: [
-        'I now see a company’s information environment as one part of mutual selection. Candidates can compare real work, role expectations, organizational mechanisms, and employee evidence against what matters to them.',
-        'This is a working interpretation of a bounded project, not a general theory of why people choose companies.',
+        'I used career changes and the path from research to implementation as entry points. Each asks for a different kind of employee experience.',
       ],
       archiveHref: `${caseStudyUrl}#working-model`,
     },
     {
       id: 'crossroads',
-      heading: 'The learning became a design question',
-      questionBefore:
-        'What would the experience look like if it started from the decision a candidate was already facing?',
-      evidenceOrProblem:
-        'A candidate may be weighing several paths and need evidence connected to that context, rather than another broad invitation to join.',
-      reframe:
-        'The concept starts at a career crossroads and surfaces relevant evidence and comparable lived experience.',
+      heading: 'A nine-page prototype',
+      questionBefore: 'How would a career changer enter the site?',
+      evidenceOrProblem: 'I designed a homepage, topic pages and employee stories around choices a candidate might recognize.',
+      reframe: 'Can a candidate explain the role in their own words after reading?',
       body: [
-        'I explored an interactive concept that begins with the candidate’s decision context, then connects it to relevant evidence and comparable lived experience.',
-        'The concept and interactive prototype are complete, and a direction was selected for continued internal work. It has not shipped publicly. It has not been validated through live candidate outcomes.',
+        'My interactive prototype lets the reader pick a situation, open a related question and follow a concise answer into a story. I kept the short answer and the source together so a reader could stop or go deeper.',
       ],
     },
   ] satisfies readonly InquiryChapter[],
@@ -205,10 +164,9 @@ export const SMALLER_COMPANIES_INQUIRY = {
     {
       id: 'first-landing-page',
       afterChapterId: 'evaluation',
-      heading: 'The first landing page organized the information, but not the framing',
+      heading: 'The first design grouped questions by topic',
       body: [
-        'The query-based content needed an interface. My first landing-page work organized how candidates could enter, how questions were grouped, and how direct answers related to fuller stories.',
-        'That made the material easier to navigate, but it did not yet resolve what the experience should help a candidate decide.',
+        'The first landing page connected questions to answers and full stories. It still left the candidate to choose a topic without knowing which would help them decide.',
       ],
     },
   ] satisfies readonly InquiryTransition[],
@@ -216,11 +174,11 @@ export const SMALLER_COMPANIES_INQUIRY = {
     {
       id: 'golden-samples-to-system',
       afterChapterId: 'query',
-      heading: 'Golden Samples became a reusable content process',
+      heading: 'What I taught the writing assistant',
       body: [
-        'The first article took roughly 2–3 hours of iterative work. As my judgment became clearer, the second and third took roughly 20–30 minutes each within the same working context.',
-        'I used those three successful outputs as Golden Samples, then extracted the repeated judgment into a reusable writing process. Human selection, iteration, and review remained part of the method.',
-        'After several rounds of refinement, the process could turn source material into usable drafts with little article-level re-teaching. It did not remove the need for human judgment.',
+        'The first draft took me roughly 2–3 hours of iteration. The next two took about 20–30 minutes each in the same session.',
+        'I used those three reviewed pieces as reference examples, or Golden Samples. I turned recurring editorial decisions into a guide for selecting material, drafting and checking the result.',
+        'I built a board to separate drafting from approval. If an interview lacked the detail to support a claim, an editor could request a follow-up before signing off.',
       ],
       archiveHref:
         `${PUBLIC_RESEARCH_ARCHIVE_URL}/blob/main/methods/golden_samples_to_reusable_system.md`,
@@ -228,11 +186,11 @@ export const SMALLER_COMPANIES_INQUIRY = {
     {
       id: 'manual-cases-to-harness',
       afterChapterId: 'case-studies',
-      heading: 'Repeated case research became a reusable protocol',
+      heading: 'How I compared parallel research',
       body: [
-        'The first case took roughly a day; the second and third took roughly half a day each as the method stabilized. Designing the research harness took most of a working day.',
-        'Two later cases were researched in parallel by separate agents and completed in roughly the same hour-plus window. These are approximate process observations, not a formal speedup measurement.',
-        'Reuse and scale were the original reasons to build the harness. More consistent execution also made the cases easier to compare and synthesize.',
+        'The first case took about a day. The next two took about half a day each. I spent most of another day writing a shared research protocol.',
+        'I gave separate agents the same questions and evidence requirements. The last two cases ran in parallel in a little over an hour. These are approximate timings, not a formal speedup measurement.',
+        'The shared format let me compare each claim with its source across cases.',
       ],
       archiveHref:
         `${PUBLIC_RESEARCH_ARCHIVE_URL}/blob/main/methods/manual_cases_to_research_harness.md`,
@@ -243,34 +201,34 @@ export const SMALLER_COMPANIES_INQUIRY = {
       {
         count: 7, total: 30,
         observation:
-          'The company appeared spontaneously in 7 of 30 outputs to prompts that did not name it: six Discovery outputs and one contextual Consideration mention.',
+          'The firm appeared in 7 of 30 answers to questions that left it unnamed.',
         scope:
-          'The 30 outputs cover six unnamed-company prompts across five platforms. The Consideration mention was contextual, not a recommendation.',
+          'Six mentions came during discovery. The seventh gave context during consideration.',
         archiveHref: evaluationUrl,
       },
       {
         count: 13, total: 60,
         observation:
-          '13 of 60 outputs were coded as citing an official company source with a URL; all 13 also mentioned the company.',
+          '13 of 60 answers linked to an official company source.',
         scope:
-          'This is a citation-presence code in one mixed-condition matrix. A cited URL does not establish that the answer’s claims were accurate.',
+          'I counted links separately from checking whether a claim was accurate.',
         archiveHref: evaluationUrl,
       },
       {
         count: 40, total: 60,
         observation:
-          '40 of 60 outputs were manually coded as expressing at least one information limitation; each positive code had an explanatory note.',
+          '40 of 60 answers acknowledged at least one gap in the available information.',
         scope:
-          'These are manual codes from the 60-row matrix. The checked source files record no inter-rater reliability measure.',
+          'I recorded a note for each gap. A second reviewer could check inter-rater agreement in a repeat study.',
         archiveHref: evaluationUrl,
       },
     ] satisfies readonly InquiryFinding[],
   },
   currentSynthesis:
-    'I now see employer information as a way to reduce information asymmetry and support mutual selection. Companies can make the work, expectations, organizational mechanisms, and relevant evidence easier to inspect. This remains a working interpretation, not a universal theory of why people choose companies.',
+    'The information asymmetry here is simple. Employees know how a team works. Applicants see a job description. I designed for mutual selection by giving applicants concrete examples they could use to assess the fit.',
   currentDesign:
-    'The current design is an interactive crossroads concept with a completed prototype and a direction selected for continued internal work. It has not shipped publicly. It has not been evaluated through live candidate outcomes.',
-  closing: 'This is where the question has taken me so far.',
+    'I completed the prototype for internal review. My next test would compare it with the original page and score how accurately readers explain the job, which sources they use and what questions remain.',
+  closing: 'The most useful question so far has been what a reader can verify on their own.',
   evidenceLinks: [
     { label: 'Project timeline', href: timelineUrl },
     { label: 'Earlier smaller-company research', href: smallCompanyResearchUrl },
