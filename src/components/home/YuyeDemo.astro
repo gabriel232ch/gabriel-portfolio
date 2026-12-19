@@ -31,9 +31,9 @@ const samples = [
 ---
 <article class="product" id="yuye" aria-labelledby="product-title" data-home-motion>
   <div class="frame">
-    <p class="eyebrow">YUYE <span>/</span> Personal finance</p>
+    <p class="eyebrow">YUYE <span>/</span> Full-stack AI product</p>
     <Title id="product-title">A ledger that <em>asks first.</em></Title>
-    <p class="case-dek">Friends found my ledger cluttered. I simplified the web version to one sentence and an editable draft. Try moving the metro fare from Shopping to Transport.</p>
+    <p class="case-dek">A multi-currency personal ledger on Cloudflare Pages + D1 with WebAuthn Passkey login and an independent ChatGPT MCP server. Redesigned around an Italian coastal gallery and a single-sentence postcard—always previewing budget impact before writing.</p>
     <div class="demo" data-home-motion aria-label="YUYE sample transaction">
       <svg class="filaments" viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
         {Array.from({length:46}, (_,i) => <path d={`M-4 ${105+7*i} C280 ${775-12*i},450 ${-400+8*i},800 300 S1250 ${940-15*i},1604 ${170+6*i}`}/>)}
@@ -63,14 +63,39 @@ const samples = [
         </div>
       </div>
     </div>
-    <small class="disclaimer">Sample entries · Runs in your browser</small>
-    {!standalone && <a class="yuye-link" href="/work/yuye/">How I simplified the first entry <Icon name="out"/></a>}
+    <small class="disclaimer">Interactive browser demo · Try switching Metro to Transport or confirming a transfer</small>
+    {!standalone && (
+      <figure class="yuye-showcase" aria-label="YUYE December 2026 live interface preview">
+        <div class="yuye-frames">
+          <img
+            class="yuye-shot yuye-shot--desktop"
+            src="/work/yuye/yuye-gallery-desktop.webp"
+            width="1600"
+            height="711"
+            loading="lazy"
+            decoding="async"
+            alt="YUYE desktop interface in an Italian coastal gallery theme with a Venetian plaster spending card, natural-language entry bar, and an Amalfi terrace illustration."
+          />
+          <img
+            class="yuye-shot yuye-shot--mobile"
+            src="/work/yuye/yuye-gallery-mobile.webp"
+            width="780"
+            height="1688"
+            loading="lazy"
+            decoding="async"
+            alt="YUYE mobile iOS interface showing the coastal terrace header, monthly spending summary, natural-language input, and bottom navigation bar."
+          />
+        </div>
+        <figcaption>Live UI redesign (Dec 2026) · Italian coastal gallery, hero natural-language postcard &amp; streamlined iOS layout (synthetic demo data)</figcaption>
+      </figure>
+    )}
+    {!standalone && <a class="yuye-link" href="/work/yuye/">Explore architecture, MCP safety &amp; Dec 2026 redesign <Icon name="out"/></a>}
     <details class="market-notes">
-      <summary>Why I added a preview <span aria-hidden="true"></span></summary>
+      <summary>Why preview-before-write matters <span aria-hidden="true"></span></summary>
       <div>
-        <p>Moving $50 into savings can look like a $50 expense. A coffee abroad can end up in the wrong currency. Both mistakes distort the budget.</p>
-        <p>In my personal version, ChatGPT reads text or a screenshot and prepares a draft through MCP. I check the amount, currency and effect on spending before I approve the entry. The web trial starts with a rule-based draft and works without MCP.</p>
-        <small>Personal project · Cloudflare Pages, D1 and MCP</small>
+        <p>Moving $50 into savings changes two balances without adding to spending. A prepaid pass moves cash today, while real consumption happens later. Mixing those up silently corrupts every budget metric.</p>
+        <p>In production, ChatGPT parses text or screenshots and submits structured drafts via an independent MCP server; every write requires explicit approval and uses idempotent keys against retries. The web postcard starts with fast local rules so anyone can test without configuring an assistant.</p>
+        <small>Live full-stack product · Cloudflare Pages, D1, WebAuthn Passkey &amp; MCP v1.3</small>
       </div>
     </details>
   </div>

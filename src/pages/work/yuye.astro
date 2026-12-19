@@ -5,36 +5,68 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
 <ProductCase product="yuye">
   <YuyeDemo standalone slot="demo"/>
   <section id="first-entry">
-    <div><p class="eyebrow">01 / User feedback</p><h2>My everyday view was <em>too much.</em></h2></div>
+    <div><p class="eyebrow">01 / Redesign &amp; craft</p><h2>From power-user clutter to <em>a sunlit postcard.</em></h2></div>
     <div>
-      <p>I built YUYE because I was juggling accounts in several currencies. I wanted to send ChatGPT a screenshot of a purchase and ask what I had left to spend.</p>
-      <p>Friends trying my setup found it cluttered. I was showing them everything I used to reconcile accounts before they’d recorded a single purchase. I cut the web trial down to a first task. Type one sentence, check the amount and category, then save.</p>
-      <dl class="comparison">
-        <div><dt>My daily ledger</dt><dd>ChatGPT interprets a screenshot or text. MCP connects the draft to my ledger. I approve each write.</dd></div>
-        <div><dt>Web trial</dt><dd>Local rules prepare an editable draft. AI can help with harder inputs. The basic flow works without setting up an assistant.</dd></div>
-      </dl>
+      <p>I built YUYE to manage multi-currency accounts and send ChatGPT a receipt screenshot to ask how much budget remained. When friends tested my personal dashboard, they told me immediately it felt cluttered—I was exposing full account reconciliation before they had logged a single expense.</p>
+      <p>In December 2026 I redesigned YUYE around an Italian coastal gallery aesthetic and a single-sentence hero postcard. I removed bulky filter boxes on mobile, tuned iOS viewport handling, and turned the first minute into one calm step: type one sentence, inspect the illustrated draft postcard, adjust any chip, and confirm.</p>
+      <figure class="yuye-case-gallery" aria-label="YUYE December 2026 desktop, postcard preview, and mobile interface">
+        <img
+          class="yuye-shot"
+          src="/work/yuye/yuye-gallery-desktop.webp"
+          width="1600"
+          height="711"
+          loading="lazy"
+          decoding="async"
+          alt="YUYE desktop overview featuring the Venetian plaster spending card, natural-language input bar, and Amalfi terrace artwork."
+        />
+        <img
+          class="yuye-shot"
+          src="/work/yuye/yuye-postcard-preview.webp"
+          width="1200"
+          height="402"
+          loading="lazy"
+          decoding="async"
+          alt="YUYE natural-language postcard preview showing a parsed 38 yuan iced latte entry with editable category, account, and budget chips before committing."
+        />
+        <div class="yuye-case-mobile-row">
+          <img
+            class="yuye-shot yuye-shot--case-mobile"
+            src="/work/yuye/yuye-gallery-mobile.webp"
+            width="780"
+            height="1688"
+            loading="lazy"
+            decoding="async"
+            alt="YUYE iOS mobile layout with coastal terrace header, monthly spending readout, natural-language entry box, and five-tab navigation."
+          />
+          <dl class="comparison yuye-modes">
+            <div><dt>Personal daily mode</dt><dd>ChatGPT reads screenshots or text and submits structured drafts via an independent MCP server. I approve every write.</dd></div>
+            <div><dt>Zero-setup web postcard</dt><dd>Fast local deterministic rules generate an editable illustrated draft with optional AI parsing—no assistant setup required.</dd></div>
+          </dl>
+        </div>
+        <figcaption>Live YUYE interface (Dec 2026) running on synthetic demo data—no private account balances exposed.</figcaption>
+      </figure>
     </div>
   </section>
   <section id="rules">
-    <div><p class="eyebrow">02 / Product rules</p><h2>What counts as <em>spending?</em></h2></div>
+    <div><p class="eyebrow">02 / MCP safety &amp; domain model</p><h2>What counts as <em>spending?</em></h2></div>
     <div>
-      <p>Moving $50 to savings changes two balances and adds nothing to spending. A prepaid purchase moves cash today, but I want the cost to show up when I use the credit. I made those rules explicit in my personal ledger.</p>
-      <p>The preview shows how the entry affects the budget. If the same confirmation request is retried, the ledger records it once. Two separately approved drafts stay separate because two identical purchases can both be real.</p>
-      <p class="method-note">The demo combines an editable category with a transfer example using fictional entries. It runs locally and resets on reload.</p>
+      <p>Accounting precision is where casual AI finance wrappers break down. Moving $50 to savings changes two account balances and adds $0 to spending. Buying a prepaid pass moves cash today, while real expense should hit the budget only when the credit is consumed. Multi-currency accounts stay isolated in native currencies instead of silently mixing rates.</p>
+      <p>Every AI write through MCP follows a strict preview-then-confirm contract showing exact budget impact before committing. Idempotency keys ensure network retries never double-book a transaction, while two separately confirmed drafts remain distinct because two real identical purchases can legitimately happen on the same day.</p>
+      <p class="method-note">The interactive card at the top runs locally in your browser with fictional entries and resets on reload.</p>
     </div>
   </section>
   <section id="handoff">
-    <div><p class="eyebrow">03 / Delivery</p><h2>A feature went <em>missing.</em></h2></div>
+    <div><p class="eyebrow">03 / Full-stack delivery</p><h2>Built to ship, <em>verified to last.</em></h2></div>
     <div>
-      <p>I worked with Codex across several branches. A version mismatch dropped features I had already tested. I restored the account breakdown, mobile daily chart and natural language entry, then wrote down a release check for future sessions.</p>
-      <p>Start from the current code. Check earlier flows alongside the new one. Compare the tested version with the one that ships. I keep a handoff note so a fresh session can check what still needs work.</p>
+      <p>YUYE runs as a real production system on Cloudflare Pages and D1 with isolated staging and production databases, single-owner DB-backed authentication plus WebAuthn Passkey login, an independently deployed ChatGPT MCP server (v1.3+), and 120+ automated tests covering ledger invariants, auth, and MCP actions.</p>
+      <p>Earlier in the build, coordinating coding agents across multiple branches caused a version mismatch that briefly dropped tested features. I recovered the missing flows and turned that lesson into strict engineering governance: a single-main release workflow, pre-edit working-tree checks, regression parity checks, and explicit handoff notes for every fresh agent session.</p>
     </div>
   </section>
-  <section>
-    <div><p class="eyebrow">04 / Next user test</p><h2>Can I stay <em>quiet?</em></h2></div>
+  <section id="next-test">
+    <div><p class="eyebrow">04 / Next user validation</p><h2>Can a new user finish <em>without hints?</em></h2></div>
     <div>
-      <p>I’ll ask a returning tester to record a metro ride, correct its category and save it without a walkthrough. I’ll watch where they pause, whether they need a hint and which category ends up in the ledger.</p>
-      <p>If they miss the wrong category, I’ll make the draft easier to check before I try to make entry faster.</p>
+      <p>Next I’ll ask a returning tester to record an expense on the redesigned mobile flow, spot and correct a wrong category on the postcard, and commit it with zero verbal coaching—watching where they pause and whether the budget impact is obvious.</p>
+      <p>If testers miss a misclassified field, I’ll make draft verification sharper before optimizing raw entry speed.</p>
     </div>
   </section>
 </ProductCase>

@@ -63,7 +63,36 @@
 .verdict strong {display:block;color:var(--stamp);font-size:1.12em;line-height:1.2;margin-bottom:.3em;}
 .verdict p {min-height:2.8em;font-size:.96em;text-wrap:pretty;}
 /* The demo stays paper-coloured in both themes. */
-.yuye-link {margin:1.2rem auto 0;width:fit-content;justify-content:center;}
+.yuye-showcase {
+  width:min(88%,62rem);margin:clamp(2.2rem,4.2vw,4rem) auto 0;text-align:left;
+}
+.yuye-frames {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14.5rem);gap:clamp(.9rem,2vw,1.6rem);align-items:start;
+}
+.yuye-shot {
+  display:block;width:100%;height:auto;border-radius:.75rem;
+  border:1px solid #ffffff38;background:#faf8f3;
+  box-shadow:0 1.6rem 3.8rem -1.4rem #0710489c;
+}
+.yuye-frames .yuye-shot--desktop {height:auto;}
+.yuye-frames .yuye-shot--mobile {height:auto;aspect-ratio:780/1360;object-fit:cover;object-position:top center;}
+.yuye-showcase figcaption {
+  margin-top:.85rem;text-align:center;font:430 .9rem/1.45 var(--font-numeric);color:#e2e7ff;
+}
+.yuye-case-gallery {
+  margin:2rem 0 0;display:grid;gap:1.25rem;
+}
+.yuye-case-gallery .yuye-shot {
+  border-color:var(--hairline);box-shadow:0 1rem 2.6rem -1.2rem rgba(18,22,38,.18);
+}
+.yuye-case-mobile-row {
+  display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:1.5rem;align-items:start;
+}
+.yuye-case-mobile-row .yuye-modes {margin:0;}
+.yuye-case-gallery figcaption {
+  font:430 .92rem/1.5 var(--font-numeric);color:var(--ink-muted);
+}
+.yuye-link {margin:1.5rem auto 0;width:fit-content;justify-content:center;}
 .yuye-link+.market-notes {margin-top:.15rem;}
 .ticket .draft-category:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-bottom:.62rem;}
 .draft-category select {min-height:44px;max-width:65%;padding:.38em .48em;font:inherit;border:1px solid #17203a54;border-radius:.4rem;color:#17203a;background:#fffefa;color-scheme:light;}
@@ -136,6 +165,11 @@
   .ticket .sample-pick button {padding-inline:.85rem;}
   .price-end a {font-size:.96rem;}
   .yuye-link {font-size:1rem;}
+  .yuye-showcase {width:100%;}
+  .yuye-frames {grid-template-columns:minmax(0,1fr);}
+  .yuye-frames .yuye-shot--mobile {max-width:16.5rem;max-height:none;margin-inline:auto;}
+  .yuye-case-mobile-row {grid-template-columns:minmax(0,1fr);}
+  .yuye-case-mobile-row .yuye-shot--case-mobile {max-width:16.5rem;margin-inline:auto;}
 }
 @media (max-width:24rem) {
   .ticket .sample-pick button {padding-inline:.62rem;font-size:.86rem;}

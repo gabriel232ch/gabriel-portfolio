@@ -3,62 +3,52 @@ import Icon from './Icon.astro';
 ---
 <section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
   <div>
-    <p class="eyebrow">Agent orchestration</p>
-    <h2 id="workflow-title">How I run <em>parallel research</em></h2>
+    <p class="eyebrow">Agent systems</p>
+    <h2 id="workflow-title">Turning judgment into <em>reusable workflows</em></h2>
   </div>
   <div class="notes-list">
-    <h3>Research across five companies</h3>
-    <p>How much can a candidate learn about a job from a company website? After three case studies, I wrote a common brief so separate agents could research Canva and GitLab in parallel.</p>
+    <h3>Skills &amp; gated research harnesses</h3>
+    <p>Good AI workflows don’t rely on clever one-off prompts. After running three manual company studies, I encoded the evidence criteria into a structured multi-gate workflow—separating Orchestrator, Verifier, and Red-Team roles—so parallel agents could investigate Canva and GitLab under the same standard.</p>
     <div class="workflow-steps">
       <details open>
-        <summary><span>01</span>Set the evidence standard</summary>
-        <p>Each agent had to cite a primary source and explain what a candidate could verify. A company saying it welcomes new ideas tells a candidate less than an example of how a proposal was reviewed.</p>
+        <summary><span>01</span>Encode epistemic standards &amp; gates</summary>
+        <p>Every consequential claim had to carry a primary source and an explicit tag—Fact, Interpretation, Hypothesis, or Limit. Separately, I distilled reviewed employee interviews into a reusable writing skill with gold examples, regression checks, and an editorial board that splits drafting from fact-checking.</p>
       </details>
       <details>
-        <summary><span>02</span>Run two cases in parallel</summary>
-        <p>One agent mapped the information Canva provides at each hiring stage. Another traced how GitLab documents its working practices. I compared which questions each source could answer.</p>
+        <summary><span>02</span>Run parallel agents on Canva &amp; GitLab</summary>
+        <p>One agent mapped what Canva exposes at each hiring stage; another traced how GitLab documents working practices in its handbook. Keeping the contract fixed let me compare which candidate questions public sources actually answer.</p>
       </details>
       <details>
-        <summary><span>03</span>Decide what to use</summary>
-        <p>A handbook explains how a process should work. A candidate asking what happened to a new hire’s idea needs a specific example. In my recruiting prototype, readers can start with a question and go straight to a story from six employee interviews.</p>
+        <summary><span>03</span>Convert evidence into product entry points</summary>
+        <p>A handbook explains policy, not what happens when a new hire challenges an assumption. In the nine-page recruiting prototype, readers start from a concrete career trade-off and jump straight to verified stories from six employee interviews.</p>
       </details>
     </div>
-    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the research protocol <Icon name="out"/></a>
+    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the research protocol &amp; skill workflow <Icon name="out"/></a>
   </div>
 </section>
 <section class="build-notes frame" aria-labelledby="notes-title">
   <div>
-    <p class="eyebrow">Product decisions</p>
-    <h2 id="notes-title">From idea <em>to launch</em></h2>
+    <p class="eyebrow">AI-Native PM OS</p>
+    <h2 id="notes-title">How I manage <em>AI teams</em></h2>
   </div>
   <div class="notes-list">
     <section>
-      <h3>Ask what a buyer would actually do.</h3>
-      <p>I ask AI to challenge my assumptions before I build. For the pricing test, asking about a product by name left out buyers who were still comparing options. I added recommendation questions to see what they would hear.</p>
+      <h3>Red-team assumptions before writing code.</h3>
+      <p>I stop 20-minute “one-shot AI prototypes” cold. Before building, I explicitly instruct models to attack my product thesis, surface counter-evidence, and test real buyer behavior—which is how I caught that direct brand queries miss buyers comparing options in open recommendations.</p>
     </section>
     <section>
-      <h3>Decide when a report is ready.</h3>
-      <p>I paused publication when I learned the first report used simulated answers. I repeated the test in fresh sessions and checked all 16 responses against their sources. I bring in other models to question uncertain findings, then check the evidence myself.</p>
-      <a href="/work/ai-price-check/#release">See the release decision <Icon name="out"/></a>
+      <h3>Run adversarial cross-agent QA.</h3>
+      <p>Never let the same agent grade its own work. I caught simulated answers before launch by auditing raw collection records, then brought in an independent coding agent as a hostile buyer and code red-team—exposing cloud database payload limits and webhook edge cases that passed 100% of local tests.</p>
+      <a href="/work/ai-price-check/#release">See the product &amp; QA decisions <Icon name="out"/></a>
     </section>
     <section>
-      <h3>What does the source actually show?</h3>
-      <p>The price on a page can change after its scripts run. I used the open-source tool Crawl4AI to compare the initial HTML with the rendered page. If the pricing page and help center list different amounts, the report shows both and asks the team to confirm.</p>
+      <h3>Design deterministic guardrails &amp; clean OSS boundaries.</h3>
+      <p>I put deterministic code where LLM cost or hallucination would break trust: zero-LLM free tiers to protect unit economics, static-vs-rendered page comparison, verbatim quote verification, human arbitration on first-party conflicts, and strict permissive open-source license boundaries (MIT/Apache-2.0 only).</p>
     </section>
     <section>
-      <h3>Turn editorial judgment into a skill.</h3>
-      <p>I turned three reviewed interviews into a writing skill and built an editorial board that keeps drafting separate from fact-checking. When a claim lacks detail, an editor can send it back for another interview.</p>
-      <a href="/work/why-some-people-choose-smaller-companies/#golden-samples-to-system">See the interview workflow <Icon name="out"/></a>
-    </section>
-    <section>
-      <h3>Test the first minute of use.</h3>
-      <p>Friends trying YUYE found my daily dashboard overwhelming. I simplified the web trial to one sentence and an editable preview. It needs no MCP setup. I kept the approval step because a transfer mistaken for spending changes the budget.</p>
-      <a href="/work/yuye/#first-entry">See the first-entry redesign <Icon name="out"/></a>
-    </section>
-    <section>
-      <h3>Check what actually shipped.</h3>
-      <p>When a release of YUYE lost earlier features, I wrote a handoff checklist for Codex. Before editing, check the working directory, branch and latest changes. At the end, verify the merged version, report test results and note what’s still open.</p>
-      <a href="/work/yuye/#handoff">See what I changed <Icon name="out"/></a>
+      <h3>Enforce single-source handoff &amp; release discipline.</h3>
+      <p>Across long multi-session builds, I coordinate Git, Linear, and single-source Markdown progress specs so fresh agent sessions never drift. After an early multi-branch regression in YUYE, I locked down pre-edit branch verification, test parity, and post-merge live checks.</p>
+      <a href="/work/yuye/#handoff">See the delivery &amp; release discipline <Icon name="out"/></a>
     </section>
   </div>
 </section>

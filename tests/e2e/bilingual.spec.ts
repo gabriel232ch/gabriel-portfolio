@@ -107,15 +107,15 @@ test('each home page opens with two product demos and links to the first market 
     const cover = page.locator('.intro-copy');
     await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /从商业问题到\s*AI 产品/ : 'Building AI products');
     await expect(cover).not.toContainText(/Gabriel Chen|陈文涛|University|大学/);
-    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /大模型.*GitHub/ : /model releases.*GitHub/);
+    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /GTM.*AI 产品经理/ : /AI Product Manager.*GTM/);
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
-      ? ['AI 搜索评测', '余页 · AI 记账', '多 Agent 协作']
-      : ['AI Search Evaluation', 'YUYE Ledger', 'Multi-agent Research']);
+      ? ['海外 B2B · AI 搜索诊断', '余页 YUYE · AI 原币账本', 'AI-Native 研发与治理']
+      : ['AI Search Diagnostics', 'YUYE · AI Ledger', 'AI-Native Workflow']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/4 个平台.*16 条回答/, /MCP.*确认/, /Canva.*GitLab/]
-      : [/16 answers.*platforms/, /MCP.*approval/, /Canva.*GitLab/]);
+      ? [/零 LLM.*质检/, /意式画廊.*MCP/, /红队前置.*研究框架/]
+      : [/Zero-LLM.*cross-agent QA/, /Italian gallery.*MCP/, /Red-team.*harnesses/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -126,7 +126,7 @@ test('each home page opens with two product demos and links to the first market 
     await expect(outreach).toHaveAttribute('href', prefix + '/work/ai-price-check/#outreach');
     await outreach.click();
     await expect(page.locator('#outreach')).toBeInViewport();
-    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在用户' : 'prospective users');
+    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在 B2B 团队' : 'prospective teams');
   }
 });
 
