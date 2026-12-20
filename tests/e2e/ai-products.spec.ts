@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', {name: /AI Search Diagnostics.*Inspect demo/}).click();
+  await page.getByRole('link', {name: /AI Search Check.*Try the check/}).click();
   await expect(page.locator('#price-check')).toBeFocused();
   await expect(page.locator('#price-title')).toBeInViewport();
   const proof = page.locator('[data-proof]');
@@ -17,9 +17,9 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await proof.getByRole('button',{name:'1. Budget query'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await page.getByRole('link', { name:'Product architecture & quality gates' }).click();
+  await page.getByRole('link', { name:'Why I cut the 0–100 score' }).click();
   await expect(page.locator('#release')).toContainText('zero LLM API calls');
-  await expect(page.locator('#evaluation')).toContainText('16-answer exploratory run');
+  await expect(page.locator('#evaluation')).toContainText('16-answer run');
   await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
   await page.getByRole('link',{name:'Try YUYE'}).click();
   await expect(page).toHaveURL(/work\/yuye\/$/);

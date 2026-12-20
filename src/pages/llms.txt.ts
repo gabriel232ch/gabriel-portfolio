@@ -12,14 +12,14 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> AI Product Manager combining commercial & sales-operations analysis with full-stack AI execution. I define buyer-facing AI products, deterministic guardrails, and multi-agent workflows—and ship them to production.
+> AI Product Manager portfolio: shipped AI web products, deterministic factual guardrails, ChatGPT MCP workflows, and commercial analysis.
 
 ## AI product work
 
-- B2B AI search diagnostics (anonymized) — Independent overseas B2B product built around verifiable claims instead of black-box 0–100 scores. Combines a zero-LLM free entry check (protecting unit economics), four-platform buyer-intent evaluation, deterministic verbatim & first-party conflict gates, and adversarial cross-agent QA. Brand, niche, pricing figures, and exact stack are anonymized.
-- YUYE (full-stack AI ledger) — Production multi-currency personal finance app on Cloudflare Pages + D1 with WebAuthn Passkey auth, an independent ChatGPT MCP server (v1.3+) enforcing preview-before-write and idempotency, prepaid-entitlement accounting rules, and a December 2026 Italian coastal gallery & natural-language postcard redesign.
-- AI-native workflow & agent governance — Red-team-first product specs, adversarial cross-agent QA, reusable editorial skills with gold examples and regression checks, a multi-gate research harness validated on Canva and GitLab, and single-source Markdown/Linear/Git release governance. See https://gabrielchen.me/#workflow.
-- Candidate information research — Six employee interviews, 60 cross-platform AI answer evaluations, and a nine-page decision-driven recruiting prototype.
+- B2B AI search check (anonymized) — Independent overseas B2B product built without black-box 0–100 scores. Uses a zero-LLM free check to keep costs flat, tests buyer-intent queries across four platforms, verifies quotes verbatim, holds conflicting official pages for human review, and went through independent cross-model QA. Brand, niche, pricing figures, and exact stack are anonymized.
+- YUYE (personal ledger) — Live multi-currency finance app on Cloudflare Pages and D1 with WebAuthn Passkey login, an independent ChatGPT MCP server (v1.3+) enforcing preview-before-write and idempotency, prepaid-entitlement accounting rules, and a December 2026 Italian coastal gallery postcard redesign.
+- Working with AI — Red-team reviews before writing code, independent cross-model QA, reusable writing skills with gold examples and regression checks, a multi-step research workflow tested in parallel on Canva and GitLab, and single-source Markdown/Linear/Git release habits. See https://gabrielchen.me/#workflow.
+- Candidate information research — Six employee interviews, 60 cross-platform AI answer evaluations, and a nine-page recruiting prototype built around real career trade-offs.
 
 ## Market experience and research
 

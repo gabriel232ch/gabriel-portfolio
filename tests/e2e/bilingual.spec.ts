@@ -38,11 +38,11 @@ test('switching languages keeps the chosen quote and the conflicting source', as
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
   await expect(page.locator('[data-question]')).toContainText('每年多少钱');
-  await expect(page.locator('.verdict strong')).toContainText('交人裁定');
+  await expect(page.locator('.verdict strong')).toContainText('留给团队确认');
   await page.locator('.prompt-picker button').nth(1).click();
-  await expect(page.locator('.verdict strong')).toContainText('报价准确');
+  await expect(page.locator('.verdict strong')).toContainText('直接问答对了');
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('.verdict strong')).toContainText('引用旧价');
+  await expect(page.locator('.verdict strong')).toContainText('引用了旧价');
 });
 
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
@@ -110,11 +110,11 @@ test('each home page opens with two product demos and links to the first market 
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
-      ? ['海外 B2B · AI 搜索诊断', '余页 YUYE · AI 原币账本', 'AI-Native 研发与治理']
-      : ['AI Search Diagnostics', 'YUYE · AI Ledger', 'AI-Native Workflow']);
+      ? ['AI 搜索查错（脱敏）', '余页 · AI 记账', '怎么用 AI 干活']
+      : ['AI Search Check', 'YUYE Ledger', 'Working with AI']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/零 LLM.*质检/, /意式画廊.*MCP/, /红队前置.*研究框架/]
-      : [/Zero-LLM.*cross-agent QA/, /Italian gallery.*MCP/, /Red-team.*harnesses/]);
+      ? [/免费查错.*挑刺/, /明信片草稿.*MCP/, /挑方案毛病.*Skill/]
+      : [/Zero-LLM.*cross-model QA/, /postcard draft.*MCP/, /Red-team.*skills/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -125,7 +125,7 @@ test('each home page opens with two product demos and links to the first market 
     await expect(outreach).toHaveAttribute('href', prefix + '/work/ai-price-check/#outreach');
     await outreach.click();
     await expect(page.locator('#outreach')).toBeInViewport();
-    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在 B2B 团队' : 'prospective teams');
+    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在团队' : 'prospective teams');
   }
 });
 
@@ -180,7 +180,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const initial = await question.allTextContents();
   await quote.getByRole('button', {name:'② 直接问价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$120');
-  await quote.getByRole('button', {name:'③ 官网冲突'}).click();
+  await quote.getByRole('button', {name:'③ 官网打架'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await quote.getByRole('button', {name:'① 按预算推荐'}).click();
   await expect(question).toHaveText(initial);

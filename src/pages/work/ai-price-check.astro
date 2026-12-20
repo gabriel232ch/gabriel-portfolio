@@ -5,37 +5,37 @@ import PriceCheck from '../../components/home/PriceCheck.astro';
 <ProductCase product="ai-price-check">
   <PriceCheck standalone slot="demo"/>
   <section id="release">
-    <div><p class="eyebrow">01 / Product definition</p><h2>Reject black-box scores. <em>Ship checkable proof.</em></h2></div>
+    <div><p class="eyebrow">01 / Product definition</p><h2>Cut the 0–100 score. <em>Point to the broken page.</em></h2></div>
     <div>
-      <p>When an AI assistant quotes an outdated price to a prospective buyer, which exact page should the product team fix? Most tools in this category either sell expensive enterprise dashboards around opaque 0–100 vanity scores, or track brand mentions without checking factual accuracy.</p>
-      <p>I designed and shipped an independent B2B web product around two product principles: unit economics first, and verifiable evidence over scores. The public entry check runs with zero LLM API calls so burst traffic never breaks unit economics, while deep evaluation focuses on buyer-intent questions paired with concrete, source-linked fixes.</p>
-      <p class="method-note">Disclosure boundary: brand identity, specific niche cut, pricing figures, and exact open-source stack are anonymized here to protect an active commercial exploration.</p>
+      <p>If an AI assistant tells a buyer the wrong price, a 0–100 score still leaves the team asking one question: which page do we edit? Most tools in this space either charge enterprise fees for opaque dashboards, or track brand mentions without checking whether the facts are right.</p>
+      <p>I built an independent B2B web product around two practical constraints. First, the free check makes zero LLM API calls, because a viral traffic spike would wipe out margins if every free visit hit a paid model. Second, the paid report drops vanity scores and pairs each buyer question with the exact cited page to fix.</p>
+      <p class="method-note">Note on scope: brand name, niche angle, pricing figures, and exact open-source stack are anonymized here while commercial exploration is ongoing.</p>
     </div>
   </section>
   <section id="evaluation">
-    <div><p class="eyebrow">02 / Reliability &amp; guardrails</p><h2>Buyer intent &amp; <em>deterministic gates.</em></h2></div>
+    <div><p class="eyebrow">02 / Evaluation &amp; guardrails</p><h2>Direct queries pass. <em>Shortlist queries drift.</em></h2></div>
     <div>
-      <p>Testing only a brand’s own name misses the error a buyer meets while building a shortlist. In an early four-platform, four-intent sample (one run per slot), changing how the buyer asked immediately exposed the drift:</p>
+      <p>Teams usually test AI by typing their own product name. Buyers building a shortlist rarely ask that way. In a four-platform, four-intent exploratory run (one run per slot), changing the question exposed the gap immediately:</p>
       <dl class="comparison">
         <div><dt>Direct price question</dt><dd><strong>4 of 4</strong> quoted the current annual fee</dd></div>
         <div><dt>Open recommendation</dt><dd><strong>2 of 4</strong> cited a previous price</dd></div>
       </dl>
-      <p>To prevent model hallucinations from leaking into deliverables, I specified hard deterministic quality gates: comparing raw static HTML against browser-rendered pages to catch client-side pricing blindness, enforcing verbatim quote matching against captured answers, supporting honest zero-issue reports, and forcing human arbitration whenever first-party official pages contradict each other.</p>
-      <p class="method-note">Single-brand 16-answer exploratory run illustrating why prompt intent matters. The interactive sheet above uses an invented product and prices.</p>
+      <p>To keep model guesses out of client deliverables, I defined deterministic checks around the workflow: compare raw HTML against rendered pages to catch client-side pricing hidden from basic crawlers, verify quotes verbatim against captured responses, allow honest zero-issue reports, and stop for human confirmation whenever two official pages contradict each other.</p>
+      <p class="method-note">Single-brand 16-answer run illustrating why prompt intent matters. The interactive demo above uses an invented product and prices.</p>
     </div>
   </section>
   <section id="qa-gtm">
-    <div><p class="eyebrow">03 / Adversarial QA &amp; pricing</p><h2>Catching what <em>green tests miss.</em></h2></div>
+    <div><p class="eyebrow">03 / QA &amp; pricing trade-offs</p><h2>Green local tests <em>still hide production bugs.</em></h2></div>
     <div>
-      <p>The hardest PM decisions happened before launch—by refusing to trust fluent AI outputs at face value. When auditing the initial sample report, I requested the raw platform captures, discovered the agent had generated simulated answers, halted publication, and forced fresh clean-session collection across all four platforms.</p>
-      <p>I then brought in an independent coding agent to play both a skeptical B2B buyer and a code red-team auditor. Even with 100% of local unit tests passing, adversarial review uncovered cloud database payload limits and payment webhook edge cases before real checkout traffic could hit them. On the commercial side, I caught a multi-tier pricing inversion, collapsed the offer into a single low-friction SKU, and rewrote developer-heavy copy into plain buyer-loss language.</p>
+      <p>The first sample report read smoothly enough to ship. Before publishing, I asked for the raw captures from all four platforms and realized the agent had written simulated answers. I pulled the release, opened fresh sessions, and had all four platforms collected live.</p>
+      <p>After fixing the data, I brought in a separate coding agent to act as a skeptical buyer and code reviewer. Even with every local unit test passing, that cross-check caught cloud database payload limits and payment webhook bugs before live checkout traffic could hit them. On pricing, I caught an early multi-tier mistake where a five-pack cost more per run than five singles, cut the offer down to one entry SKU, and rewrote developer jargon into plain buyer-loss copy.</p>
     </div>
   </section>
   <section id="outreach">
-    <div><p class="eyebrow">04 / Commercialization &amp; outreach</p><h2>Real compliance, <em>honest validation.</em></h2></div>
+    <div><p class="eyebrow">04 / Compliance &amp; outreach</p><h2>Real payment walls, <em>no inflated results.</em></h2></div>
     <div>
-      <p>Shipping an overseas B2B product meant navigating real payment-provider compliance boundaries between pure self-serve software and human-in-the-loop verification. After adapting the checkout architecture and launching a live English site with an interactive sample report, I started direct outreach to prospective teams—leading with a concrete issue they can verify themselves.</p>
-      <p>Next I’m tracking whether readers can inspect a claim, locate the underlying page, and decide on a fix without a walkthrough. Paid conversion and retention are not yet established and are deliberately not claimed as outcomes.</p>
+      <p>Taking an overseas B2B product live meant running into real payment-provider rules on where self-serve software ends and human-verified service begins. After reworking the checkout setup and publishing an English site with an open sample report, I started direct outreach to prospective teams, leading with a specific discrepancy they can verify in two minutes.</p>
+      <p>Next I am watching whether readers can inspect a finding, locate the page behind it, and decide what to change without a call. Paid conversion and retention are not proven yet, so nothing is claimed here.</p>
     </div>
   </section>
 </ProductCase>
