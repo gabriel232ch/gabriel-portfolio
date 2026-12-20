@@ -8,8 +8,8 @@ const samples = [
   {
     input: chinese ? ['在米兰喝', '咖啡', '花了 ', '€3.50', '。'] : ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
     kind: 'Coffee', detail: 'Food & drink', amount: '€3.50',
-    before: chinese ? '生成余页明信片草稿 · 确认后才入账' : 'Postcard draft ready · Approval required',
-    after: chinese ? '已盖章入账 · 支出 €3.50' : 'Confirmed · €3.50 spent',
+    before: chinese ? '先看草稿，确认后再进账本' : 'Review the draft before saving',
+    after: chinese ? '已入账，本月支出 +€3.50' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: '+€3.50',
     art: '/work/yuye/vignette-coffee.webp',
     artLabel: 'Espresso & Sorrento Lemon',
@@ -17,8 +17,8 @@ const samples = [
   {
     input: chinese ? ['坐', '地铁', '花了', '€2.20', '。'] : ['A ', 'metro ride', ' for ', '€2.20', '.'],
     kind: 'Metro', detail: 'Shopping', amount: '€2.20',
-    before: chinese ? '地铁费被预判为“购物”？点分类改成“交通”再入账。' : 'Wrong category? Switch it to Transport before saving.',
-    after: chinese ? '已盖章入账 · 支出 €2.20' : 'Confirmed · €2.20 spent',
+    before: chinese ? '地铁费被错分到了「购物」，点下面改成「交通」再入账。' : 'Wrong category? Switch it to Transport before saving.',
+    after: chinese ? '已入账，本月支出 +€2.20' : 'Confirmed · €2.20 spent',
     impact: 'Expense', result: '+€2.20',
     art: '/work/yuye/vignette-transit.webp',
     artLabel: 'Coastal Vespa & Sea Breeze',
@@ -26,8 +26,8 @@ const samples = [
   {
     input: chinese ? ['把', '$50', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
     kind: 'Transfer', detail: 'Checking → Savings', amount: '$50.00',
-    before: chinese ? '转给自己的钱只变余额，不计入支出。' : 'Between your accounts · No expense',
-    after: chinese ? '已盖章入账 · 支出不变' : 'Confirmed · Spending unchanged',
+    before: chinese ? '转给自己的钱只动余额，不计入支出。' : 'Between your accounts · No expense',
+    after: chinese ? '已入账，本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: '$0.00',
     art: '/work/yuye/vignette-transfer.webp',
     artLabel: 'Amalfi Lemon Blossom',
@@ -36,9 +36,9 @@ const samples = [
 ---
 <article class="product product--amalfi" id="yuye" aria-labelledby="product-title" data-home-motion>
   <div class="frame">
-    <p class="eyebrow">YUYE <span>/</span> Full-stack AI product</p>
+    <p class="eyebrow">YUYE <span>/</span> Live personal ledger</p>
     <Title id="product-title">A ledger that <em>asks first.</em></Title>
-    <p class="case-dek">A multi-currency personal ledger on Cloudflare Pages + D1 with WebAuthn Passkey login and an independent ChatGPT MCP server. Redesigned in December 2026 as an Italian coastal gallery postcard—always previewing budget impact before writing.</p>
+    <p class="case-dek">Multi-currency personal ledger on Cloudflare Pages and D1, with Passkey login and an independent ChatGPT MCP server. In December 2026 I rebuilt the entry flow into a postcard draft so every write shows its budget impact first.</p>
 
     <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
       <div class="ticket yuye-postcard" data-samples={JSON.stringify(samples)}>
@@ -95,14 +95,14 @@ const samples = [
       </div>
     </div>
 
-    <small class="disclaimer">Interactive YUYE postcard demo · Try switching Metro to Transport or confirming a transfer (runs locally in your browser)</small>
-    {!standalone && <a class="yuye-link" href="/work/yuye/">Explore full-stack architecture, Passkey &amp; Dec 2026 redesign <Icon name="out"/></a>}
+    <small class="disclaimer">Runs in your browser with sample entries. Try fixing Metro from Shopping to Transport, or confirm a transfer.</small>
+    {!standalone && <a class="yuye-link" href="/work/yuye/">See how the redesign, accounting rules &amp; MCP work <Icon name="out"/></a>}
     <details class="market-notes">
-      <summary>Why preview-before-write matters <span aria-hidden="true"></span></summary>
+      <summary>Why every entry stops at a preview <span aria-hidden="true"></span></summary>
       <div>
-        <p>Moving $50 into savings changes two balances without adding to spending. A prepaid pass moves cash today, while real consumption happens later. Mixing those up silently corrupts every budget metric.</p>
-        <p>In production, ChatGPT parses text or screenshots and submits structured drafts via an independent MCP server; every write requires explicit approval and uses idempotent keys against retries. The web postcard starts with fast local rules so anyone can test without configuring an assistant.</p>
-        <small>Live full-stack product · Cloudflare Pages, D1, WebAuthn Passkey &amp; MCP v1.3</small>
+        <p>Moving $50 into savings changes two balances and adds zero to spending. Buying a prepaid pass moves cash today, while the cost belongs to the day you use it. Mix those up and the monthly budget stops making sense.</p>
+        <p>In my own setup, ChatGPT parses text or receipts and sends a draft through a separate MCP server. Nothing writes until I approve it, and retry keys stop double entries. On the web, local rules build the same draft without setting up an assistant.</p>
+        <small>Cloudflare Pages, D1, WebAuthn Passkey &amp; ChatGPT MCP v1.3</small>
       </div>
     </details>
   </div>

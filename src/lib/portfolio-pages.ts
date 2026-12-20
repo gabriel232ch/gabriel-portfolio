@@ -5,19 +5,19 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'AI product portfolio combining buyer-facing AI products, deterministic guardrails, ChatGPT MCP architecture, and multi-agent workflows grounded in commercial analysis.',
+      'Independent AI products, evaluation rules, ChatGPT MCP workflows, and commercial analysis from Samsung, Avia Games, Olist, and Chanel.',
     path: '/',
   },
   {
     slug: 'ai-price-check',
-    title: 'AI search diagnostics & deterministic guardrails',
-    summary: 'Anonymized B2B AI product case: zero-LLM free diagnostics, buyer-intent evaluation, conflict-arbitration gates, and adversarial cross-agent QA.',
+    title: 'AI search check & factual guardrails',
+    summary: 'Anonymized B2B AI product: zero-LLM free checks, buyer-intent evaluation, conflict-hold rules, and cross-model QA.',
     path: '/work/ai-price-check/',
   },
   {
     slug: 'yuye',
-    title: 'YUYE — AI ledger with MCP safety & gallery redesign',
-    summary: 'Full-stack personal finance app on Cloudflare Pages + D1 with WebAuthn Passkey, ChatGPT MCP preview-before-write safety, and a Dec 2026 Italian coastal gallery redesign.',
+    title: 'YUYE — Personal ledger with postcard drafts & MCP',
+    summary: 'Multi-currency ledger on Cloudflare Pages and D1 with Passkey login, ChatGPT MCP approval flow, and a December 2026 Italian gallery redesign.',
     path: '/work/yuye/',
   },
   {
@@ -46,15 +46,15 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品经理作品集',
-    summary: '陈文涛的 AI 产品经理作品集：匿名脱敏的出海 B2B AI 搜索诊断产品、余页 YUYE 全栈 AI 账本（MCP + 意式画廊改版），以及多 Agent 协作与商业分析实践。',
+    summary: '陈文涛的 AI 产品作品集：脱敏出海 B2B AI 搜索查错产品、余页 YUYE 个人账本（意式明信片与 ChatGPT MCP），以及可复用的多模型协作方法。',
   },
   'ai-price-check': {
-    title: '海外 B2B AI 搜索诊断与确定性防幻觉（脱敏）',
-    summary: '拒绝黑盒 0–100 虚荣分：零 LLM 免费诊断、按买方意图评测、官方冲突人工裁定门禁，以及跨 Agent 对抗质检。',
+    title: 'AI 报错价，该改哪一页？（脱敏）',
+    summary: '脱敏出海 B2B 产品：免费查错零模型成本，按买家问法溯源，官网打架时交人确认，并用独立模型交叉审计。',
   },
   yuye: {
-    title: '余页 YUYE｜MCP 安全写入与意式画廊改版',
-    summary: '部署于 Cloudflare Pages + D1 的多币种个人账本：WebAuthn Passkey、ChatGPT MCP 先预览后入账，以及 2026 年 12 月意式画廊与明信片体验重构。',
+    title: '余页 YUYE｜先看草稿再入账的个人账本',
+    summary: '跑在 Cloudflare Pages 和 D1 上的多币种账本，带 Passkey 登录、ChatGPT MCP 确认写入，以及 12 月重做的意式明信片。',
   },
   chanel: {
     title: '香奈儿的营收回升了，利润呢？',
