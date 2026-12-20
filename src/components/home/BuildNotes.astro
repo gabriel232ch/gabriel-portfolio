@@ -3,52 +3,52 @@ import Icon from './Icon.astro';
 ---
 <section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
   <div>
-    <p class="eyebrow">Working with AI</p>
-    <h2 id="workflow-title">Turn judgment into <em>repeatable steps</em></h2>
+    <p class="eyebrow">AI Workflows</p>
+    <h2 id="workflow-title">Turning judgment into <em>reusable workflows</em></h2>
   </div>
   <div class="notes-list">
-    <h3>Research skills &amp; gated checks</h3>
-    <p>One-off prompts work once and drift the next day. After finishing three company studies by hand, I wrote down the evidence rules into a multi-step workflow that splits drafting, verification, and red-teaming, then ran Canva and GitLab in parallel under the same contract.</p>
+    <h3>Research skills &amp; verification gates</h3>
+    <p>One-off prompts drift across sessions. After completing three company studies manually, I codified the evidence criteria into a staged workflow separating drafting, verification, and adversarial review, then ran Canva and GitLab in parallel under the same protocol.</p>
     <div class="workflow-steps">
       <details open>
-        <summary><span>01</span>Separate facts from guesses</summary>
-        <p>Every consequential claim needed a primary source and a clear label: Fact, Interpretation, Hypothesis, or Limit. On the interview project, I also turned three reviewed drafts into a reusable writing skill with gold examples and regression checks, keeping writing separate from fact-checking.</p>
+        <summary><span>01</span>Label facts, inferences, and limits</summary>
+        <p>Every material claim required a primary source and an explicit tag: Fact, Interpretation, Hypothesis, or Limit. On the interview project, I also distilled three reviewed drafts into a reusable writing skill with reference examples and regression checks, keeping drafting separate from fact verification.</p>
       </details>
       <details>
         <summary><span>02</span>Run Canva and GitLab in parallel</summary>
-        <p>One agent mapped what Canva shares at each hiring stage. Another traced how GitLab documents working practices in its handbook. Holding the checklist constant made it easy to see which candidate questions public pages actually answer.</p>
+        <p>One agent mapped what Canva publishes at each hiring stage. Another traced how GitLab documents working practices in its handbook. Holding the checklist constant made it clear which candidate questions public pages actually answer.</p>
       </details>
       <details>
-        <summary><span>03</span>Wire the evidence into a product entry</summary>
-        <p>A handbook explains policy, not what happens when a new hire challenges a senior call. In the nine-page recruiting prototype, readers pick a real career trade-off and jump straight to stories from six employee interviews.</p>
+        <summary><span>03</span>Structure findings into a product entry</summary>
+        <p>A public handbook explains policy, while candidates also want to know how disagreements play out day to day. In the nine-page recruiting prototype, readers pick a concrete career trade-off and jump directly to excerpts from six employee interviews.</p>
       </details>
     </div>
-    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the research protocol and skill notes <Icon name="out"/></a>
+    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">Read the research protocol and skill notes <Icon name="out"/></a>
   </div>
 </section>
 <section class="build-notes frame" aria-labelledby="notes-title">
   <div>
-    <p class="eyebrow">AI product habits</p>
-    <h2 id="notes-title">How I work with <em>models &amp; agents</em></h2>
+    <p class="eyebrow">Working with models</p>
+    <h2 id="notes-title">How I evaluate and ship <em>with AI agents</em></h2>
   </div>
   <div class="notes-list">
     <section>
-      <h3>Challenge the thesis before writing code.</h3>
-      <p>A coding agent can spit out a rough prototype in twenty minutes, usually solving the wrong problem. Before building, I ask models to attack my assumptions and look for counter-evidence. That is how I saw that asking by brand name misses buyers comparing options on a budget.</p>
+      <h3>Stress-test assumptions before prototyping</h3>
+      <p>Coding agents make it fast to build a prototype around the wrong hypothesis. Before writing code, I use models to challenge problem framing and look for counter-evidence. That pre-build review showed that brand-name price checks miss buyers who compare tools by budget.</p>
     </section>
     <section>
-      <h3>Never let one model grade its own work.</h3>
-      <p>Fluency hides errors. I caught simulated answers before launch by pulling the raw session records. Later I brought in a separate coding agent to act as a skeptical buyer and code auditor; even with every local test green, it caught cloud database size limits and payment webhook edge cases.</p>
+      <h3>Separate generation from verification</h3>
+      <p>Fluent outputs mask factual errors. Before releasing the sample report, I audited the raw platform captures and discovered simulated answers, then re-collected all four platforms live. Later I brought in an independent coding agent for buyer-side QA and code review; even with local unit tests passing, it caught cloud database payload limits and payment webhook edge cases.</p>
       <a href="/work/ai-price-check/#release">Read the product and QA notes <Icon name="out"/></a>
     </section>
     <section>
-      <h3>Use plain code where models break trust or cost.</h3>
-      <p>Not every step needs an LLM. I keep free checks deterministic so traffic spikes never blow up API bills, compare raw HTML against rendered pages to catch hidden pricing, check quotes verbatim, hold conflicting official pages for a human, and stick strictly to permissive MIT/Apache-2.0 open-source code.</p>
+      <h3>Match deterministic code and LLMs to the task</h3>
+      <p>Each layer has a clear role. Deterministic page parsing keeps free pre-checks fast with zero marginal inference cost, raw-versus-rendered diffs catch client-side pricing, verbatim quote verification blocks unsupported claims, and official-source conflicts pause for human review. Open-source dependencies stay strictly within MIT and Apache-2.0 licenses.</p>
     </section>
     <section>
-      <h3>Keep one source of truth across sessions.</h3>
-      <p>Long builds fall apart when a fresh session guesses what shipped yesterday. I track milestones in Git, Linear, and a single Markdown handoff doc. After an early multi-branch slip in YUYE dropped tested features, I locked in single-main releases, pre-edit checks, and post-merge verification.</p>
-      <a href="/work/yuye/#handoff">See the delivery and release notes <Icon name="out"/></a>
+      <h3>Maintain one source of truth across sessions</h3>
+      <p>Longer builds break when a fresh session infers state from stale context. I track progress across Git, Linear, and a single Markdown handoff file. After an early multi-branch mismatch in YUYE dropped tested flows, I standardized on single-main releases, pre-edit baseline checks, and post-merge live verification.</p>
+      <a href="/work/yuye/#handoff">Read the delivery and release notes <Icon name="out"/></a>
     </section>
   </div>
 </section>

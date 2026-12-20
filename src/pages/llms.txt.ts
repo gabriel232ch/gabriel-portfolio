@@ -16,9 +16,9 @@ export function GET(): Response {
 
 ## AI product work
 
-- B2B AI search check (anonymized) — Independent overseas B2B product built without black-box 0–100 scores. Uses a zero-LLM free check to keep costs flat, tests buyer-intent queries across four platforms, verifies quotes verbatim, holds conflicting official pages for human review, and went through independent cross-model QA. Brand, niche, pricing figures, and exact stack are anonymized.
+- B2B AI search check (anonymized) — Independent overseas B2B web product with a tiered architecture: deterministic page parsing keeps free pre-checks fast with zero marginal inference cost, while paid reports test buyer-intent queries across four platforms, tie every claim to its source URL, verify quotes verbatim, pause on conflicting official pages for human review, and went through independent cross-model QA. Brand, niche, pricing figures, and exact stack are anonymized.
 - YUYE (personal ledger) — Live multi-currency finance app on Cloudflare Pages and D1 with WebAuthn Passkey login, an independent ChatGPT MCP server (v1.3+) enforcing preview-before-write and idempotency, prepaid-entitlement accounting rules, and a December 2026 Italian coastal gallery postcard redesign.
-- Working with AI — Red-team reviews before writing code, independent cross-model QA, reusable writing skills with gold examples and regression checks, a multi-step research workflow tested in parallel on Canva and GitLab, and single-source Markdown/Linear/Git release habits. See https://gabrielchen.me/#workflow.
+- AI workflows — Pre-build assumption checks, independent cross-model QA, reusable writing skills with reference examples and regression checks, a staged research workflow tested in parallel on Canva and GitLab, and single-source Markdown/Linear/Git release habits. See https://gabrielchen.me/#workflow.
 - Candidate information research — Six employee interviews, 60 cross-platform AI answer evaluations, and a nine-page recruiting prototype built around real career trade-offs.
 
 ## Market experience and research

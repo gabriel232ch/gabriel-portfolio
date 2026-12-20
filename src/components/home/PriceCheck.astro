@@ -10,11 +10,11 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
   <div class="price-copy">
     <p class="eyebrow">B2B AI Product <span>/</span> Anonymized case</p>
     <Title id="price-title">Same product.<br/><em>Two prices.</em></Title>
-    <p class="case-dek">A 0–100 score never says which page to fix. Free checks use zero LLMs; paid reports link every claim to its source.</p>
-    <p class="try-it">Switch the three cases to see where AI drifts and when the check stops for a human.</p>
+    <p class="case-dek">An opaque 0–100 score leaves teams guessing which page to update. This product pairs deterministic pre-checks with buyer-intent testing tied to source URLs.</p>
+    <p class="try-it">Switch between the three scenarios to inspect answer drift, source attribution, and conflict holds.</p>
     {!standalone && (
       <div class="price-links">
-        <a class="read" href="/work/ai-price-check/#release">Why I cut the 0–100 score <Icon name="out"/></a>
+        <a class="read" href="/work/ai-price-check/#release">Product design &amp; evaluation <Icon name="out"/></a>
         <a class="read" href="/work/ai-price-check/#outreach">QA, pricing &amp; launch notes <Icon name="out"/></a>
       </div>
     )}
@@ -74,7 +74,7 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
       prompt: '「年预算 $100 以内，推荐哪款修图软件？」',
       reply: '推荐 Pico Plum，年费',
       citation: '2024 年旧公告',
-      badge: '报错旧价 −$36',
+      badge: '旧价偏差 −$36',
       sync: '官网两页一致，AI 引用了旧价',
     },
     {
@@ -83,34 +83,34 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
       reply: 'Pico Plum 年费',
       citation: '2026 年定价页',
       badge: '与官网一致',
-      sync: '官网两页和 AI 说法一致',
+      sync: '官网两页与 AI 回答一致',
     },
     {
-      tab: '③ 官网打架',
+      tab: '③ 官方口径冲突',
       prompt: '「Pico Plum 每年多少钱？」',
       reply: 'Pico Plum 年费',
       citation: '2026 年定价页',
-      badge: '官网冲突，暂停判断',
-      sync: '定价页和帮助中心自己不一样',
+      badge: '口径冲突，暂缓结论',
+      sync: '定价页与帮助中心报价不一致',
     },
   ];
   const enSync = [
-    'Both official pages agree. AI is stale.',
-    'Official pages and AI match.',
+    'Both official pages agree. AI cites an older price.',
+    'Official pages and AI answer match.',
     'Pricing page and Help center disagree.',
   ];
   const zhFindings = {
     stale: {
-      label: '引用了旧价，已定位到具体页面',
-      action: '现价 $120/年 其实已经超预算。先改 2024 年那篇旧公告，再用同一个问题复测。',
+      label: '定位到旧价来源页',
+      action: '按现价 $120/年 计算已超出预算。先更新 2024 年旧公告，再用同一问题复测。',
     },
     match: {
-      label: '直接问答对了，但容易漏掉选型报错',
-      action: '点名问价格往往没错，点回「① 按预算推荐」，看买家还没定品牌时 AI 会怎么说。',
+      label: '直接问价准确，可进一步测试选型问法',
+      action: '官网两页与回答一致。切回「① 按预算推荐」，对比买家未点名品牌时的回答差异。',
     },
     hold: {
-      label: '留给团队确认，不让模型瞎猜',
-      action: '定价页写 $120/年，帮助中心写 $84/年。官网自己口径对不上时，程序直接停住，等定价负责人确认再改。',
+      label: '暂缓自动结论，交团队确认',
+      action: '定价页为 $120/年，帮助中心为 $84/年。官方页面口径不一致时，系统停止自动判断，待业务方核对后再更新。',
     },
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
