@@ -5,10 +5,10 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
 <ProductCase product="yuye">
   <YuyeDemo standalone slot="demo"/>
   <section id="first-entry">
-    <div><p class="eyebrow">01 / Redesign from feedback</p><h2>Cut the clutter. <em>Start with one sentence.</em></h2></div>
+    <div><p class="eyebrow">01 / Redesign from feedback</p><h2>Refocusing the first screen <em>on a single entry</em></h2></div>
     <div>
-      <p>I built YUYE so I could manage accounts across currencies and send ChatGPT a receipt screenshot to check what was left in my budget. When friends tried my setup, they bounced right away. I had put my whole reconciliation dashboard in front of them before they logged a single coffee.</p>
-      <p>In December 2026 I rebuilt the interface in an Italian coastal gallery theme around a single-sentence postcard. I removed bulky filter boxes on phones, fixed iOS keyboard viewport quirks, and turned the first minute into one sequence: type a sentence, glance at the illustrated draft, tap a pill if a category is off, and confirm.</p>
+      <p>I built YUYE to manage multi-currency accounts and check remaining budgets by sending receipt screenshots to ChatGPT. When friends tried the first version, they stalled immediately: the landing screen exposed my full reconciliation dashboard before they had logged a single transaction.</p>
+      <p>In December 2026 I rebuilt the interface around an Italian coastal gallery theme and a one-sentence postcard flow. I removed heavy mobile filter bars, fixed iOS keyboard viewport shifts, and narrowed the first minute to four clear steps: enter a sentence, preview the budget impact, tap to adjust a category if needed, and confirm.</p>
       <figure class="yuye-case-gallery" aria-label="YUYE December 2026 desktop, postcard preview, and mobile interface">
         <img
           class="yuye-shot"
@@ -39,8 +39,8 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
             alt="YUYE iOS mobile layout with coastal terrace header, monthly spending readout, natural-language entry box, and five-tab navigation."
           />
           <dl class="comparison yuye-modes">
-            <div><dt>My daily mode</dt><dd>ChatGPT reads a screenshot or text and sends a structured draft through an independent MCP server. Nothing writes until I approve it.</dd></div>
-            <div><dt>Web postcard</dt><dd>Fast local rules build an editable draft immediately, with AI parsing as an option. Anyone can try it without setting up an assistant.</dd></div>
+            <div><dt>Daily MCP workflow</dt><dd>ChatGPT parses a receipt screenshot or text note and submits a structured draft through an independent MCP server. Writes wait for explicit approval.</dd></div>
+            <div><dt>Web postcard entry</dt><dd>Local parsing builds an editable draft immediately, with optional AI parsing for complex notes. Visitors can use it directly without configuring an assistant.</dd></div>
           </dl>
         </div>
         <figcaption>Live YUYE screens from December 2026 running on local synthetic data. No private balances are shown.</figcaption>
@@ -48,25 +48,25 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
     </div>
   </section>
   <section id="rules">
-    <div><p class="eyebrow">02 / Accounting rules &amp; MCP safety</p><h2>What counts as <em>spending?</em></h2></div>
+    <div><p class="eyebrow">02 / Accounting rules &amp; MCP safety</p><h2>Defining spending boundaries <em>and write safety</em></h2></div>
     <div>
-      <p>Casual AI finance demos break down on basic accounting. Moving $50 to savings changes two account balances and adds $0 to spending. Buying a prepaid pass moves cash today, while the expense belongs to the month you actually use the credit. Multi-currency accounts stay in native currencies instead of quietly mixing rates.</p>
-      <p>Every AI write through MCP stops at a preview showing exact budget impact before saving. Idempotency keys prevent network retries from booking the same entry twice, while two separately confirmed drafts stay separate because buying two identical coffees in one day is real.</p>
-      <p class="method-note">The interactive postcard at the top runs locally in your browser with sample entries and resets on reload.</p>
+      <p>Many AI finance prototypes break down on core accounting distinctions. Moving $50 into savings changes two account balances while adding $0 to spending. Buying a prepaid pass moves cash today, while the expense belongs to the period when the credit is redeemed. Multi-currency accounts stay in native currencies rather than silently converting rates in the background.</p>
+      <p>Every AI write through MCP stops at a preview showing exact budget impact before saving. Idempotency keys prevent network retries from duplicating an entry, while two separately confirmed drafts remain distinct because buying two identical coffees on the same day is a real case.</p>
+      <p class="method-note">The interactive postcard at the top runs locally in the browser with sample data and resets on reload.</p>
     </div>
   </section>
   <section id="handoff">
-    <div><p class="eyebrow">03 / Delivery &amp; release habits</p><h2>Built to run daily, <em>not just demo once.</em></h2></div>
+    <div><p class="eyebrow">03 / Engineering &amp; release discipline</p><h2>Operating a daily-use app <em>in production</em></h2></div>
     <div>
-      <p>YUYE runs on Cloudflare Pages and D1 with separate staging and production databases, single-owner authentication with WebAuthn Passkey login, an independently deployed ChatGPT MCP server (v1.3+), and 120+ automated tests covering ledger rules, auth, and MCP actions.</p>
-      <p>Earlier in development, splitting work across coding-agent branches caused a version mismatch that quietly dropped tested features. I restored the missing flows and locked in a single-main workflow: check the working tree before editing, test existing paths alongside new ones, and leave a plain handoff note for the next session.</p>
+      <p>YUYE runs on Cloudflare Pages and D1 with isolated staging and production databases, single-owner WebAuthn Passkey authentication, an independently deployed ChatGPT MCP server (v1.3+), and 120+ automated tests covering accounting rules, authentication, and MCP tool calls.</p>
+      <p>Earlier in development, parallel coding-agent branches caused a version mismatch that silently dropped tested flows. I restored the missing features and standardized on a single-main workflow: inspect the baseline before editing, run regression checks alongside new changes, and leave a structured handoff record for the next session.</p>
     </div>
   </section>
   <section id="next-test">
-    <div><p class="eyebrow">04 / Next user check</p><h2>Can a tester fix a mistake <em>without hints?</em></h2></div>
+    <div><p class="eyebrow">04 / Next usability check</p><h2>Testing unassisted error <em>correction on mobile</em></h2></div>
     <div>
-      <p>Next I will hand the redesigned mobile flow to a friend who found the old dashboard messy, ask them to log a ride, catch a wrong category on the postcard, and save it without me saying a word.</p>
-      <p>If they miss the wrong category, I will make draft checking clearer before trying to make input faster.</p>
+      <p>Next I will test the redesigned mobile flow with a friend who found the earlier dashboard too dense: ask them to log a transit ride, spot a misclassified category on the postcard, and correct it before saving without any verbal hints.</p>
+      <p>If the wrong category goes unnoticed, I will improve draft review visibility before optimizing input speed.</p>
     </div>
   </section>
 </ProductCase>

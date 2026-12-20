@@ -38,11 +38,11 @@ test('switching languages keeps the chosen quote and the conflicting source', as
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
   await expect(page.locator('[data-question]')).toContainText('每年多少钱');
-  await expect(page.locator('.verdict strong')).toContainText('留给团队确认');
+  await expect(page.locator('.verdict strong')).toContainText('暂缓自动结论');
   await page.locator('.prompt-picker button').nth(1).click();
-  await expect(page.locator('.verdict strong')).toContainText('直接问答对了');
+  await expect(page.locator('.verdict strong')).toContainText('直接问价准确');
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('.verdict strong')).toContainText('引用了旧价');
+  await expect(page.locator('.verdict strong')).toContainText('定位到旧价来源页');
 });
 
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
@@ -110,11 +110,11 @@ test('each home page opens with two product demos and links to the first market 
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
-      ? ['AI 搜索查错（脱敏）', '余页 · AI 记账', '怎么用 AI 干活']
-      : ['AI Search Check', 'YUYE Ledger', 'Working with AI']);
+      ? ['AI 搜索报价核查（脱敏）', '余页 YUYE · 个人账本', 'AI 协作与研究工作流']
+      : ['AI Search Check', 'YUYE Ledger', 'AI Workflows']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/免费查错.*挑刺/, /明信片草稿.*MCP/, /挑方案毛病.*Skill/]
-      : [/Zero-LLM.*cross-model QA/, /postcard draft.*MCP/, /Red-team.*skills/]);
+      ? [/确定性页面初筛.*来源页/, /多币种记账.*MCP/, /方案反证.*Skill/]
+      : [/Deterministic pre-checks.*drift reports/, /postcard drafts.*MCP/, /assumption checks.*skills/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -180,7 +180,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const initial = await question.allTextContents();
   await quote.getByRole('button', {name:'② 直接问价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$120');
-  await quote.getByRole('button', {name:'③ 官网打架'}).click();
+  await quote.getByRole('button', {name:'③ 官方口径冲突'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await quote.getByRole('button', {name:'① 按预算推荐'}).click();
   await expect(question).toHaveText(initial);

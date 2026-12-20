@@ -5,13 +5,13 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'Independent AI products, evaluation rules, ChatGPT MCP workflows, and commercial analysis from Samsung, Avia Games, Olist, and Chanel.',
+      'Independent AI products, buyer-intent evaluation, ChatGPT MCP workflows, and commercial analysis studies.',
     path: '/',
   },
   {
     slug: 'ai-price-check',
     title: 'AI search check & factual guardrails',
-    summary: 'Anonymized B2B AI product: zero-LLM free checks, buyer-intent evaluation, conflict-hold rules, and cross-model QA.',
+    summary: 'Anonymized B2B AI product: tiered deterministic pre-checks, buyer-intent evaluation, source attribution, conflict holds, and cross-model QA.',
     path: '/work/ai-price-check/',
   },
   {
@@ -46,15 +46,15 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品经理作品集',
-    summary: '陈文涛的 AI 产品作品集：脱敏出海 B2B AI 搜索查错产品、余页 YUYE 个人账本（意式明信片与 ChatGPT MCP），以及可复用的多模型协作方法。',
+    summary: '陈文涛的 AI 产品经理作品集：脱敏出海 B2B AI 搜索报价核查产品、余页 YUYE 个人账本（明信片草稿与 ChatGPT MCP），以及 AI 协作与研究工作流。',
   },
   'ai-price-check': {
-    title: 'AI 报错价，该改哪一页？（脱敏）',
-    summary: '脱敏出海 B2B 产品：免费查错零模型成本，按买家问法溯源，官网打架时交人确认，并用独立模型交叉审计。',
+    title: 'AI 搜索报价核查与防幻觉设计（脱敏）',
+    summary: '脱敏出海 B2B 产品：确定性初筛控制推理成本，按买家选型意图评测并定位偏差来源页，官方口径冲突时交人工确认。',
   },
   yuye: {
-    title: '余页 YUYE｜先看草稿再入账的个人账本',
-    summary: '跑在 Cloudflare Pages 和 D1 上的多币种账本，带 Passkey 登录、ChatGPT MCP 确认写入，以及 12 月重做的意式明信片。',
+    title: '余页 YUYE｜先预览再确认的 AI 个人账本',
+    summary: '部署于 Cloudflare Pages 与 D1 的多币种个人账本，集成 Passkey 登录、ChatGPT MCP 确认写入及 2026 年 12 月意式画廊改版。',
   },
   chanel: {
     title: '香奈儿的营收回升了，利润呢？',

@@ -44,17 +44,17 @@ export const scenarios = [
 export function reviewPrice(quote: number, pricing: number, help: number) {
   if (pricing !== help) return {
     kind: 'hold' as const,
-    label: 'Hold for the pricing owner',
-    action: 'Pricing page ($120/yr) and Help center ($84/yr) contradict each other. The check stops here instead of letting a model guess which price is real.',
+    label: 'Hold for pricing owner',
+    action: 'The pricing page ($120/yr) and Help center ($84/yr) disagree. The check pauses here so the pricing owner resolves the source conflict before updating anything.',
   };
   if (quote === pricing) return {
     kind: 'match' as const,
-    label: 'Direct query matched. Now check how buyers shortlist.',
-    action: 'Both official pages match what AI said. Switch to “1. Budget query” to see what happens when a buyer does not name the brand.',
+    label: 'Direct query matches official pricing',
+    action: 'Both official pages match the AI reply. Switch to “1. Budget query” to test how AI answers when a buyer compares options without naming the brand.',
   };
   return {
     kind: 'stale' as const,
-    label: 'Outdated price found, exact page pinpointed',
-    action: 'At the real $120/yr fee, Pico Plum is over budget. Fix the 2024 launch post first, then run the same buyer question again.',
+    label: 'Outdated price traced to source page',
+    action: 'At the current $120/yr fee, Pico Plum is over budget. Update the 2024 launch post first, then rerun the same buyer query.',
   };
 }
