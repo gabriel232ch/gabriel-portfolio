@@ -8,14 +8,14 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
 ---
 <article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
   <div class="price-copy">
-    <p class="eyebrow">B2B AI Product <span>/</span> Anonymized case</p>
-    <Title id="price-title">Same product.<br/><em>Two prices.</em></Title>
-    <p class="case-dek">An opaque 0–100 score leaves teams guessing which page to update. This product pairs deterministic pre-checks with buyer-intent testing tied to source URLs.</p>
-    <p class="try-it">Switch between the three scenarios to inspect answer drift, source attribution, and conflict holds.</p>
+    <p class="eyebrow">AI Price Check</p>
+    <Title id="price-title">Ask differently.<br/><em>Different AI price.</em></Title>
+    <p class="case-dek">Direct price queries often pass, while open buyer queries cite outdated fees. This tool breaks down Bad Case root causes across stale sources, crawl gaps, and source conflicts, pausing for human review at the boundary.</p>
+    <p class="try-it">Switch the three scenarios to see root-cause attribution and the human review gate.</p>
     {!standalone && (
       <div class="price-links">
-        <a class="read" href="/work/ai-price-check/#release">Product design &amp; evaluation <Icon name="out"/></a>
-        <a class="read" href="/work/ai-price-check/#outreach">QA, pricing &amp; launch notes <Icon name="out"/></a>
+        <a class="read" href="/work/ai-price-check/#release">Root-cause &amp; eval design <Icon name="out"/></a>
+        <a class="read" href="/work/ai-price-check/#outreach">Pre-launch QA &amp; validation <Icon name="out"/></a>
       </div>
     )}
   </div>
@@ -101,16 +101,16 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
   ];
   const zhFindings = {
     stale: {
-      label: '定位到旧价来源页',
-      action: '按现价 $120/年 计算已超出预算。先更新 2024 年旧公告，再用同一问题复测。',
+      label: '信源过时，已定位来源页',
+      action: '现价 $120/年 已超预算。先更新 2024 年旧公告，再复测。',
     },
     match: {
-      label: '直接问价准确，可进一步测试选型问法',
-      action: '官网两页与回答一致。切回「① 按预算推荐」，对比买家未点名品牌时的回答差异。',
+      label: '直接问价准确',
+      action: '两页一致。切回「① 按预算推荐」，看买家选型时的回答。',
     },
     hold: {
-      label: '暂缓自动结论，交团队确认',
-      action: '定价页为 $120/年，帮助中心为 $84/年。官方页面口径不一致时，系统停止自动判断，待业务方核对后再更新。',
+      label: '暂停自动结论，交人工确认',
+      action: '定价页 $120/年 与帮助中心 $84/年 冲突，交由人工核对。',
     },
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;

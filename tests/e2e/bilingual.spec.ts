@@ -38,16 +38,15 @@ test('switching languages keeps the chosen quote and the conflicting source', as
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
   await expect(page.locator('[data-question]')).toContainText('每年多少钱');
-  await expect(page.locator('.verdict strong')).toContainText('暂缓自动结论');
+  await expect(page.locator('.verdict strong')).toContainText('暂停自动结论');
   await page.locator('.prompt-picker button').nth(1).click();
   await expect(page.locator('.verdict strong')).toContainText('直接问价准确');
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('.verdict strong')).toContainText('定位到旧价来源页');
+  await expect(page.locator('.verdict strong')).toContainText('信源过时');
 });
 
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
   await page.goto('/zh/#yuye');
-  await page.locator('.sample-pick button').nth(1).click();
   await page.locator('.ticket select').selectOption({label:'交通'});
   await expect(page.locator('[data-state]')).toContainText('已更新草稿');
   await page.locator('[data-demo]').click();
@@ -110,11 +109,11 @@ test('each home page opens with two product demos and links to the first market 
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
-      ? ['AI 搜索报价核查（脱敏）', '余页 YUYE · 个人账本', 'AI 协作与研究工作流']
-      : ['AI Search Check', 'YUYE Ledger', 'AI Workflows']);
+      ? ['AI 报价核查', '余页 YUYE', '企业内容 Agent 平台']
+      : ['AI Price Check', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/确定性页面初筛.*来源页/, /多币种记账.*MCP/, /方案反证.*Skill/]
-      : [/Deterministic pre-checks.*drift reports/, /postcard drafts.*MCP/, /assumption checks.*skills/]);
+      ? [/Bad Case.*人工确认/, /自然语言.*预付/, /Skill.*竞品周报/]
+      : [/Bad Cases.*review gates/, /ChatGPT MCP.*transfers/, /writing skills.*competitor briefs/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -135,11 +134,11 @@ test('the agent workflow keeps the chosen step across languages and opens the pr
   const steps = page.locator('#workflow details');
   await expect(steps.first()).toBeInViewport();
   await steps.nth(1).locator('summary').click();
-  await expect(steps.nth(1).locator('p')).toContainText(/Canva.*GitLab/);
+  await expect(steps.nth(1).locator('p')).toContainText(/rubric.*自动修复/);
   await switchInPlace(page);
   await expect(page).toHaveURL(/\/#workflow$/);
   await expect(steps.nth(1).locator('p')).toBeVisible();
-  await expect(steps.nth(1).locator('p')).toContainText(/Canva.*GitLab/);
+  await expect(steps.nth(1).locator('p')).toContainText(/rubric.*auto-revisions/);
   await page.locator('#workflow .notes-list a').click();
   await expect(page.locator('#manual-cases-to-harness')).toBeInViewport();
 });
@@ -189,12 +188,12 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const ledger = page.locator('#yuye');
   const save = ledger.getByRole('button', {name:'收入这页账单'});
   await expect(save).toBeVisible();
-  await ledger.getByRole('button', {name:'地铁'}).click();
-  await expect(ledger.locator('[data-state]')).toContainText('交通');
-  await ledger.getByRole('combobox').selectOption({label:'交通'});
+  await ledger.getByRole('button', {name:'充交通卡'}).click();
+  await expect(ledger.locator('.impact b')).toHaveText('€0.00');
+  await expect(ledger.locator('[data-state]')).toContainText('预付充值');
   await save.click();
-  await expect(ledger.locator('.entry small')).toHaveText('交通');
-  await ledger.getByRole('button', {name:'再试试转账'}).click();
+  await expect(ledger.locator('[data-state]')).toContainText('本月支出不变');
+  await ledger.getByRole('button', {name:'转账'}).click();
   await expect(ledger.locator('[data-state]')).toContainText('不计入支出');
   await expect(save).toBeVisible();
 });
