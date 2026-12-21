@@ -133,55 +133,48 @@
 .verdict strong {display:block;color:var(--stamp);font-size:1.06em;line-height:1.25;margin-bottom:.28em;}
 .verdict p {min-height:2.7em;font-size:.93em;color:#2c3244;text-wrap:pretty;}
 
-/* YUYE Italian Coastal Gallery Postcard Section (replaces generic blue mock ticket + redundant screenshots) */
-.product.product--amalfi {
-  background:
-    radial-gradient(circle at 86% 18%, rgba(240,195,76,.16), transparent 44%),
-    radial-gradient(circle at 14% 82%, rgba(72,155,168,.18), transparent 48%),
-    linear-gradient(155deg, #0c313c 0%, #09242e 55%, #0f3842 100%);
-  color:#faf8f3;
-}
-.product--amalfi .eyebrow {color:#e9d6a3;}
-.product--amalfi :is(h1,h2) em {color:#f4c95d;}
-.product--amalfi .case-dek {color:#e5eceb;max-width:48ch;}
-.product--amalfi .disclaimer {color:#cadad8;}
-.product--amalfi .yuye-link {color:#f7d577;}
-.product--amalfi .yuye-link:hover {color:#ffffff;}
+/* YUYE Italian Postcard Demo harmonized with the portfolio's signature royal blue (#153adf) */
+.product.product--postcard .eyebrow {color:#d8e1ff;}
+.product.product--postcard :is(h1,h2) em {color:#ffe6a3;}
+.product.product--postcard .case-dek {color:#eef2ff;max-width:48ch;}
+.product.product--postcard .disclaimer {color:#dbe3ff;}
+.product.product--postcard .yuye-link {color:#ffffff;}
+.product.product--postcard .yuye-link:hover {color:#ffe6a3;}
 
 .yuye-postcard {
   width:min(92%,62rem);display:block;
   border-radius:1.15rem;overflow:hidden;
-  background:#faf8f3;color:#19262b;
-  border:1px solid rgba(255,250,238,.28);
-  box-shadow:0 2.4rem 5.4rem -1.8rem rgba(4,16,22,.62);
+  background:#fffcf4;color:#151627;
+  border:1px solid rgba(255,253,245,.32);
+  box-shadow:0 2.4rem 5.4rem -1.8rem rgba(9,19,84,.58);
 }
 .yuye-postcard::before,.yuye-postcard::after {display:none;}
 
 .postcard-bar {
   display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   padding:clamp(.95rem,1.7vw,1.35rem) clamp(1.25rem,2.4vw,2.2rem);
-  background:linear-gradient(90deg, #103540, #0c2b35);
-  color:#faf8f3;
-  border-bottom:1px solid rgba(244,201,93,.22);
+  background:#f6f1e4;
+  color:#151627;
+  border-bottom:1px solid #e3dac6;
 }
 .yuye-postcard .ticket-top {
-  display:flex;align-items:baseline;gap:.5rem;color:#faf8f3;
+  display:flex;align-items:baseline;gap:.5rem;color:#151627;
 }
 .yuye-wordmark {
-  font:550 clamp(1.15rem,1.45vw,1.45rem)/1 var(--font-display);
-  letter-spacing:.14em;color:#faf8f3;
+  font:580 clamp(1.15rem,1.45vw,1.45rem)/1 var(--font-display);
+  letter-spacing:.14em;color:#151627;
 }
-.yuye-zh-mark {font:450 .92rem/1 var(--font-numeric);color:#d7e3e2;letter-spacing:.08em;}
+.yuye-zh-mark {font:450 .92rem/1 var(--font-numeric);color:#5a6073;letter-spacing:.08em;}
 
 .yuye-postcard .sample-pick:not([hidden]) {display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;}
 .yuye-postcard .sample-pick button {
-  border:1px solid rgba(250,248,243,.28);border-radius:2rem;min-height:40px;
-  padding:.35rem 1rem;background:transparent;color:#e6efee;
+  border:1px solid #d5ccb7;border-radius:2rem;min-height:40px;
+  padding:.35rem 1rem;background:#fffcf4;color:#2b3145;
   font:520 .9rem/1.1 var(--font-numeric);
 }
-.yuye-postcard .sample-pick button:hover {border-color:#f4c95d;color:#ffffff;background:rgba(255,255,255,.08);}
+.yuye-postcard .sample-pick button:hover {border-color:#153adf;color:#153adf;background:#ffffff;}
 .yuye-postcard .sample-pick button[aria-pressed="true"] {
-  background:#f4c95d;border-color:#f4c95d;color:#11262c;font-weight:620;
+  background:#153adf;border-color:#153adf;color:#ffffff;font-weight:600;
 }
 
 .postcard-body {
@@ -189,8 +182,8 @@
 }
 .yuye-postcard .source {
   padding:clamp(1.4rem,2.5vw,2.4rem);
-  border-right:1px dashed #c8c0ad;
-  background:linear-gradient(180deg,#fdfbf6,#f5f0e5);
+  border-right:1px dashed #cfc7b4;
+  background:linear-gradient(180deg,#fffdf8,#f7f2e7);
   justify-content:space-between;gap:1.35rem;
 }
 .postcard-art {
@@ -201,26 +194,26 @@
   object-fit:contain;border-radius:.75rem;mix-blend-mode:multiply;
 }
 .postcard-art figcaption {
-  font:italic 450 .86rem/1.3 var(--font-display);color:#6a6b63;letter-spacing:.02em;
+  font:italic 450 .86rem/1.3 var(--font-display);color:#656a79;letter-spacing:.02em;
 }
 .nl-bubble {
   padding:.95rem 1.1rem;border-radius:.75rem;
-  background:#ffffff;border:1px solid #dfd8c8;
-  box-shadow:0 4px 14px -8px rgba(16,53,64,.16);
+  background:#ffffff;border:1px solid #e2dac9;
+  box-shadow:0 4px 14px -8px rgba(21,58,223,.14);
 }
 .nl-label {
   display:block;margin-bottom:.35rem;
-  font:600 .72rem/1.2 var(--font-metadata);text-transform:uppercase;letter-spacing:.06em;color:#4f6b70;
+  font:600 .72rem/1.2 var(--font-metadata);text-transform:uppercase;letter-spacing:.06em;color:#4a5578;
 }
 .yuye-postcard .request {
   font:520 clamp(1.5rem,2.35vw,2.35rem)/1.18 var(--font-display);
-  letter-spacing:-.02em;color:#14252b;text-wrap:balance;
+  letter-spacing:-.02em;color:#151627;text-wrap:balance;
 }
-.yuye-postcard .token {color:#0f5c6e;font-weight:600;}
+.yuye-postcard .token {color:#153adf;font-weight:600;}
 
 .yuye-postcard .draft {
   padding:clamp(1.4rem,2.5vw,2.4rem);
-  background:#faf8f3;justify-content:space-between;
+  background:#fffcf4;justify-content:space-between;
 }
 .yuye-postcard .draft-head {
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
@@ -229,40 +222,40 @@
   display:inline-flex;align-items:center;padding:.24em .72em;border-radius:2rem;
   font:600 .78rem/1.2 var(--font-metadata);letter-spacing:.04em;text-transform:uppercase;
 }
-.pill-tag {background:#e8f0ef;color:#124552;}
+.pill-tag {background:#eaeeff;color:#153adf;}
 .phase-pill {background:#f8ecc6;color:#6e4f06;}
 .yuye-postcard.confirmed .phase-pill {background:#dcf3e9;color:#0b6240;}
 
 .yuye-postcard .entry {margin-block:1.35rem .9rem;}
-.yuye-postcard .entry [data-type] {font-size:1.3rem;font-weight:600;color:#14252b;}
-.yuye-postcard .entry small {color:#556368;}
+.yuye-postcard .entry [data-type] {font-size:1.3rem;font-weight:600;color:#151627;}
+.yuye-postcard .entry small {color:#555c70;}
 .yuye-postcard .entry strong {
   font:580 clamp(1.95rem,2.85vw,3rem)/1 var(--font-numeric);
-  letter-spacing:-.05em;color:#12343e;
+  letter-spacing:-.05em;color:#151627;
 }
 .yuye-postcard .draft-category:not([hidden]) {
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
   padding:.55rem .8rem;margin-bottom:.75rem;border-radius:.6rem;
-  background:#ffffff;border:1px solid #d9d2c3;color:#3d4d52;font-size:.92rem;
+  background:#ffffff;border:1px solid #ded7c7;color:#3d4459;font-size:.92rem;
 }
 .yuye-postcard .draft-category select {
   min-height:40px;max-width:62%;padding:.3em .55em;font:540 .94rem var(--font-numeric);
-  border:1px solid #c3baa7;border-radius:.45rem;color:#14252b;background:#faf8f3;color-scheme:light;
+  border:1px solid #c9c2b2;border-radius:.45rem;color:#151627;background:#fffcf4;color-scheme:light;
 }
 .yuye-postcard .impact {
-  font-size:.96rem;border-top:1px solid #ded7c7;padding:.85rem 0;color:#394a4f;
+  font-size:.96rem;border-top:1px solid #e1dac9;padding:.85rem 0;color:#3c4358;
 }
-.yuye-postcard .impact b {font-weight:650;color:#103540;}
+.yuye-postcard .impact b {font-weight:650;color:#151627;}
 .yuye-postcard .postcard-note {
-  font-size:.9rem;color:#4a5a5f;margin:.6rem 0 1rem;min-height:1.5em;
+  font-size:.9rem;color:#4a5166;margin:.6rem 0 1rem;min-height:1.5em;
 }
 .yuye-postcard button[data-demo]:not([hidden]) {
   display:flex;align-items:center;justify-content:center;gap:.65em;
   border:none;border-radius:2rem;min-height:48px;padding:0 1.4rem;
-  color:#faf8f3;background:#103540;font:560 .98rem/1 var(--font-numeric);
-  box-shadow:0 10px 22px -12px rgba(12,43,53,.65);
+  color:#ffffff;background:#153adf;font:560 .98rem/1 var(--font-numeric);
+  box-shadow:0 10px 22px -12px rgba(21,58,223,.55);
 }
-.yuye-postcard button[data-demo]:hover {background:#0a252e;}
+.yuye-postcard button[data-demo]:hover {background:#0c2293;}
 .lemon-dot {
   width:.58rem;height:.58rem;border-radius:50%;background:#f4c95d;
   box-shadow:0 0 0 3px rgba(244,201,93,.28);flex:0 0 auto;
@@ -270,7 +263,7 @@
 .yuye-postcard.confirmed .impact,
 .yuye-postcard.confirmed .impact b,
 .yuye-postcard.confirmed .postcard-note {color:#0b6240;}
-.yuye-postcard.confirmed button[data-demo]:not([hidden]) {background:#1d4d3e;}
+.yuye-postcard.confirmed button[data-demo]:not([hidden]) {background:#17203a;}
 .yuye-postcard .entry small[hidden] {display:none;}
 
 /* Standalone YUYE case page full-app gallery */
