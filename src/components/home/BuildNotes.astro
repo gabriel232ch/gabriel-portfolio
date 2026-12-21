@@ -3,52 +3,29 @@ import Icon from './Icon.astro';
 ---
 <section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
   <div>
-    <p class="eyebrow">AI Workflows</p>
-    <h2 id="workflow-title">Turning judgment into <em>reusable workflows</em></h2>
+    <p class="eyebrow">Enterprise Content Agent</p>
+    <h2 id="workflow-title">Standardized AI drafting <em>&amp; competitor tracking</em></h2>
   </div>
   <div class="notes-list">
-    <h3>Research skills &amp; verification gates</h3>
-    <p>One-off prompts drift across sessions. After completing three company studies manually, I codified the evidence criteria into a staged workflow separating drafting, verification, and adversarial review, then ran Canva and GitLab in parallel under the same protocol.</p>
+    <p>Built an internal Agent prototype to address inconsistent brand voice and manual competitor monitoring. It turns editorial consensus into versioned Skills and Golden Samples, automating draft generation and weekly competitor tracking while enforcing factual guardrails before human review.</p>
     <div class="workflow-steps">
       <details open>
-        <summary><span>01</span>Label facts, inferences, and limits</summary>
-        <p>Every material claim required a primary source and an explicit tag: Fact, Interpretation, Hypothesis, or Limit. On the interview project, I also distilled three reviewed drafts into a reusable writing skill with reference examples and regression checks, keeping drafting separate from fact verification.</p>
+        <summary><span>01</span>Modular Skills &amp; Golden Samples</summary>
+        <p>Turns writing guidelines, brand source documents, and interview transcripts into versioned Skills paired with Golden Samples, replacing ad-hoc prompts.</p>
       </details>
       <details>
-        <summary><span>02</span>Run Canva and GitLab in parallel</summary>
-        <p>One agent mapped what Canva publishes at each hiring stage. Another traced how GitLab documents working practices in its handbook. Holding the checklist constant made it clear which candidate questions public pages actually answer.</p>
+        <summary><span>02</span>Deterministic fact guardrails &amp; review loop</summary>
+        <p>Injects allowed, forbidden, and sensitive fact lists per brief. Outputs pass deterministic checks and rubric scoring, run up to two targeted auto-revisions, then enter a human review queue.</p>
       </details>
       <details>
-        <summary><span>03</span>Structure findings into a product entry</summary>
-        <p>A public handbook explains policy, while candidates also want to know how disagreements play out day to day. In the nine-page recruiting prototype, readers pick a concrete career trade-off and jump directly to excerpts from six employee interviews.</p>
+        <summary><span>03</span>Multi-model APIs &amp; grounded brand Q&amp;A</summary>
+        <p>Supports switching OpenAI-compatible and domestic model APIs (keys encrypted with AES-256-GCM) without bypassing review rules. Brand Q&amp;A stays strictly grounded in approved brand docs and flags missing facts for confirmation.</p>
+      </details>
+      <details>
+        <summary><span>04</span>Scheduled competitor monitoring &amp; weekly briefs</summary>
+        <p>Built-in crawler tracks 13 competitor and major-company public pages on a weekly schedule, diffs baseline changes, and drafts actionable briefs.</p>
       </details>
     </div>
-    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">Read the research protocol and skill notes <Icon name="out"/></a>
-  </div>
-</section>
-<section class="build-notes frame" aria-labelledby="notes-title">
-  <div>
-    <p class="eyebrow">Working with models</p>
-    <h2 id="notes-title">How I evaluate and ship <em>with AI agents</em></h2>
-  </div>
-  <div class="notes-list">
-    <section>
-      <h3>Stress-test assumptions before prototyping</h3>
-      <p>Coding agents make it fast to build a prototype around the wrong hypothesis. Before writing code, I use models to challenge problem framing and look for counter-evidence. That pre-build review showed that brand-name price checks miss buyers who compare tools by budget.</p>
-    </section>
-    <section>
-      <h3>Separate generation from verification</h3>
-      <p>Fluent outputs mask factual errors. Before releasing the sample report, I audited the raw platform captures and discovered simulated answers, then re-collected all four platforms live. Later I brought in an independent coding agent for buyer-side QA and code review; even with local unit tests passing, it caught cloud database payload limits and payment webhook edge cases.</p>
-      <a href="/work/ai-price-check/#release">Read the product and QA notes <Icon name="out"/></a>
-    </section>
-    <section>
-      <h3>Match deterministic code and LLMs to the task</h3>
-      <p>Each layer has a clear role. Deterministic page parsing keeps free pre-checks fast with zero marginal inference cost, raw-versus-rendered diffs catch client-side pricing, verbatim quote verification blocks unsupported claims, and official-source conflicts pause for human review. Open-source dependencies stay strictly within MIT and Apache-2.0 licenses.</p>
-    </section>
-    <section>
-      <h3>Maintain one source of truth across sessions</h3>
-      <p>Longer builds break when a fresh session infers state from stale context. I track progress across Git, Linear, and a single Markdown handoff file. After an early multi-branch mismatch in YUYE dropped tested flows, I standardized on single-main releases, pre-edit baseline checks, and post-merge live verification.</p>
-      <a href="/work/yuye/#handoff">Read the delivery and release notes <Icon name="out"/></a>
-    </section>
+    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
   </div>
 </section>

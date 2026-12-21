@@ -5,19 +5,19 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'Independent AI products, buyer-intent evaluation, ChatGPT MCP workflows, and commercial analysis studies.',
+      'Independent AI products, enterprise content Agent platform, ChatGPT MCP ledger, and commercial analysis studies.',
     path: '/',
   },
   {
     slug: 'ai-price-check',
-    title: 'AI search check & factual guardrails',
-    summary: 'Anonymized B2B AI product: tiered deterministic pre-checks, buyer-intent evaluation, source attribution, conflict holds, and cross-model QA.',
+    title: 'AI Price Check — Root-cause attribution & evaluation',
+    summary: 'AI search price check tracing Bad Case root causes across stale sources, crawl gaps, and manual conflict review.',
     path: '/work/ai-price-check/',
   },
   {
     slug: 'yuye',
-    title: 'YUYE — Personal ledger with postcard drafts & MCP',
-    summary: 'Multi-currency ledger on Cloudflare Pages and D1 with Passkey login, ChatGPT MCP approval flow, and a December 2026 Italian gallery redesign.',
+    title: 'YUYE — AI personal ledger with postcard drafts & MCP',
+    summary: 'Multi-currency personal ledger with natural-language postcard entry, ChatGPT MCP screenshot capture, and accurate prepaid/transfer accounting.',
     path: '/work/yuye/',
   },
   {
@@ -46,15 +46,15 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品经理作品集',
-    summary: '陈文涛的 AI 产品经理作品集：脱敏出海 B2B AI 搜索报价核查产品、余页 YUYE 个人账本（明信片草稿与 ChatGPT MCP），以及 AI 协作与研究工作流。',
+    summary: '陈文涛的 AI 产品经理作品集：AI 报价核查、余页 YUYE 个人财务管家（自然语言与 ChatGPT MCP）、企业内容与竞品监测 Agent 平台。',
   },
   'ai-price-check': {
-    title: 'AI 搜索报价核查与防幻觉设计（脱敏）',
-    summary: '脱敏出海 B2B 产品：确定性初筛控制推理成本，按买家选型意图评测并定位偏差来源页，官方口径冲突时交人工确认。',
+    title: 'AI 报价核查｜Bad Case 归因与评测设计',
+    summary: '拆解 AI 搜索中的报价偏差归因，区分信源过时、抓取遗漏与官网冲突，并在边界处交由人工确认。',
   },
   yuye: {
-    title: '余页 YUYE｜先预览再确认的 AI 个人账本',
-    summary: '部署于 Cloudflare Pages 与 D1 的多币种个人账本，集成 Passkey 登录、ChatGPT MCP 确认写入及 2026 年 12 月意式画廊改版。',
+    title: '余页 YUYE｜AI 记账，你的财务管家',
+    summary: '支持自然语言一句话与截图记账（ChatGPT MCP）的多币种个人账本，自动区分消费、预付充值与内部转账。',
   },
   chanel: {
     title: '香奈儿的营收回升了，利润呢？',

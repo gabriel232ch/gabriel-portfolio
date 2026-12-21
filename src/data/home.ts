@@ -83,7 +83,7 @@ export const HOME_STATE = {
         role: 'AI Brand Strategy Intern',
         period: '2026',
         impact:
-          'I interviewed six employees, wrote six stories and designed a nine-page recruiting prototype around career decisions. I also checked how five AI platforms answered 12 candidate questions.',
+          'Built an internal content generation and competitor monitoring Agent prototype with versioned Skills, Golden Samples, deterministic fact guardrails, rubric-based auto-revision, multi-model API switching, and weekly 13-source competitor briefs. Also interviewed six employees, designed a nine-page recruiting prototype, and evaluated 60 AI answers across five platforms.',
       },
       {
         org: 'Avia Games',

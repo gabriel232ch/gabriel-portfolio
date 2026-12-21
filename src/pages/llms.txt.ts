@@ -16,9 +16,9 @@ export function GET(): Response {
 
 ## AI product work
 
-- B2B AI search check (anonymized) — Independent overseas B2B web product with a tiered architecture: deterministic page parsing keeps free pre-checks fast with zero marginal inference cost, while paid reports test buyer-intent queries across four platforms, tie every claim to its source URL, verify quotes verbatim, pause on conflicting official pages for human review, and went through independent cross-model QA. Brand, niche, pricing figures, and exact stack are anonymized.
-- YUYE (personal ledger) — Live multi-currency finance app on Cloudflare Pages and D1 with WebAuthn Passkey login, an independent ChatGPT MCP server (v1.3+) enforcing preview-before-write and idempotency, prepaid-entitlement accounting rules, and a December 2026 Italian coastal gallery postcard redesign.
-- AI workflows — Pre-build assumption checks, independent cross-model QA, reusable writing skills with reference examples and regression checks, a staged research workflow tested in parallel on Canva and GitLab, and single-source Markdown/Linear/Git release habits. See https://gabrielchen.me/#workflow.
+- AI Price Check — Independent B2B web product tracing AI search pricing Bad Cases across stale sources, raw-vs-rendered crawl gaps, verbatim quote checks, and manual review gates on official source conflicts, verified via independent cross-model QA.
+- YUYE (personal ledger) — Live multi-currency finance app on Cloudflare Pages and D1 with WebAuthn Passkey login, one-sentence natural-language postcard entry, an independent ChatGPT MCP server (v1.3+) supporting bank-card screenshot capture with preview-and-confirm idempotency, automatic separation of spending, prepaid passes, and transfers, and daily spending charts.
+- Enterprise Content & Competitor Monitoring Agent — Internal Agent prototype turning editorial guidelines, brand source documents, and interview transcripts into versioned Skills and Golden Samples; enforces deterministic allowed/forbidden/sensitive fact guardrails, rubric scoring with up to two targeted auto-revisions, multi-model API switching (AES-256-GCM encrypted keys), grounded brand Q&A, and weekly 13-source competitor monitoring briefs. See https://gabrielchen.me/#workflow.
 - Candidate information research — Six employee interviews, 60 cross-platform AI answer evaluations, and a nine-page recruiting prototype built around real career trade-offs.
 
 ## Market experience and research

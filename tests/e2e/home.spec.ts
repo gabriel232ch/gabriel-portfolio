@@ -12,7 +12,7 @@ test('Home presents two demos and product decisions before the Samsung study', a
   await expect(page.locator('#price-title')).toBeInViewport();
   await expect(page.locator('#samsung')).not.toBeInViewport();
   expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > section').evaluateAll(nodes =>
-    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'decisions', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
+    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
   await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });

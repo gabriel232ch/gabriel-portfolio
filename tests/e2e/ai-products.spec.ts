@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', {name: /AI Search Check.*Inspect the check/}).click();
+  await page.getByRole('link', {name: /AI Price Check.*Inspect the check/}).click();
   await expect(page.locator('#price-check')).toBeFocused();
   await expect(page.locator('#price-title')).toBeInViewport();
   const proof = page.locator('[data-proof]');
@@ -17,7 +17,7 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await proof.getByRole('button',{name:'1. Budget query'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await page.getByRole('link', { name:'Product design & evaluation' }).click();
+  await page.getByRole('link', { name:'Root-cause & eval design' }).click();
   await expect(page.locator('#release')).toContainText('zero marginal inference cost');
   await expect(page.locator('#evaluation')).toContainText('16-answer exploratory run');
   await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
@@ -26,19 +26,20 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(page.locator('.yuye-case-gallery img')).toHaveCount(3);
 });
 
-test('a corrected entry survives confirmation and clears when switching examples', async ({ page }) => {
+test('expense category edits survive confirmation and prepaid/transfer keep spending unchanged', async ({ page }) => {
   await page.goto('/work/yuye/');
-  await page.getByRole('button', {name:'Metro'}).click();
   const category = page.getByRole('combobox');
-  await expect(category).toHaveValue('Shopping');
+  await expect(category).toHaveValue('Food & drink');
   await category.selectOption({label:'Transport'});
   await expect(page.locator('[data-state]')).toContainText('Transport');
   await page.locator('[data-demo]').click();
   await expect(page.locator('.entry small')).toHaveText('Transport');
-  await expect(page.locator('[data-state]')).toContainText('€2.20 spent');
-  await page.locator('[data-demo]').click();
-  await expect(page.locator('.impact b')).toHaveText('$0.00');
+  await expect(page.locator('[data-state]')).toContainText('€3.50 spent');
+  await page.getByRole('button', {name:'Transit pass'}).click();
   await expect(category).toBeHidden();
+  await expect(page.locator('.impact b')).toHaveText('€0.00');
+  await page.locator('[data-demo]').click();
+  await expect(page.locator('[data-state]')).toContainText('Spending unchanged');
   await page.getByRole('button',{name:'Coffee'}).click();
   await expect(category).toHaveValue('Food & drink');
   await expect(page.locator('[data-phase]')).toHaveText('Preview');
@@ -63,7 +64,7 @@ test.describe('without scripting', () => {
   test.use({javaScriptEnabled:false});
   test('answers and reasons remain available without inactive controls',async ({page}) => {
     await page.goto('/work/ai-price-check/');
-    await expect(page.locator('.verdict')).toContainText('Outdated price');
+    await expect(page.locator('.verdict')).toContainText('Stale source page');
     await expect(page.locator('.prompt-picker')).toBeHidden();
     await page.goto('/work/yuye/');
     await expect(page.locator('.entry small')).toBeVisible();
