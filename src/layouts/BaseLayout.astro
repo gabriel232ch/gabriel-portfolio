@@ -1,4 +1,5 @@
 ---
+import '../styles/locale.css';
 import { getBuildInfo } from '../lib/build-info';
 import '../styles/global.css';
 
@@ -13,10 +14,11 @@ const {
   title,
   description = 'Gabriel Chen — work, research, writing, and evolving ideas.',
   noindex = true,
-  lang = 'en',
+  lang = Astro.url.pathname.startsWith('/zh/') ? 'zh-CN' : 'en',
 } = Astro.props;
 
 const buildInfo = getBuildInfo();
+const route = Astro.url.pathname.replace(/^\/zh(?=\/)/, '');
 ---
 
 <!doctype html>
@@ -34,6 +36,11 @@ const buildInfo = getBuildInfo();
     <meta name="build-commit" content={buildInfo.shortCommit} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {!noindex && <>
+      <link rel="alternate" hreflang="en" href={new URL(route, Astro.site)} />
+      <link rel="alternate" hreflang="zh-CN" href={new URL('/zh' + route, Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(route, Astro.site)} />
+    </>}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL('/life/italy/florence-portrait.jpeg', Astro.site)} />

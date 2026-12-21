@@ -11,7 +11,7 @@ const markets=keys.map(([category,state,label])=>({label,state,rows:olistResearc
 <figure class="market-matrix" data-market-matrix>
   <figcaption><p class="data-copy">SIX HISTORICAL RISK MARKETS / 2018</p><h3>Same shortlist.<br />Different trajectories.</h3></figcaption>
   <div class="market-matrix__scale visual-note"><span>On-time delivery</span><i aria-hidden="true"></i><span>50% → 100%</span></div>
-  <div class="market-matrix__head" aria-hidden="true"><span>Category / state</span><div>{months.map((month,i)=><button type="button" class="market-matrix__month-btn" data-matrix-heading={i} data-selected={i===7} tabindex="-1"><span class="market-matrix__month-full">{month}</span><span class="market-matrix__month-short">{month[0]}</span></button>)}</div><span data-matrix-month-label>Aug</span></div>
+  <div class="market-matrix__head" aria-hidden="true"><span>Category / state</span><div>{months.map((month,i)=><button type="button" class="market-matrix__month-btn" data-matrix-heading={i} data-selected={i===7} tabindex="-1"><span class="market-matrix__month-full">{month}</span><span class="market-matrix__month-short">{Astro.url.pathname.startsWith('/zh/') ? i + 1 : month[0]}</span></button>)}</div><span data-matrix-month-label>Aug</span></div>
   <div class="market-matrix__rows">
     {markets.map(m=><div class="market-matrix__row" data-matrix-row data-month-values={JSON.stringify(m.rows.map(r=>({rate:(r.on_time_rate*100).toFixed(2),n:r.eligible})))}>
       <span class="market-matrix__label">{m.label}<small>{m.state}</small></span>
@@ -28,11 +28,12 @@ const markets=keys.map(([category,state,label])=>({label,state,rows:olistResearc
     const range=root.querySelector<HTMLInputElement>('[data-matrix-range]');
     if(!range)return;
     const selectMonth=(index:number)=>{
-      const label=fullMonths[index]+' 2018';
+      const zh = document.documentElement.lang === 'zh-CN';
+      const label=zh ? '2018 年 '+(index+1)+' 月' : fullMonths[index]+' 2018';
       range.value=String(index);
       range.setAttribute('aria-valuetext',label);
       root.querySelector<HTMLOutputElement>('[data-matrix-output]')!.value=label;
-      root.querySelector('[data-matrix-month-label]')!.textContent=fullMonths[index].slice(0,3);
+      root.querySelector('[data-matrix-month-label]')!.textContent=zh ? (index+1)+'月' : fullMonths[index].slice(0,3);
       root.querySelectorAll<HTMLElement>('[data-matrix-cell], [data-matrix-heading]').forEach(cell=>cell.dataset.selected=String(Number(cell.dataset.matrixCell??cell.dataset.matrixHeading)===index));
       root.querySelectorAll<HTMLElement>('[data-matrix-row]').forEach(row=>{
         const values=JSON.parse(row.dataset.monthValues!) as {rate:string;n:number}[];

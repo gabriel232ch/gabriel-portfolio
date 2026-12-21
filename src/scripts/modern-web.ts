@@ -51,8 +51,8 @@ if ('onpagereveal' in window) {
     if (!event.viewTransition || !nav?.activation?.from?.url || !nav.activation.entry?.url) return;
 
     try {
-      const fromPath = new URL(nav.activation.from.url).pathname;
-      const toPath = new URL(nav.activation.entry.url).pathname;
+      const fromPath = new URL(nav.activation.from.url).pathname.replace(/^\/zh(?=\/)/, '');
+      const toPath = new URL(nav.activation.entry.url).pathname.replace(/^\/zh(?=\/)/, '');
       if (fromPath.startsWith('/work/') && toPath.startsWith('/work/') && fromPath !== toPath && !scrollY) {
         event.viewTransition.types.add('next-study');
       }
@@ -232,7 +232,9 @@ const initSortableTables = () => {
       }
 
       const label = button.dataset.sortLabel ?? button.textContent?.replace(/[⇅↑↓]/g, '').trim() ?? 'column';
-      status!.textContent = `Sorted by ${label}, ${direction}, ${orderedRows.length} rows`;
+      status!.textContent = document.documentElement.lang === 'zh-CN'
+        ? `按${label}${direction === 'ascending' ? '升序' : '降序'}排列，共 ${orderedRows.length} 行`
+        : `Sorted by ${label}, ${direction}, ${orderedRows.length} rows`;
     };
 
     table.addEventListener('command', (rawEvent) => {

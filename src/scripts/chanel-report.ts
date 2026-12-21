@@ -402,22 +402,23 @@ if (!motionPreference.matches && typeof IntersectionObserver === 'function') {
 
 // Selection adds an exact readout instead of only dimming the other marks.
 document.querySelectorAll<HTMLElement>('.chanel-report [data-interactive-chart]').forEach((chart) => {
+  const hint = document.documentElement.lang === 'zh-CN' ? '选择标记查看数据。' : 'Select a mark to inspect the observation.';
   const output = document.createElement('p');
   output.className = 'chanel-selection-readout';
   output.setAttribute('aria-live', 'polite');
-  output.textContent = 'Select a mark to inspect the observation.';
+  output.textContent = hint;
   chart.append(output);
   chart.querySelectorAll<HTMLButtonElement>('[data-chart-bar]').forEach((button) =>
     button.addEventListener('click', () => {
       output.textContent =
         button.dataset.selected === 'true'
           ? button.getAttribute('aria-label') || ''
-          : 'Select a mark to inspect the observation.';
+          : hint;
     }),
   );
   chart.addEventListener('click', (event) => {
     if (!(event.target instanceof Element) || !event.target.closest('[data-chart-bar]')) {
-      output.textContent = 'Select a mark to inspect the observation.';
+      output.textContent = hint;
     }
   });
 });

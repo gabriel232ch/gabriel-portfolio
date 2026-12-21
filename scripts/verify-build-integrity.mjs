@@ -26,10 +26,15 @@ const requiredRoutes = [
   'robots.txt',
   'resume/Gabriel-Chen-Resume-EN.pdf',
   'resume/Gabriel-Chen-Resume-ZH.pdf',
+  'work/ai-price-check/index.html',
+  'work/yuye/index.html',
   'work/luxury-handbag-pricing-architecture/index.html',
   'work/olist-marketplace-analysis/index.html',
   'work/why-some-people-choose-smaller-companies/index.html',
 ];
+
+const mirrored = requiredRoutes.filter(route => route.endsWith('.html'));
+requiredRoutes.push(...mirrored.map(route => 'zh/' + route));
 
 for (const route of requiredRoutes) {
   checkFile(route);
@@ -62,7 +67,7 @@ if (existsSync(portfolioJsonPath)) {
       errors.push(`Unexpected portfolio.json mcpEndpoint: ${manifest.mcpEndpoint}`);
     }
     const slugs = Array.isArray(manifest.pages) ? manifest.pages.map((p) => p.slug) : [];
-    for (const expectedSlug of ['home', 'chanel', 'olist', 'smaller-companies']) {
+    for (const expectedSlug of ['home', 'ai-price-check', 'yuye', 'chanel', 'olist', 'smaller-companies']) {
       if (!slugs.includes(expectedSlug)) {
         errors.push(`portfolio.json missing approved page slug: ${expectedSlug}`);
       }
@@ -83,6 +88,8 @@ if (existsSync(indexPath)) {
   const indexHtml = readFileSync(indexPath, 'utf8');
 
   const requiredHomepageStrings = [
+    '/work/ai-price-check/',
+    '/work/yuye/',
     '/work/luxury-handbag-pricing-architecture/',
     '/work/olist-marketplace-analysis/',
     '/work/why-some-people-choose-smaller-companies/',
@@ -106,6 +113,18 @@ for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
   const file = resolve(distDir, route);
   if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8');
+  const lang = route.startsWith('zh/') ? 'zh-CN' : 'en';
+  if (!html.includes(`<html lang="${lang}"`) || !html.includes('data-language')) {
+    errors.push(`Missing language or switch on ${route}`);
+  }
+  if (!route.endsWith('404.html')) {
+    const path = '/' + route.replace(/^zh\//, '').replace(/index\.html$/, '');
+    for (const [locale, prefix] of [['en',''],['zh-CN','/zh']]) {
+      if (!html.includes(`hreflang="${locale}" href="https://gabrielchen.me${prefix}${path}"`)) {
+        errors.push(`Missing ${locale} alternate on ${route}`);
+      }
+    }
+  }
   const earlyHead = html.split(/<link\b[^>]*\brel=["']stylesheet["']|<\/head>/i, 1)[0];
   if (!/@view-transition\s*\{\s*navigation:\s*auto\b/.test(earlyHead)) {
     errors.push(`Missing early cross-document transition opt-in on ${route}`);
@@ -124,13 +143,12 @@ for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
 }
 
 // Anonymization guard on public pages
-const publicPagesToScan = [
-  'index.html',
-  'work/why-some-people-choose-smaller-companies/index.html',
+const publicFilesToScan = [
+  ...requiredRoutes.filter(route => route.endsWith('.html') || route === 'llms.txt' || route === 'api/portfolio.json'),
 ];
 const forbiddenPatterns = [/JoinQuant/i, /聚宽/];
 
-for (const relPath of publicPagesToScan) {
+for (const relPath of publicFilesToScan) {
   const fullPath = resolve(distDir, relPath);
   if (!existsSync(fullPath)) continue;
   const content = readFileSync(fullPath, 'utf8');

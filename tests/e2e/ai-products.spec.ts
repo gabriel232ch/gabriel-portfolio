@@ -1,0 +1,74 @@
+import { expect, test } from '@playwright/test';
+
+test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', {name: /AI Price Check.*Inspect the check/}).click();
+  await expect(page.locator('#price-check')).toBeFocused();
+  await expect(page.locator('#price-title')).toBeInViewport();
+  const proof = page.locator('[data-proof]');
+  const decision = proof.locator('[data-verdict]');
+  await expect(proof).toContainText('Fictional demo');
+  await expect(decision).toHaveAttribute('data-verdict','stale');
+  await proof.getByRole('button',{name:'2. Direct query'}).click();
+  await expect(proof.locator('[data-fee]')).toHaveText('$120');
+  await expect(decision).toHaveAttribute('data-verdict','match');
+  await proof.getByRole('button',{name:'3. Official conflict'}).click();
+  await expect(decision).toHaveAttribute('data-verdict','hold');
+  await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
+  await proof.getByRole('button',{name:'1. Budget query'}).click();
+  await expect(decision).toHaveAttribute('data-verdict','stale');
+  await page.getByRole('link', { name:'Root-cause & eval design' }).click();
+  await expect(page.locator('#release')).toContainText('zero marginal inference cost');
+  await expect(page.locator('#evaluation')).toContainText('16-answer exploratory run');
+  await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
+  await page.getByRole('link',{name:'Try YUYE'}).click();
+  await expect(page).toHaveURL(/work\/yuye\/$/);
+  await expect(page.locator('#first-entry .comparison div')).toHaveCount(2);
+});
+
+test('expense category edits survive confirmation and prepaid/transfer keep spending unchanged', async ({ page }) => {
+  await page.goto('/work/yuye/');
+  const category = page.getByRole('combobox');
+  await expect(category).toHaveValue('Food & drink');
+  await category.selectOption({label:'Transport'});
+  await expect(page.locator('[data-state]')).toContainText('Transport');
+  await page.locator('[data-demo]').click();
+  await expect(page.locator('.entry small')).toHaveText('Transport');
+  await expect(page.locator('[data-state]')).toContainText('€3.50 spent');
+  await page.getByRole('button', {name:'Transit pass'}).click();
+  await expect(category).toBeHidden();
+  await expect(page.locator('.impact b')).toHaveText('€0.00');
+  await page.locator('[data-demo]').click();
+  await expect(page.locator('[data-state]')).toContainText('Spending unchanged');
+  await page.getByRole('button',{name:'Coffee'}).click();
+  await expect(category).toHaveValue('Food & drink');
+  await expect(page.locator('[data-phase]')).toHaveText('Preview');
+});
+
+test('both standalone cases keep readable decisions at phone and desktop widths', async ({ page }) => {
+  for (const path of ['/work/ai-price-check/','/work/yuye/']) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://gabrielchen.me'+path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => document.querySelectorAll('details').forEach(node => node.open = true));
+    for (const width of [320,390,768,900,1280,1920]) {
+      await page.setViewportSize({width,height:850});
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+    }
+    await expect(page.locator('body')).not.toContainText(/JoinQuant|聚宽|notion\.com|gabriel-finance/i);
+  }
+});
+
+test.describe('without scripting', () => {
+  test.use({javaScriptEnabled:false});
+  test('answers and reasons remain available without inactive controls',async ({page}) => {
+    await page.goto('/work/ai-price-check/');
+    await expect(page.locator('.verdict')).toContainText('Stale source page');
+    await expect(page.locator('.prompt-picker')).toBeHidden();
+    await page.goto('/work/yuye/');
+    await expect(page.locator('.entry small')).toBeVisible();
+    await expect(page.locator('select')).toBeHidden();
+    await expect(page.locator('#rules')).toContainText('two account balances');
+  });
+});

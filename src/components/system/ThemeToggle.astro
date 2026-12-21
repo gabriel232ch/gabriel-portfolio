@@ -39,7 +39,9 @@ import half from '@phosphor-icons/core/assets/regular/circle-half.svg?raw';
 
   const syncLabel = () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    if (label) label.textContent = document.documentElement.lang === 'zh-CN'
+      ? (theme === 'dark' ? '浅色' : '深色')
+      : theme === 'dark' ? 'Light' : 'Dark';
     button?.setAttribute('aria-pressed', String(theme === 'dark'));
   };
 

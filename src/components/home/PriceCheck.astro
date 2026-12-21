@@ -1,0 +1,167 @@
+---
+import Icon from './Icon.astro';
+import { pricePage, scenarios, reviewPrice } from '../../lib/price-review';
+const { standalone = false } = Astro.props;
+const Title = standalone ? 'h1' : 'h2';
+const initial = scenarios[0];
+const finding = reviewPrice(initial.fee, pricePage, initial.help);
+---
+<article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
+  <div class="price-copy">
+    <p class="eyebrow">AI Price Check</p>
+    <Title id="price-title">Ask differently.<br/><em>Different AI price.</em></Title>
+    <p class="case-dek">Direct price queries often pass, while open buyer queries cite outdated fees. This tool breaks down Bad Case root causes across stale sources, crawl gaps, and source conflicts, pausing for human review at the boundary.</p>
+    <p class="try-it">Switch the three scenarios to see root-cause attribution and the human review gate.</p>
+    {!standalone && (
+      <div class="price-links">
+        <a class="read" href="/work/ai-price-check/#release">Root-cause &amp; eval design <Icon name="out"/></a>
+        <a class="read" href="/work/ai-price-check/#outreach">Pre-launch QA &amp; validation <Icon name="out"/></a>
+      </div>
+    )}
+  </div>
+  <div class="price-lab" data-home-motion>
+    <div class="proof-sheet" data-proof data-verdict-tone={finding.kind}>
+      <div class="sheet-meta"><span>Fact-drift check</span><span>Fictional demo</span></div>
+      <div hidden class="prompt-picker" role="group" aria-label="Choose a diagnostic scenario">
+        {scenarios.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.tab}</button>)}
+      </div>
+
+      <div class="diag-step diag-step--ai" aria-live="polite" aria-atomic="true">
+        <div class="diag-row-head">
+          <span class="diag-kicker">01 · Buyer asks AI</span>
+          <span class="diag-badge" data-badge data-tone={finding.kind}>{initial.badge}</span>
+        </div>
+        <p class="diag-question" data-question>{initial.prompt}</p>
+        <div class="diag-quote-box" data-tone={finding.kind}>
+          <p class="model-quote"><span data-reply>{initial.reply}</span> <strong data-fee>${initial.fee}</strong><span class="per-yr">/yr</span></p>
+          <small class="diag-cite">Source cited: <span data-citation>{initial.citation}</span></small>
+        </div>
+      </div>
+
+      <div class="diag-step diag-step--truth">
+        <div class="diag-row-head">
+          <span class="diag-kicker">02 · Official pages checked</span>
+          <span class="diag-sync" data-sync data-tone={finding.kind}>Both pages agree · AI is stale</span>
+        </div>
+        <dl class="proof-sources">
+          <div class="source-card">
+            <dt>Pricing page</dt>
+            <dd>${pricePage}<small>/yr</small></dd>
+          </div>
+          <div class="source-card" data-help-card data-conflict="false">
+            <dt>Help center</dt>
+            <dd data-help>${initial.help}<small>/yr</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="verdict" aria-live="polite" aria-atomic="true" data-verdict={finding.kind}>
+        <span class="diag-kicker">03 · Deterministic gate</span>
+        <strong>{finding.label}</strong>
+        <p>{finding.action}</p>
+      </div>
+    </div>
+    <noscript>When asked for a budget recommendation, AI cites an outdated $84/yr launch post while both official pages list $120/yr. When the two official pages disagree, the gate pauses for human confirmation.</noscript>
+  </div>
+  {!standalone && <div class="price-end"><a href="#yuye">Next demo · YUYE <Icon name="down"/></a></div>}
+</article>
+<script>
+  import { pricePage, scenarios, reviewPrice } from '../../lib/price-review';
+  const zh = document.documentElement.lang === 'zh-CN';
+  const zhScenarios = [
+    {
+      tab: '① 按预算推荐',
+      prompt: '「年预算 $100 以内，推荐哪款修图软件？」',
+      reply: '推荐 Pico Plum，年费',
+      citation: '2024 年旧公告',
+      badge: '旧价偏差 −$36',
+      sync: '官网两页一致，AI 引用了旧价',
+    },
+    {
+      tab: '② 直接问价',
+      prompt: '「Pico Plum 每年多少钱？」',
+      reply: 'Pico Plum 年费',
+      citation: '2026 年定价页',
+      badge: '与官网一致',
+      sync: '官网两页与 AI 回答一致',
+    },
+    {
+      tab: '③ 官方口径冲突',
+      prompt: '「Pico Plum 每年多少钱？」',
+      reply: 'Pico Plum 年费',
+      citation: '2026 年定价页',
+      badge: '口径冲突，暂缓结论',
+      sync: '定价页与帮助中心报价不一致',
+    },
+  ];
+  const enSync = [
+    'Both official pages agree. AI cites an older price.',
+    'Official pages and AI answer match.',
+    'Pricing page and Help center disagree.',
+  ];
+  const zhFindings = {
+    stale: {
+      label: '信源过时，已定位来源页',
+      action: '现价 $120/年 已超预算。先更新 2024 年旧公告，再复测。',
+    },
+    match: {
+      label: '直接问价准确',
+      action: '两页一致。切回「① 按预算推荐」，看买家选型时的回答。',
+    },
+    hold: {
+      label: '暂停自动结论，交人工确认',
+      action: '定价页 $120/年 与帮助中心 $84/年 冲突，交由人工核对。',
+    },
+  };
+  const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
+  const find = (selector: string) => sheet.querySelector<HTMLElement>(selector)!;
+  const buttons = sheet.querySelectorAll<HTMLButtonElement>('.prompt-picker button');
+  let selected = 0;
+
+  function refresh() {
+    const s = scenarios[selected];
+    const loc = zh ? zhScenarios[selected] : s;
+    const decision = reviewPrice(s.fee, pricePage, s.help);
+    const message = zh ? zhFindings[decision.kind] : decision;
+    const conflict = s.help !== pricePage;
+
+    sheet.dataset.verdictTone = decision.kind;
+    buttons.forEach((el, i) => {
+      el.setAttribute('aria-pressed', String(selected === i));
+      if (zh) el.textContent = zhScenarios[i].tab;
+    });
+    find('[data-question]').textContent = loc.prompt;
+    find('[data-reply]').textContent = loc.reply;
+    find('[data-fee]').textContent = '$' + s.fee;
+    find('[data-citation]').textContent = loc.citation;
+
+    const badge = find('[data-badge]');
+    badge.textContent = loc.badge;
+    badge.dataset.tone = decision.kind;
+    find('.diag-quote-box').dataset.tone = decision.kind;
+
+    const sync = find('[data-sync]');
+    sync.textContent = zh ? zhScenarios[selected].sync : enSync[selected];
+    sync.dataset.tone = decision.kind;
+
+    const helpCard = find('[data-help-card]');
+    helpCard.dataset.conflict = String(conflict);
+    find('[data-help]').innerHTML = '$' + s.help + '<small>' + (zh ? '/年' : '/yr') + '</small>';
+
+    const verdict = find('.verdict');
+    verdict.dataset.verdict = decision.kind;
+    find('.verdict strong').textContent = message.label;
+    find('.verdict p').textContent = message.action;
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const el of [verdict, find('.diag-quote-box'), helpCard]) {
+      el.getAnimations().forEach(a => a.cancel());
+      el.animate([{ opacity: .55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 280, easing: 'cubic-bezier(.22,.8,.2,1)' });
+    }
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => { selected = i; refresh(); }));
+  find('.prompt-picker').hidden = false;
+  refresh();
+</script>
