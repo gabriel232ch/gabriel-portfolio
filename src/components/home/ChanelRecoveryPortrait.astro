@@ -154,9 +154,14 @@ const rowY = (i: number) => 46 + i * 60;
 </figure>
 
 <script>
-  const stageTitles = ['Before the slowdown.', 'All three measures fell.', 'A partial recovery.'];
-  const stageLabels = ['Baseline', 'Decline', 'Return'];
-  const insights = [
+  const zh = document.documentElement.lang === 'zh-CN';
+  const stageTitles = zh ? ['行业放缓前','三项指标都在下滑','营收先回升'] : ['Before the slowdown.', 'All three measures fell.', 'A partial recovery.'];
+  const stageLabels = zh ? ['基准','下滑','回升'] : ['Baseline', 'Decline', 'Return'];
+  const insights = zh ? [
+    ['各项指标分别以 2023 财年的数值为 100。','营收和利润来自合并报表，现金流保留原披露精度。','以 2023 财年的现金流为基准，比较此后两年。'],
+    ['可比营收下降 4.3%，图中按财报美元金额计算指数。','营业利润降幅大于营收，降至 2023 财年的 69.9%。','自由现金流降至 2023 财年的 49.1%。'],
+    ['营收已接近 2023 财年的水平，营业利润和自由现金流仍有较大差距。','营业利润只回到 2023 财年的 73.5%，恢复得比营收慢。','自由现金流回到 2023 财年的 70.5%，还差近三成。'],
+  ] : [
     [
       'The starting point for the comparison. Each measure is indexed to its own FY2023 value.',
       'Revenue and profit were reported in consolidated accounts. Cash flow retains company-disclosure precision.',
@@ -214,7 +219,7 @@ const rowY = (i: number) => 46 + i * 60;
       root.querySelector('[data-portrait-phase]')!.textContent = `${2023 + index} / ${stageLabels[index].toUpperCase()}`;
       root.querySelector('[data-portrait-title]')!.textContent = stageTitles[index];
       root.querySelector('[data-portrait-index]')!.textContent = values[measure].values[index].toFixed(1);
-      root.querySelector('[data-portrait-measure]')!.textContent = values[measure].label + ' / FY2023 baseline';
+      root.querySelector('[data-portrait-measure]')!.textContent = values[measure].label + (zh ? ' / 2023 财年基准' : ' / FY2023 baseline');
       root.querySelector('[data-portrait-actual]')!.textContent =
         '$' + values[measure].actual[index].toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'm · FY' + (2023 + index);
       root.querySelector('[data-portrait-explanation]')!.textContent = insights[index][measure];
@@ -239,7 +244,7 @@ const rowY = (i: number) => 46 + i * 60;
         if (endText) endText.textContent = val.toFixed(1);
         if (cardDelta) {
           const delta = val - 100;
-          cardDelta.textContent = index === 0 ? 'Base' : `${delta >= 0 ? '+' : '−'}${Math.abs(delta).toFixed(1)}%`;
+          cardDelta.textContent = index === 0 ? (zh ? '基准' : 'Base') : `${delta >= 0 ? '+' : '−'}${Math.abs(delta).toFixed(1)}%`;
         }
       });
 

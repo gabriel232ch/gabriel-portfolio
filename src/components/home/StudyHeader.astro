@@ -1,4 +1,5 @@
 ---
+import LanguageSwitch from './LanguageSwitch.astro';
 import Signature from './Signature.astro';
 import ThemeToggle from '../system/ThemeToggle.astro';
 interface Props { chapter: 'chanel' | 'olist' | 'smaller-companies' }
@@ -11,5 +12,6 @@ const { chapter } = Astro.props;
     <a href="/#capabilities">About</a>
     <a href="/#contact">Contact</a>
   </nav>
+  <LanguageSwitch />
   <ThemeToggle />
 </header>
