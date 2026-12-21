@@ -38,7 +38,7 @@ function splitHighlights(text: string, phrases: string[]): Array<{ text: string;
 
 const initialSegments = splitHighlights(initialDraft.text[locale], [
   ...initialDraft.highlights[locale],
-  ...(initialDraft.aiCliches?.[locale] ?? []),
+  ...(initialDraft.templateCliches?.[locale] ?? []),
 ]);
 const idPrefix = standalone ? 'agent-case' : 'agent-home';
 ---
@@ -60,19 +60,19 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
   <ol class="agent-pipeline" aria-label={zh ? '多 Agent 协作链路' : 'Multi-agent orchestration flow'}>
     <li data-stage="orchestrate" data-active="true">
       <em>01</em>
-      <span>{zh ? '监测 Agent · 竞品与大厂动态' : 'Scout Agent · Peer & Big Tech moves'}</span>
+      <span>{zh ? '监测 Agent · 热点与同行追踪' : 'Monitoring Agent · External tracking'}</span>
     </li>
     <li data-stage="orchestrate" data-active="true">
       <em>02</em>
-      <span>{zh ? '总控 Agent · 内部对标与优先级建议' : 'Orchestrator · Internal-doc proposals'}</span>
+      <span>{zh ? '总控 Agent · 结合资料库出建议' : 'Orchestrator Agent · Proposals'}</span>
     </li>
     <li data-stage="draft" data-active="false">
       <em>03</em>
-      <span>{zh ? '写稿 + 去 AI 味 · 主 Agent 初审' : 'Writer + De-AI · Primary pre-review'}</span>
+      <span>{zh ? '写稿 Agent + 措辞优化 Skill · 主审' : 'Writer + Polish Skill · Pre-review'}</span>
     </li>
     <li data-stage="publish" data-active="false">
       <em>04</em>
-      <span>{zh ? '人工终审改稿 · 固定图库出 HTML' : 'Human edit · 1-click HTML'}</span>
+      <span>{zh ? '人工改稿 · 一键生成 HTML' : 'Human edit · 1-click HTML'}</span>
     </li>
   </ol>
 
@@ -85,7 +85,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       aria-selected="true"
       tabindex="0"
     >
-      <span>01</span>{zh ? '监测与总控决策' : 'Monitor & Orchestrate'}
+      <span>01</span>{zh ? '动态追踪与总控建议' : 'Monitor & Orchestrate'}
     </button>
     <button
       type="button"
@@ -95,7 +95,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       aria-selected="false"
       tabindex="-1"
     >
-      <span>02</span>{zh ? '写稿、去 AI 味与出 HTML' : 'Draft, De-AI & HTML'}
+      <span>02</span>{zh ? 'Skill 写稿与一键出 HTML' : 'Skill Drafting & HTML'}
     </button>
     <button
       type="button"
@@ -105,11 +105,11 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       aria-selected="false"
       tabindex="-1"
     >
-      <span>03</span>{zh ? '母稿防幻觉问答' : 'Grounded Brand Q&A'}
+      <span>03</span>{zh ? '官方资料库问答' : 'Fact-Base Q&A'}
     </button>
   </div>
 
-  <!-- Panel 1: Monitoring Agent + Orchestrator Brain -> Human Decision -->
+  <!-- Panel 1: Monitoring Agent + Orchestrator Agent -> Human Decision -->
   <div
     role="tabpanel"
     id={`${idPrefix}-panel-orchestrate`}
@@ -120,19 +120,19 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       <div class="agent-monitor-head">
         <p class="agent-panel-intro">
           {zh
-            ? `监测 Agent 每周巡检 ${MONITORED_PAGE_COUNT} 个竞品与互联网大厂公开页，采集雇主品牌、员工福利、宣传动作与网感表达；总控 Agent 结合内部文档给出优化建议与优先级，采纳权归人工。`
-            : `The Scout Agent tracks ${MONITORED_PAGE_COUNT} competitor and major-tech pages weekly for employer-brand, benefits, and campaign moves; the Orchestrator cross-references internal docs to propose prioritized actions for human approval.`}
+            ? `监测 Agent 每周追踪 ${MONITORED_PAGE_COUNT} 个同行与互联网大厂公开页，采集雇主品牌、员工福利、招聘宣传及热点形式；总控 Agent 对照公司官方资料库输出优化建议与优先级，采纳权归人工。`
+            : `The Monitoring Agent tracks ${MONITORED_PAGE_COUNT} peer and major-tech pages weekly for employer branding, benefits, and trending campaign formats; the Orchestrator Agent compares signals against the official fact base to propose prioritized actions for human approval.`}
         </p>
         <div class="agent-monitor-stats">
           <span>{zh ? `监测公开页 ${MONITORED_PAGE_COUNT} 个` : `${MONITORED_PAGE_COUNT} pages tracked`}</span>
-          <span>{zh ? '范围：竞品 + 互联网大厂' : 'Scope: Peers + Major Tech'}</span>
+          <span>{zh ? '范围：同行 + 互联网大厂' : 'Scope: Peers + Major Tech'}</span>
           <span>{zh ? '本周新动作 3 项' : '3 new signals'}</span>
         </div>
       </div>
 
       <div class="agent-orch-grid">
         <div class="agent-signal-col">
-          <span class="agent-kicker">{zh ? '监测 Agent · 外部新动作与网感采集' : 'Scout Agent · External moves & tone'}</span>
+          <span class="agent-kicker">{zh ? '监测 Agent · 外部新动作与热点追踪' : 'Monitoring Agent · External moves & formats'}</span>
           <div class="agent-signal-list" role="group" aria-label={zh ? '选择监测信号' : 'Choose a monitored signal'}>
             {MONITOR_PROPOSALS.map((item, idx) => (
               <button
@@ -155,7 +155,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         <div class="agent-brain-col">
           <div class="agent-brain-card" data-brain-card data-priority={initialProposal.priority} aria-live="polite">
             <div class="agent-row-head">
-              <span class="agent-kicker">{zh ? '总控 Agent · 雇主大脑建议' : 'Orchestrator · Employer brand brain'}</span>
+              <span class="agent-kicker">{zh ? '总控 Agent · 统筹优化建议' : 'Orchestrator Agent · Prioritized proposal'}</span>
               <span class="agent-status-pill" data-proposal-importance data-tone="blocked">
                 {initialProposal.priority} · {initialProposal.importance[locale]}
               </span>
@@ -181,7 +181,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
               </p>
               <div class="agent-actions" data-agent-interactive hidden>
                 <button type="button" class="agent-btn agent-btn--primary" data-proposal-adopt>
-                  {zh ? '人工采纳 · 派发写稿 Agent' : 'Adopt & dispatch to Writer'} <Icon name="right" />
+                  {zh ? '人工采纳 · 派发写稿 Agent' : 'Adopt & dispatch to Writer Agent'} <Icon name="right" />
                 </button>
                 <button type="button" class="agent-btn agent-btn--ghost" data-proposal-dismiss>
                   {zh ? '暂不采纳（归档）' : 'Archive for later'}
@@ -193,8 +193,8 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           <noscript>
             <p class="agent-noscript">
               {zh
-                ? '静态预览：监测 Agent 捕获头部互联网云厂的「前 90 天实录」动作，总控 Agent 结合内部母稿与访谈输出 P0 优化建议；人工采纳后派发至写稿 Agent 经主 Agent 初审、去 AI 味与人工终审一键生成 HTML 终稿。'
-                : 'Static preview: Scout Agent captures a major-tech onboarding column; Orchestrator cross-references internal brand docs to output a P0 proposal for human sign-off before dispatching to Writer + De-AI + 1-click HTML output.'}
+                ? '静态预览：监测 Agent 捕获头部互联网云厂的「前 90 天实录」动作，总控 Agent 对照公司官方资料库与员工访谈输出 P0 优化建议；人工采纳后派发至写稿 Agent 经主 Agent 初审、措辞优化 Skill 与人工改稿一键生成 HTML 终稿。'
+                : 'Static preview: Monitoring Agent captures a major-tech onboarding column; Orchestrator Agent compares against the official fact base to output a P0 proposal for human sign-off before dispatching to Writer Agent + Phrasing-Polish Skill + 1-click HTML output.'}
             </p>
           </noscript>
         </div>
@@ -202,7 +202,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
     </div>
   </div>
 
-  <!-- Panel 2: Writer + De-AI Skill -> Primary Pre-review -> Human Edit -> 1-Click HTML -->
+  <!-- Panel 2: Writer Agent + Phrasing-Polish Skill -> Primary Agent Pre-review -> Human Edit -> 1-Click HTML -->
   <div
     role="tabpanel"
     id={`${idPrefix}-panel-draft`}
@@ -213,8 +213,8 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
     <div class="agent-panel-body">
       <div class="agent-controls" data-agent-interactive hidden>
         <div class="agent-control-group">
-          <span class="agent-kicker">{zh ? 'Skill 版本与标杆样张' : 'Skill & Golden Sample'}</span>
-          <div class="agent-pill-row" role="group" aria-label={zh ? '选择写作 Skill' : 'Choose writing skill'}>
+          <span class="agent-kicker">{zh ? '分场景 Skill 与配套范文' : 'Versioned Skill & Reference Example'}</span>
+          <div class="agent-pill-row" role="group" aria-label={zh ? '选择写作 Skill' : 'Choose writing Skill'}>
             {SKILLS.map((skill, idx) => (
               <button
                 type="button"
@@ -225,11 +225,11 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
               </button>
             ))}
           </div>
-          <p class="agent-sample-note" data-golden-sample>{initialSkill.goldenSample[locale]}</p>
+          <p class="agent-sample-note" data-reference-example>{initialSkill.referenceExample[locale]}</p>
         </div>
 
         <div class="agent-control-group">
-          <span class="agent-kicker">{zh ? '多模型 API 接入' : 'Model API'}</span>
+          <span class="agent-kicker">{zh ? '多模型 API 切换' : 'Model API'}</span>
           <div class="agent-pill-row" role="group" aria-label={zh ? '选择模型 API' : 'Choose model API'}>
             {MODELS.map((model, idx) => (
               <button
@@ -254,10 +254,10 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         <div class="agent-draft-col">
           <div class="agent-row-head">
             <span class="agent-kicker" data-draft-label>
-              {zh ? '写稿 Agent 初稿 v1 · 主 Agent 拦截' : 'Writer draft v1 · Blocked by Primary Agent'}
+              {zh ? '写稿 Agent 初稿 v1 · 主 Agent 拦截' : 'Writer Agent draft v1 · Blocked by Primary Agent'}
             </span>
             <span class="agent-status-pill" data-gate-pill data-tone="blocked">
-              {zh ? '规则拦截 · AI 味偏重' : 'Blocked · AI tone flagged'}
+              {zh ? '命中违规与模板套话' : 'Blocked · Violations & clichés'}
             </span>
           </div>
 
@@ -277,7 +277,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           <div class="agent-human-editor-wrap" data-human-editor-wrap hidden>
             <div class="agent-row-head">
               <label for={`${idPrefix}-human-textarea`} class="agent-kicker">
-                {zh ? '人工终审区（可直接修改表达不当处）' : 'Human final edit (edit phrasing directly)'}
+                {zh ? '人工终审区（可直接修改表达细节）' : 'Human final edit (edit phrasing directly)'}
               </label>
               <button type="button" class="agent-inline-action" data-apply-human-polish>
                 {zh ? '填入人工润色示范' : 'Apply human polish example'}
@@ -316,7 +316,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
             <div class="agent-html-body">
               <p data-html-body-preview></p>
               <div class="agent-html-code-bar">
-                <span class="agent-kicker">{zh ? '已绑定固定图库素材 · 可直接复制发布' : 'Fixed brand asset bound · Ready to publish'}</span>
+                <span class="agent-kicker">{zh ? '已匹配固定配图素材 · 可直接复制发布' : 'Fixed brand asset bound · Ready to publish'}</span>
                 <button type="button" class="agent-inline-action" data-toggle-html-code aria-expanded="false">
                   {zh ? '查看 HTML 源码' : 'Inspect HTML source'}
                 </button>
@@ -325,9 +325,9 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
             </div>
           </div>
 
-          <dl class="agent-facts" aria-label={zh ? '注入的事实边界清单' : 'Injected fact boundaries'}>
+          <dl class="agent-facts" aria-label={zh ? '事实规则清单' : 'Fact rule lists'}>
             <div>
-              <dt data-tone="allowed">{zh ? '允许事实' : 'Allowed'}</dt>
+              <dt data-tone="allowed">{zh ? '能写事实' : 'Approved'}</dt>
               <dd data-facts-allowed>
                 {initialSkill.facts.allowed.map((item) => (
                   <span class="agent-fact-chip" data-chip-tone="allowed">{item[locale]}</span>
@@ -335,7 +335,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
               </dd>
             </div>
             <div>
-              <dt data-tone="forbidden">{zh ? '禁用口径' : 'Forbidden'}</dt>
+              <dt data-tone="forbidden">{zh ? '不能写' : 'Off-limits'}</dt>
               <dd data-facts-forbidden>
                 {initialSkill.facts.forbidden.map((item) => (
                   <span class="agent-fact-chip" data-chip-tone="forbidden" data-hit="true">{item[locale]}</span>
@@ -343,7 +343,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
               </dd>
             </div>
             <div>
-              <dt data-tone="sensitive">{zh ? '敏感待签' : 'Sensitive'}</dt>
+              <dt data-tone="sensitive">{zh ? '需确认' : 'Sign-off'}</dt>
               <dd data-facts-sensitive>
                 {initialSkill.facts.sensitive.map((item) => (
                   <span class="agent-fact-chip" data-chip-tone="sensitive" data-hit="true">{item[locale]}</span>
@@ -356,45 +356,45 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         <div class="agent-eval-col">
           <div class="agent-eval-block">
             <div class="agent-row-head">
-              <span class="agent-kicker">{zh ? '主 Agent 初审与 AI 味检测' : 'Primary Agent pre-review & De-AI'}</span>
+              <span class="agent-kicker">{zh ? '主 Agent 规则初审' : 'Primary Agent rule check'}</span>
               <span class="agent-round-tag" data-round-tag>
-                {zh ? `自动修复 0 / ${MAX_AUTO_REVISIONS} 轮` : `Auto-revision 0 / ${MAX_AUTO_REVISIONS}`}
+                {zh ? `自动修正 0 / ${MAX_AUTO_REVISIONS} 轮` : `Auto-revision 0 / ${MAX_AUTO_REVISIONS}`}
               </span>
             </div>
             <p class="agent-check-summary" data-check-summary aria-live="polite">
               {zh
-                ? `命中 ${initialEval.forbiddenHits.length} 处禁用口径、${initialEval.sensitiveHits.length} 处敏感项与 ${initialEval.aiClicheHits.length} 处 AI 套话，已阻断进入终审。`
-                : `Flagged ${initialEval.forbiddenHits.length} forbidden claims, ${initialEval.sensitiveHits.length} sensitive fact, and ${initialEval.aiClicheHits.length} AI clichés. Blocked before human review.`}
+                ? `命中 ${initialEval.forbiddenHits.length} 处禁用项、${initialEval.sensitiveHits.length} 处未确认信息与 ${initialEval.templateClicheHits.length} 处模板套话，已阻断进入终审。`
+                : `Flagged ${initialEval.forbiddenHits.length} off-limits claims, ${initialEval.sensitiveHits.length} unapproved fact, and ${initialEval.templateClicheHits.length} template clichés. Blocked before human review.`}
             </p>
           </div>
 
           <div class="agent-eval-block">
             <div class="agent-row-head">
-              <span class="agent-kicker">{zh ? 'Rubric 四维评分' : 'Rubric scoring'}</span>
+              <span class="agent-kicker">{zh ? '质量评分' : 'Quality score'}</span>
               <strong class="agent-score-total" data-rubric-total data-tone="blocked">
-                {initialEval.rubric.total}<small>/100</small>
+                {initialEval.score.total}<small>/100</small>
               </strong>
             </div>
             <ul class="agent-rubric-list">
               <li>
-                <span>{zh ? '品牌语调' : 'Voice'}</span>
-                <span class="agent-bar-track"><i data-bar-voice style={`--pct:${(initialEval.rubric.voice / 25) * 100}%`}></i></span>
-                <b data-val-voice>{initialEval.rubric.voice}/25</b>
+                <span>{zh ? '语气贴合' : 'Tone'}</span>
+                <span class="agent-bar-track"><i data-bar-tone style={`--pct:${(initialEval.score.tone / 25) * 100}%`}></i></span>
+                <b data-val-tone>{initialEval.score.tone}/25</b>
               </li>
               <li>
-                <span>{zh ? '事实合规' : 'Facts'}</span>
-                <span class="agent-bar-track"><i data-bar-facts data-tone="blocked" style={`--pct:${(initialEval.rubric.facts / 25) * 100}%`}></i></span>
-                <b data-val-facts>{initialEval.rubric.facts}/25</b>
+                <span>{zh ? '事实准确' : 'Facts'}</span>
+                <span class="agent-bar-track"><i data-bar-facts data-tone="blocked" style={`--pct:${(initialEval.score.facts / 25) * 100}%`}></i></span>
+                <b data-val-facts>{initialEval.score.facts}/25</b>
               </li>
               <li>
-                <span>{zh ? '母稿依据' : 'Grounding'}</span>
-                <span class="agent-bar-track"><i data-bar-grounding style={`--pct:${(initialEval.rubric.grounding / 25) * 100}%`}></i></span>
-                <b data-val-grounding>{initialEval.rubric.grounding}/25</b>
+                <span>{zh ? '资料库依据' : 'Grounding'}</span>
+                <span class="agent-bar-track"><i data-bar-grounding style={`--pct:${(initialEval.score.grounding / 25) * 100}%`}></i></span>
+                <b data-val-grounding>{initialEval.score.grounding}/25</b>
               </li>
               <li>
-                <span>{zh ? '去 AI 自然度' : 'Naturalness'}</span>
-                <span class="agent-bar-track"><i data-bar-naturalness data-tone="blocked" style={`--pct:${(initialEval.rubric.naturalness / 25) * 100}%`}></i></span>
-                <b data-val-naturalness>{initialEval.rubric.naturalness}/25</b>
+                <span>{zh ? '自然表达' : 'Clarity'}</span>
+                <span class="agent-bar-track"><i data-bar-clarity data-tone="blocked" style={`--pct:${(initialEval.score.clarity / 25) * 100}%`}></i></span>
+                <b data-val-clarity>{initialEval.score.clarity}/25</b>
               </li>
             </ul>
           </div>
@@ -402,20 +402,20 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           <div class="agent-gate-box" data-gate-box data-tone="blocked" aria-live="polite">
             <span class="agent-kicker">{zh ? '审核流转与出稿' : 'Review gate & release'}</span>
             <strong data-gate-title>
-              {zh ? '主 Agent 初审未通过：需定向修复并去 AI 味' : 'Primary check failed: run targeted fix + De-AI Skill'}
+              {zh ? '主 Agent 初审未通过：需定向修正并优化措辞' : 'Primary check failed: run targeted fix + Phrasing-Polish Skill'}
             </strong>
             <p data-gate-desc>
               {zh
-                ? '合规项回传写稿 Agent 定向修改（最多 2 轮），同步调用「去 AI 味 Skill」，达标后交人工终审。'
-                : 'Violations feed back to the Writer Agent (up to 2 rounds) with the De-AI Skill before routing to human sign-off.'}
+                ? '违规项回传写稿 Agent 定向修正（最多 2 轮），同步调用「措辞优化 Skill」去除模板套话，达标后交人工终审。'
+                : 'Violations feed back to the Writer Agent (up to 2 rounds) with the Phrasing-Polish Skill before routing to human sign-off.'}
             </p>
 
             <div class="agent-actions" data-agent-interactive hidden>
               <button type="button" class="agent-btn agent-btn--primary" data-action-revise>
-                {zh ? '定向修复 + 去 AI 味 Skill' : 'Auto-revise + De-AI Skill'}
+                {zh ? '自动修正 + 措辞优化 Skill' : 'Auto-revise + Phrasing-Polish Skill'}
               </button>
               <button type="button" class="agent-btn agent-btn--approve" data-action-html hidden>
-                {zh ? '匹配固定素材 · 一键出 HTML 终稿' : 'Bind fixed asset · Build HTML'}
+                {zh ? '套用固定配图 · 一键出 HTML 终稿' : 'Bind fixed asset · Build HTML'}
               </button>
               <button type="button" class="agent-btn agent-btn--ghost" data-action-edit-back hidden>
                 {zh ? '返回继续改稿' : 'Back to edit'}
@@ -430,7 +430,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
     </div>
   </div>
 
-  <!-- Panel 3: Grounded Brand Q&A -->
+  <!-- Panel 3: Official Fact-Base Q&A -->
   <div
     role="tabpanel"
     id={`${idPrefix}-panel-qa`}
@@ -442,10 +442,10 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       <div class="agent-qa-head">
         <p class="agent-panel-intro">
           {zh
-            ? '品牌问答严格限定于已核准母稿范围。检索不到的信息一律拒答并标注「待确认」，避免模型自行补全口径。'
-            : 'Brand Q&A stays strictly grounded in approved source docs. Missing facts are flagged as pending confirmation instead of guessed.'}
+            ? '内部问答严格限定于已核准的官方资料库。资料库未收录的内容直接标注「待确认」，不自行推测，交由负责人核实补录。'
+            : 'Internal Q&A stays strictly grounded in the approved official fact base. Unrecorded details are marked pending confirmation rather than guessed.'}
         </p>
-        <div class="agent-pill-row" role="group" aria-label={zh ? '选择品牌问答场景' : 'Choose a brand Q&A prompt'}>
+        <div class="agent-pill-row" role="group" aria-label={zh ? '选择资料库问答场景' : 'Choose a fact-base Q&A prompt'}>
           {BRAND_QA_ITEMS.map((item, idx) => (
             <button
               type="button"
@@ -612,8 +612,8 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           : 'Archived by human reviewer — no automated drafting triggered.';
       } else if (!item.targetSkill) {
         q('[data-proposal-status]').textContent = zh
-          ? '总控建议观察留存；人工可按需归档，无需立即发稿。'
-          : 'Orchestrator marks this P2 watch-only; archive for quarterly review.';
+          ? '总控 Agent 建议观察留存；人工可按需归档，无需立即发稿。'
+          : 'Orchestrator Agent marks this P2 watch-only; archive for quarterly review.';
       } else {
         q('[data-proposal-status]').textContent = zh
           ? '人工决策：是否采纳该建议并派发给写稿 Agent？'
@@ -642,15 +642,15 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         btn.setAttribute('aria-pressed', String(btn.dataset.modelBtn === modelId));
       }
 
-      q('[data-golden-sample]').textContent = skill.goldenSample[locale];
+      q('[data-reference-example]').textContent = skill.referenceExample[locale];
       q('[data-model-policy]').textContent = model.policyNote[locale];
       q('[data-brief-text]').textContent = skill.brief[locale];
 
       if (handoffSource) {
         handoffBanner.hidden = false;
         handoffBanner.textContent = zh
-          ? `已采纳总控 Agent 建议（来源：${handoffSource}），自动载入对应 Skill、事实边界与固定图库。`
-          : `Adopted Orchestrator proposal (${handoffSource}) with matched Skill, fact guardrails, and fixed visual asset.`;
+          ? `已采纳总控 Agent 建议（来源：${handoffSource}），自动载入对应 Skill、事实规则清单与固定配图。`
+          : `Adopted Orchestrator Agent proposal (${handoffSource}) with matched Skill, fact rules, and fixed visual asset.`;
       } else {
         handoffBanner.hidden = true;
       }
@@ -666,7 +666,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         reviewDecision === 'html_ready'
           ? zh ? 'HTML 终稿已生成 · 可直接发布' : 'Final HTML generated · Ready to publish'
           : version === 'v1'
-            ? zh ? '写稿 Agent 初稿 v1 · 主 Agent 拦截' : 'Writer draft v1 · Blocked by Primary Agent'
+            ? zh ? '写稿 Agent 初稿 v1 · 主 Agent 拦截' : 'Writer Agent draft v1 · Blocked by Primary Agent'
             : zh ? '修订稿 v2 · 人工终审改稿台' : 'Draft v2 · Human final edit';
 
       const gatePill = q('[data-gate-pill]');
@@ -675,8 +675,8 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         reviewDecision === 'html_ready'
           ? zh ? 'HTML 终稿就绪' : 'HTML final ready'
           : evaluation.passedDeterministic
-            ? zh ? '主审通过 · 待人工终审' : 'Pre-review passed · Human edit'
-            : zh ? '规则拦截 · AI 味偏重' : 'Blocked · AI tone flagged';
+            ? zh ? '初审通过 · 待人工终审' : 'Pre-review passed · Human edit'
+            : zh ? '命中违规与模板套话' : 'Blocked · Violations & clichés';
 
       const draftBox = q('[data-draft-box]');
       const editorWrap = q('[data-human-editor-wrap]');
@@ -690,7 +690,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         draftBox.dataset.tone = 'blocked';
         const draftTextEl = q('[data-draft-text]');
         draftTextEl.replaceChildren();
-        const markPhrases = [...draft.highlights[locale], ...(draft.aiCliches?.[locale] ?? [])];
+        const markPhrases = [...draft.highlights[locale], ...(draft.templateCliches?.[locale] ?? [])];
         for (const seg of splitHighlights(draft.text[locale], markPhrases)) {
           if (seg.hit) {
             const mark = document.createElement('mark');
@@ -739,54 +739,54 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       renderChips('[data-facts-sensitive]', skill.facts.sensitive, 'sensitive', evaluation.sensitiveHits);
 
       q('[data-round-tag]').textContent = zh
-        ? `自动修复 ${evaluation.revisionRound} / ${MAX_AUTO_REVISIONS} 轮`
+        ? `自动修正 ${evaluation.revisionRound} / ${MAX_AUTO_REVISIONS} 轮`
         : `Auto-revision ${evaluation.revisionRound} / ${MAX_AUTO_REVISIONS}`;
 
       q('[data-check-summary]').textContent = evaluation.passedDeterministic
         ? zh
-          ? `0 处禁用口径、0 处敏感项、0 处 AI 套话，已命中 ${evaluation.allowedMatched.length} 条核准事实。`
-          : `0 forbidden claims, 0 sensitive leaks, 0 AI clichés; grounded in ${evaluation.allowedMatched.length} allowed facts.`
+          ? `0 处禁用项、0 处未确认信息、0 处模板套话，已核对命中 ${evaluation.allowedMatched.length} 条事实库记录。`
+          : `0 off-limits claims, 0 unapproved leaks, 0 template clichés; grounded in ${evaluation.allowedMatched.length} verified facts.`
         : zh
-          ? `命中 ${evaluation.forbiddenHits.length} 处禁用口径、${evaluation.sensitiveHits.length} 处敏感项与 ${evaluation.aiClicheHits.length} 处 AI 套话，已阻断进入终审。`
-          : `Flagged ${evaluation.forbiddenHits.length} forbidden claims, ${evaluation.sensitiveHits.length} sensitive fact, and ${evaluation.aiClicheHits.length} AI clichés. Blocked before human review.`;
+          ? `命中 ${evaluation.forbiddenHits.length} 处禁用项、${evaluation.sensitiveHits.length} 处未确认信息与 ${evaluation.templateClicheHits.length} 处模板套话，已阻断进入终审。`
+          : `Flagged ${evaluation.forbiddenHits.length} off-limits claims, ${evaluation.sensitiveHits.length} unapproved fact, and ${evaluation.templateClicheHits.length} template clichés. Blocked before human review.`;
 
       const totalEl = q('[data-rubric-total]');
       totalEl.dataset.tone = evaluation.passedDeterministic ? 'passed' : 'blocked';
-      totalEl.innerHTML = `${evaluation.rubric.total}<small>/100</small>`;
+      totalEl.innerHTML = `${evaluation.score.total}<small>/100</small>`;
 
-      const setBar = (name: 'voice' | 'facts' | 'grounding' | 'naturalness', score: number, barTone?: string) => {
+      const setBar = (name: 'tone' | 'facts' | 'grounding' | 'clarity', value: number, barTone?: string) => {
         const bar = q(`[data-bar-${name}]`);
-        bar.style.setProperty('--pct', `${(score / 25) * 100}%`);
+        bar.style.setProperty('--pct', `${(value / 25) * 100}%`);
         if (barTone) bar.dataset.tone = barTone;
         else delete bar.dataset.tone;
-        q(`[data-val-${name}]`).textContent = `${score}/25`;
+        q(`[data-val-${name}]`).textContent = `${value}/25`;
       };
 
-      setBar('voice', evaluation.rubric.voice);
-      setBar('facts', evaluation.rubric.facts, evaluation.passedDeterministic ? 'passed' : 'blocked');
-      setBar('grounding', evaluation.rubric.grounding);
-      setBar('naturalness', evaluation.rubric.naturalness, evaluation.aiClicheHits.length === 0 ? 'passed' : 'blocked');
+      setBar('tone', evaluation.score.tone);
+      setBar('facts', evaluation.score.facts, evaluation.passedDeterministic ? 'passed' : 'blocked');
+      setBar('grounding', evaluation.score.grounding);
+      setBar('clarity', evaluation.score.clarity, evaluation.templateClicheHits.length === 0 ? 'passed' : 'blocked');
 
       const gateBox = q('[data-gate-box]');
       gateBox.dataset.tone = tone;
 
       if (reviewDecision === 'html_ready') {
-        q('[data-gate-title]').textContent = zh ? '已结合固定图库生成 HTML 终稿' : 'HTML final built with fixed visual asset';
+        q('[data-gate-title]').textContent = zh ? '已套用固定配图并生成 HTML 终稿' : 'HTML final built with fixed visual asset';
         q('[data-gate-desc]').textContent = zh
-          ? `已绑定「${skill.fixedAsset.label.zh}」，输出语义化 HTML（${skill.version} · ${model.name[locale]} · ${evaluation.rubric.total}/100）。`
-          : `Bound “${skill.fixedAsset.label.en}” and generated clean publish-ready HTML (${skill.version} · ${model.name[locale]} · ${evaluation.rubric.total}/100).`;
+          ? `已绑定「${skill.fixedAsset.label.zh}」，输出结构化 HTML（${skill.version} · ${model.name[locale]} · ${evaluation.score.total}/100）。`
+          : `Bound “${skill.fixedAsset.label.en}” and generated clean publish-ready HTML (${skill.version} · ${model.name[locale]} · ${evaluation.score.total}/100).`;
       } else if (evaluation.passedDeterministic) {
         q('[data-gate-title]').textContent = zh ? '主 Agent 初审通过，交由人工终审改稿' : 'Primary pre-review passed · Ready for human edit';
         q('[data-gate-desc]').textContent = draft.changeSummary
           ? draft.changeSummary[locale]
           : zh
-            ? '可在左侧直接修改表达，确认后结合固定图片素材一键生成 HTML 终稿。'
+            ? '可在左侧直接修改表达细节，确认后套用固定配图一键生成 HTML 终稿。'
             : 'Polish any phrasing directly on the left, then bind the fixed visual asset to build final HTML.';
       } else {
-        q('[data-gate-title]').textContent = zh ? '主 Agent 初审未通过：需定向修复并去 AI 味' : 'Primary check failed: run targeted fix + De-AI Skill';
+        q('[data-gate-title]').textContent = zh ? '主 Agent 初审未通过：需定向修正并优化措辞' : 'Primary check failed: run targeted fix + Phrasing-Polish Skill';
         q('[data-gate-desc]').textContent = zh
-          ? '合规项回传写稿 Agent 定向修改（最多 2 轮），同步调用「去 AI 味 Skill」，达标后交人工终审。'
-          : 'Violations feed back to the Writer Agent (up to 2 rounds) with the De-AI Skill before routing to human sign-off.';
+          ? '违规项回传写稿 Agent 定向修正（最多 2 轮），同步调用「措辞优化 Skill」去除模板套话，达标后交人工终审。'
+          : 'Violations feed back to the Writer Agent (up to 2 rounds) with the Phrasing-Polish Skill before routing to human sign-off.';
       }
 
       reviseBtn.hidden = version !== 'v1';
