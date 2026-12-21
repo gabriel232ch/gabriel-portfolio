@@ -29,37 +29,43 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(page.locator('[data-agent-workbench]')).toBeVisible();
 });
 
-test('Enterprise Content Agent workbench runs guardrails, auto-revision, Q&A refusal, and competitor brief handoff', async ({ page }) => {
+test('Enterprise Content Agent workbench runs multi-agent orchestration, De-AI revision, human edit, 1-click HTML, and Q&A refusal', async ({ page }) => {
   await page.goto('/work/enterprise-content-agent/');
   const wb = page.locator('[data-agent-workbench]');
-  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
-  await expect(wb.locator('[data-rubric-total]')).toContainText('62');
 
-  // Switching model APIs still enforces the exact same deterministic guardrails
+  // Step 1: Scout & Orchestrator proposals -> Human adopts P1 benefits proposal
+  await expect(wb.locator('.agent-signal-card')).toHaveCount(3);
+  await wb.locator('[data-proposal-btn="harborstack-welfare-page"]').click();
+  await expect(wb.locator('[data-proposal-importance]')).toContainText('P1');
+  await wb.locator('[data-proposal-adopt]').click();
+
+  // Step 2: Dispatched into Writer Agent -> Primary Agent blocks forbidden + AI cliches across models
+  await expect(wb.getByRole('tab', { name: /Draft, De-AI & HTML/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.locator('[data-skill-btn="benefits-transparency"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(wb.locator('[data-handoff-banner]')).toContainText('HarborStack');
+  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
+
   await wb.locator('[data-model-btn="domestic-api"]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
-  // Targeted auto-revision clears forbidden/sensitive claims and routes to human sign-off
+  // Step 3: Primary Agent targeted fix + De-AI Skill -> Human direct polish -> 1-click HTML with fixed asset
   await wb.locator('[data-action-revise]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'passed');
   await expect(wb.locator('[data-rubric-total]')).toContainText('94');
-  await wb.locator('[data-action-approve]').click();
-  await expect(wb.locator('[data-gate-title]')).toContainText('Human review approved');
+  await wb.locator('[data-apply-human-polish]').click();
+  await expect(wb.locator('[data-human-textarea]')).toHaveValue(/uninterrupted build time/);
 
-  // Brand Q&A refuses missing facts and flags them pending confirmation
+  await wb.locator('[data-action-html]').click();
+  await expect(wb.locator('[data-html-output]')).toBeVisible();
+  await expect(wb.locator('[data-html-body-preview]')).toContainText('uninterrupted build time');
+  await wb.locator('[data-toggle-html-code]').click();
+  await expect(wb.locator('[data-html-code]')).toContainText('data-fixed-asset="asset-benefits-banner"');
+
+  // Step 4: Grounded Brand Q&A refuses missing facts
   await wb.getByRole('tab', { name: /Grounded Brand Q&A/ }).click();
   await wb.locator('[data-qa-btn="stipend"]').click();
   await expect(wb.locator('[data-qa-badge]')).toHaveAttribute('data-tone', 'missing');
   await expect(wb.locator('[data-qa-answer]')).toContainText('Pending confirmation');
-
-  // Competitor Weekly Brief converts a high-priority diff directly into a drafting brief
-  await wb.getByRole('tab', { name: /Competitor Brief/ }).click();
-  await expect(wb.locator('.agent-diff-item')).toHaveCount(3);
-  await wb.locator('[data-convert-skill="competitor-brief"]').click();
-  await expect(wb.getByRole('tab', { name: /Draft & Guardrails/ })).toHaveAttribute('aria-selected', 'true');
-  await expect(wb.locator('[data-skill-btn="competitor-brief"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(wb.locator('[data-handoff-banner]')).toContainText('HarborStack');
-  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 });
 
 test('expense category edits survive confirmation and prepaid/transfer keep spending unchanged', async ({ page }) => {
@@ -107,8 +113,8 @@ test.describe('without scripting', () => {
     await expect(page.locator('select')).toBeHidden();
     await expect(page.locator('#rules')).toContainText('two account balances');
     await page.goto('/work/enterprise-content-agent/');
-    await expect(page.locator('[data-gate-pill]')).toContainText('Blocked');
-    await expect(page.locator('.agent-controls')).toBeHidden();
+    await expect(page.locator('[data-proposal-importance]')).toContainText('P0');
+    await expect(page.locator('.agent-actions').first()).toBeHidden();
     await expect(page.locator('#guardrails')).toContainText('two targeted auto-revisions');
   });
 });

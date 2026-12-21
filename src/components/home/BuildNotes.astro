@@ -9,9 +9,9 @@ import ContentAgentDemo from './ContentAgentDemo.astro';
       <h2 id="workflow-title">Standardized AI drafting <em>&amp; competitor tracking</em></h2>
     </div>
     <div class="workflow-intro">
-      <p>Built an internal Agent prototype to address inconsistent brand voice and manual competitor monitoring. It turns editorial consensus into versioned Skills and Golden Samples, automating draft generation and weekly competitor tracking while enforcing factual guardrails before human review.</p>
-      <p class="try-it">Switch Skills, model APIs, and tabs below to test fact guardrails, auto-revision, grounded Q&amp;A, and weekly competitor briefs.</p>
-      <a class="read" href="/work/enterprise-content-agent/">Read platform architecture &amp; guardrail design <Icon name="out"/></a>
+      <p>Multi-agent employer-brand prototype designed for consistent voice and external benchmarking. A Monitoring Agent tracks peer and major-tech moves across employer branding, benefits, and campaigns; an Orchestrator cross-references internal docs to propose prioritized actions for human sign-off; a Writer Agent with De-AI Skills drafts under Primary Agent guardrails before human edits and 1-click HTML output.</p>
+      <p class="try-it">Walk through the full loop below: review Orchestrator proposals, dispatch to the Writer Agent, run Primary Agent fixes plus De-AI polish, edit copy directly, and generate final HTML.</p>
+      <a class="read" href="/work/enterprise-content-agent/">Read multi-agent architecture &amp; guardrail design <Icon name="out"/></a>
     </div>
   </div>
 
@@ -22,20 +22,20 @@ import ContentAgentDemo from './ContentAgentDemo.astro';
   <div class="notes-list workflow-modules">
     <div class="workflow-steps">
       <details open>
-        <summary><span>01</span>Modular Skills &amp; Golden Samples</summary>
-        <p>Turns writing guidelines, brand source documents, and interview transcripts into versioned Skills paired with Golden Samples, replacing ad-hoc prompts.</p>
+        <summary><span>01</span>Multi-agent monitoring &amp; Orchestrator proposals</summary>
+        <p>Monitoring Agent tracks 13 peer and major-tech public pages across employer branding, benefits, and campaign tone. The Orchestrator cross-references internal docs to output structured proposals with reasons, importance, and priority, leaving adoption decisions to humans.</p>
       </details>
       <details>
-        <summary><span>02</span>Deterministic fact guardrails &amp; review loop</summary>
-        <p>Injects allowed, forbidden, and sensitive fact lists per brief. Outputs pass deterministic checks and rubric scoring, run up to two targeted auto-revisions, then enter a human review queue.</p>
+        <summary><span>02</span>Modular Skills, De-AI polish &amp; Primary pre-review</summary>
+        <p>Turns writing guidelines, brand source docs, and interviews into versioned Skills with Golden Samples and a dedicated De-AI Skill. Drafts pass Primary Agent deterministic fact checks (allowed, forbidden, sensitive) and rubric scoring with up to two targeted auto-revisions.</p>
       </details>
       <details>
-        <summary><span>03</span>Multi-model APIs &amp; grounded brand Q&amp;A</summary>
-        <p>Supports switching OpenAI-compatible and domestic model APIs (keys encrypted with AES-256-GCM) without bypassing review rules. Brand Q&amp;A stays strictly grounded in approved brand docs and flags missing facts for confirmation.</p>
+        <summary><span>03</span>Human final edit &amp; 1-click HTML release</summary>
+        <p>Once basic rules pass, drafts route to human editors to tighten phrasing directly. Approved copy pairs with fixed brand visual assets to generate clean, publish-ready HTML in one click.</p>
       </details>
       <details>
-        <summary><span>04</span>Scheduled competitor monitoring &amp; weekly briefs</summary>
-        <p>Built-in crawler tracks 13 competitor and major-company public pages on a weekly schedule, diffs baseline changes, and drafts actionable briefs.</p>
+        <summary><span>04</span>Multi-model APIs &amp; grounded brand Q&amp;A</summary>
+        <p>Switches between OpenAI-compatible and domestic model APIs (AES-256-GCM encrypted keys) without bypassing review rules. Brand Q&amp;A stays strictly grounded in approved docs and flags missing facts as pending confirmation.</p>
       </details>
     </div>
     <div class="workflow-links">
