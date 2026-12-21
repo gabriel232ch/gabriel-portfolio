@@ -1,13 +1,25 @@
 ---
 import Icon from './Icon.astro';
+import ContentAgentDemo from './ContentAgentDemo.astro';
 ---
-<section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
-  <div>
-    <p class="eyebrow">Enterprise Content Agent</p>
-    <h2 id="workflow-title">Standardized AI drafting <em>&amp; competitor tracking</em></h2>
+<section id="workflow" class="build-notes workflow workflow--with-demo frame" aria-labelledby="workflow-title">
+  <div class="workflow-head">
+    <div>
+      <p class="eyebrow">Enterprise Content Agent</p>
+      <h2 id="workflow-title">Standardized AI drafting <em>&amp; competitor tracking</em></h2>
+    </div>
+    <div class="workflow-intro">
+      <p>Built an internal Agent prototype to address inconsistent brand voice and manual competitor monitoring. It turns editorial consensus into versioned Skills and Golden Samples, automating draft generation and weekly competitor tracking while enforcing factual guardrails before human review.</p>
+      <p class="try-it">Switch Skills, model APIs, and tabs below to test fact guardrails, auto-revision, grounded Q&amp;A, and weekly competitor briefs.</p>
+      <a class="read" href="/work/enterprise-content-agent/">Read platform architecture &amp; guardrail design <Icon name="out"/></a>
+    </div>
   </div>
-  <div class="notes-list">
-    <p>Built an internal Agent prototype to address inconsistent brand voice and manual competitor monitoring. It turns editorial consensus into versioned Skills and Golden Samples, automating draft generation and weekly competitor tracking while enforcing factual guardrails before human review.</p>
+
+  <div class="workflow-stage">
+    <ContentAgentDemo />
+  </div>
+
+  <div class="notes-list workflow-modules">
     <div class="workflow-steps">
       <details open>
         <summary><span>01</span>Modular Skills &amp; Golden Samples</summary>
@@ -26,6 +38,9 @@ import Icon from './Icon.astro';
         <p>Built-in crawler tracks 13 competitor and major-company public pages on a weekly schedule, diffs baseline changes, and drafts actionable briefs.</p>
       </details>
     </div>
-    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
+    <div class="workflow-links">
+      <a href="/work/enterprise-content-agent/">Open full platform case study <Icon name="out"/></a>
+      <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
+    </div>
   </div>
 </section>

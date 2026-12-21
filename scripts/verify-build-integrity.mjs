@@ -28,6 +28,7 @@ const requiredRoutes = [
   'resume/Gabriel-Chen-Resume-ZH.pdf',
   'work/ai-price-check/index.html',
   'work/yuye/index.html',
+  'work/enterprise-content-agent/index.html',
   'work/luxury-handbag-pricing-architecture/index.html',
   'work/olist-marketplace-analysis/index.html',
   'work/why-some-people-choose-smaller-companies/index.html',
@@ -67,7 +68,7 @@ if (existsSync(portfolioJsonPath)) {
       errors.push(`Unexpected portfolio.json mcpEndpoint: ${manifest.mcpEndpoint}`);
     }
     const slugs = Array.isArray(manifest.pages) ? manifest.pages.map((p) => p.slug) : [];
-    for (const expectedSlug of ['home', 'ai-price-check', 'yuye', 'chanel', 'olist', 'smaller-companies']) {
+    for (const expectedSlug of ['home', 'ai-price-check', 'yuye', 'enterprise-content-agent', 'chanel', 'olist', 'smaller-companies']) {
       if (!slugs.includes(expectedSlug)) {
         errors.push(`portfolio.json missing approved page slug: ${expectedSlug}`);
       }
@@ -90,6 +91,7 @@ if (existsSync(indexPath)) {
   const requiredHomepageStrings = [
     '/work/ai-price-check/',
     '/work/yuye/',
+    '/work/enterprise-content-agent/',
     '/work/luxury-handbag-pricing-architecture/',
     '/work/olist-marketplace-analysis/',
     '/work/why-some-people-choose-smaller-companies/',

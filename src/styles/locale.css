@@ -93,8 +93,10 @@ html:lang(zh) .portfolio .decision h2 {
   max-width:none;
   font-size:clamp(1.9rem,3.4vw,3.4rem);
 }
-html:lang(zh) .portfolio :is(.decision h2,.build-notes h2,#product-title) em {display:block;}
-html:lang(zh) .portfolio .build-notes h2 {max-width:none;font-size:clamp(2.1rem,3.6vw,3.8rem);}
+html:lang(zh) .portfolio :is(.decision h2,.build-notes h2,.agent-case-head h1,#product-title) em {display:block;}
+html:lang(zh) .portfolio .build-notes h2,html:lang(zh) .portfolio .agent-case-head h1 {max-width:none;font-size:clamp(1.95rem,3.05vw,3.25rem);line-height:1.22;}
+html:lang(zh) .portfolio .agent-workbench {letter-spacing:0;}
+html:lang(zh) .portfolio .agent-draft-text,html:lang(zh) .portfolio .agent-qa-answer {line-height:1.8;}
 html:lang(zh) .portfolio .notes-list h3 {font-size:clamp(1.35rem,2.1vw,2.2rem);}
 html:lang(zh) .portfolio .notes-list p {line-height:1.75;}
 @media (max-width:48rem) {
