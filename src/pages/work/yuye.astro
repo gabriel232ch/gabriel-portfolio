@@ -5,45 +5,13 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
 <ProductCase product="yuye">
   <YuyeDemo standalone slot="demo"/>
   <section id="first-entry">
-    <div><p class="eyebrow">01 / Product &amp; live screens</p><h2>Low-friction entry <em>with visual feedback</em></h2></div>
+    <div><p class="eyebrow">01 / Product design</p><h2>Low-friction entry <em>with visual feedback</em></h2></div>
     <div>
       <p>Manual expense tracking is tedious to sustain, and cluttered dashboards create friction before the first entry. In December 2026 I rebuilt YUYE around an Italian coastal gallery theme, one-sentence postcard drafts, monthly net-spending readouts, and daily spending rhythm charts so logging stays effortless.</p>
-      <figure class="yuye-case-gallery" aria-label="YUYE December 2026 desktop, postcard preview, and mobile interface">
-        <img
-          class="yuye-shot"
-          src="/work/yuye/yuye-gallery-desktop.webp"
-          width="1600"
-          height="711"
-          loading="lazy"
-          decoding="async"
-          alt="YUYE desktop overview featuring the Venetian plaster spending card, natural-language input bar, and Amalfi terrace artwork."
-        />
-        <img
-          class="yuye-shot"
-          src="/work/yuye/yuye-postcard-preview.webp"
-          width="1200"
-          height="402"
-          loading="lazy"
-          decoding="async"
-          alt="YUYE natural-language postcard preview showing a parsed 38 yuan iced latte entry with editable category, account, and budget chips before committing."
-        />
-        <div class="yuye-case-mobile-row">
-          <img
-            class="yuye-shot yuye-shot--case-mobile"
-            src="/work/yuye/yuye-gallery-mobile.webp"
-            width="780"
-            height="1688"
-            loading="lazy"
-            decoding="async"
-            alt="YUYE iOS mobile layout with coastal terrace header, monthly spending readout, natural-language entry box, and five-tab navigation."
-          />
-          <dl class="comparison yuye-modes">
-            <div><dt>ChatGPT MCP capture</dt><dd>Send a sentence or bank-card charge screenshot to ChatGPT. If a merchant name is unclear, it asks one quick question, builds a draft via an independent MCP server, and saves on confirmation.</dd></div>
-            <div><dt>Web postcard entry</dt><dd>One-sentence natural-language entry builds an editable postcard draft directly in the browser, paired with budget progress and daily spending charts.</dd></div>
-          </dl>
-        </div>
-        <figcaption>Live YUYE screens from December 2026 running on local synthetic data. No private balances are shown.</figcaption>
-      </figure>
+      <dl class="comparison">
+        <div><dt>ChatGPT MCP capture</dt><dd>Send a sentence or bank-card charge screenshot to ChatGPT. If a merchant name is unclear, it asks one quick question, builds a draft via an independent MCP server, and saves on confirmation.</dd></div>
+        <div><dt>Web postcard entry</dt><dd>One-sentence natural-language entry builds an editable postcard draft directly in the browser, paired with budget progress and daily spending charts.</dd></div>
+      </dl>
     </div>
   </section>
   <section id="rules">

@@ -1655,5 +1655,7 @@
   "Beyond demos, I focus on practical reliability: automating repetitive manual work, diagnosing Bad Cases, setting clear rule and human-review boundaries, and keeping costs aligned with pricing.": "相比演示效果，我更关注产品在真实场景里的可用性：如何把重复人工工作自动化提效、如何拆解 Bad Case 并划清规则与人工边界，以及成本与商业逻辑能否跑通。",
   "Bilingual in Mandarin and English (TOEFL 105), with overseas study and multilingual experience suited to building and communicating English products for global users.": "中英文双语工作（TOEFL 105），具备海外学习与多语背景，能直接面向欧美用户做英文产品与沟通。",
   "Built an internal content generation and competitor monitoring Agent prototype with versioned Skills, Golden Samples, deterministic fact guardrails, rubric-based auto-revision, multi-model API switching, and weekly 13-source competitor briefs. Also interviewed six employees, designed a nine-page recruiting prototype, and evaluated 60 AI answers across five platforms.": "主导搭建内部内容生产与竞品监测 Agent 原型，集成版本化 Skill、Golden Sample、确定性事实边界、rubric 自动审校修复、多模型 API 接入及 13 源竞品周报；同时访谈 6 位员工并设计 9 页招聘原型，测试 5 个 AI 平台的 60 条求职回答。",
-  "Looking for an AI Product Manager role focused on applied AI products, Agent workflows, and evaluation systems. Reach out to discuss project details or walk through live builds.": "正在寻找 AI 产品经理机会，专注 AI 应用落地、Agent 工作流与评测体系。如需了解项目细节或查看线上演示，欢迎邮件联系。"
+  "Looking for an AI Product Manager role focused on applied AI products, Agent workflows, and evaluation systems. Reach out to discuss project details or walk through live builds.": "正在寻找 AI 产品经理机会，专注 AI 应用落地、Agent 工作流与评测体系。如需了解项目细节或查看线上演示，欢迎邮件联系。",
+  "01 / Product design": "01 / 产品定位与交互设计",
+  "Read product design, accounting rules & MCP": "查看产品定位、账务规则与 MCP 设计"
 }

@@ -23,7 +23,7 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
   await page.getByRole('link',{name:'Try YUYE'}).click();
   await expect(page).toHaveURL(/work\/yuye\/$/);
-  await expect(page.locator('.yuye-case-gallery img')).toHaveCount(3);
+  await expect(page.locator('#first-entry .comparison div')).toHaveCount(2);
 });
 
 test('expense category edits survive confirmation and prepaid/transfer keep spending unchanged', async ({ page }) => {
