@@ -1,0 +1,57 @@
+---
+import ProductCase from '../../layouts/ProductCase.astro';
+import ContentAgentDemo from '../../components/home/ContentAgentDemo.astro';
+import Icon from '../../components/home/Icon.astro';
+---
+<ProductCase product="enterprise-content-agent">
+  <article class="agent-case frame" id="content-agent" aria-labelledby="agent-case-title" slot="demo">
+    <div class="agent-case-head">
+      <div>
+        <p class="eyebrow">Enterprise Content Agent</p>
+        <h1 id="agent-case-title">Standardized AI drafting <em>&amp; competitor tracking</em></h1>
+      </div>
+      <div class="agent-case-intro">
+        <p class="case-dek">Turning scattered brand guidelines, interview notes, and weekly competitor checks into a versioned Agent workflow with deterministic fact boundaries and human sign-off.</p>
+        <p class="try-it">Try the interactive workbench below using a fictional B2B software team (Clearview Tech): run targeted auto-revision, test missing-fact refusal in Brand Q&amp;A, or convert a weekly competitor diff into a drafting brief.</p>
+      </div>
+    </div>
+    <ContentAgentDemo standalone />
+  </article>
+
+  <section id="skills">
+    <div><p class="eyebrow">01 / Versioned Skills</p><h2>Editorial consensus <em>as reusable Skills</em></h2></div>
+    <div>
+      <p>Ad-hoc prompts drift as soon as different team members draft articles or copy-paste old conversations. I restructured recurring brand guidelines, approved source documents, and employee interview notes into modular, versioned Skills paired with Golden Samples.</p>
+      <p>Each content type loads its own tone constraints, structural outline, and reference sample rather than relying on one bloated system prompt. Updating a guideline edits one versioned Skill instead of chasing scattered prompt files.</p>
+    </div>
+  </section>
+
+  <section id="guardrails">
+    <div><p class="eyebrow">02 / Guardrails &amp; review loop</p><h2>Deterministic boundaries <em>before human sign-off</em></h2></div>
+    <div>
+      <p>Prompt instructions alone do not reliably stop models from inventing compensation claims, superlatives, or unapproved internal details. Before generation, each brief injects three explicit lists: allowed facts, forbidden claims, and sensitive topics requiring authorization.</p>
+      <dl class="comparison">
+        <div><dt>Deterministic check &amp; rubric</dt><dd>Every draft is checked against forbidden and sensitive lists and scored on a four-part rubric covering voice, factual compliance, source grounding, and conciseness.</dd></div>
+        <div><dt>Bounded auto-revision</dt><dd>When a draft fails a check, specific violations feed back for up to two targeted auto-revisions. Drafts then enter a human review queue where editors hold final approval.</dd></div>
+      </dl>
+      <p class="method-note">The interactive workbench above runs locally in the browser with fictional company data and resets on reload.</p>
+    </div>
+  </section>
+
+  <section id="models-qa">
+    <div><p class="eyebrow">03 / Multi-model APIs &amp; Q&amp;A</p><h2>Model switching without <em>weakening rules</em></h2></div>
+    <div>
+      <p>Teams rarely stay locked to a single model provider. The platform supports switching between OpenAI-compatible and domestic model APIs, storing credentials encrypted with AES-256-GCM while keeping the exact same deterministic checks and rubric layer in front of every model.</p>
+      <p>Alongside drafting, a grounded Brand Q&amp;A mode answers questions strictly from approved brand source documents. Whenever a requested detail is missing from the source, the assistant refuses to guess and flags the item as pending confirmation for an owner to verify.</p>
+    </div>
+  </section>
+
+  <section id="monitoring">
+    <div><p class="eyebrow">04 / Competitor tracking</p><h2>Weekly baseline diffs <em>turned into briefs</em></h2></div>
+    <div>
+      <p>Manually checking competitor careers pages, engineering blogs, and product changelogs every week was repetitive and easy to miss. A built-in scheduled crawler tracks 13 competitor and major-company public pages on a weekly cadence, diffs changes against stored baselines, and compiles an actionable brief.</p>
+      <p>High-signal changes convert directly into structured drafting briefs with matching Skills and fact lists, keeping competitor response fast without sacrificing accuracy.</p>
+      <a class="read" href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
+    </div>
+  </section>
+</ProductCase>

@@ -5,6 +5,7 @@ const key = 'portfolio:language-switch';
 const all = <T extends Element>(selector:string) => [...document.querySelectorAll<T>(selector)];
 const sections = () => all<HTMLElement>('main :is(section:not(.intro), article, .demo, .price-lab, .build-notes, figure, details, h2, h3)');
 const buttons = () => all<HTMLButtonElement>('main button[aria-pressed]:not([data-theme-toggle])');
+const tabs = () => all<HTMLButtonElement>('main button[role="tab"][aria-selected]');
 const sliders = () => all<HTMLInputElement>('main input[type="range"]');
 const toggles = () => all<HTMLInputElement>('main input:is([type="checkbox"],[type="radio"])');
 const details = () => all<HTMLDetailsElement>('main details');
@@ -30,6 +31,7 @@ function snapshot() {
   return {
     path: link.pathname, time: Date.now(), anchor, offset,
     selected: buttons().map(b => b.getAttribute('aria-pressed') === 'true'),
+    activeTabs: tabs().map(t => t.getAttribute('aria-selected') === 'true'),
     ranges: sliders().map(s => s.value),
     checked: toggles().map(t => t.checked),
     expanded: details().map(d => d.open),
@@ -56,6 +58,9 @@ function restore() {
   details().forEach((d,i) => { d.open = !!state.expanded[i]; });
   buttons().forEach((b,i) => {
     if (state.selected[i] && b.getAttribute('aria-pressed') !== 'true') b.click();
+  });
+  tabs().forEach((t,i) => {
+    if (state.activeTabs?.[i] && t.getAttribute('aria-selected') !== 'true') t.click();
   });
   toggles().forEach((t,i) => {
     if (state.checked[i] !== t.checked && (t.type === 'checkbox' || state.checked[i])) t.click();

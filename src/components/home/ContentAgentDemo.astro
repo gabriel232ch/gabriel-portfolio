@@ -1,0 +1,709 @@
+---
+import Icon from './Icon.astro';
+import {
+  BRAND_QA_ITEMS,
+  COMPETITOR_DIFFS,
+  MAX_AUTO_REVISIONS,
+  MODELS,
+  MONITORED_PAGE_COUNT,
+  SKILLS,
+  evaluateDraft,
+  type Locale,
+} from '../../lib/content-agent';
+
+interface Props {
+  standalone?: boolean;
+}
+
+const { standalone = false } = Astro.props;
+const locale: Locale = Astro.url.pathname.startsWith('/zh/') ? 'zh' : 'en';
+const zh = locale === 'zh';
+
+const initialSkill = SKILLS[0];
+const initialModel = MODELS[0];
+const initialEval = evaluateDraft(initialSkill, 'v1', initialModel.id, locale);
+const initialDraft = initialSkill.drafts[initialModel.id].v1;
+const initialQa = BRAND_QA_ITEMS[0];
+
+function splitHighlights(text: string, phrases: string[]): Array<{ text: string; hit: boolean }> {
+  if (!phrases.length) return [{ text, hit: false }];
+  const escaped = phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+  return text.split(regex).filter(Boolean).map((segment) => ({
+    text: segment,
+    hit: phrases.some((p) => p.toLocaleLowerCase() === segment.toLocaleLowerCase()),
+  }));
+}
+
+const initialSegments = splitHighlights(initialDraft.text[locale], initialDraft.highlights[locale]);
+const idPrefix = standalone ? 'agent-case' : 'agent-home';
+---
+
+<div
+  class:list={['agent-workbench', { 'agent-workbench--standalone': standalone }]}
+  data-agent-workbench
+  data-locale={locale}
+  data-home-motion
+>
+  <header class="agent-bar">
+    <div class="agent-brand">
+      <span class="agent-dot" aria-hidden="true"></span>
+      <strong>{zh ? '澄观数科 · 内容 Agent 工作台' : 'Clearview Tech · Content Agent'}</strong>
+    </div>
+    <span class="agent-meta-tag">{zh ? '虚构示例 · 本地运行' : 'Fictional demo · Runs locally'}</span>
+  </header>
+
+  <div class="agent-tablist" role="tablist" aria-label={zh ? '平台核心模块' : 'Platform workflow modules'}>
+    <button
+      type="button"
+      role="tab"
+      id={`${idPrefix}-tab-draft`}
+      data-agent-tab="draft"
+      aria-selected="true"
+      tabindex="0"
+    >
+      <span>01</span>{zh ? '规范产稿与审校' : 'Draft & Guardrails'}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id={`${idPrefix}-tab-qa`}
+      data-agent-tab="qa"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      <span>02</span>{zh ? '母稿防幻觉问答' : 'Grounded Brand Q&A'}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id={`${idPrefix}-tab-monitor`}
+      data-agent-tab="monitor"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      <span>03</span>{zh ? '竞品周报监测' : 'Competitor Brief'}
+    </button>
+  </div>
+
+  <!-- Panel 1: Drafting & Guardrails -->
+  <div
+    role="tabpanel"
+    id={`${idPrefix}-panel-draft`}
+    aria-labelledby={`${idPrefix}-tab-draft`}
+    data-agent-panel="draft"
+  >
+    <div class="agent-panel-body">
+      <div class="agent-controls" data-agent-interactive hidden>
+        <div class="agent-control-group">
+          <span class="agent-kicker">{zh ? 'Skill 版本与标杆样张' : 'Skill & Golden Sample'}</span>
+          <div class="agent-pill-row" role="group" aria-label={zh ? '选择写作 Skill' : 'Choose writing skill'}>
+            {SKILLS.map((skill, idx) => (
+              <button
+                type="button"
+                data-skill-btn={skill.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {skill.name[locale]} <small>{skill.version}</small>
+              </button>
+            ))}
+          </div>
+          <p class="agent-sample-note" data-golden-sample>{initialSkill.goldenSample[locale]}</p>
+        </div>
+
+        <div class="agent-control-group">
+          <span class="agent-kicker">{zh ? '多模型 API 接入' : 'Model API'}</span>
+          <div class="agent-pill-row" role="group" aria-label={zh ? '选择模型 API' : 'Choose model API'}>
+            {MODELS.map((model, idx) => (
+              <button
+                type="button"
+                data-model-btn={model.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {model.name[locale]} <small>{model.provider[locale]}</small>
+              </button>
+            ))}
+          </div>
+          <p class="agent-sample-note">
+            <span class="agent-cipher-pill">{initialModel.keyStorage}</span>
+            <span data-model-policy>{initialModel.policyNote[locale]}</span>
+          </p>
+        </div>
+      </div>
+
+      <p class="agent-handoff-banner" data-handoff-banner hidden></p>
+
+      <div class="agent-draft-grid">
+        <div class="agent-draft-col">
+          <div class="agent-row-head">
+            <span class="agent-kicker" data-draft-label>
+              {zh ? '初稿 v1 · 待审校' : 'Draft v1 · Initial output'}
+            </span>
+            <span class="agent-status-pill" data-gate-pill data-tone="blocked">
+              {zh ? '触发事实拦截' : 'Blocked by guardrails'}
+            </span>
+          </div>
+
+          <p class="agent-brief-line" data-brief-text>{initialSkill.brief[locale]}</p>
+
+          <div class="agent-draft-box" data-draft-box data-tone="blocked">
+            <p class="agent-draft-text" data-draft-text>
+              {initialSegments.map((seg) =>
+                seg.hit ? <mark data-mark-tone="blocked">{seg.text}</mark> : seg.text,
+              )}
+            </p>
+            <p class="agent-diff-note" data-diff-note hidden></p>
+          </div>
+
+          <dl class="agent-facts" aria-label={zh ? '注入的事实边界清单' : 'Injected fact boundaries'}>
+            <div>
+              <dt data-tone="allowed">{zh ? '允许事实' : 'Allowed'}</dt>
+              <dd data-facts-allowed>
+                {initialSkill.facts.allowed.map((item) => (
+                  <span class="agent-fact-chip" data-chip-tone="allowed">{item[locale]}</span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt data-tone="forbidden">{zh ? '禁用口径' : 'Forbidden'}</dt>
+              <dd data-facts-forbidden>
+                {initialSkill.facts.forbidden.map((item) => (
+                  <span class="agent-fact-chip" data-chip-tone="forbidden" data-hit="true">{item[locale]}</span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt data-tone="sensitive">{zh ? '敏感待签' : 'Sensitive'}</dt>
+              <dd data-facts-sensitive>
+                {initialSkill.facts.sensitive.map((item) => (
+                  <span class="agent-fact-chip" data-chip-tone="sensitive" data-hit="true">{item[locale]}</span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="agent-eval-col">
+          <div class="agent-eval-block">
+            <div class="agent-row-head">
+              <span class="agent-kicker">{zh ? '确定性事实校验' : 'Deterministic fact check'}</span>
+              <span class="agent-round-tag" data-round-tag>
+                {zh ? `自动修复 0 / ${MAX_AUTO_REVISIONS} 轮` : `Auto-revision 0 / ${MAX_AUTO_REVISIONS}`}
+              </span>
+            </div>
+            <p class="agent-check-summary" data-check-summary aria-live="polite">
+              {zh
+                ? `命中 ${initialEval.forbiddenHits.length} 处禁用口径、${initialEval.sensitiveHits.length} 处未授权敏感信息，已阻断进入发布。`
+                : `Flagged ${initialEval.forbiddenHits.length} forbidden claims and ${initialEval.sensitiveHits.length} unapproved sensitive fact. Blocked from publishing.`}
+            </p>
+          </div>
+
+          <div class="agent-eval-block">
+            <div class="agent-row-head">
+              <span class="agent-kicker">{zh ? 'Rubric 多维评分' : 'Rubric scoring'}</span>
+              <strong class="agent-score-total" data-rubric-total data-tone="blocked">
+                {initialEval.rubric.total}<small>/100</small>
+              </strong>
+            </div>
+            <ul class="agent-rubric-list">
+              <li>
+                <span>{zh ? '品牌语调' : 'Voice'}</span>
+                <span class="agent-bar-track"><i data-bar-voice style={`--pct:${(initialEval.rubric.voice / 25) * 100}%`}></i></span>
+                <b data-val-voice>{initialEval.rubric.voice}/25</b>
+              </li>
+              <li>
+                <span>{zh ? '事实合规' : 'Facts'}</span>
+                <span class="agent-bar-track"><i data-bar-facts data-tone="blocked" style={`--pct:${(initialEval.rubric.facts / 25) * 100}%`}></i></span>
+                <b data-val-facts>{initialEval.rubric.facts}/25</b>
+              </li>
+              <li>
+                <span>{zh ? '母稿依据' : 'Grounding'}</span>
+                <span class="agent-bar-track"><i data-bar-grounding style={`--pct:${(initialEval.rubric.grounding / 25) * 100}%`}></i></span>
+                <b data-val-grounding>{initialEval.rubric.grounding}/25</b>
+              </li>
+              <li>
+                <span>{zh ? '表达精炼' : 'Conciseness'}</span>
+                <span class="agent-bar-track"><i data-bar-conciseness style={`--pct:${(initialEval.rubric.conciseness / 25) * 100}%`}></i></span>
+                <b data-val-conciseness>{initialEval.rubric.conciseness}/25</b>
+              </li>
+            </ul>
+          </div>
+
+          <div class="agent-gate-box" data-gate-box data-tone="blocked" aria-live="polite">
+            <span class="agent-kicker">{zh ? '审校流转与人工终审' : 'Revision loop & human review'}</span>
+            <strong data-gate-title>
+              {zh ? '需定向修复后再进入人工终审队列' : 'Targeted auto-revision required before human review'}
+            </strong>
+            <p data-gate-desc>
+              {zh
+                ? '系统将违规条目回传模型执行定向改写（最多 2 轮），不通过则停留在人工队列。'
+                : 'Violations feed back for targeted auto-revision (up to 2 rounds) before routing to the human sign-off queue.'}
+            </p>
+
+            <div class="agent-actions" data-agent-interactive hidden>
+              <button type="button" class="agent-btn agent-btn--primary" data-action-revise>
+                {zh ? '执行定向自动修复（第 1 / 2 轮）' : 'Run targeted auto-revision (1 / 2)'}
+              </button>
+              <button type="button" class="agent-btn agent-btn--approve" data-action-approve hidden>
+                {zh ? '人工终审通过' : 'Approve for publish'}
+              </button>
+              <button type="button" class="agent-btn agent-btn--ghost" data-action-return hidden>
+                {zh ? '退回补充素材' : 'Return for edit'}
+              </button>
+              <button type="button" class="agent-btn agent-btn--subtle" data-action-reset hidden>
+                {zh ? '重置回初稿 v1' : 'Reset to v1'}
+              </button>
+            </div>
+          </div>
+
+          <noscript>
+            <p class="agent-noscript">
+              {zh
+                ? '静态预览模式：初稿 v1 命中禁用口径与未授权敏感信息（62/100）被拦截；定向自动修复后清除违规项并升至 94/100，再进入人工终审队列。'
+                : 'Static preview: Draft v1 is blocked at 62/100 for forbidden and unapproved sensitive phrases. Targeted auto-revision removes violations, raises the rubric score to 94/100, and routes the draft to human sign-off.'}
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Grounded Brand Q&A -->
+  <div
+    role="tabpanel"
+    id={`${idPrefix}-panel-qa`}
+    aria-labelledby={`${idPrefix}-tab-qa`}
+    data-agent-panel="qa"
+    hidden
+  >
+    <div class="agent-panel-body">
+      <div class="agent-qa-head">
+        <p class="agent-panel-intro">
+          {zh
+            ? '品牌问答严格限定于已核准母稿范围。检索不到的信息一律拒答并标注「待确认」，避免模型自行补全口径。'
+            : 'Brand Q&A stays strictly grounded in approved source docs. Missing facts are flagged as pending confirmation instead of guessed.'}
+        </p>
+        <div class="agent-pill-row" role="group" aria-label={zh ? '选择品牌问答场景' : 'Choose a brand Q&A prompt'}>
+          {BRAND_QA_ITEMS.map((item, idx) => (
+            <button
+              type="button"
+              data-qa-btn={item.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {item.label[locale]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="agent-qa-card" data-qa-card data-tone={initialQa.status} aria-live="polite">
+        <div class="agent-row-head">
+          <span class="agent-kicker">{zh ? '提问内容' : 'Query'}</span>
+          <span class="agent-status-pill" data-qa-badge data-tone={initialQa.status}>
+            {initialQa.badge[locale]}
+          </span>
+        </div>
+        <p class="agent-qa-question" data-qa-question>{initialQa.question[locale]}</p>
+        <p class="agent-qa-answer" data-qa-answer>{initialQa.answer[locale]}</p>
+        <dl class="agent-qa-meta">
+          <div>
+            <dt>{zh ? '检索依据' : 'Source check'}</dt>
+            <dd data-qa-source>{initialQa.sourceRef[locale]}</dd>
+          </div>
+          <div>
+            <dt>{zh ? '流转动作' : 'Next step'}</dt>
+            <dd data-qa-next>{initialQa.nextStep[locale]}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 3: Competitor Weekly Brief -->
+  <div
+    role="tabpanel"
+    id={`${idPrefix}-panel-monitor`}
+    aria-labelledby={`${idPrefix}-tab-monitor`}
+    data-agent-panel="monitor"
+    hidden
+  >
+    <div class="agent-panel-body">
+      <div class="agent-monitor-head">
+        <p class="agent-panel-intro">
+          {zh
+            ? `内置定时爬虫每周巡检 ${MONITORED_PAGE_COUNT} 个公开页面，自动比对基线变更并汇总为可转选题的对标周报。`
+            : `Scheduled crawler diffs ${MONITORED_PAGE_COUNT} competitor public pages weekly and turns material changes into actionable topic briefs.`}
+        </p>
+        <div class="agent-monitor-stats">
+          <span>{zh ? `监测页面 ${MONITORED_PAGE_COUNT} 个` : `${MONITORED_PAGE_COUNT} pages tracked`}</span>
+          <span>{zh ? '每周一 08:00 巡检' : 'Weekly · Mon 08:00'}</span>
+          <span>{zh ? '本周基线变更 3 处' : '3 baseline diffs'}</span>
+        </div>
+      </div>
+
+      <ul class="agent-diff-list">
+        {COMPETITOR_DIFFS.map((diff) => (
+          <li class="agent-diff-item" data-relevance={diff.relevance}>
+            <div class="agent-row-head">
+              <div class="agent-diff-title">
+                <strong>{diff.company}</strong>
+                <span>{diff.surface[locale]}</span>
+              </div>
+              <span class="agent-status-pill" data-tone={diff.relevance === 'high' ? 'blocked' : diff.relevance === 'medium' ? 'missing' : 'neutral'}>
+                {diff.deltaBadge[locale]}
+              </span>
+            </div>
+            <p class="agent-diff-summary">{diff.summary[locale]}</p>
+            <div class="agent-diff-foot">
+              <p class="agent-diff-action">{diff.actionNote[locale]}</p>
+              {diff.targetSkill && (
+                <button
+                  type="button"
+                  class="agent-btn agent-btn--primary agent-btn--compact"
+                  data-convert-skill={diff.targetSkill}
+                  data-convert-company={diff.company}
+                >
+                  {zh ? '一键转选题并起草' : 'Convert to topic brief'} <Icon name="right" />
+                </button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    BRAND_QA_ITEMS,
+    MAX_AUTO_REVISIONS,
+    evaluateDraft,
+    getModel,
+    getSkill,
+    type Locale,
+    type ModelId,
+    type ReviewDecision,
+    type SkillId,
+  } from '../../lib/content-agent';
+
+  function splitHighlights(text: string, phrases: string[]): Array<{ text: string; hit: boolean }> {
+    if (!phrases.length) return [{ text, hit: false }];
+    const escaped = phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+    return text.split(regex).filter(Boolean).map((segment) => ({
+      text: segment,
+      hit: phrases.some((p) => p.toLocaleLowerCase() === segment.toLocaleLowerCase()),
+    }));
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-agent-workbench]')) {
+    const locale: Locale = root.dataset.locale === 'zh' || document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
+    const zh = locale === 'zh';
+
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-agent-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-agent-panel]')];
+    const skillButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-skill-btn]')];
+    const modelButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-model-btn]')];
+    const qaButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-qa-btn]')];
+    const convertButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-convert-skill]')];
+
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const reviseBtn = q<HTMLButtonElement>('[data-action-revise]');
+    const approveBtn = q<HTMLButtonElement>('[data-action-approve]');
+    const returnBtn = q<HTMLButtonElement>('[data-action-return]');
+    const resetBtn = q<HTMLButtonElement>('[data-action-reset]');
+    const handoffBanner = q<HTMLElement>('[data-handoff-banner]');
+
+    let activeTab = 'draft';
+    let skillId: SkillId = 'employer-brand';
+    let modelId: ModelId = 'openai-compat';
+    let version: 'v1' | 'v2' = 'v1';
+    let reviewDecision: ReviewDecision = 'pending';
+    let qaId = BRAND_QA_ITEMS[0].id;
+    let handoffSource: string | null = null;
+
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function pulse(elements: HTMLElement[]) {
+      if (reduceMotion.matches) return;
+      for (const el of elements) {
+        el.getAnimations().forEach((a) => a.cancel());
+        el.animate(
+          [{ opacity: 0.55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 240, easing: 'cubic-bezier(.22,.8,.2,1)' },
+        );
+      }
+    }
+
+    function setTab(nextTab: string, focusTab = false) {
+      activeTab = nextTab;
+      for (const tab of tabs) {
+        const selected = tab.dataset.agentTab === activeTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focusTab) tab.focus();
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.agentPanel !== activeTab;
+      }
+    }
+
+    function renderDraft(animate = false) {
+      const skill = getSkill(skillId);
+      const model = getModel(modelId);
+      const draft = skill.drafts[modelId][version];
+      const evaluation = evaluateDraft(skill, version, modelId, locale);
+
+      for (const btn of skillButtons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.skillBtn === skillId));
+      }
+      for (const btn of modelButtons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.modelBtn === modelId));
+      }
+
+      q('[data-golden-sample]').textContent = skill.goldenSample[locale];
+      q('[data-model-policy]').textContent = model.policyNote[locale];
+      q('[data-brief-text]').textContent = skill.brief[locale];
+
+      if (handoffSource) {
+        handoffBanner.hidden = false;
+        handoffBanner.textContent = zh
+          ? `已从「竞品周报 · ${handoffSource}」导入选题并加载对应 Skill 与事实边界。`
+          : `Loaded from Weekly Competitor Brief (${handoffSource}) with matching Skill and fact guardrails.`;
+      } else {
+        handoffBanner.hidden = true;
+      }
+
+      const tone =
+        reviewDecision === 'approved'
+          ? 'passed'
+          : reviewDecision === 'returned'
+            ? 'missing'
+            : evaluation.passedDeterministic
+              ? 'passed'
+              : 'blocked';
+
+      q('[data-draft-label]').textContent =
+        version === 'v1'
+          ? zh ? '初稿 v1 · 待审校' : 'Draft v1 · Initial output'
+          : zh ? '修订稿 v2 · 定向修复完成' : 'Draft v2 · Targeted revision';
+
+      const gatePill = q('[data-gate-pill]');
+      gatePill.dataset.tone = tone;
+      gatePill.textContent =
+        reviewDecision === 'approved'
+          ? zh ? '人工终审已通过' : 'Approved by human'
+          : reviewDecision === 'returned'
+            ? zh ? '已退回补充素材' : 'Returned for edit'
+            : evaluation.passedDeterministic
+              ? zh ? '校验通过 · 待人工终审' : 'Passed · Human review'
+              : zh ? '触发事实拦截' : 'Blocked by guardrails';
+
+      const draftBox = q('[data-draft-box]');
+      draftBox.dataset.tone = tone;
+
+      const draftTextEl = q('[data-draft-text]');
+      draftTextEl.replaceChildren();
+      const markTone = version === 'v1' ? 'blocked' : 'passed';
+      for (const seg of splitHighlights(draft.text[locale], draft.highlights[locale])) {
+        if (seg.hit) {
+          const mark = document.createElement('mark');
+          mark.dataset.markTone = markTone;
+          mark.textContent = seg.text;
+          draftTextEl.append(mark);
+        } else {
+          draftTextEl.append(document.createTextNode(seg.text));
+        }
+      }
+
+      const diffNote = q('[data-diff-note]');
+      if (draft.changeSummary) {
+        diffNote.hidden = false;
+        diffNote.textContent = draft.changeSummary[locale];
+      } else {
+        diffNote.hidden = true;
+      }
+
+      // Render fact boundary chips with dynamic hit state
+      const renderChips = (selector: string, items: readonly { en: string; zh: string }[], chipTone: string, hits: string[]) => {
+        const container = q(selector);
+        container.replaceChildren();
+        for (const item of items) {
+          const label = item[locale];
+          const chip = document.createElement('span');
+          chip.className = 'agent-fact-chip';
+          chip.dataset.chipTone = chipTone;
+          if (hits.includes(label)) chip.dataset.hit = 'true';
+          chip.textContent = label;
+          container.append(chip);
+        }
+      };
+
+      renderChips('[data-facts-allowed]', skill.facts.allowed, 'allowed', evaluation.allowedMatched);
+      renderChips('[data-facts-forbidden]', skill.facts.forbidden, 'forbidden', evaluation.forbiddenHits);
+      renderChips('[data-facts-sensitive]', skill.facts.sensitive, 'sensitive', evaluation.sensitiveHits);
+
+      q('[data-round-tag]').textContent = zh
+        ? `自动修复 ${evaluation.revisionRound} / ${MAX_AUTO_REVISIONS} 轮`
+        : `Auto-revision ${evaluation.revisionRound} / ${MAX_AUTO_REVISIONS}`;
+
+      q('[data-check-summary]').textContent = evaluation.passedDeterministic
+        ? zh
+          ? `0 处禁用口径、0 处未授权敏感信息，已命中 ${evaluation.allowedMatched.length} 条核准事实。`
+          : `0 forbidden claims, 0 unapproved sensitive facts; grounded in ${evaluation.allowedMatched.length} allowed facts.`
+        : zh
+          ? `命中 ${evaluation.forbiddenHits.length} 处禁用口径、${evaluation.sensitiveHits.length} 处未授权敏感信息，已阻断进入发布。`
+          : `Flagged ${evaluation.forbiddenHits.length} forbidden claims and ${evaluation.sensitiveHits.length} unapproved sensitive fact. Blocked from publishing.`;
+
+      const totalEl = q('[data-rubric-total]');
+      totalEl.dataset.tone = evaluation.passedDeterministic ? 'passed' : 'blocked';
+      totalEl.innerHTML = `${evaluation.rubric.total}<small>/100</small>`;
+
+      const setBar = (name: 'voice' | 'facts' | 'grounding' | 'conciseness', score: number, barTone?: string) => {
+        const bar = q(`[data-bar-${name}]`);
+        bar.style.setProperty('--pct', `${(score / 25) * 100}%`);
+        if (barTone) bar.dataset.tone = barTone;
+        else delete bar.dataset.tone;
+        q(`[data-val-${name}]`).textContent = `${score}/25`;
+      };
+
+      setBar('voice', evaluation.rubric.voice);
+      setBar('facts', evaluation.rubric.facts, evaluation.passedDeterministic ? 'passed' : 'blocked');
+      setBar('grounding', evaluation.rubric.grounding);
+      setBar('conciseness', evaluation.rubric.conciseness);
+
+      const gateBox = q('[data-gate-box]');
+      gateBox.dataset.tone = tone;
+
+      if (reviewDecision === 'approved') {
+        q('[data-gate-title]').textContent = zh ? '人工终审通过，允许发布' : 'Human review approved · Ready to publish';
+        q('[data-gate-desc]').textContent = zh
+          ? `已记录版本（${skill.version} · ${model.name[locale]} · ${evaluation.rubric.total}/100）并归档至可追溯发布队列。`
+          : `Logged (${skill.version} · ${model.name[locale]} · ${evaluation.rubric.total}/100) and queued for traceable publication.`;
+      } else if (reviewDecision === 'returned') {
+        q('[data-gate-title]').textContent = zh ? '已退回编辑补充核准素材' : 'Returned to editor for additional source material';
+        q('[data-gate-desc]').textContent = zh
+          ? '人工终审保留最终否决权：未补充新依据前，稿件不会自动外发。'
+          : 'Human reviewers keep final veto power: the draft stays unpublished until new approved facts are added.';
+      } else if (evaluation.passedDeterministic) {
+        q('[data-gate-title]').textContent = zh ? '校验通过，已进入人工终审队列' : 'Checks passed · Ready in human review queue';
+        q('[data-gate-desc]').textContent = zh
+          ? '确定性拦截与 Rubric 达标，最终是否外发仍由人工确认签核。'
+          : 'Deterministic rules and rubric score passed. Final release still requires explicit human sign-off.';
+      } else {
+        q('[data-gate-title]').textContent = zh ? '需定向修复后再进入人工终审队列' : 'Targeted auto-revision required before human review';
+        q('[data-gate-desc]').textContent = zh
+          ? '系统将违规条目回传模型执行定向改写（最多 2 轮），不通过则停留在人工队列。'
+          : 'Violations feed back for targeted auto-revision (up to 2 rounds) before routing to the human sign-off queue.';
+      }
+
+      reviseBtn.hidden = version !== 'v1';
+      approveBtn.hidden = !(version === 'v2' && reviewDecision === 'pending');
+      returnBtn.hidden = !(version === 'v2' && reviewDecision === 'pending');
+      resetBtn.hidden = version === 'v1' && reviewDecision === 'pending';
+
+      if (animate) pulse([draftBox, gateBox]);
+    }
+
+    function renderQa(animate = false) {
+      const item = BRAND_QA_ITEMS.find((entry) => entry.id === qaId) ?? BRAND_QA_ITEMS[0];
+      for (const btn of qaButtons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.qaBtn === item.id));
+      }
+      const card = q('[data-qa-card]');
+      card.dataset.tone = item.status;
+      const badge = q('[data-qa-badge]');
+      badge.dataset.tone = item.status;
+      badge.textContent = item.badge[locale];
+      q('[data-qa-question]').textContent = item.question[locale];
+      q('[data-qa-answer]').textContent = item.answer[locale];
+      q('[data-qa-source]').textContent = item.sourceRef[locale];
+      q('[data-qa-next]').textContent = item.nextStep[locale];
+      if (animate) pulse([card]);
+    }
+
+    // Tab events + WAI-ARIA arrow-key navigation (selection follows focus)
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => setTab(tab.dataset.agentTab!));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex: number;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        setTab(tabs[nextIndex].dataset.agentTab!, true);
+      });
+    });
+
+    skillButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        skillId = btn.dataset.skillBtn as SkillId;
+        version = 'v1';
+        reviewDecision = 'pending';
+        handoffSource = null;
+        renderDraft(true);
+      });
+    });
+
+    modelButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modelId = btn.dataset.modelBtn as ModelId;
+        reviewDecision = 'pending';
+        renderDraft(true);
+      });
+    });
+
+    reviseBtn.addEventListener('click', () => {
+      version = 'v2';
+      reviewDecision = 'pending';
+      renderDraft(true);
+    });
+
+    approveBtn.addEventListener('click', () => {
+      reviewDecision = 'approved';
+      renderDraft(true);
+    });
+
+    returnBtn.addEventListener('click', () => {
+      reviewDecision = 'returned';
+      renderDraft(true);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      version = 'v1';
+      reviewDecision = 'pending';
+      renderDraft(true);
+    });
+
+    qaButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        qaId = btn.dataset.qaBtn!;
+        renderQa(true);
+      });
+    });
+
+    convertButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        skillId = btn.dataset.convertSkill as SkillId;
+        handoffSource = btn.dataset.convertCompany ?? null;
+        version = 'v1';
+        reviewDecision = 'pending';
+        setTab('draft', false);
+        renderDraft(true);
+      });
+    });
+
+    // Reveal interactive controls only when JS is active
+    for (const interactive of root.querySelectorAll<HTMLElement>('[data-agent-interactive]')) {
+      interactive.hidden = false;
+    }
+
+    // Re-sync initial state
+    setTab('draft');
+    renderDraft(false);
+    renderQa(false);
+  }
+</script>

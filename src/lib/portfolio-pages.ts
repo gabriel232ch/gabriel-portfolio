@@ -21,6 +21,12 @@ const englishPages = [
     path: '/work/yuye/',
   },
   {
+    slug: 'enterprise-content-agent',
+    title: 'Enterprise Content Agent — Standardized AI drafting & competitor tracking',
+    summary: 'Internal Agent prototype with versioned Skills, Golden Samples, deterministic fact guardrails, rubric auto-revision, grounded brand Q&A, and weekly competitor briefs.',
+    path: '/work/enterprise-content-agent/',
+  },
+  {
     slug: 'chanel',
     title: 'How Chanel Navigated the Luxury Slowdown',
     summary:
@@ -55,6 +61,10 @@ const chinesePages = {
   yuye: {
     title: '余页 YUYE｜AI 记账，你的财务管家',
     summary: '支持自然语言一句话与截图记账（ChatGPT MCP）的多币种个人账本，自动区分消费、预付充值与内部转账。',
+  },
+  'enterprise-content-agent': {
+    title: '企业内容 Agent 平台｜规范产稿、事实防线与竞品监测',
+    summary: '集成版本化 Skill、标杆样张、确定性事实边界、rubric 自动修复、母稿防幻觉问答与 13 源竞品周报的内部内容 Agent 原型。',
   },
   chanel: {
     title: '香奈儿的营收回升了，利润呢？',

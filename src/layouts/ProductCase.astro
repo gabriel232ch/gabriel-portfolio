@@ -9,11 +9,21 @@ import { getPortfolioPage } from '../lib/portfolio-pages';
 import '../styles/reading.css';
 import '../styles/portfolio.css';
 import '../styles/products.css';
-interface Props { product:'ai-price-check' | 'yuye' }
+interface Props { product:'ai-price-check' | 'yuye' | 'enterprise-content-agent' }
 const { product } = Astro.props;
 const info = getPortfolioPage(product)!;
-const price = product === 'ai-price-check';
-const next = getPortfolioPage(price ? 'yuye' : 'ai-price-check')!;
+const anchorMap = {
+  'ai-price-check': '/#price-check',
+  yuye: '/#yuye',
+  'enterprise-content-agent': '/#workflow',
+} as const;
+const nextMap = {
+  'ai-price-check': { slug: 'yuye', label: 'Try YUYE' },
+  yuye: { slug: 'enterprise-content-agent', label: 'Try the Content Agent demo' },
+  'enterprise-content-agent': { slug: 'ai-price-check', label: 'Try the AI price check' },
+} as const;
+const nextInfo = nextMap[product];
+const next = getPortfolioPage(nextInfo.slug)!;
 ---
 <BaseLayout title={info.title + ' — Gabriel Chen'} description={info.summary} noindex={false}>
   <main class="portfolio case-study" id="top">
@@ -21,7 +31,7 @@ const next = getPortfolioPage(price ? 'yuye' : 'ai-price-check')!;
       <div class="masthead-inner frame">
         <a class="brand" href="/" aria-label="Gabriel Chen, home"><Signature /></a>
         <nav aria-label="Product case navigation">
-          <a href={price ? '/#price-check' : '/#yuye'}>Work</a>
+          <a href={anchorMap[product]}>Work</a>
           <a href="/#contact">Contact <Icon name="out"/></a>
         </nav>
         <LanguageSwitch />
@@ -31,7 +41,7 @@ const next = getPortfolioPage(price ? 'yuye' : 'ai-price-check')!;
     <slot name="demo"/>
     <div class="decision frame"><slot/></div>
     <nav class="case-footer frame" aria-label="Continue exploring">
-      <a href={next.path}>{price ? 'Try YUYE' : 'Try the AI price check'} <Icon name="right"/></a>
+      <a href={next.path}>{nextInfo.label} <Icon name="right"/></a>
       <a href="/#capabilities">About Gabriel <Icon name="out"/></a>
     </nav>
     <HomeMotionController/>

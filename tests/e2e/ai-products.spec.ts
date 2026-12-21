@@ -24,6 +24,42 @@ test('the first CTA leads to an interactive review with independent source confl
   await page.getByRole('link',{name:'Try YUYE'}).click();
   await expect(page).toHaveURL(/work\/yuye\/$/);
   await expect(page.locator('#first-entry .comparison div')).toHaveCount(2);
+  await page.getByRole('link', { name: 'Try the Content Agent demo' }).click();
+  await expect(page).toHaveURL(/work\/enterprise-content-agent\/$/);
+  await expect(page.locator('[data-agent-workbench]')).toBeVisible();
+});
+
+test('Enterprise Content Agent workbench runs guardrails, auto-revision, Q&A refusal, and competitor brief handoff', async ({ page }) => {
+  await page.goto('/work/enterprise-content-agent/');
+  const wb = page.locator('[data-agent-workbench]');
+  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
+  await expect(wb.locator('[data-rubric-total]')).toContainText('62');
+
+  // Switching model APIs still enforces the exact same deterministic guardrails
+  await wb.locator('[data-model-btn="domestic-api"]').click();
+  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
+
+  // Targeted auto-revision clears forbidden/sensitive claims and routes to human sign-off
+  await wb.locator('[data-action-revise]').click();
+  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'passed');
+  await expect(wb.locator('[data-rubric-total]')).toContainText('94');
+  await wb.locator('[data-action-approve]').click();
+  await expect(wb.locator('[data-gate-title]')).toContainText('Human review approved');
+
+  // Brand Q&A refuses missing facts and flags them pending confirmation
+  await wb.getByRole('tab', { name: /Grounded Brand Q&A/ }).click();
+  await wb.locator('[data-qa-btn="stipend"]').click();
+  await expect(wb.locator('[data-qa-badge]')).toHaveAttribute('data-tone', 'missing');
+  await expect(wb.locator('[data-qa-answer]')).toContainText('Pending confirmation');
+
+  // Competitor Weekly Brief converts a high-priority diff directly into a drafting brief
+  await wb.getByRole('tab', { name: /Competitor Brief/ }).click();
+  await expect(wb.locator('.agent-diff-item')).toHaveCount(3);
+  await wb.locator('[data-convert-skill="competitor-brief"]').click();
+  await expect(wb.getByRole('tab', { name: /Draft & Guardrails/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.locator('[data-skill-btn="competitor-brief"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(wb.locator('[data-handoff-banner]')).toContainText('HarborStack');
+  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 });
 
 test('expense category edits survive confirmation and prepaid/transfer keep spending unchanged', async ({ page }) => {
@@ -45,8 +81,8 @@ test('expense category edits survive confirmation and prepaid/transfer keep spen
   await expect(page.locator('[data-phase]')).toHaveText('Preview');
 });
 
-test('both standalone cases keep readable decisions at phone and desktop widths', async ({ page }) => {
-  for (const path of ['/work/ai-price-check/','/work/yuye/']) {
+test('all three standalone cases keep readable decisions at phone and desktop widths', async ({ page }) => {
+  for (const path of ['/work/ai-price-check/','/work/yuye/','/work/enterprise-content-agent/']) {
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://gabrielchen.me'+path);
@@ -70,5 +106,9 @@ test.describe('without scripting', () => {
     await expect(page.locator('.entry small')).toBeVisible();
     await expect(page.locator('select')).toBeHidden();
     await expect(page.locator('#rules')).toContainText('two account balances');
+    await page.goto('/work/enterprise-content-agent/');
+    await expect(page.locator('[data-gate-pill]')).toContainText('Blocked');
+    await expect(page.locator('.agent-controls')).toBeHidden();
+    await expect(page.locator('#guardrails')).toContainText('two targeted auto-revisions');
   });
 });
