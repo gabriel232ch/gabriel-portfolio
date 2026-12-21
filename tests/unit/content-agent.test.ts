@@ -26,7 +26,7 @@ describe('Enterprise Content Agent multi-agent orchestration & guardrails', () =
         expect(domesticV1.forbiddenHits).toHaveLength(skill.facts.forbidden.length);
         expect(openaiV1.sensitiveHits).toHaveLength(skill.facts.sensitive.length);
         expect(domesticV1.sensitiveHits).toHaveLength(skill.facts.sensitive.length);
-        expect(openaiV1.aiClicheHits.length).toBeGreaterThan(0);
+        expect(openaiV1.templateClicheHits.length).toBeGreaterThan(0);
       }
     }
   });
@@ -41,9 +41,9 @@ describe('Enterprise Content Agent multi-agent orchestration & guardrails', () =
           expect(v2.passedDeterministic).toBe(true);
           expect(v2.forbiddenHits).toEqual([]);
           expect(v2.sensitiveHits).toEqual([]);
-          expect(v2.aiClicheHits).toEqual([]);
-          expect(v2.rubric.total).toBeGreaterThan(v1.rubric.total);
-          expect(v2.rubric.total).toBeGreaterThanOrEqual(90);
+          expect(v2.templateClicheHits).toEqual([]);
+          expect(v2.score.total).toBeGreaterThan(v1.score.total);
+          expect(v2.score.total).toBeGreaterThanOrEqual(90);
           expect(v2.revisionRound).toBeLessThanOrEqual(MAX_AUTO_REVISIONS);
           expect(v2.gateStatus).toBe('ready_for_human');
         }

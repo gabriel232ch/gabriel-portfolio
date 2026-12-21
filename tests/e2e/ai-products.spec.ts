@@ -39,8 +39,8 @@ test('Enterprise Content Agent workbench runs multi-agent orchestration, De-AI r
   await expect(wb.locator('[data-proposal-importance]')).toContainText('P1');
   await wb.locator('[data-proposal-adopt]').click();
 
-  // Step 2: Dispatched into Writer Agent -> Primary Agent blocks forbidden + AI cliches across models
-  await expect(wb.getByRole('tab', { name: /Draft, De-AI & HTML/ })).toHaveAttribute('aria-selected', 'true');
+  // Step 2: Dispatched into Writer Agent -> Primary Agent blocks violations + template cliches across models
+  await expect(wb.getByRole('tab', { name: /Skill Drafting & HTML/ })).toHaveAttribute('aria-selected', 'true');
   await expect(wb.locator('[data-skill-btn="benefits-transparency"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(wb.locator('[data-handoff-banner]')).toContainText('HarborStack');
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
@@ -48,7 +48,7 @@ test('Enterprise Content Agent workbench runs multi-agent orchestration, De-AI r
   await wb.locator('[data-model-btn="domestic-api"]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
-  // Step 3: Primary Agent targeted fix + De-AI Skill -> Human direct polish -> 1-click HTML with fixed asset
+  // Step 3: Primary Agent targeted fix + Phrasing-Polish Skill -> Human direct polish -> 1-click HTML with fixed asset
   await wb.locator('[data-action-revise]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'passed');
   await expect(wb.locator('[data-rubric-total]')).toContainText('94');
@@ -61,8 +61,8 @@ test('Enterprise Content Agent workbench runs multi-agent orchestration, De-AI r
   await wb.locator('[data-toggle-html-code]').click();
   await expect(wb.locator('[data-html-code]')).toContainText('data-fixed-asset="asset-benefits-banner"');
 
-  // Step 4: Grounded Brand Q&A refuses missing facts
-  await wb.getByRole('tab', { name: /Grounded Brand Q&A/ }).click();
+  // Step 4: Official Fact-Base Q&A declines to speculate on unrecorded details
+  await wb.getByRole('tab', { name: /Fact-Base Q&A/ }).click();
   await wb.locator('[data-qa-btn="stipend"]').click();
   await expect(wb.locator('[data-qa-badge]')).toHaveAttribute('data-tone', 'missing');
   await expect(wb.locator('[data-qa-answer]')).toContainText('Pending confirmation');
