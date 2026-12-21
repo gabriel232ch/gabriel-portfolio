@@ -134,6 +134,11 @@
 .verdict p {min-height:2.7em;font-size:.93em;color:#2c3244;text-wrap:pretty;}
 
 /* YUYE Italian Postcard Demo harmonized with the portfolio's signature royal blue (#153adf) */
+.product.product--postcard {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,255,255,.07), transparent 65%),
+    linear-gradient(180deg, #1639db 0%, #1230bd 100%);
+}
 .product.product--postcard .eyebrow {color:#d8e1ff;}
 .product.product--postcard :is(h1,h2) em {color:#ffe6a3;}
 .product.product--postcard .case-dek {color:#eef2ff;max-width:48ch;}
