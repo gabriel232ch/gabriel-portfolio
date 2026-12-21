@@ -57,7 +57,7 @@ test('the ledger keeps the corrected category and confirmation in both direction
   await page.locator('[data-demo]').click();
   await page.locator('[data-language]').click();
   await expect(page.locator('[data-type]')).toHaveText('转账');
-  await expect(page.locator('.impact b')).toHaveText('$0.00');
+  await expect(page.locator('.impact b')).toHaveText('¥0.00');
   await expect(page.locator('[data-state]')).toContainText('不计入支出');
 });
 
@@ -189,7 +189,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const save = ledger.getByRole('button', {name:'收入这页账单'});
   await expect(save).toBeVisible();
   await ledger.getByRole('button', {name:'充交通卡'}).click();
-  await expect(ledger.locator('.impact b')).toHaveText('€0.00');
+  await expect(ledger.locator('.impact b')).toHaveText('¥0.00');
   await expect(ledger.locator('[data-state]')).toContainText('预付充值');
   await save.click();
   await expect(ledger.locator('[data-state]')).toContainText('本月支出不变');
