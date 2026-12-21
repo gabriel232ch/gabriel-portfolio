@@ -22,8 +22,8 @@ const englishPages = [
   },
   {
     slug: 'enterprise-content-agent',
-    title: 'Enterprise Content Agent — Standardized AI drafting & competitor tracking',
-    summary: 'Internal Agent prototype with versioned Skills, Golden Samples, deterministic fact guardrails, rubric auto-revision, grounded brand Q&A, and weekly competitor briefs.',
+    title: 'Enterprise Content Agent — Multi-agent employer brand & competitor studio',
+    summary: 'Multi-agent employer-brand prototype: competitor and major-tech monitoring, Orchestrator proposals with priority, Writer + De-AI Skills under Primary Agent guardrails, human edit, and 1-click HTML output.',
     path: '/work/enterprise-content-agent/',
   },
   {
@@ -63,8 +63,8 @@ const chinesePages = {
     summary: '支持自然语言一句话与截图记账（ChatGPT MCP）的多币种个人账本，自动区分消费、预付充值与内部转账。',
   },
   'enterprise-content-agent': {
-    title: '企业内容 Agent 平台｜规范产稿、事实防线与竞品监测',
-    summary: '集成版本化 Skill、标杆样张、确定性事实边界、rubric 自动修复、母稿防幻觉问答与 13 源竞品周报的内部内容 Agent 原型。',
+    title: '企业内容 Agent 平台｜多 Agent 雇主品牌编排、审校与出稿',
+    summary: '面向雇主品牌的多 Agent 协作原型：覆盖竞品与大厂动态监测、总控大脑优先级建议、Skill 写稿与去 AI 味、主 Agent 初审、人工终审改稿及固定素材一键出 HTML。',
   },
   chanel: {
     title: '香奈儿的营收回升了，利润呢？',
