@@ -91,16 +91,16 @@ import '../../styles/journal.css';
 
           <dl class="inquiry-brief" aria-label="Executive brief and AI workflows">
             <div>
-              <dt class="data-copy">MY ROLE</dt>
-              <dd>As an AI brand strategy intern at a quantitative investment firm, I researched candidate questions and built a nine-page prototype.</dd>
+              <dt class="data-copy">CONTEXT &amp; ROLE</dt>
+              <dd>AI brand strategy intern at a quantitative investment firm: diagnosed candidate information gaps and built a nine-page recruiting prototype.</dd>
             </div>
             <div>
-              <dt class="data-copy">WHAT I OBSERVED</dt>
-              <dd>I logged one answer for each of 12 prompts on five platforms. I coded 40 of 60 as acknowledging an information gap. Search settings and models varied. <a href="#evaluation">How I coded the answers ↓</a></dd>
+              <dt class="data-copy">CORE FINDING</dt>
+              <dd>Across 12 prompts on five AI platforms (one answer per combination), 40 of 60 answers acknowledged an information gap and only 13 linked to an official source (models and search settings varied). <a href="#evaluation">See evaluation ↓</a></dd>
             </div>
             <div>
-              <dt class="data-copy">WHAT I CHANGED</dt>
-              <dd>I built a prototype around the choices candidates face. To learn whether it helps, I’d compare how accurately people describe a role after using each version. <a href="#crossroads">Explore the design ↓</a></dd>
+              <dt class="data-copy">SOLUTION &amp; NEXT TEST</dt>
+              <dd>Rebuilt recruiting navigation around real career choices and codified two reusable AI workflows. Next test benchmarks reader role-accuracy against the original page. <a href="#crossroads">See prototype &amp; test ↓</a></dd>
             </div>
           </dl>
 
@@ -175,12 +175,12 @@ import '../../styles/journal.css';
                   </header>
 
                   {stage.chapter.id === 'information-gap' && <StudyScene study="inquiry" detail />}
-                  <p class="inquiry-page__question-label data-copy">The question I was asking</p>
+                  <p class="inquiry-page__question-label data-copy">Starting question</p>
                   <blockquote class="inquiry-page__question">
                     <p>{stage.chapter.questionBefore}</p>
                   </blockquote>
 
-                  <p class="inquiry-page__evidence-label data-copy">What I found</p>
+                  <p class="inquiry-page__evidence-label data-copy">Key finding</p>
                   <p class="inquiry-page__evidence body-copy">{stage.chapter.evidenceOrProblem}</p>
 
                   <div class="inquiry-page__body">
@@ -188,7 +188,7 @@ import '../../styles/journal.css';
                   </div>
 
                   <div class="inquiry-page__reframe">
-                    <span class="data-copy">How the question changed</span>
+                    <span class="data-copy">Reframe</span>
                     <p class="body-copy">{stage.chapter.reframe}</p>
                   </div>
 
@@ -198,12 +198,12 @@ import '../../styles/journal.css';
                       aria-labelledby="evaluation-findings-title"
                     >
                       <div class="inquiry-page__findings-head">
-                        <h3 id="evaluation-findings-title">What I found in 60 answers</h3>
+                        <h3 id="evaluation-findings-title">Findings across 60 AI answers</h3>
                         <EvidencePopover
                           id="popover-inquiry-matrix"
-                          label="How I counted"
+                          label="Counting rubric"
                           eyebrow="EVALUATION SCOPE"
-                          body="I ran 12 prompts on five platforms, recording one answer per combination."
+                          body="12 prompts run across five platforms, logging one answer per combination."
                           caveat="Each count answers a different question. The groups can overlap."
                         />
                       </div>
@@ -237,7 +237,7 @@ import '../../styles/journal.css';
 
                   {stage.chapter.id === 'decision-support' && (
                     <aside class="inquiry-page__synthesis" aria-labelledby="inquiry-synthesis-title">
-                      <h3 id="inquiry-synthesis-title">A working interpretation</h3>
+                      <h3 id="inquiry-synthesis-title">Working interpretation</h3>
                       <p class="body-copy">{inquiry.currentSynthesis}</p>
                     </aside>
                   )}
@@ -297,20 +297,20 @@ import '../../styles/journal.css';
         </div>
 
         <section class="inquiry-protocol" aria-labelledby="inquiry-protocol-title">
-          <p class="data-copy inquiry-protocol__kicker">NEXT TEST</p>
-          <h2 id="inquiry-protocol-title">Would the new pages help a candidate?</h2>
+          <p class="data-copy inquiry-protocol__kicker">VALIDATION PLAN</p>
+          <h2 id="inquiry-protocol-title">Three-step validation test for the new prototype</h2>
           <ol class="inquiry-protocol__steps">
             <li>
-              <p class="data-copy">01 / PICK A TASK</p>
-              <p class="body-copy">Ask a reader to find out how a researcher gets an idea tested. Prepare a short list of facts the team has verified in advance.</p>
+              <p class="data-copy">01 / SET VERIFICATION TASK</p>
+              <p class="body-copy">Ask participants to determine how a researcher advances an idea into testing, scored against a pre-verified team fact checklist.</p>
             </li>
             <li>
-              <p class="data-copy">02 / COMPARE TWO DESIGNS</p>
-              <p class="body-copy">Give one group the original page and another the prototype. Ask each reader to explain the process and point to the passage they relied on. Score correct details and unsupported claims separately.</p>
+              <p class="data-copy">02 / BENCHMARK OLD VS. NEW</p>
+              <p class="body-copy">Split participants between the original page and prototype; ask each to explain the workflow and cite supporting passages, scoring accurate facts and unsupported claims separately.</p>
             </li>
             <li>
-              <p class="data-copy">03 / REPEAT THE AI CHECK</p>
-              <p class="body-copy">After publication, rerun the questions with recorded model versions, search settings and dates. Ask a second reviewer to check a sample independently. Compare changes in answers separately from changes in reader understanding.</p>
+              <p class="data-copy">03 / RERUN AI EVALUATION</p>
+              <p class="body-copy">Post-launch, rerun all 12 prompts with logged model versions, search settings, and dates; add a second independent reviewer and track AI answer shifts separately from candidate comprehension.</p>
             </li>
           </ol>
         </section>
