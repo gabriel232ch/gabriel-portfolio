@@ -42,8 +42,8 @@ describe('Enterprise Content Agent multi-agent orchestration & guardrails', () =
           expect(v2.forbiddenHits).toEqual([]);
           expect(v2.sensitiveHits).toEqual([]);
           expect(v2.templateClicheHits).toEqual([]);
-          expect(v2.score.total).toBeGreaterThan(v1.score.total);
-          expect(v2.score.total).toBeGreaterThanOrEqual(90);
+          expect(v2.totalScore).toBeGreaterThan(v1.totalScore);
+          expect(v2.totalScore).toBeGreaterThanOrEqual(90);
           expect(v2.revisionRound).toBeLessThanOrEqual(MAX_AUTO_REVISIONS);
           expect(v2.gateStatus).toBe('ready_for_human');
         }
@@ -53,7 +53,7 @@ describe('Enterprise Content Agent multi-agent orchestration & guardrails', () =
 
   it('covers competitor + major-tech monitoring proposals, human adoption targets, and escaped HTML output', () => {
     expect(MONITORED_PAGE_COUNT).toBe(13);
-    expect(MONITOR_PROPOSALS.map((p) => p.priority)).toEqual(['P0', 'P1', 'P2']);
+    expect(MONITOR_PROPOSALS.map((p) => p.priority)).toEqual(['P0', 'P1']);
     expect(MONITOR_PROPOSALS[0].targetSkill).toBe('employer-brand');
     expect(MONITOR_PROPOSALS[1].targetSkill).toBe('benefits-transparency');
     expect(BRAND_QA_ITEMS.map((item) => item.status)).toEqual(['grounded', 'missing', 'blocked']);

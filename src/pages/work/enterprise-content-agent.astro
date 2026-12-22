@@ -1,6 +1,7 @@
 ---
 import ProductCase from '../../layouts/ProductCase.astro';
 import ContentAgentDemo from '../../components/home/ContentAgentDemo.astro';
+import BrandQaMini from '../../components/home/BrandQaMini.astro';
 import Icon from '../../components/home/Icon.astro';
 ---
 <ProductCase product="enterprise-content-agent">
@@ -11,8 +12,8 @@ import Icon from '../../components/home/Icon.astro';
         <h1 id="agent-case-title">Standardized AI drafting <em>&amp; competitor tracking</em></h1>
       </div>
       <div class="agent-case-intro">
-        <p class="case-dek">A multi-agent employer-brand platform connecting peer and major-tech tracking, official fact-base prioritization, Skill-based drafting with phrasing polish, human final edits, and 1-click HTML output.</p>
-        <p class="try-it">Built with a fictional B2B software team (Clearview Tech): adopt a P0/P1 Orchestrator Agent proposal, run Primary Agent fixes plus Phrasing-Polish Skill, edit copy directly, and export final HTML with fixed visuals.</p>
+        <p class="case-dek">A 3-step multi-agent workflow for employer branding: track peer and major-tech moves, prioritize against the official fact base for human sign-off, draft via Skills under Primary Agent rules, and export final HTML.</p>
+        <p class="try-it">Walk through the fictional Clearview Tech demo below in three clicks.</p>
       </div>
     </div>
     <ContentAgentDemo standalone />
@@ -43,6 +44,7 @@ import Icon from '../../components/home/Icon.astro';
     <div>
       <p>The platform supports switching between OpenAI-compatible and domestic model APIs, storing keys encrypted with AES-256-GCM while keeping the exact same Primary Agent checks and quality scoring in front of every model.</p>
       <p>An official fact-base Q&amp;A mode answers internal questions strictly from verified company documents. Whenever a requested detail is unrecorded, the Agent declines to speculate and marks the item as pending confirmation for an owner to verify.</p>
+      <BrandQaMini />
       <a class="read" href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
     </div>
   </section>
