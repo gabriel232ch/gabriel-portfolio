@@ -14,11 +14,9 @@ export const reviewBands = definitions.map(([band, label, condition]) => {
   }
   const { answered_before_delivery: answers, reviewed } = row;
   const percent = (100 * answers / reviewed).toFixed(2);
-  const sentence = band === 'late8plus'
-    ? `Orders doubled in Jan–Aug 2018 while on-time delivery slipped; for orders ${condition}, ${answers.toLocaleString('en-US')} of ${reviewed.toLocaleString('en-US')} selected reviews (${percent}%) were submitted before delivery.`
-    : band === 'late1_2'
-      ? `For orders ${condition}, only ${answers.toLocaleString('en-US')} of ${reviewed.toLocaleString('en-US')} selected reviews (${percent}%) were submitted before delivery.`
-      : `For orders ${condition}, ${answers.toLocaleString('en-US')} of ${reviewed.toLocaleString('en-US')} selected reviews (${percent}%) were submitted before delivery.`;
+  const sentence = band === 'late1_2'
+    ? `On-time delivery slipped as orders doubled; for orders ${condition}, only ${answers.toLocaleString('en-US')} of ${reviewed.toLocaleString('en-US')} selected reviews (${percent}%) were submitted before delivery.`
+    : `On-time delivery slipped as orders doubled; for orders ${condition}, ${answers.toLocaleString('en-US')} of ${reviewed.toLocaleString('en-US')} selected reviews (${percent}%) were submitted before delivery.`;
   return {
     band, label, condition, answers, reviewed,
     percent,

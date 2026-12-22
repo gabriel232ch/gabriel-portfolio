@@ -63,17 +63,7 @@ const endOffsets = series.map((_, si) => {
     <span class="olist-eyebrow">PURCHASE COHORTS / JAN–AUG</span>
   </figcaption>
   <div class="olist-chart__header">
-    <div class="olist-chart__title-block">
-      <h3>{title}</h3>
-      <span class="olist-chart__active-month data-copy" data-chart-month-badge>{months[initialMonth]}</span>
-    </div>
-    <div class="olist-chart__ticks anchor-tabs" role="group" aria-label="Jump to purchase month">
-      {months.map((month, i) => (
-        <button type="button" class="olist-chart__tick" data-chart-tick={i} aria-pressed={i === initialMonth ? 'true' : 'false'}>
-          {month}
-        </button>
-      ))}
-    </div>
+    <h3>{title}</h3>
   </div>
 
   {/* DeepMind / Stripe live KPI callout strip */}
@@ -104,7 +94,7 @@ const endOffsets = series.map((_, si) => {
   </div>
 
   {/* FT / NYT Zero-Clutter Continuous Trend SVG */}
-  <svg viewBox="0 0 720 228" role="img" aria-labelledby={`${id}-title ${id}-desc`} data-chart-svg>
+  <svg viewBox="0 0 720 206" role="img" aria-labelledby={`${id}-title ${id}-desc`} data-chart-svg>
     <title id={`${id}-title`}>{title}</title>
     <desc id={`${id}-desc`}>{note} Exact values are available in the data table below.</desc>
 
@@ -120,12 +110,6 @@ const endOffsets = series.map((_, si) => {
         <line x1="44" x2={x(7) + 8} y1={y(tick)} y2={y(tick)} class="olist-chart__grid" />
         <text x="36" y={y(tick) + 4} text-anchor="end">{tick}%</text>
       </g>
-    ))}
-
-    {months.map((month, i) => (
-      <text x={x(i)} y="218" text-anchor="middle" class="olist-chart__month-text" data-chart-x-label={i} data-selected={i === initialMonth ? 'true' : 'false'}>
-        {month}
-      </text>
     ))}
 
     <line class="olist-chart__guide" x1={x(initialMonth)} x2={x(initialMonth)} y1="22" y2="198" data-chart-guide />
@@ -157,12 +141,20 @@ const endOffsets = series.map((_, si) => {
           x={x(i) - 38}
           y="18"
           width="76"
-          height="188"
+          height="184"
           data-chart-month={i}
         />
       ))}
     </g>
   </svg>
+
+  <div class="olist-chart__ticks anchor-tabs" role="group" aria-label="Jump to purchase month">
+    {months.map((month, i) => (
+      <button type="button" class="olist-chart__tick" data-chart-tick={i} aria-pressed={i === initialMonth ? 'true' : 'false'}>
+        {month}
+      </button>
+    ))}
+  </div>
 
   <p class="sr-status" aria-live="polite" data-chart-readout>{readout(initialMonth)}</p>
   <p class="olist-chart__note">{note}</p>
