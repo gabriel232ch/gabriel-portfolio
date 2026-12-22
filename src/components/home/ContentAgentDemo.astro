@@ -179,7 +179,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
               data-model-btn={model.id}
               aria-pressed={idx === 0 ? 'true' : 'false'}
             >
-              {model.name[locale]}
+              {model.name[locale]} <small>{model.tierBadge[locale]}</small>
             </button>
           ))}
           <span class="agent-cipher-pill" title={zh ? '密钥密文存储，换模型不放宽规则' : 'Encrypted key, identical rules'}>
@@ -214,10 +214,13 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           </p>
           <div class="agent-actions" data-agent-interactive hidden>
             <button type="button" class="agent-btn agent-btn--primary" data-action-revise>
-              {zh ? '主 Agent 修正 + 措辞优化 Skill' : 'Auto-fix + Phrasing-Polish Skill'}
+              {zh ? '加载 Skill + 主 Agent 修正' : 'Apply Skills + Primary fix'}
             </button>
             <button type="button" class="agent-btn agent-btn--approve" data-action-to-export hidden>
               {zh ? '进入人工改稿与出 HTML' : 'Edit & export HTML'} <Icon name="right" />
+            </button>
+            <button type="button" class="agent-btn agent-btn--subtle" data-action-compare-cost hidden>
+              {zh ? '切低成本模型 + Skill' : 'Compare low-cost + Skills'}
             </button>
             <button type="button" class="agent-btn agent-btn--subtle" data-action-reset hidden>
               {zh ? '重置初稿' : 'Reset'}
@@ -297,6 +300,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
     MONITOR_PROPOSALS,
     buildFinalHtml,
     evaluateDraft,
+    getModel,
     getSkill,
     type Locale,
     type ModelId,
@@ -328,6 +332,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
     const statusNote = q<HTMLElement>('[data-proposal-status]');
     const reviseBtn = q<HTMLButtonElement>('[data-action-revise]');
     const toExportBtn = q<HTMLButtonElement>('[data-action-to-export]');
+    const compareCostBtn = q<HTMLButtonElement>('[data-action-compare-cost]');
     const resetBtn = q<HTMLButtonElement>('[data-action-reset]');
     const polishBtn = q<HTMLButtonElement>('[data-apply-human-polish]');
     const toggleCodeBtn = q<HTMLButtonElement>('[data-toggle-html-code]');
@@ -338,7 +343,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
     let proposalId = MONITOR_PROPOSALS[0].id;
     const dismissed = new Set<string>();
     let skillId: SkillId = 'employer-brand';
-    let modelId: ModelId = 'openai-compat';
+    let modelId: ModelId = 'deepseek-flash';
     let version: 'v1' | 'v2' = 'v1';
     let customHumanText = '';
     let showHtmlCode = false;
@@ -402,7 +407,9 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
 
     function renderDraft(animate = false) {
       const skill = getSkill(skillId);
-      const draft = skill.drafts[modelId][version];
+      const model = getModel(modelId);
+      const effectiveVersion = model.directPass ? 'v2' : version;
+      const draft = skill.drafts[modelId][effectiveVersion];
       const evaluation = evaluateDraft(skill, version, modelId, locale);
 
       for (const btn of modelButtons) {
@@ -412,16 +419,19 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       q('[data-skill-badge]').textContent = `${skill.name[locale]} ${skill.version} · ${zh ? '措辞优化 Skill' : 'Phrasing-Polish Skill'}`;
 
       const tone = evaluation.passedDeterministic ? 'passed' : 'blocked';
-      q('[data-draft-label]').textContent =
-        version === 'v1'
-          ? zh ? '写稿 Agent 初稿 v1' : 'Writer Agent draft v1'
-          : zh ? '修正稿 v2 · 已去套话' : 'Revised v2 · Clichés stripped';
+      q('[data-draft-label]').textContent = model.directPass
+        ? zh ? `${model.name.zh} · 旗舰直接成稿` : `${model.name.en} · Flagship direct draft`
+        : effectiveVersion === 'v1'
+          ? zh ? `${model.name.zh} · 裸出初稿 v1` : `${model.name.en} · Bare draft v1`
+          : zh ? `${model.name.zh} + Skill 修正稿 v2` : `${model.name.en} + Skills revised v2`;
 
       const pill = q('[data-gate-pill]');
       pill.dataset.tone = tone;
-      pill.textContent = evaluation.passedDeterministic
-        ? zh ? `主 Agent 初审通过 · ${evaluation.totalScore}/100` : `Pre-review passed · ${evaluation.totalScore}/100`
-        : zh ? `主 Agent 拦截 · ${evaluation.totalScore}/100` : `Blocked by Primary Agent · ${evaluation.totalScore}/100`;
+      pill.textContent = model.directPass
+        ? zh ? `旗舰直出通过 · ${evaluation.totalScore}/100` : `Flagship direct pass · ${evaluation.totalScore}/100`
+        : evaluation.passedDeterministic
+          ? zh ? `低成本 + Skill 通过 · ${evaluation.totalScore}/100` : `Low-cost + Skills pass · ${evaluation.totalScore}/100`
+          : zh ? `主 Agent 拦截 · ${evaluation.totalScore}/100` : `Blocked by Primary Agent · ${evaluation.totalScore}/100`;
 
       const draftBox = q('[data-draft-box]');
       draftBox.dataset.tone = tone;
@@ -429,7 +439,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       const draftTextEl = q('[data-draft-text]');
       draftTextEl.replaceChildren();
       const phrases =
-        version === 'v1'
+        effectiveVersion === 'v1'
           ? [...draft.highlights[locale], ...(draft.templateCliches?.[locale] ?? [])]
           : draft.highlights[locale];
       for (const seg of splitHighlights(draft.text[locale], phrases)) {
@@ -445,17 +455,22 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
 
       const gateBox = q('[data-gate-box]');
       gateBox.dataset.tone = tone;
-      q('[data-check-summary]').textContent = evaluation.passedDeterministic
+      q('[data-check-summary]').textContent = model.directPass
         ? zh
-          ? `0 违规、0 模板套话，命中 ${evaluation.allowedMatched.length} 条官方资料库核准事实。`
-          : `0 violations, 0 template clichés; grounded in ${evaluation.allowedMatched.length} verified facts.`
-        : zh
-          ? `命中 ${evaluation.forbiddenHits.length} 处禁用项、${evaluation.sensitiveHits.length} 处未确认信息与模板套话，已拦截。`
-          : `Flagged ${evaluation.forbiddenHits.length} off-limits claims, ${evaluation.sensitiveHits.length} unapproved disclosure, and template clichés.`;
+          ? '旗舰模型直出即达标，但单次推理成本高；切低成本模型叠加 Skill 可达到同等标准。'
+          : 'Flagship passes directly at higher token cost; pair a low-cost model with Skills to match this bar.'
+        : evaluation.passedDeterministic
+          ? zh
+            ? `加载 Skill 与主 Agent 初审后 0 违规、0 套话，命中 ${evaluation.allowedMatched.length} 条资料库事实，低成本模型同样达标。`
+            : `With Skills + Primary checks: 0 violations, 0 clichés, ${evaluation.allowedMatched.length} verified facts—matching flagship quality at lower cost.`
+          : zh
+            ? `裸出初稿命中 ${evaluation.forbiddenHits.length} 处禁用项、${evaluation.sensitiveHits.length} 处未确认信息与模板套话，已拦截。`
+            : `Bare draft flagged ${evaluation.forbiddenHits.length} off-limits claims, ${evaluation.sensitiveHits.length} unapproved disclosure, and clichés.`;
 
-      reviseBtn.hidden = version !== 'v1';
-      toExportBtn.hidden = version !== 'v2';
-      resetBtn.hidden = version !== 'v2';
+      reviseBtn.hidden = model.directPass || effectiveVersion !== 'v1';
+      toExportBtn.hidden = !evaluation.passedDeterministic;
+      compareCostBtn.hidden = !model.directPass;
+      resetBtn.hidden = model.directPass || effectiveVersion !== 'v2';
 
       if (animate) pulse([draftBox, gateBox]);
     }
@@ -538,6 +553,14 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
 
     toExportBtn.addEventListener('click', () => {
       setTab('export');
+      renderExport();
+    });
+
+    compareCostBtn.addEventListener('click', () => {
+      modelId = 'deepseek-flash';
+      version = 'v1';
+      customHumanText = '';
+      renderDraft(true);
       renderExport();
     });
 

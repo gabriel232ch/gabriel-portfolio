@@ -1687,6 +1687,6 @@
   "03 / Multi-model APIs & fact-base Q&A": "03 / 多模型 API 与资料库问答",
   "Flexible model switching": "自由切换模型 API，",
   "with steady guardrails": "审核标准与事实底线不变",
-  "The platform supports switching between OpenAI-compatible and domestic model APIs, storing keys encrypted with AES-256-GCM while keeping the exact same Primary Agent checks and quality scoring in front of every model.": "平台支持在 OpenAI 兼容 API 与国内模型 API 之间灵活切换，密钥采用 AES-256-GCM 密文存储；无论切换哪家模型，输出均须经过完全一致的主 Agent 规则初审与质量评分层。",
+  "The platform supports switching between frontier models (such as GPT-6.3 Astra) and cost-efficient domestic APIs (such as DeepSeek-V4.1-Flash), storing keys encrypted with AES-256-GCM. Packaging editorial rules into reusable Skills and Primary Agent checks lets lower-cost models match flagship publishing standards instead of locking routine production to the priciest tier.": "平台支持在旗舰模型（如 GPT-6.3 Astra）与高性价比国内模型 API（如 DeepSeek-V4.1-Flash）之间切换，密钥经 AES-256-GCM 密文存储。通过把写作规范沉淀为可复用的 Skill 并前置主 Agent 规则初审，低成本模型同样能达到旗舰直出的发布标准，避免日常批量产稿绑定高价模型。",
   "An official fact-base Q&A mode answers internal questions strictly from verified company documents. Whenever a requested detail is unrecorded, the Agent declines to speculate and marks the item as pending confirmation for an owner to verify.": "官方资料库问答模式严格基于已核准的公司文件作答。遇到资料库未收录的细节时，Agent 不自行推测，直接标注为「待确认」并转交负责人核实补录。"
 }

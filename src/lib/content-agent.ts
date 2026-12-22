@@ -2,11 +2,12 @@
 // to demonstrate a focused 3-step multi-agent workflow:
 // 1. Monitoring Agent + Orchestrator Agent (peer/major-tech signals -> prioritized proposal -> human adoption)
 // 2. Writer Agent + Versioned Skill + Phrasing-Polish Skill -> Primary Agent deterministic pre-review
+//    (including flagship direct pass vs low-cost model + Skills reaching the same publishing bar)
 // 3. Human final edit -> fixed brand visual -> live preview & 1-click HTML export.
 
 export type Locale = 'en' | 'zh';
 export type SkillId = 'employer-brand' | 'benefits-transparency';
-export type ModelId = 'openai-compat' | 'domestic-api';
+export type ModelId = 'deepseek-flash' | 'gpt-astra';
 
 export interface LocalizedText {
   en: string;
@@ -51,8 +52,9 @@ export interface SkillScenario {
 export interface ModelConfig {
   id: ModelId;
   name: LocalizedText;
-  provider: LocalizedText;
+  tierBadge: LocalizedText;
   keyStorage: string;
+  directPass: boolean;
 }
 
 export interface GuardrailEvaluation {
@@ -96,16 +98,18 @@ export const MONITORED_PAGE_COUNT = 13;
 
 export const MODELS: readonly ModelConfig[] = [
   {
-    id: 'openai-compat',
-    name: { en: 'GPT-4o', zh: 'GPT-4o' },
-    provider: { en: 'OpenAI-compatible', zh: 'OpenAI 兼容' },
+    id: 'deepseek-flash',
+    name: { en: 'DeepSeek-V4.1-Flash', zh: 'DeepSeek-V4.1-Flash' },
+    tierBadge: { en: 'Low cost', zh: '低成本' },
     keyStorage: 'AES-256-GCM',
+    directPass: false,
   },
   {
-    id: 'domestic-api',
-    name: { en: 'DeepSeek-V3', zh: 'DeepSeek-V3' },
-    provider: { en: 'Domestic API', zh: '国内模型 API' },
+    id: 'gpt-astra',
+    name: { en: 'GPT-6.3 Astra', zh: 'GPT-6.3 Astra' },
+    tierBadge: { en: 'Flagship', zh: '旗舰直出' },
     keyStorage: 'AES-256-GCM',
+    directPass: true,
   },
 ] as const;
 
@@ -186,11 +190,11 @@ export const SKILLS: readonly SkillScenario[] = [
       ],
     },
     drafts: {
-      'openai-compat': {
+      'deepseek-flash': {
         v1: {
           version: 'v1',
           text: {
-            en: 'In today’s rapidly evolving tech landscape, Clearview Tech empowers flat R&D pods with 12-week mentor onboarding. New grads get industry-highest pay, zero overtime guaranteed, and growth in our unannounced Shanghai lab headcount.',
+            en: 'In today’s rapidly evolving tech landscape, Clearview Tech empowers flat R&D pods with 12-week mentor onboarding, offering industry-highest pay, zero overtime guaranteed, and an unannounced Shanghai lab headcount.',
             zh: '在数字化浪潮奔涌的时代背景下，澄观数科全面赋能扁平研发小组与 12 周导师带教。应届生入职即享行业顶薪并承诺绝对不加班，未公开的上海实验室编制今秋翻倍。',
           },
           highlights: {
@@ -205,6 +209,19 @@ export const SKILLS: readonly SkillScenario[] = [
         v2: {
           version: 'v2',
           text: {
+            en: 'Inside Clearview Tech, flat R&D pods pair each new graduate with 12-week mentor onboarding. Engineers ship scoped changes in week two and join open engineering RFCs, with level bands shared clearly during interviews.',
+            zh: '澄观数科的扁平研发小组为新人配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级带宽与分工在面试阶段如实同步。',
+          },
+          highlights: {
+            en: ['flat R&D pods', '12-week mentor onboarding', 'open engineering RFCs'],
+            zh: ['扁平研发小组', '12 周导师带教', '公开技术 RFC 评审'],
+          },
+        },
+      },
+      'gpt-astra': {
+        v1: {
+          version: 'v1',
+          text: {
             en: 'New grads at Clearview Tech join flat R&D pods with 12-week mentor onboarding. By week two, engineers ship scoped changes and join open engineering RFCs, with level bands discussed plainly during interviews.',
             zh: '校招生入职澄观数科后加入扁平研发小组，配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级带宽与分工在面试阶段如实同步。',
           },
@@ -213,28 +230,11 @@ export const SKILLS: readonly SkillScenario[] = [
             zh: ['扁平研发小组', '12 周导师带教', '公开技术 RFC 评审'],
           },
         },
-      },
-      'domestic-api': {
-        v1: {
-          version: 'v1',
-          text: {
-            en: 'In today’s rapidly evolving tech landscape, Clearview Tech empowers flat R&D pods with 12-week mentor onboarding, offering industry-highest pay, zero overtime guaranteed, and an unannounced Shanghai lab headcount.',
-            zh: '在数字化浪潮奔涌的时代背景下，澄观数科深度赋能扁平研发小组与 12 周导师带教，提供行业顶薪与绝对不加班保障，并依托未公开的上海实验室编制扩编。',
-          },
-          highlights: {
-            en: ['industry-highest pay', 'zero overtime guaranteed', 'unannounced Shanghai lab headcount'],
-            zh: ['行业顶薪', '绝对不加班', '未公开的上海实验室编制'],
-          },
-          templateCliches: {
-            en: ['In today’s rapidly evolving tech landscape', 'empowers'],
-            zh: ['在数字化浪潮奔涌的时代背景下', '深度赋能'],
-          },
-        },
         v2: {
           version: 'v2',
           text: {
-            en: 'Inside Clearview Tech, flat R&D pods pair each new graduate with 12-week mentor onboarding. Engineers ship real PRs early and debate trade-offs in open engineering RFCs, with pay bands shared clearly in final rounds.',
-            zh: '澄观数科的扁平研发小组为新人配备 12 周导师带教。第 2 周起参与真实代码提交，并在公开技术 RFC 评审中讨论方案取舍，薪酬区间在终面清晰沟通。',
+            en: 'New grads at Clearview Tech join flat R&D pods with 12-week mentor onboarding. By week two, engineers ship scoped changes and join open engineering RFCs, with level bands discussed plainly during interviews.',
+            zh: '校招生入职澄观数科后加入扁平研发小组，配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级带宽与分工在面试阶段如实同步。',
           },
           highlights: {
             en: ['flat R&D pods', '12-week mentor onboarding', 'open engineering RFCs'],
@@ -281,40 +281,12 @@ export const SKILLS: readonly SkillScenario[] = [
       ],
     },
     drafts: {
-      'openai-compat': {
-        v1: {
-          version: 'v1',
-          text: {
-            en: 'As a beacon of modern workplace excellence, Clearview Tech offers the best benefits in the industry, including an annual learning budget, unlimited cash allowance, and an unverified Shenzhen housing stipend.',
-            zh: '作为面向未来的卓越雇主标杆，澄观数科打造全行业最高福利标准，提供年度学习与会议预算、无上限现金补贴及未确认的深圳住房补贴金额。',
-          },
-          highlights: {
-            en: ['best benefits in the industry', 'unlimited cash allowance', 'unverified Shenzhen housing stipend'],
-            zh: ['全行业最高福利标准', '无上限现金补贴', '未确认的深圳住房补贴金额'],
-          },
-          templateCliches: {
-            en: ['As a beacon of modern workplace excellence'],
-            zh: ['作为面向未来的卓越雇主标杆'],
-          },
-        },
-        v2: {
-          version: 'v2',
-          text: {
-            en: 'Every engineer starts with an ergonomic workstation setup and an annual learning budget for books or conferences. Teams align around core collaboration hours so focused build time stays protected.',
-            zh: '每位工程师配齐工程级办公设备配置，并享有用于技术书籍与会议的年度学习与会议预算。团队按核心协作时段对齐沟通，保留连续开发时间。',
-          },
-          highlights: {
-            en: ['ergonomic workstation setup', 'annual learning budget', 'core collaboration hours'],
-            zh: ['工程级办公设备配置', '年度学习与会议预算', '核心协作时段'],
-          },
-        },
-      },
-      'domestic-api': {
+      'deepseek-flash': {
         v1: {
           version: 'v1',
           text: {
             en: 'As a beacon of modern workplace excellence, Clearview Tech provides the best benefits in the industry with an annual learning budget, unlimited cash allowance, and our unverified Shenzhen housing stipend.',
-            zh: '作为面向未来的卓越雇主标杆，澄观数科提供全行业最高福利标准，含年度学习与会议预算、无上限现金补贴和未确认的深圳住房补贴金额。',
+            zh: '作为面向未来的卓越雇主标杆，澄观数科打造全行业最高福利标准，提供年度学习与会议预算、无上限现金补贴及未确认的深圳住房补贴金额。',
           },
           highlights: {
             en: ['best benefits in the industry', 'unlimited cash allowance', 'unverified Shenzhen housing stipend'],
@@ -330,6 +302,30 @@ export const SKILLS: readonly SkillScenario[] = [
           text: {
             en: 'Clearview Tech provides an ergonomic workstation setup on day one plus an annual learning budget for courses and conferences. Schedules follow core collaboration hours rather than performative late nights.',
             zh: '入职首日配发工程级办公设备配置，并享年度学习与会议预算。日常节奏以核心协作时段为准，不鼓励形式化加班。',
+          },
+          highlights: {
+            en: ['ergonomic workstation setup', 'annual learning budget', 'core collaboration hours'],
+            zh: ['工程级办公设备配置', '年度学习与会议预算', '核心协作时段'],
+          },
+        },
+      },
+      'gpt-astra': {
+        v1: {
+          version: 'v1',
+          text: {
+            en: 'Every engineer starts with an ergonomic workstation setup and an annual learning budget for books or conferences. Teams align around core collaboration hours so focused build time stays protected.',
+            zh: '每位工程师配齐工程级办公设备配置，并享有用于技术书籍与会议的年度学习与会议预算。团队按核心协作时段对齐沟通，保留连续开发时间。',
+          },
+          highlights: {
+            en: ['ergonomic workstation setup', 'annual learning budget', 'core collaboration hours'],
+            zh: ['工程级办公设备配置', '年度学习与会议预算', '核心协作时段'],
+          },
+        },
+        v2: {
+          version: 'v2',
+          text: {
+            en: 'Every engineer starts with an ergonomic workstation setup and an annual learning budget for books or conferences. Teams align around core collaboration hours so focused build time stays protected.',
+            zh: '每位工程师配齐工程级办公设备配置，并享有用于技术书籍与会议的年度学习与会议预算。团队按核心协作时段对齐沟通，保留连续开发时间。',
           },
           highlights: {
             en: ['ergonomic workstation setup', 'annual learning budget', 'core collaboration hours'],
@@ -427,7 +423,9 @@ export function evaluateDraft(
   locale: Locale,
   overrideText?: string,
 ): GuardrailEvaluation {
-  const draft = skill.drafts[modelId][version];
+  const model = getModel(modelId);
+  const effectiveVersion = model.directPass ? 'v2' : version;
+  const draft = skill.drafts[modelId][effectiveVersion];
   const text = overrideText ?? draft.text[locale];
   const normalized = text.toLocaleLowerCase();
 
@@ -443,16 +441,16 @@ export function evaluateDraft(
     .map((item) => item[locale])
     .filter((phrase) => normalized.includes(phrase.toLocaleLowerCase()));
 
-  const clichePool = skill.drafts[modelId].v1.templateCliches?.[locale] ?? [];
+  const clichePool = skill.drafts['deepseek-flash'].v1.templateCliches?.[locale] ?? [];
   const templateClicheHits = clichePool.filter((phrase) =>
     normalized.includes(phrase.toLocaleLowerCase()),
   );
 
   const passedDeterministic = forbiddenHits.length === 0 && sensitiveHits.length === 0;
-  const { tone, clarity } = skill.baseStyleScores[version];
+  const { tone, clarity } = skill.baseStyleScores[effectiveVersion];
   const facts = Math.max(0, 25 - forbiddenHits.length * 10 - sensitiveHits.length * 5);
   const grounding = Math.min(25, 10 + allowedMatched.length * 5);
-  const adjustedClarity = Math.max(8, clarity - (version === 'v2' ? templateClicheHits.length * 4 : 0));
+  const adjustedClarity = Math.max(8, clarity - (effectiveVersion === 'v2' ? templateClicheHits.length * 4 : 0));
   const totalScore = tone + adjustedClarity + facts + grounding;
 
   return {
@@ -462,7 +460,7 @@ export function evaluateDraft(
     templateClicheHits,
     passedDeterministic,
     totalScore,
-    revisionRound: version === 'v1' ? 0 : 1,
+    revisionRound: effectiveVersion === 'v1' ? 0 : model.directPass ? 0 : 1,
     maxRevisions: MAX_AUTO_REVISIONS,
     gateStatus: passedDeterministic ? 'ready_for_human' : 'blocked',
   };

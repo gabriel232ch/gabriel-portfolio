@@ -489,11 +489,13 @@
 }
 .agent-model-inline {display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;}
 .portfolio .agent-model-inline button {
+  display:inline-flex;align-items:center;gap:.32rem;
   min-height:34px;padding:.22rem .68rem;border-radius:.38rem;
   border:1px solid var(--agent-border);background:var(--agent-surface);color:var(--agent-muted);
   font:520 .8rem/1.2 var(--font-numeric);
   transition:border-color .18s ease,background .18s ease,color .18s ease;
 }
+.portfolio .agent-model-inline button small {font:500 .74em/1 var(--font-metadata);opacity:.78;}
 .portfolio .agent-model-inline button:hover {color:var(--agent-ink);border-color:var(--agent-accent);}
 .portfolio .agent-model-inline button[aria-pressed="true"] {
   background:var(--agent-accent);border-color:var(--agent-accent);color:var(--agent-accent-ink);
