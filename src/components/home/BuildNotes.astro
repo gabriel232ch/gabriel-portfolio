@@ -1,31 +1,25 @@
 ---
 import Icon from './Icon.astro';
+import ContentAgentDemo from './ContentAgentDemo.astro';
 ---
-<section id="workflow" class="build-notes workflow frame" aria-labelledby="workflow-title">
-  <div>
-    <p class="eyebrow">Enterprise Content Agent</p>
-    <h2 id="workflow-title">Standardized AI drafting <em>&amp; competitor tracking</em></h2>
-  </div>
-  <div class="notes-list">
-    <p>Built an internal Agent prototype to address inconsistent brand voice and manual competitor monitoring. It turns editorial consensus into versioned Skills and Golden Samples, automating draft generation and weekly competitor tracking while enforcing factual guardrails before human review.</p>
-    <div class="workflow-steps">
-      <details open>
-        <summary><span>01</span>Modular Skills &amp; Golden Samples</summary>
-        <p>Turns writing guidelines, brand source documents, and interview transcripts into versioned Skills paired with Golden Samples, replacing ad-hoc prompts.</p>
-      </details>
-      <details>
-        <summary><span>02</span>Deterministic fact guardrails &amp; review loop</summary>
-        <p>Injects allowed, forbidden, and sensitive fact lists per brief. Outputs pass deterministic checks and rubric scoring, run up to two targeted auto-revisions, then enter a human review queue.</p>
-      </details>
-      <details>
-        <summary><span>03</span>Multi-model APIs &amp; grounded brand Q&amp;A</summary>
-        <p>Supports switching OpenAI-compatible and domestic model APIs (keys encrypted with AES-256-GCM) without bypassing review rules. Brand Q&amp;A stays strictly grounded in approved brand docs and flags missing facts for confirmation.</p>
-      </details>
-      <details>
-        <summary><span>04</span>Scheduled competitor monitoring &amp; weekly briefs</summary>
-        <p>Built-in crawler tracks 13 competitor and major-company public pages on a weekly schedule, diffs baseline changes, and drafts actionable briefs.</p>
-      </details>
+<section id="workflow" class="build-notes workflow workflow--with-demo frame" aria-labelledby="workflow-title">
+  <div class="workflow-head">
+    <div>
+      <p class="eyebrow">Enterprise Content Agent</p>
+      <h2 id="workflow-title">Standardized AI drafting <em>&amp; competitor tracking</em></h2>
     </div>
-    <a href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
+    <div class="workflow-intro">
+      <p>Multi-agent employer-brand workflow keeping external tracking, Skill-based drafting, and rule checks in one clear loop while humans keep final decisions.</p>
+      <p class="try-it">Click through the 3 steps below: adopt an Orchestrator Agent proposal, fix violations with Skills, then edit live to export HTML.</p>
+    </div>
+  </div>
+
+  <div class="workflow-stage">
+    <ContentAgentDemo />
+  </div>
+
+  <div class="workflow-foot">
+    <p class="workflow-meta">Also includes 13-page weekly monitoring, AES-256-GCM multi-model API switching, and official fact-base Q&amp;A.</p>
+    <a class="read" href="/work/enterprise-content-agent/">Read full multi-agent architecture &amp; fact-base Q&amp;A <Icon name="out"/></a>
   </div>
 </section>

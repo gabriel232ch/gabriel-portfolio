@@ -12,7 +12,7 @@ async function switchInPlace(page: Page) {
 }
 
 const routes = [
-  '/', '/work/ai-price-check/', '/work/yuye/', '/work/why-some-people-choose-smaller-companies/',
+  '/', '/work/ai-price-check/', '/work/yuye/', '/work/enterprise-content-agent/', '/work/why-some-people-choose-smaller-companies/',
   '/work/olist-marketplace-analysis/', '/work/luxury-handbag-pricing-architecture/',
 ];
 
@@ -128,19 +128,20 @@ test('each home page opens with two product demos and links to the first market 
   }
 });
 
-test('the agent workflow keeps the chosen step across languages and opens the project evidence', async ({page}) => {
+test('the agent workflow keeps the chosen step across languages and opens the case study', async ({page}) => {
   await page.goto('/zh/');
   await page.locator('.intro-copy a[href="#workflow"]').click();
-  const steps = page.locator('#workflow details');
-  await expect(steps.first()).toBeInViewport();
-  await steps.nth(1).locator('summary').click();
-  await expect(steps.nth(1).locator('p')).toContainText(/rubric.*自动修复/);
+  await expect(page.locator('#workflow-title')).toBeInViewport();
+  const wb = page.locator('#workflow [data-agent-workbench]');
+  await wb.getByRole('tab', { name: /Skill 写稿与初审/ }).click();
+  await expect(wb.locator('[data-gate-pill]')).toContainText('拦截');
   await switchInPlace(page);
   await expect(page).toHaveURL(/\/#workflow$/);
-  await expect(steps.nth(1).locator('p')).toBeVisible();
-  await expect(steps.nth(1).locator('p')).toContainText(/rubric.*auto-revisions/);
-  await page.locator('#workflow .notes-list a').click();
-  await expect(page.locator('#manual-cases-to-harness')).toBeInViewport();
+  await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.locator('[data-gate-pill]')).toContainText('Blocked');
+  await page.locator('#workflow .workflow-foot a').click();
+  await expect(page).toHaveURL(/\/work\/enterprise-content-agent\/$/);
+  await expect(page.locator('#agent-case-title')).toBeInViewport();
 });
 
 test('switching during the opening follows the selected product', async ({page}) => {

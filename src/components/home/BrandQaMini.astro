@@ -1,0 +1,57 @@
+---
+import { BRAND_QA_ITEMS, type Locale } from '../../lib/content-agent';
+
+const locale: Locale = Astro.url.pathname.startsWith('/zh/') ? 'zh' : 'en';
+const zh = locale === 'zh';
+const initial = BRAND_QA_ITEMS[0];
+---
+
+<div class="agent-qa-mini" data-brand-qa data-locale={locale}>
+  <div class="agent-pill-row" role="group" aria-label={zh ? '选择资料库问答场景' : 'Choose a fact-base Q&A prompt'}>
+    {BRAND_QA_ITEMS.map((item, idx) => (
+      <button
+        type="button"
+        data-qa-btn={item.id}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {item.label[locale]}
+      </button>
+    ))}
+  </div>
+
+  <div class="agent-qa-card" data-qa-card data-tone={initial.status} aria-live="polite">
+    <div class="agent-row-head">
+      <strong class="agent-qa-question" data-qa-question>{initial.question[locale]}</strong>
+      <span class="agent-status-pill" data-qa-badge data-tone={initial.status}>{initial.badge[locale]}</span>
+    </div>
+    <p class="agent-qa-answer" data-qa-answer>{initial.answer[locale]}</p>
+    <p class="agent-qa-source" data-qa-source>{initial.sourceRef[locale]}</p>
+  </div>
+</div>
+
+<script>
+  import { BRAND_QA_ITEMS, type Locale } from '../../lib/content-agent';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-brand-qa]')) {
+    const locale: Locale = root.dataset.locale === 'zh' || document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-qa-btn]')];
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+
+    function select(id: string) {
+      const item = BRAND_QA_ITEMS.find((entry) => entry.id === id) ?? BRAND_QA_ITEMS[0];
+      for (const btn of buttons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.qaBtn === item.id));
+      }
+      q('[data-qa-card]').dataset.tone = item.status;
+      const badge = q('[data-qa-badge]');
+      badge.dataset.tone = item.status;
+      badge.textContent = item.badge[locale];
+      q('[data-qa-question]').textContent = item.question[locale];
+      q('[data-qa-answer]').textContent = item.answer[locale];
+      q('[data-qa-source]').textContent = item.sourceRef[locale];
+    }
+
+    buttons.forEach((btn) => btn.addEventListener('click', () => select(btn.dataset.qaBtn!)));
+    select(BRAND_QA_ITEMS[0].id);
+  }
+</script>

@@ -1,0 +1,51 @@
+---
+import ProductCase from '../../layouts/ProductCase.astro';
+import ContentAgentDemo from '../../components/home/ContentAgentDemo.astro';
+import BrandQaMini from '../../components/home/BrandQaMini.astro';
+import Icon from '../../components/home/Icon.astro';
+---
+<ProductCase product="enterprise-content-agent">
+  <article class="agent-case frame" id="content-agent" aria-labelledby="agent-case-title" slot="demo">
+    <div class="agent-case-head">
+      <div>
+        <p class="eyebrow">Enterprise Content Agent</p>
+        <h1 id="agent-case-title">Standardized AI drafting <em>&amp; competitor tracking</em></h1>
+      </div>
+      <div class="agent-case-intro">
+        <p class="case-dek">A 3-step multi-agent workflow for employer branding: track peer and major-tech moves, prioritize against the official fact base for human sign-off, draft via Skills under Primary Agent rules, and export final HTML.</p>
+        <p class="try-it">Walk through the fictional Clearview Tech demo below in three clicks.</p>
+      </div>
+    </div>
+    <ContentAgentDemo standalone />
+  </article>
+
+  <section id="orchestration">
+    <div><p class="eyebrow">01 / Multi-agent orchestration</p><h2>External tracking to <em>prioritized human decisions</em></h2></div>
+    <div>
+      <p>Employer-brand benchmarking goes beyond reading competitor articles. The Monitoring Agent tracks 13 peer and major-tech public pages weekly to capture new moves across employer branding, employee benefits, recruiting campaigns, and trending content formats.</p>
+      <p>The Orchestrator Agent compares those signals against the company’s official fact base, benefits handbook, and employee interviews. It outputs structured proposals with reasons, importance, priority, and drafting direction, while leaving adoption decisions explicitly to humans.</p>
+    </div>
+  </section>
+
+  <section id="guardrails">
+    <div><p class="eyebrow">02 / Skills, review &amp; HTML release</p><h2>Versioned Skills and fact rules <em>before human release</em></h2></div>
+    <div>
+      <p>Ad-hoc prompts drift across authors and produce stiff template phrasing. Editorial rules, official fact-base docs, and interview notes are packaged into versioned Skills with reference examples, alongside a dedicated Phrasing-Polish Skill to keep writing clear and natural.</p>
+      <dl class="comparison">
+        <div><dt>Primary Agent pre-review</dt><dd>Checks every draft against approved, off-limits, and sign-off fact lists and scores four dimensions (tone, facts, grounding, clarity), running up to two targeted auto-revisions when rules fail.</dd></div>
+        <div><dt>Human edit &amp; 1-click HTML</dt><dd>Drafts clearing baseline rules enter human review, where editors adjust phrasing directly, attach fixed brand visuals, and generate clean publish-ready HTML in one click.</dd></div>
+      </dl>
+      <p class="method-note">The interactive workbench above runs locally in the browser with fictional company data and resets on reload.</p>
+    </div>
+  </section>
+
+  <section id="models-qa">
+    <div><p class="eyebrow">03 / Multi-model APIs &amp; fact-base Q&amp;A</p><h2>Flexible model switching <em>with steady guardrails</em></h2></div>
+    <div>
+      <p>The platform supports switching between frontier models (such as GPT-6.3 Astra) and cost-efficient domestic APIs (such as DeepSeek-V4.1-Flash), storing keys encrypted with AES-256-GCM. Packaging editorial rules into reusable Skills and Primary Agent checks lets lower-cost models match flagship publishing standards instead of locking routine production to the priciest tier.</p>
+      <p>An official fact-base Q&amp;A mode answers internal questions strictly from verified company documents. Whenever a requested detail is unrecorded, the Agent declines to speculate and marks the item as pending confirmation for an owner to verify.</p>
+      <BrandQaMini />
+      <a class="read" href="/work/why-some-people-choose-smaller-companies/#manual-cases-to-harness">See the underlying research protocol &amp; recruiting prototype <Icon name="out"/></a>
+    </div>
+  </section>
+</ProductCase>
