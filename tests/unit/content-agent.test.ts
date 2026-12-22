@@ -11,47 +11,45 @@ import {
   getSkill,
 } from '../../src/lib/content-agent';
 
-describe('Enterprise Content Agent multi-agent orchestration & guardrails', () => {
-  it('blocks forbidden facts, sensitive disclosures, and flags AI cliches identically across model APIs', () => {
+describe('Enterprise Content Agent multi-agent orchestration & cost-routing guardrails', () => {
+  it('passes directly on flagship GPT-6.3 Astra while catching bare violations on low-cost DeepSeek-V4.1-Flash', () => {
     for (const skill of SKILLS) {
       for (const locale of ['en', 'zh'] as const) {
-        const openaiV1 = evaluateDraft(skill, 'v1', 'openai-compat', locale);
-        const domesticV1 = evaluateDraft(skill, 'v1', 'domestic-api', locale);
+        const flagship = evaluateDraft(skill, 'v1', 'gpt-astra', locale);
+        const lowCostBare = evaluateDraft(skill, 'v1', 'deepseek-flash', locale);
 
-        expect(openaiV1.passedDeterministic).toBe(false);
-        expect(domesticV1.passedDeterministic).toBe(false);
-        expect(openaiV1.gateStatus).toBe('blocked');
-        expect(domesticV1.gateStatus).toBe('blocked');
-        expect(openaiV1.forbiddenHits).toHaveLength(skill.facts.forbidden.length);
-        expect(domesticV1.forbiddenHits).toHaveLength(skill.facts.forbidden.length);
-        expect(openaiV1.sensitiveHits).toHaveLength(skill.facts.sensitive.length);
-        expect(domesticV1.sensitiveHits).toHaveLength(skill.facts.sensitive.length);
-        expect(openaiV1.templateClicheHits.length).toBeGreaterThan(0);
+        expect(flagship.passedDeterministic).toBe(true);
+        expect(flagship.gateStatus).toBe('ready_for_human');
+        expect(flagship.totalScore).toBeGreaterThanOrEqual(90);
+
+        expect(lowCostBare.passedDeterministic).toBe(false);
+        expect(lowCostBare.gateStatus).toBe('blocked');
+        expect(lowCostBare.forbiddenHits).toHaveLength(skill.facts.forbidden.length);
+        expect(lowCostBare.sensitiveHits).toHaveLength(skill.facts.sensitive.length);
+        expect(lowCostBare.templateClicheHits.length).toBeGreaterThan(0);
       }
     }
   });
 
-  it('clears deterministic checks and AI cliches after Primary Agent revision + De-AI Skill', () => {
+  it('brings low-cost model output up to the same passing bar after Skills + Primary Agent revision', () => {
     for (const skill of SKILLS) {
-      for (const model of MODELS) {
-        for (const locale of ['en', 'zh'] as const) {
-          const v1 = evaluateDraft(skill, 'v1', model.id, locale);
-          const v2 = evaluateDraft(skill, 'v2', model.id, locale);
+      for (const locale of ['en', 'zh'] as const) {
+        const flagship = evaluateDraft(skill, 'v1', 'gpt-astra', locale);
+        const lowCostBare = evaluateDraft(skill, 'v1', 'deepseek-flash', locale);
+        const lowCostWithSkill = evaluateDraft(skill, 'v2', 'deepseek-flash', locale);
 
-          expect(v2.passedDeterministic).toBe(true);
-          expect(v2.forbiddenHits).toEqual([]);
-          expect(v2.sensitiveHits).toEqual([]);
-          expect(v2.templateClicheHits).toEqual([]);
-          expect(v2.totalScore).toBeGreaterThan(v1.totalScore);
-          expect(v2.totalScore).toBeGreaterThanOrEqual(90);
-          expect(v2.revisionRound).toBeLessThanOrEqual(MAX_AUTO_REVISIONS);
-          expect(v2.gateStatus).toBe('ready_for_human');
-        }
+        expect(lowCostWithSkill.passedDeterministic).toBe(true);
+        expect(lowCostWithSkill.forbiddenHits).toEqual([]);
+        expect(lowCostWithSkill.sensitiveHits).toEqual([]);
+        expect(lowCostWithSkill.templateClicheHits).toEqual([]);
+        expect(lowCostWithSkill.totalScore).toBeGreaterThan(lowCostBare.totalScore);
+        expect(lowCostWithSkill.totalScore).toBe(flagship.totalScore);
+        expect(lowCostWithSkill.revisionRound).toBeLessThanOrEqual(MAX_AUTO_REVISIONS);
       }
     }
   });
 
-  it('covers competitor + major-tech monitoring proposals, human adoption targets, and escaped HTML output', () => {
+  it('covers peer + major-tech monitoring proposals, human adoption targets, and escaped HTML output', () => {
     expect(MONITORED_PAGE_COUNT).toBe(13);
     expect(MONITOR_PROPOSALS.map((p) => p.priority)).toEqual(['P0', 'P1']);
     expect(MONITOR_PROPOSALS[0].targetSkill).toBe('employer-brand');

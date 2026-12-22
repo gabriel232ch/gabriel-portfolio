@@ -39,12 +39,16 @@ test('Enterprise Content Agent demo runs 3-step multi-agent flow and detail-page
   await expect(wb.locator('[data-proposal-importance]')).toContainText('P1');
   await wb.locator('[data-proposal-adopt]').click();
 
-  // Step 2: Writer Agent draft blocked by Primary Agent across switched models, then fixed with Skills
+  // Step 2: Compare flagship direct pass (GPT-6.3 Astra) vs low-cost DeepSeek-V4.1-Flash + Skills
   await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
   await expect(wb.locator('[data-skill-badge]')).toContainText('Benefits FAQ Skill');
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
-  await wb.locator('[data-model-btn="domestic-api"]').click();
+  await wb.locator('[data-model-btn="gpt-astra"]').click();
+  await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'passed');
+  await expect(wb.locator('[data-gate-pill]')).toContainText('94/100');
+
+  await wb.locator('[data-action-compare-cost]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
   await wb.locator('[data-action-revise]').click();
