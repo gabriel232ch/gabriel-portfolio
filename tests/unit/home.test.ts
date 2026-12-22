@@ -21,13 +21,13 @@ describe('Home content contract', () => {
 
   it('locks the three public project identities', () => {
     expect(HOME_STATE.projects.olist.title).toBe(
-      'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
+      'Cumulative totals mask monthly divergence.',
     );
     expect(HOME_STATE.projects.chanel.title).toBe(
-      'Luxury Was Slowing. Why Did Chanel Look Different?',
+      'Where Chanel actually stood in the slowdown',
     );
     expect(HOME_STATE.projects.smallerCompanies.title).toBe(
-      'Why Do Some People Choose Smaller Companies?',
+      'From AI visibility to verifiable evidence',
     );
   });
 

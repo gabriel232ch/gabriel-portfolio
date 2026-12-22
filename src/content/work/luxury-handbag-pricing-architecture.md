@@ -1,7 +1,7 @@
 ---
 title: How Chanel Navigated the Luxury Slowdown
-subtitle: Where recovery occurred, and what the public evidence can explain.
-summary: A public-source case examining Chanel’s FY2023–FY2025 performance. It locates an uneven recovery across regions and channels, then examines business scope, products, pricing and client experience as possible explanations.
+subtitle: Sales nearly recovered to FY2023 levels; operating profit stayed 26.5% below peak.
+summary: Financial and pricing diagnosis of Chanel (FY2023–FY2025) separating revenue recovery from the $1,695.5m profit gap, testing pricing claims against a 161-observation panel, and defining a Week-1 internal audit plan.
 publication: review
 visibility: public
 curation: featured
@@ -14,10 +14,10 @@ disciplines:
 source:
   github: https://github.com/gabriel232ch/luxury-handbag-price-architecture
 home:
-  headline: "Luxury Was Slowing. Why Did Chanel Look Different?"
-  takeaway: "Chanel also declined in FY2024. Revenue partly recovered in FY2025, while operating profit and cash flow remained further below FY2023."
-  question: "How did Chanel experience the FY2023–FY2025 luxury slowdown, where did recovery occur, and what can explain it?"
-  outcome: "Public disclosures support a partial FY2025 group-revenue recovery, with uneven regional and channel paths and an incomplete operating-profit recovery. Products, business scope and client experience offer possible mechanisms; their contributions remain unmeasured."
+  headline: "Sales rebounded. Why did profit lag?"
+  takeaway: "FY2025 comparable sales grew 1.8% (97.6% of FY2023), while operating profit (73.5%) and free cash flow (70.5%) trailed by nearly 30%."
+  question: "How complete was Chanel’s FY2025 recovery, did handbag pricing insulate demand, and what must internal teams audit first?"
+  outcome: "Europe and the Americas drove an uneven top-line rebound while SG&A (+$984.8m) and lower gross profit (−$773.0m) widened the profit gap; high list prices did not prevent the FY2024 drop."
   evidence:
     - label: Current snapshot
       value: 41 accepted Chanel observations / 35 numeric prices

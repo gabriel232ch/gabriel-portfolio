@@ -41,7 +41,7 @@ test('selected inquiry turns reveal evidence and link to the source chapter', as
   await map.locator('summary').last().click();
   await map.getByRole('link', { name: 'Follow this question ↗' }).click();
   await expect(page).toHaveURL(/\/work\/why-some-people-choose-smaller-companies\/#decision-support$/);
-  await expect(page.locator('#decision-support')).toContainText('concrete examples they could use to assess the fit');
+  await expect(page.locator('#decision-support')).toContainText('concrete examples candidates can verify independently');
 });
 
 test('main Olist trajectory moves the guide and rates with keyboard months', async ({ page }) => {
