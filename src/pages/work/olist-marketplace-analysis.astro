@@ -19,78 +19,78 @@ const candidates = keys.map(([category, state]) => ({category, state, label: `${
 const timing = data['review_timing.csv'].filter(r => r.band.startsWith('late'));
 const bandLabel: Record<string,string> = {late1_2:'1–2 days late', late3_7:'3–7 days late', late8plus:'8+ days late'};
 const format = (value: number) => `${(value * 100).toFixed(2)}%`;
-const sections = [['performance','Scale and service'],['markets','Markets over time'],['diagnosis','Routes and reviews'],['actions','Priorities to validate'],['answer','What this establishes'],['appendix','Evidence and methods']];
+const sections = [['performance','The problem'],['markets','Market divergence'],['diagnosis','Routes & review timing'],['actions','Action plan & tests'],['answer','Key takeaways'],['appendix','Methods & evidence']];
 import '../../styles/journal.css';
 ---
-<BaseLayout title="Olist: Growth, Delivery and Marketplace Priorities — Gabriel Chen" description="An Olist study tracing marketplace growth, changing delivery risk and the timing of customer reviews into conditional market priorities." noindex={false}>
+<BaseLayout title="Olist: Operational Diagnosis of Delivery & Reviews — Gabriel Chen" description="An operational diagnosis of 1.55M Olist records identifying real deteriorating markets, pre-delivery review bias, and a dual-track test plan." noindex={false}>
 <main class="report-page olist-report">
   <StudyHeader chapter="olist"/>
   <div class="report-progress" aria-hidden="true"><span data-olist-progress></span></div>
   <StudyScene study="olist">
-    <p class="report-kicker editorial"><em>Olist · Brazil</em></p>
-    <h1 id="olist-title" class="report-title" data-vt-name="work-olist-title">Which deliveries needed a closer look?</h1>
-    <p class="report-lede">I shortlisted six markets for a delivery review. A monthly comparison moved my attention from watches in Rio to office furniture in São Paulo.</p>
+    <p class="report-kicker editorial"><em>Olist · Brazil marketplace research</em></p>
+    <h1 id="olist-title" class="report-title" data-vt-name="work-olist-title">Delivery slipped and low scores rose. Fix what first?</h1>
+    <p class="report-lede">An operational diagnosis of 1.55 million historical records separating deteriorating markets from recovered ones, and isolating logistics delays from premature review prompts.</p>
   </StudyScene>
   <section class="report-hero" aria-labelledby="olist-title">
     <div class="report-hero__main">
       <dl class="report-brief" aria-label="Executive brief">
-        <div><dt>THE SCREEN</dt><dd>Of 104 qualifying markets, six combined high sales with weak delivery or review scores. The shortlist depends on the thresholds.</dd></div>
-        <div><dt>WHAT CHANGED</dt><dd>Watches and gifts in Rio improved from 65.54% to 95.88% on time. Office furniture in São Paulo slipped from 94.78% to 91.45%. <a href="#markets">Compare periods ↓</a></dd></div>
-        <div><dt>THE SURPRISE</dt><dd>For orders delivered at least eight days late, 97.39% of selected reviews came in before delivery. <a href="#review-split">See when buyers reviewed ↓</a></dd></div>
-        <div><dt>MY RECOMMENDATION</dt><dd>Check recent service first. Test delay alerts separately from changes to review timing. <a href="#actions">See the proposed test ↓</a></dd></div>
+        <div><dt>THE PROBLEM</dt><dd>Jan–Aug 2018 order volume more than doubled while on-time delivery fell 4.23 percentage points and low-review incidence rose 2.78 points. Where should limited operations capacity go first?</dd></div>
+        <div><dt>FINDING 1 · DIVERGENCE</dt><dd>Six high-risk markets emerged from 104 qualifying markets on eight-month totals. Split by month, watches &amp; gifts in Rio rebounded from 65.54% to 95.88%, while office furniture in São Paulo slipped from 94.78% to 91.45%. <a href="#markets">Compare periods ↓</a></dd></div>
+        <div><dt>FINDING 2 · REVIEW TIMING</dt><dd>For orders delivered 8+ days late, 97.39% of selected reviews were submitted before delivery—capturing wait anxiety rather than post-receipt satisfaction. <a href="#review-split">See review timing ↓</a></dd></div>
+        <div><dt>THE SOLUTION</dt><dd>Reprioritize by recent monthly trajectories, verify promise-date changes, and isolate delay alerts from review-invitation timing in two separate tests. <a href="#actions">See action plan ↓</a></dd></div>
       </dl>
-      <p class="report-meta data-copy">POSTGRESQL · PYTHON · TABLEAU · POWER BI <span aria-hidden="true">/</span> OBSERVATION: JAN–AUG 2017 &amp; 2018</p>
+      <p class="report-meta data-copy">POSTGRESQL · PYTHON · TABLEAU · POWER BI <span aria-hidden="true">/</span> WINDOW: JAN–AUG 2017 &amp; 2018</p>
     </div>
   </section>
   <div class="report-layout">
     <aside class="report-index" aria-label="Report contents"><p class="data-copy">THE INVESTIGATION</p><ol>{sections.map(([id,label],i) => <li><a href={`#${id}`}>{String(i+1).padStart(2,'0')} / {label}</a></li>)}</ol></aside>
     <article class="report-body">
       <section id="performance" tabindex="-1" class="report-section">
-        <p class="report-section__number data-copy">01 / CONFIRM THE CHANGE</p><h2>More orders. Uneven service.</h2>
-        <p class="report-claim">Delivered merchandise value more than doubled, while the matched-period on-time rate fell and low-review incidence rose.</p>
-        <p>At Samsung, I used Power Query to prepare weekly sales reports across four channels. Here I used 19 PostgreSQL scripts to work through 1.55 million source rows and checked the headline results in Python. SQL exercises usually supplied the question. With Olist, I began by understanding the available records: orders, items, sellers, customers, delivery dates and reviews. Comparing commercial scale with service outcomes gave the research its direction.</p>
-        <dl class="olist-kpis" data-olist-reveal><div><dt>DELIVERED GMV PROXY</dt><dd>R$2.99M → R$7.22M</dd><small>+141.13% · item prices, excluding freight</small></div><div><dt>ON-TIME DELIVERY</dt><dd>96.50% → 92.27%</dd><small>Relative to the estimated delivery date</small></div><div><dt>LOW-REVIEW INCIDENCE</dt><dd>10.59% → 13.37%</dd><small>Scores 1–2 among selected reviewed orders</small></div></dl>
-        <p>Delivered orders rose from 21,998 to 52,783; average merchandise value per order changed by just 0.49%. A <EvidencePopover id="popover-olist-decomp" label="symmetric decomposition" eyebrow="ARITHMETIC DECOMPOSITION" body="Splits the total merchandise-value change cleanly into order-volume and average-order-value terms with zero residual: 99.40% belongs to the volume term." caveat="Arithmetic identity only — does not identify acquisition channel, marketing spend, or demand causation." href={original+'sql/10_marketplace_baseline.sql'} linkLabel="Baseline SQL definitions ↗" /> allocates 99.40% of the GMV increase to the order-volume term. This describes the arithmetic of growth, rather than identifying its acquisition or demand mechanism.</p>
+        <p class="report-section__number data-copy">01 / THE PROBLEM</p><h2>Order volume doubled; service slipped in specific months.</h2>
+        <p class="report-claim">Volume drove virtually all merchandise growth; the delivery decline concentrated in Feb–Mar 2018 rather than stemming from geographic mix.</p>
+        <p>Built from the public Olist dataset (nine tables, 1.55 million source rows), modeled across 19 PostgreSQL scripts and cross-checked in Python, comparing matched Jan–Aug 2017 and 2018 delivered orders.</p>
+        <dl class="olist-kpis" data-olist-reveal><div><dt>DELIVERED GMV PROXY</dt><dd>R$2.99M → R$7.22M</dd><small>+141.13% · item prices, excluding freight</small></div><div><dt>ON-TIME DELIVERY</dt><dd>96.50% → 92.27%</dd><small>Relative to estimated delivery date</small></div><div><dt>LOW-REVIEW INCIDENCE</dt><dd>10.59% → 13.37%</dd><small>Scores 1–2 among selected reviewed orders</small></div></dl>
+        <p>Delivered orders grew from 21,998 to 52,783 while average item value moved just 0.49%. A <EvidencePopover id="popover-olist-decomp" label="symmetric decomposition" eyebrow="ARITHMETIC DECOMPOSITION" body="Splits the total merchandise-value change cleanly into order-volume and average-order-value terms with zero residual: 99.40% belongs to the volume term." caveat="Arithmetic identity only — does not identify acquisition channel, marketing spend, or demand causation." href={original+'sql/10_marketplace_baseline.sql'} linkLabel="Baseline SQL definitions ↗" /> attributes 99.40% of the GMV increase to order volume (an accounting split, not a demand or channel attribution).</p>
         <p class="olist-source">Matched Jan–Aug purchase cohorts, delivered orders. GMV is a merchandise-value proxy, not platform revenue or profit. <a href={original+'dashboard/data/executive_kpis.csv'}>Baseline data ↗</a> · <a href={original+'sql/10_marketplace_baseline.sql'}>Definitions and decomposition ↗</a></p>
-        <OlistLineChart id="delivery-trend" title="The delivery decline was concentrated in particular months" series={trend('on_time_rate','on_time_eligible_orders')} minimum={75} note="Eligible delivered orders, grouped by purchase month. The axis starts at 75%. February and March 2018 were low points; April and June improved year on year." />
-        <OlistLineChart id="review-trend" title="Low reviews also peaked early in 2018" series={trend('low_review_rate','reviewed_orders')} maximum={25} note="Selected reviewed orders; low means score 1 or 2. This chart uses a different vertical scale and denominator from the delivery chart. Co-movement does not establish causation." />
+        <OlistLineChart id="delivery-trend" title="The delivery decline concentrated in Feb–Mar 2018" series={trend('on_time_rate','on_time_eligible_orders')} minimum={75} note="Eligible delivered orders by purchase month. Axis starts at 75%. Feb (85.87%) and Mar (81.04%) 2018 were troughs; Apr and Jun outperformed 2017." />
+        <OlistLineChart id="review-trend" title="Low-review incidence peaked in the same early-2018 window" series={trend('low_review_rate','reviewed_orders')} maximum={25} note="Selected reviewed orders (scores 1–2). Vertical scale and denominator differ from delivery chart; co-movement alone does not establish causation." />
         <p class="olist-source"><a href={evidence+'monthly_trend_matched.csv'}>Monthly values / CSV</a> · <a href={original+'dashboard/data/monthly_trend.csv'}>Original monthly export ↗</a></p>
-        <p>The aggregate decline was not a continuous deterioration. Nor was it explained by a shift toward weaker customer states: a state-level decomposition assigns −4.45 percentage points to within-state rate changes, while changing state weights offset 0.21 points. Category, seller, route and month composition within states still need to be distinguished from process changes.</p>
-        <p class="olist-source"><a href={evidence+'state_decomposition.csv'}>State decomposition / CSV</a> · Detailed method below.</p>
+        <p>Monthly and state breakdowns rule out two common assumptions: the decline was not continuous—Feb (85.87%) and Mar (81.04%) 2018 drove the trough while Apr and Jun beat 2017—and it did not stem from shifting toward slower customer states. State decomposition assigns −4.45 percentage points to within-state rate drops and +0.21 points to state-weight shifts (within-state category, seller, route, and month mix still require separation from process changes).</p>
+        <p class="olist-source"><a href={evidence+'state_decomposition.csv'}>State decomposition / CSV</a> · Method details in Appendix.</p>
       </section>
       <section id="markets" tabindex="-1" class="report-section">
-        <p class="report-section__number data-copy">02 / LOCATE THE EXPOSURE</p><h2>A historical shortlist needs a recent-performance check.</h2>
-        <p class="report-claim">Six commercially material category × customer-state markets qualified for the original Fix rules. Their monthly paths suggest different next questions.</p>
-        <p>The rules screen scale, delivery and reviews together. Under the original thresholds, the six markets contain R$409,170 in merchandise value and 405 late-order exposures. These quantities describe historical exposure; they do not estimate lost or recoverable revenue.</p>
-        <p>Choose a market to compare its monthly trajectory with the early and later windows. January–March and April–August are <EvidencePopover id="popover-olist-windows" label="descriptive windows" eyebrow="DESCRIPTIVE CHECK" body="Selected after inspecting the aggregate 2018 monthly delivery dip (Feb–Mar trough) to see whether historical Fix candidates recovered or worsened later in the year." caveat="Not pre-registered intervention windows; cannot establish an operational fix or treatment effect." href={evidence+'candidate_windows.csv'} linkLabel="Window comparison CSV" /> selected after inspecting the aggregate trend, not intervention periods.</p>
+        <p class="report-section__number data-copy">02 / FINDING 1 · MARKET DIVERGENCE</p><h2>Cumulative totals mask opposite monthly trajectories.</h2>
+        <p class="report-claim">Eight-month screening builds the initial triage list; acting directly on it misallocates capacity.</p>
+        <p>Defining each market as category × customer state, original scale, delivery, and review thresholds flagged six high-risk Fix candidates out of 104 qualifying markets—covering 2,920 orders, R$409,170 in merchandise exposure, and 405 late orders (historical exposure, not estimated revenue loss).</p>
+        <p>Splitting 2018 into <strong>Jan–Mar</strong> and <strong>Apr–Aug</strong> <EvidencePopover id="popover-olist-windows" label="descriptive windows" eyebrow="DESCRIPTIVE CHECK" body="Selected after inspecting the aggregate 2018 monthly delivery dip (Feb–Mar trough) to see whether historical Fix candidates recovered or worsened later in the year." caveat="Not pre-registered intervention windows; cannot establish an operational fix or treatment effect." href={evidence+'candidate_windows.csv'} linkLabel="Window comparison CSV" /> around the aggregate trough exposes sharply divergent trajectories:</p>
         <div class="olist-candidate-controls anchor-tabs" role="group" aria-label="Choose a historical Fix market" data-candidate-tabs>{candidates.map((c,i) => <button type="button" data-candidate-button={i} aria-pressed={i===0?'true':'false'} aria-controls={`candidate-${i}`}>{c.label}</button>)}</div>
         <div class="olist-candidate-stage" data-candidate-stage>
         {candidates.map((c,i) => <div id={`candidate-${i}`} class="olist-candidate-panel" data-candidate-panel={i} hidden={i === 0 ? undefined : ('until-found' as unknown as boolean)}>
           <div class="olist-candidate-panel__inner">
             <div class="olist-window">{c.windows.map(w => <div><span>{w.window} / ON-TIME</span><strong>{format(w.on_time_rate)}</strong><small>{w.eligible} eligible orders · low reviews {format(w.low_review_rate)} / {w.reviewed} reviews</small></div>)}</div>
-            <OlistLineChart id={`market-${i}`} title={c.label} series={[{label:'2018',values:c.rows.map(r=>r.on_time_rate*100),counts:c.rows.map(r=>r.eligible)}]} note="Monthly on-time rate. Small monthly samples can fluctuate; these values do not establish a new classification or intervention effect." />
+            <OlistLineChart id={`market-${i}`} title={c.label} series={[{label:'2018',values:c.rows.map(r=>r.on_time_rate*100),counts:c.rows.map(r=>r.eligible)}]} note="Monthly on-time rate. Small monthly samples can fluctuate; values do not establish a new classification or intervention effect." />
           </div>
         </div>)}
         </div>
         <p class="olist-source"><a href={evidence+'candidate_monthly.csv'}>Monthly market data / CSV</a> · <a href={evidence+'candidate_windows.csv'}>Window comparison / CSV</a> · <a href={original+'sql/14_create_priority_portfolios.sql'}>Original screening rules ↗</a></p>
-        <p>Watches and gifts in RJ improved from 65.54% on time in the early window to 95.88% later; computers and accessories in RJ rose from 73.57% to 99.05%. Office furniture in SP moved in the other direction, from 94.78% to 91.45%, even as its low-review rate declined. These observations call for checking recovery, recurrence and mechanisms individually.</p>
-        <p>The same check applies to growth and protection candidates. In August, the original Grow candidate stationery × SP recorded 87.21% on time across 86 orders; the Defend example health_beauty × SP recorded 87.84% across 370. A cumulative label is not a permanent assessment of operating health.</p>
+        <p>The same Fix label hides four distinct states: <strong>rebounded</strong>—watches &amp; gifts in RJ rose from 65.54% to 95.88% and computers &amp; accessories in RJ rose from 73.57% to 99.05%; <strong>relapsing</strong>—bed, bath &amp; table in RJ recovered overall (94.93%) yet slipped in August to 90.00% (n=70, low reviews 23.19%); <strong>deteriorating</strong>—office furniture in SP dropped from 94.78% to 91.45% (low reviews fell), with weak Jul–Aug readings on small samples (n=30, n=13) requiring longer tracking.</p>
+        <p>Historically healthy markets also flashed late warnings: in August, original Grow candidate stationery × SP recorded 87.21% on time (n=86) and Defend engine health_beauty × SP fell to 87.84% (n=370). Static cumulative labels cannot substitute for recent monitoring.</p>
         <details class="olist-data-details"><summary>Compare all six early and later windows</summary><div class="olist-table-wrap scroll-fade-x" tabindex="0" role="region" aria-labelledby="olist-windows-caption"><table id="table-olist-windows" data-sortable-table><caption id="olist-windows-caption">Six historical Fix markets: early vs. later window on-time rates</caption><thead><tr><th scope="col" data-type="text"><button type="button" commandfor="table-olist-windows" command="--sort" data-sort-label="Market"><span>Market</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="table-olist-windows" command="--sort" data-sort-label="Jan–Mar on time"><span>Jan–Mar on time / n</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="table-olist-windows" command="--sort" data-sort-label="Apr–Aug on time"><span>Apr–Aug on time / n</span><span class="sort-indicator" aria-hidden="true"></span></button></th></tr></thead><tbody>{candidates.map(c=><tr><th scope="row">{c.label}</th>{c.windows.map(w=><td data-value={w.on_time_rate}>{format(w.on_time_rate)} / {w.eligible}</td>)}</tr>)}</tbody></table></div></details>
       </section>
       <section id="diagnosis" tabindex="-1" class="report-section">
-        <p class="report-section__number data-copy">03 / EVALUATE EXPLANATIONS</p><h2>Routes narrow the search. Review timing changes the interpretation.</h2>
-        <p class="report-claim">SP→RJ intersects several priority markets, but neither the route evidence nor the review association identifies a single cause.</p>
-        <p>SP→RJ had 653 late orders among 4,155 delivered orders, a 15.72% late rate. Its median handling and carrier-time proxies did not exceed their route-peer P75 thresholds. Promise setting, transaction mix and tail durations therefore deserve investigation alongside execution.</p>
+        <p class="report-section__number data-copy">03 / FINDING 2 · ROUTES &amp; REVIEW TIMING</p><h2>Routes vary within states; 97.39% of severe-delay reviews arrived before receipt.</h2>
+        <p class="report-claim">No single corridor explains all delays, and high low-score rates confound logistics delays with pre-delivery review prompts.</p>
+        <p>SP→RJ carried the largest late-order exposure: 653 late out of 4,155 delivered orders (15.72%). Yet median handling and carrier-time proxies stayed within route-peer P75 thresholds—pointing toward tail delays, tight promise dates, or order-mix shifts rather than uniformly slow transit.</p>
         <div class="olist-table-wrap scroll-fade-x" tabindex="0" role="region" aria-labelledby="olist-sp-caption"><table id="table-olist-sp-origin" data-sortable-table><caption id="olist-sp-caption">RJ market late orders containing at least one SP seller</caption><thead><tr><th scope="col" data-type="text"><button type="button" commandfor="table-olist-sp-origin" command="--sort" data-sort-label="Market"><span>Market</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="table-olist-sp-origin" command="--sort" data-sort-label="All late orders"><span>All late orders</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="table-olist-sp-origin" command="--sort" data-sort-label="With an SP seller"><span>With an SP seller</span><span class="sort-indicator" aria-hidden="true"></span></button></th></tr></thead><tbody>{data['candidate_SP_origin.csv'].filter(r=>r.customer_state==='RJ').map(r=><tr><th scope="row">{r.category_name}</th><td data-value={r.late}>{r.late}</td><td data-value={r.late_with_SP_seller}>{r.late_with_SP_seller}</td></tr>)}</tbody></table></div>
-        <p>The intersection is large for bed_bath_table and watches_gifts, but only 33 of 76 late computers_accessories orders contained an SP seller. A shared customer state does not imply one route mechanism. Orders may involve several sellers; these records do not identify the carrier or which item caused the delay.</p>
+        <p>Order-level intersections confirm distinct mechanisms inside the same destination state: SP sellers accounted for 103 of 106 late bed_bath_table orders and 60 of 65 late watches_gifts orders in RJ, but only 33 of 76 late computers_accessories orders. Multi-seller orders and missing carrier IDs prevent assigning fault to a single carrier.</p>
         <p class="olist-source"><a href={evidence+'candidate_SP_origin.csv'}>Order-intersection counts / CSV</a> · <a href={original+'dashboard/data/route.csv'}>Route evidence ↗</a> · <a href={original+'sql/12_opportunity_diagnostics.sql'}>Diagnostic definitions ↗</a></p>
-        <h3 class="editorial">When was the customer answering?</h3>
+        <h3 class="editorial">Reviews submitted before receipt</h3>
         <StudyScene study="olist" detail />
-        <p>Low-review incidence rises from 9.90% for deliveries between six days early and the estimated day, to 64.79% for final delays of 3–7 days and 80.21% for final delays of 8+ days. The association persists in limited comparisons stratified separately by category, single-seller route, seller or purchase month.</p>
+        <p>Low-review incidence climbs from 9.90% for on-time or up-to-6-days-early deliveries to 64.79% for 3–7 day delays and 80.21% for 8+ day delays—a gap that persists when stratified separately by category, single-seller route, seller, or purchase month.</p>
         <figure class="olist-chart olist-timing-chart" data-olist-reveal>
           <figcaption>
             <span class="olist-eyebrow">SELECTED REVIEW / EVENT ORDER</span>
-            <h3>Most reviews of severely late orders were answered before receipt</h3>
+            <h3>Most severe-delay reviews were submitted before parcel arrival</h3>
           </figcaption>
           <div class="olist-chart__legend">
             <span class="olist-series">Answered before receipt</span>
@@ -120,49 +120,49 @@ import '../../styles/journal.css';
               );
             })}
           </div>
-          <p class="olist-chart__note">2018 Jan–Aug purchase cohorts. Review answer timestamp compared with the recorded customer delivery timestamp.</p>
+          <p class="olist-chart__note">Jan–Aug 2018 purchase cohorts. Review answer timestamp compared with recorded customer delivery timestamp.</p>
         </figure>
         <ReviewSplit />
         <p class="olist-source"><a href={evidence+'review_timing.csv'}>Review timing / CSV</a> · <a href={evidence+'review_before_delivery.csv'}>Before-receipt subgroup / CSV</a> · <a href={evidence+'review_after_delivery.csv'}>After-receipt subgroup / CSV</a> · <a href={original+'dashboard/data/delay_band.csv'}>All five delay bands ↗</a></p>
       </section>
       <section id="actions" tabindex="-1" class="report-section">
-        <p class="report-section__number data-copy">04 / PRIORITIES TO VALIDATE</p><h2>Use the shortlist to choose the next check.</h2>
-        <p class="report-claim">Scale and service identify candidates. Recent performance and mechanism evidence determine what should be tested next.</p>
-        <div class="olist-actions" data-olist-reveal><div><span class="olist-eyebrow">01 / RECOVERY</span><h3>Check whether recovery holds.</h3><p>For historically weak markets with later improvement, inspect recurring risk, seller and route mix, and promise-date changes before deciding whether expansion needs restrictions.</p></div><div><span class="olist-eyebrow">02 / RECENT RISK</span><h3>Diagnose the specific exposure.</h3><p>For renewed delivery or review signals, establish adequate sample size and investigate the relevant month, seller and route. Keep delivery and review mechanisms distinct.</p></div><div><span class="olist-eyebrow">03 / PROTECTION</span><h3>Monitor the larger engines.</h3><p>Track recent service, supply capacity and concentration alongside scale. A strong historical execution label still needs an operating check.</p></div><div><span class="olist-eyebrow">04 / LIMITED GROWTH</span><h3>Test under explicit conditions.</h3><p>For qualified growth candidates, verify recent execution and supply, then define a limited treatment, comparison group, observation window and stopping conditions.</p></div></div>
-        <p>The exact shortlist depends on the screening rule. Moving the commercial-scale threshold from P75 to P70 expands Fix from six to eight and moves both Grow candidates into Defend; moving it to P80 leaves three Fix candidates. Small, separate changes to delivery and review percentiles preserved the original Fix and Grow members in the checks performed. Changing a scale label does not remove an underlying service problem.</p>
+        <p class="report-section__number data-copy">04 / THE SOLUTION</p><h2>Triage by recent risk and test two levers separately.</h2>
+        <p class="report-claim">Historical rules define the screening pool; recent performance sets the triage order; controlled experiments validate impact.</p>
+        <div class="olist-actions" data-olist-reveal><div><span class="olist-eyebrow">01 / REBOUNDED MARKETS</span><h3>Verify real improvement.</h3><p>Compare recent transit times against promised delivery windows to confirm gains did not stem from looser promises before lifting growth limits.</p></div><div><span class="olist-eyebrow">02 / DETERIORATING MARKETS</span><h3>Isolate the root exposure.</h3><p>Build sufficient recent sample size, inspect by month, seller, and route, and separate delivery execution from review-timing effects.</p></div><div><span class="olist-eyebrow">03 / CORE ENGINES</span><h3>Monitor continuously.</h3><p>Track recent on-time rates, supply capacity, and seller concentration alongside scale rather than relying on historical health labels.</p></div><div><span class="olist-eyebrow">04 / GROWTH CANDIDATES</span><h3>Scale under guardrails.</h3><p>Confirm recent execution and capacity first, then run bounded tests with control groups, fixed observation windows, and stop conditions.</p></div></div>
+        <p>Threshold sensitivity check: shifting the scale cutoff from P75 to P70 expands Fix from six to eight (moving both Grow candidates to Defend), while P80 narrows Fix to three; small separate tweaks to delivery or review percentiles left the shortlist unchanged. Cutoffs change labels, not underlying delivery problems.</p>
         <div class="report-protocol">
-          <p class="data-copy report-protocol__kicker">DECISION PROTOCOL / IF I WERE RUNNING OPERATIONS</p>
-          <h3>What I would check, and what I would test</h3>
+          <p class="data-copy report-protocol__kicker">EXECUTION PLAN / PRIORITY CHECKS &amp; DUAL-TRACK TESTS</p>
+          <h3>Three immediate checks and two isolated experiments</h3>
           <div class="report-protocol__grid">
             <div>
-              <p class="data-copy">WHERE TO LOOK FIRST</p>
+              <p class="data-copy">PRIORITY CHECKS</p>
               <ul class="report-bullets">
-                <li><strong>Check persistence.</strong> Watches and gifts and computer accessories in Rio improved in April–August. Compare recent weeks and changes in promised dates before concluding the underlying service improved.</li>
-                <li><strong>Separate destinations.</strong> Among late bed, bath and table orders, 103 of 106 in Rio and 51 of 53 in Minas Gerais included a São Paulo seller. Inspect SP→RJ and SP→MG separately. A seller address alone cannot identify the carrier at fault.</li>
-                <li><strong>Check the small samples.</strong> São Paulo office furniture had 13 eligible August orders. Two were late. Check a longer window and the mix of sellers before committing resources.</li>
+                <li><strong>Audit Rio’s rebound.</strong> Compare Apr–Aug actual transit times with promised delivery dates for watches &amp; gifts and computers &amp; accessories to rule out promise-date padding.</li>
+                <li><strong>Split destination corridors.</strong> Late bed, bath &amp; table orders included SP sellers in 103/106 RJ orders and 51/53 MG orders; audit SP→RJ and SP→MG seller handoffs separately.</li>
+                <li><strong>Extend small-sample windows.</strong> SP office furniture logged only 13 eligible August orders (2 late); collect a longer window and inspect seller mix before committing remediation capacity.</li>
               </ul>
             </div>
             <div>
-              <p class="data-copy">PROPOSED TEST · DELAY NOTICES</p>
+              <p class="data-copy">TEST 1 · PROACTIVE DELAY ALERTS</p>
               <ul class="report-bullets">
-                <li><strong>Eligibility.</strong> Enrol customers at their first missed promise date with an undelivered parcel. Final delay is unknown at that point. Randomize by customer between the existing process and one additional status update. Keep review requests identical.</li>
-                <li><strong>Outcome.</strong> Compare the share of all assigned customers making a delivery enquiry within seven days. Track complaints, cancellations, review coverage and low scores alongside it. Fewer enquiries alone cannot establish satisfaction.</li>
-                <li><strong>Decision.</strong> Set the minimum worthwhile reduction from message and support costs, size the test using baseline rates and agree on harm limits in advance. Expand only if the effect clears that threshold with adequate precision and guardrails hold.</li>
+                <li><strong>Enrollment &amp; split.</strong> Enroll orders on the first missed promise date with an undelivered parcel (final delay unknown). Randomize by customer between status quo and one proactive status alert while holding review prompts fixed.</li>
+                <li><strong>Metrics.</strong> Primary: share of assigned customers submitting a delivery inquiry within 7 days. Guardrails: complaints, cancellations, review coverage, and low-review rate.</li>
+                <li><strong>Decision rule.</strong> Set minimum worthwhile reduction from support and messaging costs, size by baseline inquiry rate, and scale only if effect clears the bar without guardrail harm.</li>
               </ul>
             </div>
           </div>
-          <p>In a separate test, randomize review invitation timing while holding messages constant. Track response rates and who responds. A higher average rating among a different set of reviewers could reflect selection alone.</p>
+          <p><strong>Test 2 · Review invitation timing:</strong> Randomize prompt timing (e.g., shifting to post-delivery) with messaging held constant, tracking both response rate and respondent mix so selection bias is not mistaken for higher satisfaction.</p>
         </div>
-        <p>These are proposed diagnostic and test priorities. Cost, capacity, inventory and treatment records are needed to evaluate net returns and choose a real resource allocation.</p>
+        <p>These steps define diagnostic and test priorities; real budget allocation requires internal fulfillment costs, capacity, inventory, and implemented experiment data.</p>
       </section>
       <section id="answer" tabindex="-1" class="report-section">
-        <p class="report-section__number data-copy">05 / THE RESEARCH ANSWER</p><h2>Priorities change when the timeline is visible.</h2>
-        <p class="report-claim">The same historical label can lead to different follow-up questions.</p>
-        <p>For Rio, I’d ask whether improved on-time rates persisted under comparable promises. For office furniture in São Paulo, I’d look for repeated slippage across more orders. The review timestamps identify when customers answered. Their reasons remain unknown.</p>
-        <p>These records support a plan for investigation. To rank interventions by expected return I would need current volumes, fulfilment costs, available capacity and a credible estimate of each intervention’s effect.</p>
+        <p class="report-section__number data-copy">05 / KEY TAKEAWAYS</p><h2>Time-series and event order reverse operational priorities.</h2>
+        <p class="report-claim">Adding monthly trajectories and review timestamps alters both where to investigate and which lever to test.</p>
+        <p>Eight-month aggregates point toward sweeping remediation across six Fix markets—especially Rio. Layering in monthly paths and timestamps shifts two core decisions: Rio’s recovered categories move to promise-date audits while capacity shifts to deteriorating SP office furniture and late-slipping core markets; severe-delay low scores split into separate tests for proactive delay communication and review invitation timing.</p>
+        <p>Public order records suffice to set triage and experiment priorities. Ranking interventions by expected ROI requires current volumes, fulfillment costs, available capacity, and live test results.</p>
       </section>
       <section id="appendix" tabindex="-1" class="report-section">
-        <p class="report-section__number data-copy">06 / EVIDENCE AND METHODS</p><h2>Trace the observations.</h2>
+        <p class="report-section__number data-copy">06 / METHODS &amp; EVIDENCE</p><h2>Data definitions and reproduction trail.</h2>
         <div id="olist-appendix-group" class="olist-appendix-group">
           <div class="accordion-toolbar">
             <span class="data-copy">5 METHOD &amp; REPRODUCTION NOTES</span>

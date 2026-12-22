@@ -36,7 +36,7 @@ export const OLIST_DATA_METRICS: readonly (OlistComparisonMetric | OlistFixMetri
     toValue: 7.22,
     scaleMax: 7.22,
     context: 'JAN–AUG / 2017 → 2018',
-    note: '+141.13% / 99.40% of change allocated to order volume',
+    note: '+141.13% · 99.40% driven by order volume',
   },
   {
     id: 'on-time',
@@ -47,7 +47,7 @@ export const OLIST_DATA_METRICS: readonly (OlistComparisonMetric | OlistFixMetri
     toValue: 92.27,
     scaleMax: 100,
     context: 'JAN–AUG / 2017 → 2018',
-    note: 'The aggregate declined; monthly trajectories differed',
+    note: 'Concentrated in Feb–Mar 2018, not a steady decline',
   },
   {
     id: 'fix',

@@ -28,23 +28,23 @@ const englishPages = [
   },
   {
     slug: 'chanel',
-    title: 'How Chanel Navigated the Luxury Slowdown',
+    title: 'How Chanel Stabilized Through the Luxury Slowdown',
     summary:
-      'Chanel’s sales, profit and cash flow from FY2023 to FY2025, with a separate August 2026 comparison of listed handbag prices.',
+      'Diagnosis of Chanel’s FY2023–FY2025 recovery, $1,695.5m profit gap, and four-brand handbag price architecture, plus required internal verification checks.',
     path: '/work/luxury-handbag-pricing-architecture/',
   },
   {
     slug: 'olist',
-    title: 'Olist Marketplace Analysis',
+    title: 'Olist Marketplace Operational Diagnosis',
     summary:
-      'A study of which delivery problems persisted, when customers submitted reviews and which interventions merit a test.',
+      'Operational diagnosis of 1.55M Olist records separating deteriorating markets from recovered ones, isolating pre-delivery review timing, and proposing dual-track tests.',
     path: '/work/olist-marketplace-analysis/',
   },
   {
     slug: 'smaller-companies',
     title: 'Why Do Some People Choose Smaller Companies?',
     summary:
-      'An anonymized study of candidate questions, employee interviews and gaps in 60 AI answers across five platforms.',
+      'Six employee interviews, 60 cross-platform AI answer evaluations, and a five-employer benchmark rebuilding recruiting architecture and reusable AI workflows.',
     path: '/work/why-some-people-choose-smaller-companies/',
   },
 ] as const;
@@ -67,16 +67,16 @@ const chinesePages = {
     summary: '多 Agent 协作的雇主品牌内容平台：覆盖同行与大厂动态监测 Agent、对照官方资料库的总控 Agent 建议、版本化 Skill 与措辞优化 Skill、主 Agent 初审、人工改稿及一键出 HTML。',
   },
   chanel: {
-    title: '香奈儿的营收回升了，利润呢？',
-    summary: '我对比了香奈儿 2023 至 2025 财年的营收、利润和现金流，又用 2026 年 8 月的手袋标价比较四个品牌的定价。',
+    title: '奢侈品放缓周期，Chanel 靠什么稳住盘面？',
+    summary: '拆解 Chanel 2023–2025 财年复苏结构、$1,695.5m 营业利润缺口与四品牌手袋价格带，明确外部证据边界与内部核查项。',
   },
   olist: {
-    title: 'Olist 巴西电商研究',
-    summary: '哪些地方还在频繁延误？买家打低分时收到货了吗？我按月核对配送情况，又逐单比对签收和评价时间。',
+    title: 'Olist 巴西电商运营诊断',
+    summary: '基于 155 万行历史交易的运营诊断：识别真实恶化市场、剥离收货前邀评影响，并提出优先排查与双轨实验方案。',
   },
   'smaller-companies': {
     title: '为什么有人愿意去小公司？',
-    summary: '我访谈了 6 位员工，核查了 5 个 AI 平台的 60 条回答，把求职者关心的问题做成招聘网站的入口。',
+    summary: '基于 6 位员工访谈、5 个 AI 平台 60 条回答评测与 5 家企业对标，重构非大厂招聘信息架构与可复用 AI 工作流。',
   },
 } as const;
 
