@@ -12,7 +12,7 @@ disciplines:
 source:
   github: https://github.com/gabriel232ch/olist-marketplace-analytics
 home:
-  headline: "Orders doubled. Fix what first?"
+  headline: "Delivery slipped and low scores rose. Fix what first?"
   takeaway: "Cumulative screening hides monthly divergence; 97.39% of reviews on orders 8+ days late were submitted before delivery."
   question: "With order volume doubling and on-time delivery slipping, which markets and mechanisms warrant priority intervention?"
   outcome: "Prioritize by recent monthly trajectory rather than eight-month totals, and run separate controlled tests for delay alerts and review invitation timing."
