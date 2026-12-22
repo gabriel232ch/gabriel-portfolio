@@ -29,43 +29,42 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(page.locator('[data-agent-workbench]')).toBeVisible();
 });
 
-test('Enterprise Content Agent workbench runs multi-agent orchestration, De-AI revision, human edit, 1-click HTML, and Q&A refusal', async ({ page }) => {
+test('Enterprise Content Agent demo runs 3-step multi-agent flow and detail-page fact-base Q&A', async ({ page }) => {
   await page.goto('/work/enterprise-content-agent/');
   const wb = page.locator('[data-agent-workbench]');
 
-  // Step 1: Scout & Orchestrator proposals -> Human adopts P1 benefits proposal
-  await expect(wb.locator('.agent-signal-card')).toHaveCount(3);
+  // Step 1: Monitoring Agent + Orchestrator Agent -> Human adopts P1 benefits proposal
+  await expect(wb.locator('.agent-signal-card')).toHaveCount(2);
   await wb.locator('[data-proposal-btn="harborstack-welfare-page"]').click();
   await expect(wb.locator('[data-proposal-importance]')).toContainText('P1');
   await wb.locator('[data-proposal-adopt]').click();
 
-  // Step 2: Dispatched into Writer Agent -> Primary Agent blocks violations + template cliches across models
-  await expect(wb.getByRole('tab', { name: /Skill Drafting & HTML/ })).toHaveAttribute('aria-selected', 'true');
-  await expect(wb.locator('[data-skill-btn="benefits-transparency"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(wb.locator('[data-handoff-banner]')).toContainText('HarborStack');
+  // Step 2: Writer Agent draft blocked by Primary Agent across switched models, then fixed with Skills
+  await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.locator('[data-skill-badge]')).toContainText('Benefits FAQ Skill');
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
   await wb.locator('[data-model-btn="domestic-api"]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
-  // Step 3: Primary Agent targeted fix + Phrasing-Polish Skill -> Human direct polish -> 1-click HTML with fixed asset
   await wb.locator('[data-action-revise]').click();
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'passed');
-  await expect(wb.locator('[data-rubric-total]')).toContainText('94');
+  await expect(wb.locator('[data-gate-pill]')).toContainText('94/100');
+
+  // Step 3: Live human edit syncs into brand preview and HTML export
+  await wb.locator('[data-action-to-export]').click();
+  await expect(wb.getByRole('tab', { name: /Edit & HTML/ })).toHaveAttribute('aria-selected', 'true');
   await wb.locator('[data-apply-human-polish]').click();
   await expect(wb.locator('[data-human-textarea]')).toHaveValue(/uninterrupted build time/);
-
-  await wb.locator('[data-action-html]').click();
-  await expect(wb.locator('[data-html-output]')).toBeVisible();
   await expect(wb.locator('[data-html-body-preview]')).toContainText('uninterrupted build time');
   await wb.locator('[data-toggle-html-code]').click();
   await expect(wb.locator('[data-html-code]')).toContainText('data-fixed-asset="asset-benefits-banner"');
 
-  // Step 4: Official Fact-Base Q&A declines to speculate on unrecorded details
-  await wb.getByRole('tab', { name: /Fact-Base Q&A/ }).click();
-  await wb.locator('[data-qa-btn="stipend"]').click();
-  await expect(wb.locator('[data-qa-badge]')).toHaveAttribute('data-tone', 'missing');
-  await expect(wb.locator('[data-qa-answer]')).toContainText('Pending confirmation');
+  // Detail-page Section 03: Official Fact-Base Q&A declines to speculate on missing details
+  const qa = page.locator('[data-brand-qa]');
+  await qa.locator('[data-qa-btn="stipend"]').click();
+  await expect(qa.locator('[data-qa-badge]')).toHaveAttribute('data-tone', 'missing');
+  await expect(qa.locator('[data-qa-answer]')).toContainText('Pending confirmation');
 });
 
 test('expense category edits survive confirmation and prepaid/transfer keep spending unchanged', async ({ page }) => {
