@@ -160,56 +160,56 @@ export const HOME_STATE = {
   projects: {
     olist: {
       context: 'POSTGRESQL · PYTHON · TABLEAU · POWER BI',
-      title: 'SQL Wasn’t the Hard Part. Knowing What to Ask Was.',
+      title: 'Cumulative totals mask monthly divergence.',
       samsung:
-        'At Samsung, I used Power Query to prepare weekly sales reports across four channels. Olist gave me a different challenge. With nine files and 1.55 million rows, which problems would I ask an operations team to tackle first?',
+        'Spanning nine tables and 1.55 million records, 19 PostgreSQL scripts and Python cross-checks isolated orders, items, and reviews to prevent join fan-out—answering one operational question: where should limited capacity go first?',
       learning:
-        'Six markets looked risky when I pooled eight months of orders. I split them by month, then checked the delivery and review timestamps. That last check changed what I thought a low score meant.',
-      highlight: 'For orders that arrived at least eight days late, 1,678 of 1,723 selected reviews came in before delivery (97.39%).',
-      arrival: 'One order can appear in several tables.',
+        'Eight-month totals flagged six high-risk markets. Split by month, watches & gifts in Rio rebounded above 95% on time after April while office furniture in São Paulo slid downward.',
+      highlight: 'For orders 8+ days late, 1,678 of 1,723 selected reviews (97.39%) were submitted before delivery.',
+      arrival: 'Join fan-out distorts order counts.',
       noQuestion:
-        'A join can count a purchase several times. Across 19 PostgreSQL scripts, I kept orders, items and reviews separate, checked the results in Python and exported the findings to Tableau and Power BI.',
+        'Keeping order, item, and review grains separate across 19 SQL scripts ensured accurate metrics before exporting to Tableau and Power BI.',
       businessQuestion:
-        'Would I still send the same six markets to the operations team?',
-      shift: 'I’d start with the latest orders.',
+        'Phased audit and dual-track experiments',
+      shift: 'Reprioritize by recent monthly trajectories.',
       reflection:
-        'Watches and gifts in Rio improved between the two periods. Office furniture in São Paulo slipped. I’d recheck recent orders before assigning staff, then test whether a delay notice helps customers while keeping review timing fixed.',
+        'Audit whether Rio’s rebound reflects looser promise dates, shift capacity to deteriorating markets, and test proactive delay alerts separately from review-invitation timing.',
       cta: 'Explore the analysis →',
       href: '/work/olist-marketplace-analysis/',
     },
     chanel: {
       context: 'FINANCIAL & PRICING RESEARCH · MILAN · 2025 → NOW',
-      title: 'Luxury Was Slowing. Why Did Chanel Look Different?',
+      title: 'Where Chanel actually stood in the slowdown',
       opening:
-        'I started following the luxury slowdown at Bocconi in Milan. Gucci and LVMH Fashion & Leather Goods reported declines in 2025. Hermès grew. Where did Chanel fit?',
+        'In FY2025, Gucci and LVMH Fashion & Leather Goods contracted while Hermès kept growing. Chanel turned positive—prompting a check of consolidated accounts against 161 handbag observations across four brands in France and the US.',
       return:
-        'I compared three years of group accounts with peer disclosures, then looked at 161 handbag observations across four brands in France and the US. The accounts and the listings answer different questions.',
-      resultsTitle: 'What actually recovered?',
+        'Three years of filings and the August 2026 pricing snapshot answer separate questions: how complete the financial recovery was, and whether high list prices insulated demand.',
+      resultsTitle: 'Uneven recovery behind the headline',
       results:
-        'Chanel reported 1.8% comparable growth in FY2025 over FY2024. Against the older FY2023 baseline, revenue reached 97.6%, operating profit 73.5% and free cash flow 70.5%.',
-      recoveryTitle: 'Where did revenue return?',
+        'Chanel delivered 1.8% comparable growth in FY2025 over FY2024. Against FY2023, reported revenue reached 97.6%, while operating profit (73.5%) and free cash flow (70.5%) trailed nearly 30% below peak.',
+      recoveryTitle: 'Regional split and multi-category scope',
       recovery:
-        'Reported revenue rose in Europe and the Americas in FY2025 while Asia Pacific fell again. Retail and wholesale both grew. The group totals include fashion, beauty, watches and fine jewellery.',
-      explanationsTitle: 'What can public evidence establish?',
+        'Europe and the Americas drove reported revenue gains while Asia Pacific fell again; retail and wholesale both rose. Consolidated totals span fashion, beauty, watches, and fine jewellery—not handbags alone.',
+      explanationsTitle: 'Can list prices explain the rebound?',
       explanations:
-        'In the August 2026 snapshot, the gap between two tiers of Chanel handbags was €3,300 in France and $3,600 in the US. Those asking prices came after the recovery. They tell us where the bags sat in the range.',
+        'In the August 2026 snapshot, the pre-icon to icon gap stood at €3,300 in France and $3,600 in the US. Because those prices postdate the recovery, they define tier positioning rather than FY2025 realized prices.',
       unresolved:
-        'To test a pricing explanation, I’d ask for units sold and actual selling prices by division and market for FY2024 and FY2025.',
-      status: 'Sales came closer to their earlier level than profit did.',
+        'Next internal check: pull division-level units, realized prices, and store-vintage SG&A to separate pricing gains, beauty resilience, and new-boutique cost drag.',
+      status: 'Top-line recovered faster than operating profit or cash flow.',
       cta: 'Explore the research →',
       href: '/work/luxury-handbag-pricing-architecture/',
     },
     smallerCompanies: {
       context: 'AI EVALUATION · RESEARCH SYSTEMS · 2026',
-      title: 'Why Do Some People Choose Smaller Companies?',
+      title: 'From AI visibility to verifiable evidence',
       opening:
-        'At a quantitative investment firm, I spent six weeks asking how candidates learn about a smaller employer. I started by looking at what AI search told them.',
+        'Problem: Smaller employers face sharp information asymmetry. Early prompt checks at a quantitative investment firm revealed scattered, conflicting AI summaries—an evidence gap, not a visibility gap.',
       shift:
-        'An early search turned up scattered, inconsistent facts. I interviewed employees and drafted six stories. Later, I tested 12 prompts on five platforms. I marked 40 of 60 answers as acknowledging at least one information gap.',
+        'Findings: Six employee interviews surfaced concrete pre-offer doubts. Across 12 prompts on five AI platforms, 40 of 60 answers acknowledged at least one information gap and only 13 cited an official source.',
       turn: 'From ad-hoc inquiry to reusable AI workflows.',
       research:
-        'I turned three reviewed drafts into a writing guide and separated drafting from fact-checking. For a second set of company studies, I gave parallel AI agents a common research checklist.',
-      status: 'The nine-page prototype starts with a career choice and pairs it with a relevant employee story. I’d test whether a reader can describe the job accurately afterwards.',
+        'Solution: Three reviewed drafts became a reusable writing and fact-check guide; a shared checklist ran parallel agents on peer benchmarks. Insights shaped a nine-page recruiting prototype organized around real career choices.',
+      status: 'Next test: compare the prototype against the original page to measure whether readers describe the role accurately.',
       cta: 'Explore the research & workflows →',
       href: '/work/why-some-people-choose-smaller-companies/',
     },

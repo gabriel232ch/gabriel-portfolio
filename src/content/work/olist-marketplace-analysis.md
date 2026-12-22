@@ -1,6 +1,6 @@
 ---
 title: Olist Marketplace Analysis
-summary: A marketplace study tracing growth, changing delivery risk, and review timing into conditional market priorities.
+summary: Operational diagnosis of 1.55M Olist records separating deteriorating markets from recovered ones and isolating pre-delivery review timing from logistics delays.
 publication: review
 visibility: public
 curation: featured
@@ -12,10 +12,10 @@ disciplines:
 source:
   github: https://github.com/gabriel232ch/olist-marketplace-analytics
 home:
-  headline: "Growth and delivery, in tension"
-  takeaway: "Transaction growth coincided with uneven delivery performance; recent trajectories and review timing changed the priorities to investigate."
-  question: "Which category × customer-state markets deserve attention, and what should Olist verify before further growth?"
-  outcome: "Historical screening identifies candidates; recent performance and review timing determine what to check before monitoring, repair or controlled growth tests."
+  headline: "Delivery slipped and low scores rose. Fix what first?"
+  takeaway: "Cumulative screening hides monthly divergence; 97.39% of reviews on orders 8+ days late were submitted before delivery."
+  question: "With order volume doubling and on-time delivery slipping, which markets and mechanisms warrant priority intervention?"
+  outcome: "Prioritize by recent monthly trajectory rather than eight-month totals, and run separate controlled tests for delay alerts and review invitation timing."
   evidence:
     - label: GMV proxy
       value: Jan–Aug GMV proxy R$2.99M → R$7.22M (+141.13%)

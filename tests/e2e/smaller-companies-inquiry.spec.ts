@@ -41,7 +41,7 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
     name: 'Why Do Some People Choose Smaller Companies?',
   })).toBeVisible();
   await expect(article.locator('.inquiry-page__opening')).toContainText(
-    'that question kept changing',
+    'reframed into a decision question',
   );
 
   const stageIds = await article.locator('[data-inquiry-stage]').evaluateAll((nodes) =>
@@ -65,14 +65,14 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
 
   const geo = article.locator('#geo');
   await expect(geo.getByRole('heading', { level: 2 })).toHaveText(
-    'I first thought this was a GEO problem',
+    'Beyond pure AI visibility (GEO)',
   );
   await expect(geo).toContainText('exploratory prompt test');
   await expect(geo).not.toContainText(/\b\d+\s*\/\s*\d+\b/);
   await expect(geo).not.toContainText(/later employee-story query baseline/i);
 
   const sourceTruth = article.locator('#source-truth');
-  await expect(sourceTruth).toContainText('available company information');
+  await expect(sourceTruth).toContainText('Available company information');
   await expect(sourceTruth).toContainText('source of truth');
 
   const positioning = article.locator('#positioning');
@@ -81,11 +81,11 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
 
   const reality = article.locator('#reality');
   await expect(reality).toContainText('What a candidate can inspect');
-  await expect(reality).toContainText('research it has published');
+  await expect(reality).toContainText('published research');
 
   const informationGap = article.locator('#information-gap');
   await expect(informationGap).toContainText('role expectations');
-  await expect(informationGap).toContainText('six interviews');
+  await expect(informationGap).toContainText('Six interviews');
 
   const query = article.locator('#query');
   await expect(query).toContainText(
@@ -120,16 +120,16 @@ test('shows both systemization stages, bounded synthesis, prototype status, and 
 
   const synthesis = article.locator('#decision-support');
   await expect(synthesis).toContainText('mutual selection');
-  await expect(synthesis).toContainText('working interpretation');
+  await expect(synthesis).toContainText('Working interpretation');
   await expect(synthesis).not.toContainText('why people choose companies is');
 
   const crossroads = article.locator('#crossroads');
   await expect(crossroads).toContainText('interactive prototype');
-  await expect(crossroads).toContainText('completed the prototype for internal review');
-  await expect(crossroads).toContainText('My next test would compare');
+  await expect(crossroads).toContainText('interactive prototype completed for internal review');
+  await expect(crossroads).toContainText('Next test compares');
 
   await expect(article.locator('.inquiry-page__status')).toContainText(
-    'The most useful question so far has been what a reader can verify on their own.',
+    'The most useful question so far remains what a reader can verify independently.',
   );
   await expect(article.locator('table')).toHaveCount(0);
 
