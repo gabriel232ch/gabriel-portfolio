@@ -30,7 +30,7 @@ const englishPages = [
     slug: 'chanel',
     title: 'How Chanel Stabilized Through the Luxury Slowdown',
     summary:
-      'Diagnosis of Chanel’s FY2023–FY2025 recovery, $1,695.5m profit gap, and four-brand handbag price architecture, paired with a Week-1 internal audit plan.',
+      'Diagnosis of Chanel’s FY2023–FY2025 recovery, $1,695.5m profit gap, and four-brand handbag price architecture, plus required internal verification checks.',
     path: '/work/luxury-handbag-pricing-architecture/',
   },
   {
@@ -68,7 +68,7 @@ const chinesePages = {
   },
   chanel: {
     title: '奢侈品放缓周期，Chanel 靠什么稳住盘面？',
-    summary: '拆解 Chanel 2023–2025 财年复苏结构、$1,695.5m 营业利润缺口与四品牌手袋价格带，并制定首周内部核查方案。',
+    summary: '拆解 Chanel 2023–2025 财年复苏结构、$1,695.5m 营业利润缺口与四品牌手袋价格带，明确外部证据边界与内部核查项。',
   },
   olist: {
     title: 'Olist 巴西电商运营诊断',

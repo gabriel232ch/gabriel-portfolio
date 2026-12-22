@@ -1,7 +1,7 @@
 ---
 title: How Chanel Navigated the Luxury Slowdown
 subtitle: Sales nearly recovered to FY2023 levels; operating profit stayed 26.5% below peak.
-summary: Financial and pricing diagnosis of Chanel (FY2023–FY2025) separating revenue recovery from the $1,695.5m profit gap, testing pricing claims against a 161-observation panel, and defining a Week-1 internal audit plan.
+summary: Financial and pricing diagnosis of Chanel (FY2023–FY2025) separating revenue recovery from the $1,695.5m profit gap, testing pricing claims against a 161-observation panel, and defining required internal checks.
 publication: review
 visibility: public
 curation: featured
