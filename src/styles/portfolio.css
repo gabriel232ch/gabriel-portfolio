@@ -145,7 +145,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .product .market-notes summary,.product .market-notes div {margin-inline:auto;}
 .product .market-notes div {text-align:left;}
 
-.research,.profile,.personal,.home-contact {padding-block:clamp(3.8rem,7vw,8rem);}
+.research,.personal,.home-contact {padding-block:clamp(3.8rem,7vw,8rem);}
 .research-top,.research-top nav,.signoff {display:flex;align-items:center;justify-content:space-between;gap:.75em;}
 .research-top {padding-bottom:2rem;}
 .research-top nav {gap:.4rem;font:500 1.05rem/1.2 var(--font-numeric);}
@@ -240,12 +240,8 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .study-notes .question-map__evidence p {margin-bottom:.6rem;}
 .study-notes .question-map__label {font-weight:500; letter-spacing:-.04em;}
 
-.profile,.personal,.home-contact,.signoff {border-top:1px solid var(--hairline);}
-.profile,.home-contact {display:grid;grid-template-columns:45fr 48fr;gap:7%;}
-.profile {align-items:start;}
-.profile-lead p {max-width:44ch;line-height:1.58;color:var(--ink-muted);}
-.profile-lead p + p {margin-top:1.25rem;}
-.profile-lead p:first-of-type {font-size:clamp(1.25rem,1.78vw,1.85rem);color:var(--ink);line-height:1.42;}
+.personal,.home-contact,.signoff {border-top:1px solid var(--hairline);}
+.home-contact {display:grid;grid-template-columns:45fr 48fr;gap:7%;}
 .personal-head {
   display:flex;
   align-items:baseline;
@@ -362,7 +358,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
   .portfolio .masthead [data-theme-toggle] {margin-inline:-.8rem;}
   .research-top {align-items:start;flex-direction:column;padding-bottom:1.25rem;}
   .research-top a {padding:.5em 1.05em;font-size:1rem;}
-  .study-cover,.profile,.home-contact {grid-template-columns:minmax(0,1fr);gap:2.6rem;}
+  .study-cover,.home-contact {grid-template-columns:minmax(0,1fr);gap:2.6rem;}
   .home-contact {gap:1.45rem;}
   .study-cover {padding-block:2.4rem;row-gap:1.9rem;}
   .study-text h2 {font-size:clamp(2.7rem,11.6vw,4.5rem);}

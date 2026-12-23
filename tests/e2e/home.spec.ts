@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
-  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'About', 'Contact']);
+  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'Contact']);
   await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
   await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
   await page.locator('.demo-link').click();
@@ -12,7 +12,7 @@ test('Home presents two demos and product decisions before the Samsung study', a
   await expect(page.locator('#price-title')).toBeInViewport();
   await expect(page.locator('#samsung')).not.toBeInViewport();
   expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > section').evaluateAll(nodes =>
-    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'capabilities', 'about', 'contact']);
+    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'about', 'contact']);
   await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });
@@ -80,18 +80,12 @@ test('Beyond work keeps curated captionless plates, full 11-photo lightbox, and 
   await expect(more).toBeFocused();
 });
 
-test('Capabilities and Contact sections surface bio and direct links', async ({ page, request }) => {
+test('Contact section surfaces direct links and resumes without an About bio block', async ({ page, request }) => {
   await page.goto('/');
 
-  const capabilities = page.locator('[data-home-capabilities]');
-  await expect(capabilities).toBeVisible();
-  await expect(capabilities).toContainText('AI products from 0 to 1');
-  await expect(capabilities.locator('details')).toHaveCount(0);
-  await expect(capabilities.locator('.project-links')).toHaveCount(0);
-  await expect(capabilities).not.toContainText('TOEFL 105');
-  await expect(capabilities).not.toContainText('Tools and languages');
-  await expect(capabilities).not.toContainText('JoinQuant');
-  await expect(capabilities).not.toContainText('聚宽');
+  await expect(page.locator('#capabilities')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('JoinQuant');
+  await expect(page.locator('body')).not.toContainText('聚宽');
 
   const contact = page.locator('[data-home-contact]');
   await expect(contact).toBeVisible();
@@ -181,7 +175,6 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
   try {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
-    await expect(page.locator('[data-home-capabilities]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="smaller-companies"]')).toBeVisible();
