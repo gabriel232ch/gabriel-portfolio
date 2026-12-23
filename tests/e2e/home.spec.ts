@@ -80,15 +80,14 @@ test('Beyond work keeps curated captionless plates, full 11-photo lightbox, and 
   await expect(more).toBeFocused();
 });
 
-test('Capabilities and Contact sections surface side projects and direct links', async ({ page, request }) => {
+test('Capabilities and Contact sections surface bio and direct links', async ({ page, request }) => {
   await page.goto('/');
 
   const capabilities = page.locator('[data-home-capabilities]');
   await expect(capabilities).toBeVisible();
-  await expect(capabilities).toContainText('USAspending');
-  await expect(capabilities).toContainText('read-only MCP');
+  await expect(capabilities).toContainText('AI products from 0 to 1');
   await expect(capabilities.locator('details')).toHaveCount(0);
-  await expect(capabilities.locator('.project-links a')).toHaveCount(2);
+  await expect(capabilities.locator('.project-links')).toHaveCount(0);
   await expect(capabilities).not.toContainText('TOEFL 105');
   await expect(capabilities).not.toContainText('Tools and languages');
   await expect(capabilities).not.toContainText('JoinQuant');

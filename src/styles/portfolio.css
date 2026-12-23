@@ -146,7 +146,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .product .market-notes div {text-align:left;}
 
 .research,.profile,.personal,.home-contact {padding-block:clamp(3.8rem,7vw,8rem);}
-.research-top,.research-top nav,.project-links a,.signoff {display:flex;align-items:center;justify-content:space-between;gap:.75em;}
+.research-top,.research-top nav,.signoff {display:flex;align-items:center;justify-content:space-between;gap:.75em;}
 .research-top {padding-bottom:2rem;}
 .research-top nav {gap:.4rem;font:500 1.05rem/1.2 var(--font-numeric);}
 .research-top a {display:flex;align-items:center;padding:.48em 1.2em;border-radius:10rem;min-height:44px;}
@@ -242,19 +242,10 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 
 .profile,.personal,.home-contact,.signoff {border-top:1px solid var(--hairline);}
 .profile,.home-contact {display:grid;grid-template-columns:45fr 48fr;gap:7%;}
-.profile-lead p {margin-top:1.35rem;max-width:40ch;line-height:1.56;color:var(--ink-muted);}
-.profile-lead p:first-of-type {font-size:clamp(1.25rem,1.78vw,1.85rem);color:var(--ink);}
-.profile {align-items:end;}
-.background h3 {font-size:clamp(1.65rem,2.1vw,2.35rem);margin-bottom:.85em;}
-.project-links a {
-  min-height:48px;
-  padding-block:.95rem;
-  border-top:1px solid var(--hairline);
-  justify-content:space-between;
-  gap:.75em;
-}
-.project-links a:last-child {border-bottom:1px solid var(--hairline);}
-.project-links .glyph {width:.9em;height:.9em;flex-shrink:0;}
+.profile {align-items:start;}
+.profile-lead p {max-width:44ch;line-height:1.58;color:var(--ink-muted);}
+.profile-lead p + p {margin-top:1.25rem;}
+.profile-lead p:first-of-type {font-size:clamp(1.25rem,1.78vw,1.85rem);color:var(--ink);line-height:1.42;}
 .personal-head {
   display:flex;
   align-items:baseline;

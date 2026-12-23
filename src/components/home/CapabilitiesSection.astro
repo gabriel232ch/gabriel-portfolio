@@ -1,22 +1,11 @@
 ---
-import { HOME_STATE } from '../../data/home';
 import Icon from './Icon.astro';
-interface Props { capabilities: typeof HOME_STATE.capabilities }
-const { capabilities } = Astro.props;
-const { alsoBuilt } = capabilities;
 ---
 <section id="capabilities" class="profile frame" aria-labelledby="capabilities-title" data-home-capabilities>
+  <h2 id="capabilities-title">About <em>me</em></h2>
   <div class="profile-lead">
-    <h2 id="capabilities-title">About <em>me</em></h2>
     <p>I design and ship AI products from 0 to 1, spanning standalone tools and internal enterprise Agent workflows.</p>
     <p>Beyond demos, I focus on practical reliability: automating repetitive manual work, diagnosing Bad Cases, setting clear rule and human-review boundaries, and keeping costs aligned with pricing.</p>
     <a href="#about" class="more">Beyond work <Icon name="down"/></a>
-  </div>
-  <div class="background">
-    <h3>Projects</h3>
-    <nav class="project-links" aria-label="More projects">
-      <a href={alsoBuilt[1].href} target="_blank" rel="noreferrer">USAspending · Federal IT accounts <Icon name="out"/></a>
-      <a href={alsoBuilt[2].href} target="_blank" rel="noreferrer">This site and its read-only MCP <Icon name="out"/></a>
-    </nav>
   </div>
 </section>
