@@ -62,7 +62,6 @@ html:lang(zh) body :is(.report-section,.inquiry-stage) p {line-height:1.75;}
   html .study-header nav a {font-size:.82rem;}
 }
 @media (max-width: 23.5rem) {
-  html .masthead nav a[href="#capabilities"] {display:none;}
   html .study-header {gap:.3rem;}
 }
 
