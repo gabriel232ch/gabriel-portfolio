@@ -13,8 +13,6 @@ const [concert, harbour] = now.personalTrip.photos;
 interface CuratedPlate {
   id: string;
   photo: Photograph;
-  caption: string;
-  place: string;
   lightboxCaption: string;
   sizes: string;
 }
@@ -23,58 +21,46 @@ const curated: CuratedPlate[] = [
   {
     id: 'florence',
     photo: intro.portrait,
-    caption: 'Piazzale Michelangelo at night',
-    place: 'Florence',
-    lightboxCaption: 'Piazzale Michelangelo at night — Florence',
+    lightboxCaption: 'Florence',
     sizes: '(max-width: 767px) 92vw, 56vw',
   },
   {
     id: 'bocconi',
     photo: photography.milan,
-    caption: 'Università Bocconi',
-    place: 'Milan',
-    lightboxCaption: 'Università Bocconi — Milan',
+    lightboxCaption: 'Università Bocconi',
     sizes: '(max-width: 767px) 45vw, 31vw',
   },
   {
     id: 'old-town',
     photo: oldTownWalk,
-    caption: 'An afternoon in the old town',
-    place: 'Italy',
-    lightboxCaption: 'An afternoon in the old town — Italy',
+    lightboxCaption: 'An afternoon in the old town',
     sizes: '(max-width: 767px) 45vw, 24vw',
   },
   {
     id: 'venice',
     photo: photography.venice,
-    caption: 'Across the lagoon',
-    place: 'Venice',
-    lightboxCaption: 'Across the lagoon — Venice',
+    lightboxCaption: 'Venice',
     sizes: '(max-width: 767px) 92vw, 48vw',
   },
   {
     id: 'concert',
     photo: concert,
-    caption: 'The Weeknd live',
-    place: 'Hong Kong',
-    lightboxCaption: 'The Weeknd live — Hong Kong, 24 Oct 2026',
+    lightboxCaption: 'Hong Kong',
     sizes: '(max-width: 767px) 45vw, 24vw',
   },
   {
     id: 'harbour',
     photo: harbour,
-    caption: 'Above Victoria Harbour',
-    place: 'Hong Kong',
-    lightboxCaption: 'Above Victoria Harbour — Hong Kong',
+    lightboxCaption: 'Hong Kong',
     sizes: '(max-width: 767px) 45vw, 24vw',
   },
 ];
 
 const archive: { photo: Photograph; lightboxCaption: string }[] = [
-  { photo: quietStreet, lightboxCaption: 'A quiet street — Italy' },
-  { photo: fellowPassenger, lightboxCaption: 'A fellow passenger on the train' },
-  { photo: gelato, lightboxCaption: 'La Romana gelato — Italy' },
-  { photo: photography.campus, lightboxCaption: 'Bocconi campus — Milan' },
+  { photo: quietStreet, lightboxCaption: 'Italy' },
+  { photo: fellowPassenger, lightboxCaption: 'Italy' },
+  { photo: gelato, lightboxCaption: 'Italy' },
+  { photo: photography.campus, lightboxCaption: 'Milan' },
   { photo: photography.coast, lightboxCaption: 'On the Italian coast' },
 ];
 
@@ -83,40 +69,22 @@ const fullUrl = (photo: Photograph) => {
   return '/photos/' + images[images.length - 1].name + '.webp';
 };
 ---
-<section id="about" class="personal frame" aria-labelledby="now-title">
-  <div class="bio">
-    <div class="bio-lead">
-      <h2 id="now-title">Life <em>lately</em></h2>
-      <p>{now.intro}</p>
-    </div>
-    <dl class="now-ledger">
-      {now.items.map(item => (
-        <div data-now-item={item.id}>
-          <dt>{item.label}</dt>
-          <dd>{item.value}</dd>
-        </div>
-      ))}
-    </dl>
+<section id="about" class="personal frame" aria-labelledby="now-title" data-album>
+  <div class="personal-head">
+    <h2 id="now-title">Beyond <em>work</em></h2>
+    <button type="button" class="album-more" hidden data-album-open={String(curated.length)}>
+      <span>All 11</span>
+      <Icon name="right" />
+    </button>
   </div>
 
-  <div class="gallery" data-album>
+  <div class="gallery">
     <div class="album-spread">
       {curated.map(plate => (
         <figure class={`plate plate--${plate.id}`} data-personal-plate={plate.id}>
           <Photo photo={plate.photo} sizes={plate.sizes} caption={plate.lightboxCaption} />
-          <figcaption>
-            <span class="plate-caption">{plate.caption}</span>
-            <span class="plate-place">{plate.place}</span>
-          </figcaption>
         </figure>
       ))}
-      <div class="album-colophon">
-        <p>Six selected frames from Italy and Hong Kong. Five more sit inside the album.</p>
-        <button type="button" class="album-more" hidden data-album-open={String(curated.length)}>
-          <span>View 5 more in album (11)</span>
-          <Icon name="right" />
-        </button>
-      </div>
     </div>
 
     <div class="album-archive" hidden>
