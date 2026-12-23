@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 ---
-<dialog aria-label="Photographs" class="viewer">
+<dialog aria-label="Photographs" class="viewer" closedby="any">
   <form method="dialog"><button aria-label="Close photograph" autofocus><Icon name="close"/></button></form>
   <img alt="" />
   <div class="viewer-tools">
@@ -21,24 +21,50 @@ import Icon from './Icon.astro';
     current = (index + album.length) % album.length;
     const link = album[current];
     image.src = link.href;
-    image.alt = link.querySelector('img')!.alt;
-    caption.textContent = link.dataset.caption + '  ·  ' + (current + 1) + ' / ' + album.length;
+    image.alt = link.querySelector('img')?.alt ?? link.getAttribute('aria-label') ?? '';
+    caption.textContent = (link.dataset.caption ?? '') + '  ·  ' + (current + 1) + ' / ' + album.length;
+  }
+  function openAlbum(container: Element, index: number) {
+    album = Array.from(container.querySelectorAll<HTMLAnchorElement>('a.snapshot'));
+    if (album.length === 0) return;
+    show(index);
+    viewer.showModal();
   }
   document.querySelectorAll<HTMLAnchorElement>('[data-album] a.snapshot').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
       event.preventDefault();
-      album = Array.from(link.closest('[data-album]')!.querySelectorAll('a.snapshot'));
-      show(album.indexOf(link));
-      viewer.showModal();
+      const container = link.closest('[data-album]')!;
+      const links = Array.from(container.querySelectorAll<HTMLAnchorElement>('a.snapshot'));
+      openAlbum(container, links.indexOf(link));
     });
   });
-  prev.onclick = () => show(current-1);
-  next.onclick = () => show(current+1);
-  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  document.querySelectorAll<HTMLButtonElement>('[data-album] [data-album-open]').forEach(button => {
+    if (!viewer.showModal) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const container = button.closest('[data-album]')!;
+      const startIndex = Number.parseInt(button.dataset.albumOpen ?? '0', 10) || 0;
+      openAlbum(container, startIndex);
+    });
+  });
+  prev.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    viewer.addEventListener('click', event => {
+      if (event.target !== viewer) return;
+      const rect = viewer.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) viewer.close();
+    });
+  }
   viewer.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') show(current-1);
-    if (event.key === 'ArrowRight') show(current+1);
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
   });
   let start = 0;
   image.addEventListener('touchstart', e => { start = e.touches[0].clientX; }, { passive: true });

@@ -47,13 +47,14 @@ test('the Chanel comparison and AI sample are qualified on the cover', async ({ 
   await expect(page.locator('#smaller-companies')).not.toContainText(/JoinQuant|聚宽/);
 });
 
-test('Now keeps personal moments and keyboard navigation returns to the photograph', async ({ page }) => {
+test('Now keeps curated editorial plates, full 11-photo lightbox, and keyboard focus return', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#about');
-  await expect(page.locator('[data-personal-snapshot]')).toHaveCount(2);
-  await expect(page.locator('[data-personal-moment]')).toHaveCount(9);
+  await expect(page.locator('[data-personal-plate]')).toHaveCount(6);
+  await expect(page.locator('[data-personal-plate]').first()).toHaveAttribute('data-personal-plate', 'florence');
+  await expect(page.locator('#about [data-album] a.snapshot')).toHaveCount(11);
   await expect(page.locator('[data-now-item]')).toHaveCount(4);
-  const first = page.locator('#about .snapshot').first();
+  const first = page.locator('#about [data-personal-plate="florence"] .snapshot');
   await first.focus();
   await page.keyboard.press('Enter');
   const viewer = page.getByRole('dialog', { name: 'Photographs' });
@@ -66,6 +67,15 @@ test('Now keeps personal moments and keyboard navigation returns to the photogra
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
   await expect(first).toBeFocused();
+
+  const more = page.locator('#about [data-album-open]');
+  await expect(more).toBeVisible();
+  await more.click();
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('p')).toContainText('7 / 11');
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(more).toBeFocused();
 });
 
 test('Capabilities and Contact sections surface stack, experience, and direct links', async ({ page, request }) => {
