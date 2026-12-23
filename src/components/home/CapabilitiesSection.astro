@@ -3,7 +3,7 @@ import { HOME_STATE } from '../../data/home';
 import Icon from './Icon.astro';
 interface Props { capabilities: typeof HOME_STATE.capabilities }
 const { capabilities } = Astro.props;
-const { alsoBuilt, experience, stack } = capabilities;
+const { alsoBuilt, experience } = capabilities;
 ---
 <section id="capabilities" class="profile frame" aria-labelledby="capabilities-title" data-home-capabilities>
   <div class="profile-lead">
@@ -29,9 +29,5 @@ const { alsoBuilt, experience, stack } = capabilities;
       <a href={alsoBuilt[1].href} target="_blank" rel="noreferrer">USAspending · Federal IT accounts <Icon name="out"/></a>
       <a href={alsoBuilt[2].href} target="_blank" rel="noreferrer">This site and its read-only MCP <Icon name="out"/></a>
     </nav>
-    <details class="tools">
-      <summary>Tools and languages</summary>
-      <dl>{stack.map(group => <div><dt>{group.label}</dt><dd>{group.value}</dd></div>)}</dl>
-    </details>
   </div>
 </section>

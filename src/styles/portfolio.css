@@ -74,7 +74,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .market {color:#fffaf0;--focus-ring:#fff5df;}
 .case-frame {min-height:max(42rem,100svh - var(--bar));position:relative;display:grid;align-items:center;grid-template-columns:50% 50%;padding:6svh 0;}
 .case-copy {padding-left:6%;}
-.eyebrow,.measure small,.market-notes small,.tools dt {
+.eyebrow,.measure small,.market-notes small {
   font:400 clamp(.75rem,.88vw,.95rem)/1.4 var(--font-metadata);
   text-transform:uppercase;letter-spacing:.07em;
 }
@@ -250,12 +250,11 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .background summary::after {content:'+';font:400 1.1rem var(--font-numeric);}
 .background details[open] summary::after {content:'−';}
 .background time {margin-left:auto;font-size:.88em;}
-.background small,.background time,.background details p,.tools dl dd {color:var(--ink-muted);}
+.background small,.background time,.background details p {color:var(--ink-muted);}
 .background small {display:block;font-size:.9em;}
 .background summary>span {font-size:1.12em;}
 .background summary>span small {font-size:.81em;}
 .background details p {max-width:50ch;margin:0 0 1rem;line-height:1.55;}
-.tools dt {margin:1.3rem 0 .3rem;}
 .project-links a {min-height:44px;padding-block:.42rem;justify-content:start;gap:.4em;}
 .project-links .glyph {width:.86em;height:.86em;}
 .personal-head {
