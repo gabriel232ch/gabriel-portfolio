@@ -99,6 +99,10 @@ html:lang(zh) .portfolio .agent-workbench {letter-spacing:0;}
 html:lang(zh) .portfolio .agent-draft-text,html:lang(zh) .portfolio .agent-qa-answer {line-height:1.8;}
 html:lang(zh) .portfolio .notes-list h3 {font-size:clamp(1.35rem,2.1vw,2.2rem);}
 html:lang(zh) .portfolio .notes-list p {line-height:1.75;}
+html:lang(zh) .portfolio .bio-lead p {max-width:24em;line-height:1.75;}
+html:lang(zh) .portfolio .now-ledger div {grid-template-columns:minmax(3.25rem, 4.5rem) minmax(0, 1fr);}
+html:lang(zh) .portfolio .now-ledger dt,html:lang(zh) .portfolio .now-ledger dd {line-height:1.65;}
+html:lang(zh) .portfolio .plate figcaption,html:lang(zh) .portfolio .album-colophon p {letter-spacing:0;}
 @media (max-width:48rem) {
   html:lang(zh) .portfolio .decision h2 {font-size:clamp(1.85rem,9.5vw,3.4rem);}
   html:lang(zh) .portfolio #product-title {font-size:clamp(2rem,9.9vw,3rem);}

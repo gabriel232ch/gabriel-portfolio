@@ -1,32 +1,136 @@
 ---
 import Photo from './Photo.astro';
+import Icon from './Icon.astro';
 import { HOME_STATE } from '../../data/home';
+import { variants, type Photograph } from '../../lib/photography';
+
 interface Props { now: typeof HOME_STATE.now }
-const {now} = Astro.props;
-const trip = now.personalTrip;
-const dateFormat = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric',timeZone:'UTC'});
-const dates = dateFormat.formatRange(new Date(trip.startDate),new Date(trip.endDate));
-const {photography, intro} = HOME_STATE;
-const moments = [intro.portrait,photography.venice,...now.personalMoments.photos,photography.milan,photography.campus,photography.coast];
+const { now } = Astro.props;
+const { photography, intro } = HOME_STATE;
+const [quietStreet, fellowPassenger, gelato, oldTownWalk] = now.personalMoments.photos;
+const [concert, harbour] = now.personalTrip.photos;
+
+interface CuratedPlate {
+  id: string;
+  photo: Photograph;
+  caption: string;
+  place: string;
+  lightboxCaption: string;
+  sizes: string;
+}
+
+const curated: CuratedPlate[] = [
+  {
+    id: 'florence',
+    photo: intro.portrait,
+    caption: 'Piazzale Michelangelo at night',
+    place: 'Florence',
+    lightboxCaption: 'Piazzale Michelangelo at night — Florence',
+    sizes: '(max-width: 767px) 92vw, 56vw',
+  },
+  {
+    id: 'bocconi',
+    photo: photography.milan,
+    caption: 'Università Bocconi',
+    place: 'Milan',
+    lightboxCaption: 'Università Bocconi — Milan',
+    sizes: '(max-width: 767px) 45vw, 31vw',
+  },
+  {
+    id: 'old-town',
+    photo: oldTownWalk,
+    caption: 'An afternoon in the old town',
+    place: 'Italy',
+    lightboxCaption: 'An afternoon in the old town — Italy',
+    sizes: '(max-width: 767px) 45vw, 24vw',
+  },
+  {
+    id: 'venice',
+    photo: photography.venice,
+    caption: 'Across the lagoon',
+    place: 'Venice',
+    lightboxCaption: 'Across the lagoon — Venice',
+    sizes: '(max-width: 767px) 92vw, 48vw',
+  },
+  {
+    id: 'concert',
+    photo: concert,
+    caption: 'The Weeknd live',
+    place: 'Hong Kong',
+    lightboxCaption: 'The Weeknd live — Hong Kong, 24 Oct 2026',
+    sizes: '(max-width: 767px) 45vw, 24vw',
+  },
+  {
+    id: 'harbour',
+    photo: harbour,
+    caption: 'Above Victoria Harbour',
+    place: 'Hong Kong',
+    lightboxCaption: 'Above Victoria Harbour — Hong Kong',
+    sizes: '(max-width: 767px) 45vw, 24vw',
+  },
+];
+
+const archive: { photo: Photograph; lightboxCaption: string }[] = [
+  { photo: quietStreet, lightboxCaption: 'A quiet street — Italy' },
+  { photo: fellowPassenger, lightboxCaption: 'A fellow passenger on the train' },
+  { photo: gelato, lightboxCaption: 'La Romana gelato — Italy' },
+  { photo: photography.campus, lightboxCaption: 'Bocconi campus — Milan' },
+  { photo: photography.coast, lightboxCaption: 'On the Italian coast' },
+];
+
+const fullUrl = (photo: Photograph) => {
+  const images = variants(photo);
+  return '/photos/' + images[images.length - 1].name + '.webp';
+};
 ---
 <section id="about" class="personal frame" aria-labelledby="now-title">
   <div class="bio">
-    <div><h2 id="now-title">Life <em>lately</em></h2><p>{now.intro}</p></div>
-    <dl>{now.items.map(item => <div data-now-item={item.id}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
-  </div>
-  <div class="gallery" data-album>
-    <h3>{trip.place} <span>{dates}</span></h3>
-    <div class="pair">
-      {trip.photos.map(photo => <figure data-personal-snapshot>
-        <Photo photo={photo} sizes="(max-width: 700px) 44vw, 560px"/>
-        <figcaption>{photo.caption}</figcaption>
-      </figure>)}
+    <div class="bio-lead">
+      <h2 id="now-title">Life <em>lately</em></h2>
+      <p>{now.intro}</p>
     </div>
-    <h3>{now.personalMoments.title}</h3>
-    <div class="strip">
-      {moments.map(photo => <figure data-personal-moment>
-        <Photo photo={photo} sizes="(max-width: 700px) 28vw, 160px"/>
-      </figure>)}
+    <dl class="now-ledger">
+      {now.items.map(item => (
+        <div data-now-item={item.id}>
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="gallery" data-album>
+    <div class="album-spread">
+      {curated.map(plate => (
+        <figure class={`plate plate--${plate.id}`} data-personal-plate={plate.id}>
+          <Photo photo={plate.photo} sizes={plate.sizes} caption={plate.lightboxCaption} />
+          <figcaption>
+            <span class="plate-caption">{plate.caption}</span>
+            <span class="plate-place">{plate.place}</span>
+          </figcaption>
+        </figure>
+      ))}
+      <div class="album-colophon">
+        <p>Six selected frames from Italy and Hong Kong. Five more sit inside the album.</p>
+        <button type="button" class="album-more" hidden data-album-open={String(curated.length)}>
+          <span>View 5 more in album (11)</span>
+          <Icon name="right" />
+        </button>
+      </div>
+    </div>
+
+    <div class="album-archive" hidden>
+      {archive.map(({ photo, lightboxCaption }) => (
+        <a
+          class="snapshot"
+          href={fullUrl(photo)}
+          data-caption={lightboxCaption}
+          aria-label={photo.alt}
+          data-personal-archive
+        >
+          {lightboxCaption}
+        </a>
+      ))}
     </div>
   </div>
 </section>

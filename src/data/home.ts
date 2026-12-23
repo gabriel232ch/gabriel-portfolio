@@ -217,15 +217,15 @@ export const HOME_STATE = {
   now: {
     kicker: 'THE PERSON BEHIND THE WORK',
     intro:
-      'A few things I want to keep here alongside the work. A night above Florence, a concert in Hong Kong and a dog on a train.',
+      'Between builds, a few things I’m keeping up with and snapshots from Italy and Hong Kong.',
     items: [
       { id: 'learning', label: 'Learning', value: 'Italian' },
-      { id: 'working', label: 'Working on', value: 'Testing how AI describes products to buyers' },
+      { id: 'working', label: 'Working on', value: 'Refining AI Agent workflows and personal tools' },
       { id: 'playing', label: 'Playing', value: 'Baldur’s Gate 3' },
       {
         id: 'thinking',
         label: 'Thinking about',
-        value: 'Which decisions I want an AI assistant to leave to me',
+        value: 'Where AI should pause and leave the call to a human',
       },
     ],
     personalMoments: {
