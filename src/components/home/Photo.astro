@@ -1,12 +1,13 @@
 ---
 import { variants, type Photograph } from '../../lib/photography';
-interface Props { photo: Photograph; sizes: string; eager?: boolean; priority?: boolean }
-const { photo, sizes, eager = false, priority = false } = Astro.props;
+interface Props { photo: Photograph; sizes: string; caption?: string; eager?: boolean; priority?: boolean }
+const { photo, sizes, caption, eager = false, priority = false } = Astro.props;
 const images = variants(photo);
 const url = (name: string) => '/photos/' + name + '.webp';
 const srcset = images.map(({width, name}) => url(name) + ' ' + width + 'w').join(', ');
+const lightboxCaption = caption ?? ('caption' in photo ? photo.caption : 'On the Italian coast');
 ---
-<a class="snapshot" href={url(images[images.length-1].name)} data-caption={'caption' in photo ? photo.caption : 'On the Italian coast'}>
+<a class="snapshot" href={url(images[images.length-1].name)} data-caption={lightboxCaption}>
   <img src={photo.src} {srcset} {sizes} width={photo.width} height={photo.height}
     alt={photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
 </a>

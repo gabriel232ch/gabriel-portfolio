@@ -1,32 +1,104 @@
 ---
 import Photo from './Photo.astro';
+import Icon from './Icon.astro';
 import { HOME_STATE } from '../../data/home';
+import { variants, type Photograph } from '../../lib/photography';
+
 interface Props { now: typeof HOME_STATE.now }
-const {now} = Astro.props;
-const trip = now.personalTrip;
-const dateFormat = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric',timeZone:'UTC'});
-const dates = dateFormat.formatRange(new Date(trip.startDate),new Date(trip.endDate));
-const {photography, intro} = HOME_STATE;
-const moments = [intro.portrait,photography.venice,...now.personalMoments.photos,photography.milan,photography.campus,photography.coast];
+const { now } = Astro.props;
+const { photography, intro } = HOME_STATE;
+const [quietStreet, fellowPassenger, gelato, oldTownWalk] = now.personalMoments.photos;
+const [concert, harbour] = now.personalTrip.photos;
+
+interface CuratedPlate {
+  id: string;
+  photo: Photograph;
+  lightboxCaption: string;
+  sizes: string;
+}
+
+const curated: CuratedPlate[] = [
+  {
+    id: 'florence',
+    photo: intro.portrait,
+    lightboxCaption: 'Florence',
+    sizes: '(max-width: 767px) 92vw, 56vw',
+  },
+  {
+    id: 'bocconi',
+    photo: photography.milan,
+    lightboxCaption: 'Università Bocconi',
+    sizes: '(max-width: 767px) 45vw, 31vw',
+  },
+  {
+    id: 'old-town',
+    photo: oldTownWalk,
+    lightboxCaption: 'An afternoon in the old town',
+    sizes: '(max-width: 767px) 45vw, 24vw',
+  },
+  {
+    id: 'venice',
+    photo: photography.venice,
+    lightboxCaption: 'Venice',
+    sizes: '(max-width: 767px) 92vw, 48vw',
+  },
+  {
+    id: 'concert',
+    photo: concert,
+    lightboxCaption: 'Hong Kong',
+    sizes: '(max-width: 767px) 45vw, 24vw',
+  },
+  {
+    id: 'harbour',
+    photo: harbour,
+    lightboxCaption: 'Hong Kong',
+    sizes: '(max-width: 767px) 45vw, 24vw',
+  },
+];
+
+const archive: { photo: Photograph; lightboxCaption: string }[] = [
+  { photo: quietStreet, lightboxCaption: 'Italy' },
+  { photo: fellowPassenger, lightboxCaption: 'Italy' },
+  { photo: gelato, lightboxCaption: 'Italy' },
+  { photo: photography.campus, lightboxCaption: 'Milan' },
+  { photo: photography.coast, lightboxCaption: 'On the Italian coast' },
+];
+
+const fullUrl = (photo: Photograph) => {
+  const images = variants(photo);
+  return '/photos/' + images[images.length - 1].name + '.webp';
+};
 ---
-<section id="about" class="personal frame" aria-labelledby="now-title">
-  <div class="bio">
-    <div><h2 id="now-title">Life <em>lately</em></h2><p>{now.intro}</p></div>
-    <dl>{now.items.map(item => <div data-now-item={item.id}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+<section id="about" class="personal frame" aria-labelledby="now-title" data-album>
+  <div class="personal-head">
+    <h2 id="now-title">Beyond <em>work</em></h2>
+    <button type="button" class="album-more" hidden data-album-open={String(curated.length)}>
+      <span>All 11</span>
+      <Icon name="right" />
+    </button>
   </div>
-  <div class="gallery" data-album>
-    <h3>{trip.place} <span>{dates}</span></h3>
-    <div class="pair">
-      {trip.photos.map(photo => <figure data-personal-snapshot>
-        <Photo photo={photo} sizes="(max-width: 700px) 44vw, 560px"/>
-        <figcaption>{photo.caption}</figcaption>
-      </figure>)}
+
+  <div class="gallery">
+    <div class="album-spread">
+      {curated.map(plate => (
+        <figure class={`plate plate--${plate.id}`} data-personal-plate={plate.id}>
+          <Photo photo={plate.photo} sizes={plate.sizes} caption={plate.lightboxCaption} />
+        </figure>
+      ))}
     </div>
-    <h3>{now.personalMoments.title}</h3>
-    <div class="strip">
-      {moments.map(photo => <figure data-personal-moment>
-        <Photo photo={photo} sizes="(max-width: 700px) 28vw, 160px"/>
-      </figure>)}
+
+    <div class="album-archive" hidden>
+      {archive.map(({ photo, lightboxCaption }) => (
+        <a
+          class="snapshot"
+          href={fullUrl(photo)}
+          data-caption={lightboxCaption}
+          aria-label={photo.alt}
+          data-personal-archive
+        >
+          {lightboxCaption}
+        </a>
+      ))}
     </div>
   </div>
 </section>
