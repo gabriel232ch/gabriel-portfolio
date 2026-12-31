@@ -1,13 +1,14 @@
 import { expect, it } from 'vitest';
-import { pricePage, oldPrice, questions, reviewPrice } from '../../src/lib/price-review';
+import { currentPrice, retiredPrice, reviewPrice, scenarios } from '../../src/lib/price-review';
 
-it('evaluates the quoted fee against the two current sources', () => {
-  expect(questions.map(q => reviewPrice(q.fee, pricePage, pricePage).kind)).toEqual(['stale','match']);
-  expect(reviewPrice(oldPrice, oldPrice, oldPrice).kind).toBe('match');
+it('gives each published scenario its expected verdict', () => {
+  for (const s of scenarios) {
+    expect(reviewPrice(s.fee, currentPrice, s.secondPage).kind).toBe(s.id);
+  }
 });
 it('defers a verdict even when the quote agrees with one official page', () => {
-  for (const answer of questions) {
-    expect(reviewPrice(answer.fee, pricePage, oldPrice).kind).toBe('hold');
-    expect(reviewPrice(answer.fee, oldPrice, pricePage).kind).toBe('hold');
+  for (const quote of [currentPrice, retiredPrice]) {
+    expect(reviewPrice(quote, currentPrice, retiredPrice).kind).toBe('hold');
+    expect(reviewPrice(quote, retiredPrice, currentPrice).kind).toBe('hold');
   }
 });

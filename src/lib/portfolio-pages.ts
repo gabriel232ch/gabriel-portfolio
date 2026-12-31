@@ -10,8 +10,8 @@ const englishPages = [
   },
   {
     slug: 'ai-price-check',
-    title: 'AI Price Check — Root-cause attribution & evaluation',
-    summary: 'AI search price check tracing Bad Case root causes across stale sources, crawl gaps, and manual conflict review.',
+    title: 'FactVane — AI answer audits for SaaS companies',
+    summary: 'Live product that finds where AI tools misquote SaaS prices, traces the sources, and delivers fixes.',
     path: '/work/ai-price-check/',
   },
   {
@@ -52,11 +52,11 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品经理作品集',
-    summary: '陈文涛的 AI 产品经理作品集：AI 报价核查、余页 YUYE 个人财务管家（自然语言与 ChatGPT MCP）、企业内容与竞品监测 Agent 平台。',
+    summary: '陈文涛的 AI 产品经理作品集：FactVane AI 搜索诊断、余页 YUYE 个人财务管家（自然语言与 ChatGPT MCP）、企业内容与竞品监测 Agent 平台。',
   },
   'ai-price-check': {
-    title: 'AI 报价核查｜Bad Case 归因与评测设计',
-    summary: '拆解 AI 搜索中的报价偏差归因，区分信源过时、抓取遗漏与官网冲突，并在边界处交由人工确认。',
+    title: 'FactVane｜海外 SaaS 的 AI 搜索评测与报价核验',
+    summary: '面向海外 SaaS 团队的 AI 搜索诊断产品：找出 AI 报错的价格，追溯来源并交付修改方案。',
   },
   yuye: {
     title: '余页 YUYE｜AI 记账，你的财务管家',

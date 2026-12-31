@@ -37,12 +37,12 @@ test('switching languages keeps the chosen quote and the conflicting source', as
   await page.locator('.prompt-picker button').nth(2).click();
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
-  await expect(page.locator('[data-question]')).toContainText('每年多少钱');
-  await expect(page.locator('.verdict strong')).toContainText('暂停自动结论');
+  await expect(page.locator('[data-question]')).toContainText('极简排期工具');
+  await expect(page.locator('.verdict strong')).toContainText('由人工确认现价');
   await page.locator('.prompt-picker button').nth(1).click();
-  await expect(page.locator('.verdict strong')).toContainText('直接问价准确');
+  await expect(page.locator('.verdict strong')).toContainText('直接问价，回答准确');
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('.verdict strong')).toContainText('信源过时');
+  await expect(page.locator('.verdict strong')).toContainText('旧价的来源');
 });
 
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
@@ -103,21 +103,21 @@ test('each home page opens with two product demos and links to the first market 
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
-      ? ['AI 报价核查', '余页 YUYE', '企业内容 Agent 平台']
-      : ['AI Price Check', 'YUYE Ledger', 'Enterprise Content Agent']);
+      ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
+      : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/Bad Case.*人工确认/, /自然语言.*预付/, /Skill.*竞品周报/]
-      : [/Bad Cases.*review gates/, /ChatGPT MCP.*transfers/, /writing skills.*competitor briefs/]);
+      ? [/AI 报错.*修改方案/, /自然语言.*预付/, /Skill.*竞品周报/]
+      : [/misquote SaaS prices.*fixes/, /ChatGPT MCP.*transfers/, /writing skills.*competitor briefs/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
     await page.locator('.jump').click();
     await expect(page.locator('#product-title')).toBeInViewport();
     await expect(page).toHaveURL(/#yuye$/);
-    const outreach = page.locator('.price-links a[href$="#outreach"]');
-    await expect(outreach).toHaveAttribute('href', prefix + '/work/ai-price-check/#outreach');
+    const outreach = page.locator('.price-links a[href$="#release"]');
+    await expect(outreach).toHaveAttribute('href', prefix + '/work/ai-price-check/#release');
     await outreach.click();
-    await expect(page.locator('#outreach')).toBeInViewport();
+    await expect(page.locator('#release')).toBeInViewport();
     await expect(page.locator('#outreach')).toContainText(prefix ? '潜在团队' : 'prospective teams');
   }
 });
@@ -161,10 +161,10 @@ test('a language change at the end of the lens keeps the first demo ready to use
   await expect(page).toHaveURL(/\/zh\/#price-check$/);
   await expect(page.locator('.price-iris')).toHaveCSS('clip-path', 'none');
   await expect(page.locator('.price-iris')).toHaveCSS('opacity', '1');
-  await expect(page.locator('[data-fee]')).toHaveText('$120');
+  await expect(page.locator('[data-fee]')).toHaveText('$12.50–$15');
   await expect(page.locator('.prompt-picker')).toBeInViewport();
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('[data-fee]')).toHaveText('$84');
+  await expect(page.locator('[data-fee]')).toHaveText('$12.50');
 });
 
 test('Chinese demo copy stays consistent when cycling through each example', async ({page}) => {
@@ -173,12 +173,12 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const question = quote.locator('[data-question], [data-reply], [data-citation], .verdict p');
   const initial = await question.allTextContents();
   await quote.getByRole('button', {name:'② 直接问价'}).click();
-  await expect(quote.locator('[data-fee]')).toHaveText('$120');
-  await quote.getByRole('button', {name:'③ 官方口径冲突'}).click();
+  await expect(quote.locator('[data-fee]')).toHaveText('$8.25');
+  await quote.getByRole('button', {name:'③ 官网前后矛盾'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
-  await quote.getByRole('button', {name:'① 按预算推荐'}).click();
+  await quote.getByRole('button', {name:'① 请 AI 推荐'}).click();
   await expect(question).toHaveText(initial);
-  await expect(quote.locator('[data-fee]')).toHaveText('$84');
+  await expect(quote.locator('[data-fee]')).toHaveText('$12.50');
 
   const ledger = page.locator('#yuye');
   const save = ledger.getByRole('button', {name:'收入这页账单'});

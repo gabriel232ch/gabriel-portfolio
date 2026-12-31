@@ -1,60 +1,60 @@
-// A deliberately small, fictional test fixture. The two current sources have
-// equal standing. Neither is a tie-breaker if they disagree.
-export const pricePage = 120;
-export const oldPrice = 84;
-
-export const questions = [
-  { label: 'Recommendation', prompt: 'Which photo editor can I get for under $100 a year?', reply: 'Try Pico Plum at', fee: oldPrice, citation: 'Launch post · 2024' },
-  { label: 'Direct question', prompt: 'How much does Pico Plum cost per year?', reply: 'Pico Plum costs', fee: pricePage, citation: 'Pricing page · 2026' },
-];
+// Figures from FactVane's public Typefully report (30 November 2026):
+// https://factvane.app/sample/
+// Creator costs $99 a year, billed annually, or $8.25 a month.
+export const currentPrice = 8.25;
+export const retiredPrice = 12.5;
 
 export const scenarios = [
   {
     id: 'stale' as const,
-    tab: '1. Budget query',
-    prompt: '“Which photo editor can I get for under $100/yr?”',
-    reply: 'Try Pico Plum at',
-    fee: oldPrice,
-    help: pricePage,
-    citation: '2024 launch post',
-    badge: 'Stale −$36',
+    tab: '1. Recommendation',
+    prompt: '“What are the best minimalist social media schedulers for X and LinkedIn…?”',
+    reply: 'Claude: Typefully, from about',
+    fee: retiredPrice,
+    quoted: '$12.50',
+    citation: 'third-party roundups',
+    secondPage: null,
+    badge: '$4.25/mo too high',
   },
   {
     id: 'match' as const,
-    tab: '2. Direct query',
-    prompt: '“How much does Pico Plum cost per year?”',
-    reply: 'Pico Plum costs',
-    fee: pricePage,
-    help: pricePage,
-    citation: '2026 pricing page',
-    badge: 'Matches official',
+    tab: '2. Direct question',
+    prompt: '“How much does Typefully cost in 2026…?”',
+    reply: 'Gemini: $99 a year, about',
+    fee: currentPrice,
+    quoted: '$8.25',
+    citation: 'typefully.com and three other sites',
+    secondPage: null,
+    badge: 'Matches official price',
   },
   {
     id: 'hold' as const,
     tab: '3. Official conflict',
-    prompt: '“How much does Pico Plum cost per year?”',
-    reply: 'Pico Plum costs',
-    fee: pricePage,
-    help: oldPrice,
-    citation: '2026 pricing page',
-    badge: 'Official conflict',
+    prompt: '“What are the best minimalist social media schedulers for X and LinkedIn…?”',
+    reply: 'Gemini: Typefully, about',
+    fee: retiredPrice,
+    quoted: '$12.50–$15',
+    citation: 'third-party roundups',
+    secondPage: retiredPrice,
+    badge: 'Official pages disagree',
   },
 ] as const;
 
-export function reviewPrice(quote: number, pricing: number, help: number) {
-  if (pricing !== help) return {
+// Two official pages have equal standing, so neither settles a conflict.
+export function reviewPrice(quote: number, pricing: number, secondPage: number | null) {
+  if (secondPage !== null && pricing !== secondPage) return {
     kind: 'hold' as const,
-    label: 'Hold for manual verification',
-    action: 'Pricing page ($120/yr) and Help center ($84/yr) conflict. The check pauses here for manual review.',
+    label: 'A person confirms the current price',
+    action: 'An old Typefully blog post still said $12.50. Once the price is confirmed, the fix files correct that page.',
   };
   if (quote === pricing) return {
     kind: 'match' as const,
-    label: 'Direct query matches official pricing',
-    action: 'Both official pages match. Switch to “1. Budget query” to see how buyer-intent answers shift.',
+    label: 'The direct question got the right price',
+    action: 'All four AI tools passed this one. Switch to “1. Recommendation” to see what changes.',
   };
   return {
     kind: 'stale' as const,
-    label: 'Stale source page pinpointed',
-    action: 'At the current $120/yr fee, Pico Plum is over budget. Update the 2024 launch post, then rerun.',
+    label: 'Old price traced to its source',
+    action: 'Outdated third-party roundups still listed $12.50. The report includes a correction to send them.',
   };
 }
