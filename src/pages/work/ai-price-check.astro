@@ -5,37 +5,53 @@ import PriceCheck from '../../components/home/PriceCheck.astro';
 <ProductCase product="ai-price-check">
   <PriceCheck standalone slot="demo"/>
   <section id="release">
-    <div><p class="eyebrow">01 / Product definition</p><h2>From opaque scores to <em>actionable source attribution</em></h2></div>
+    <div><p class="eyebrow">01 / The product</p><h2>From a wrong AI price <em>to the page behind it</em></h2></div>
     <div>
-      <p>When an AI assistant quotes an outdated price to a prospective buyer, a 0–100 visibility score still leaves the team asking which page to update. Most existing tools either package black-box dashboards at enterprise pricing or monitor brand mentions without checking factual accuracy.</p>
-      <p>I built an independent overseas B2B web product with a tiered architecture. The free entry check runs deterministic page parsing so traffic spikes carry zero marginal inference cost, while the paid report drops vanity scores and pairs each buyer query with the exact cited source page to fix.</p>
-      <p class="method-note">Scope note: brand name, niche positioning, pricing figures, and exact open-source stack are anonymized while commercial validation continues.</p>
+      <p>When an AI tool quotes an old price to a buyer, a 0–100 visibility score doesn’t tell the team which page to update. I built FactVane for SaaS teams that need to see the wrong answer, its source, and the edit that fixes it.</p>
+      <dl class="comparison">
+        <div><dt>Free check</dt><dd>Fixed rules check whether AI crawlers can reach a site and read its prices. No model runs, so extra traffic adds no inference cost.</dd></div>
+        <div><dt>Full audit · $19.99 once</dt><dd>Four buyer questions across ChatGPT, Claude, Gemini, and Perplexity. The team gets a report and seven fix files within 48 hours.</dd></div>
+      </dl>
+      <p>I used the open-source crawler Crawl4AI to compare each page’s raw HTML with what a browser renders. The site runs on Cloudflare Pages, with PayPal for checkout.</p>
     </div>
   </section>
   <section id="evaluation">
-    <div><p class="eyebrow">02 / Evaluation &amp; guardrails</p><h2>Evaluating by buyer intent <em>and gating output</em></h2></div>
+    <div><p class="eyebrow">02 / The Typefully audit</p><h2>The right price when asked, <em>an old one when recommending</em></h2></div>
     <div>
-      <p>Internal checks usually query a brand by name, whereas buyers building a shortlist ask open comparison questions. In an exploratory four-platform, four-intent run (one run per slot), changing query intent changed factual accuracy immediately:</p>
+      <p>Teams usually check AI by asking about their own brand. Buyers ask for recommendations. I tested four types of buyer question on four AI tools:</p>
       <dl class="comparison">
         <div><dt>Direct price question</dt><dd><strong>4 of 4</strong> quoted the current annual fee</dd></div>
         <div><dt>Open recommendation</dt><dd><strong>2 of 4</strong> cited a previous price</dd></div>
       </dl>
-      <p>To prevent unsupported model inferences from reaching client reports, the pipeline enforces four deterministic checks: diff raw HTML against rendered pages to detect client-side pricing hidden from crawlers, verify quotes verbatim against captured responses, allow clean zero-issue reports, and pause for human confirmation whenever two official pages disagree.</p>
-      <p class="method-note">Single-brand 16-answer exploratory run showing how query intent affects factual drift. The interactive demo above uses fictional product data.</p>
+      <p>Claude and Gemini quoted $12.50 to $15 a month. The current Creator plan was $99 a year, or $8.25 a month. The answers came with 134 source links, 114 of them cited in the text. I traced the old price to outdated third-party reviews.</p>
+      <p>Typefully’s own site had two problems as well. An old blog post still listed $12.50, and 79% of the words on the pricing page appeared only after JavaScript ran. The fix kit covers both in seven files.</p>
+      <p class="method-note">One run per question and tool on November 30, 2026: 16 answers for one brand. Prices and AI answers may have changed since.</p>
     </div>
   </section>
   <section id="qa-gtm">
-    <div><p class="eyebrow">03 / Pre-launch QA &amp; pricing</p><h2>Auditing raw captures <em>and simplifying the offer</em></h2></div>
+    <div><p class="eyebrow">03 / Checking the AI’s work</p><h2>Letting AI screen, <em>and people decide</em></h2></div>
     <div>
-      <p>The first sample report read smoothly, so before publishing I audited the raw captures from all four platforms. That check exposed simulated answers; I halted the release, opened clean sessions, and re-collected all four platforms live.</p>
-      <p>With live evidence verified, I brought in an independent coding agent for skeptical buyer-side QA and code review. Even with local unit tests passing, that cross-check surfaced cloud database payload limits and payment webhook edge cases prior to checkout traffic. On pricing, I caught a multi-tier inversion where a five-pack cost more per run than five singles, simplified the offer to one entry SKU, and replaced technical jargon with clear buyer-impact language.</p>
+      <p>The first sample report read smoothly, so I asked for the raw captures before publishing. They turned out to include simulated answers. I stopped the release and had all four tools tested again in clean sessions.</p>
+      <p>I then had a second AI review the first one’s work independently. All 20 tests were passing, yet it found reports too large for the database and failing refund callbacks. Both were fixed.</p>
+      <p>Fixed checks run before every report goes out. All 16 answers must be present, each critical finding must quote the captured answer word for word, and all seven fix files must use the same verified prices. A clean site gets a clean report.</p>
+      <p>To see how far AI judgement could be trusted, I built a blind-labelled set of 80 judgements and held out 49 for the final test:</p>
+      <dl class="comparison">
+        <div><dt>AI judge</dt><dd><strong>41 of 49</strong> matched the human labels</dd></div>
+        <div><dt>Keyword rules</dt><dd><strong>30 of 49</strong> matched the human labels</dd></div>
+      </dl>
+      <p>That set the split: AI screens the answers, and a person confirms any conflict.</p>
     </div>
   </section>
   <section id="outreach">
-    <div><p class="eyebrow">04 / Compliance &amp; validation</p><h2>Payment boundaries <em>and early outreach</em></h2></div>
+    <div><p class="eyebrow">04 / Real companies</p><h2>Two more audits <em>and early outreach</em></h2></div>
     <div>
-      <p>Shipping an overseas B2B product surfaced concrete payment-processor boundaries between self-serve software and human-verified deliverables. After reworking checkout compliance and launching an English site with a public sample report, I began direct outreach to prospective teams, opening with one verifiable discrepancy they can check in two minutes.</p>
-      <p>The current validation question is whether a reader can inspect a finding, trace the underlying page, and decide on an edit without a sales call. Paid conversion and retention are not yet established and are not claimed here.</p>
+      <p>I also produced two independent audits, each with a list of fixes:</p>
+      <dl class="comparison">
+        <div><dt>Flowith</dt><dd><strong>2 of 12</strong> AI answers mentioned it when the question named no brand</dd></div>
+        <div><dt>Creatify</dt><dd>It led all 12 answers, but its own pages disagreed on credit costs.</dd></div>
+      </dl>
+      <p>Selling it raised practical questions too. In an early price list, a five-pack cost more per audit than five singles, so I cut the offer to one $19.99 audit. Payment providers also treat self-serve software and human-checked work differently, so I reworked the checkout to fit.</p>
+      <p>I have started emailing prospective teams, opening with one error they can check for themselves. The open question is whether a reader can follow a finding to its source and decide on an edit without a sales call. I don’t have paid conversion or retention results to report yet.</p>
     </div>
   </section>
 </ProductCase>
