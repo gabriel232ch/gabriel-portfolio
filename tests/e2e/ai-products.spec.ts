@@ -2,24 +2,24 @@ import { expect, test } from '@playwright/test';
 
 test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', {name: /AI Price Check.*Inspect the check/}).click();
+  await page.getByRole('link', {name: /FactVane.*See the audit/}).click();
   await expect(page.locator('#price-check')).toBeFocused();
   await expect(page.locator('#price-title')).toBeInViewport();
   const proof = page.locator('[data-proof]');
   const decision = proof.locator('[data-verdict]');
-  await expect(proof).toContainText('Fictional demo');
+  await expect(proof).toContainText('Typefully audit');
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await proof.getByRole('button',{name:'2. Direct query'}).click();
-  await expect(proof.locator('[data-fee]')).toHaveText('$120');
+  await proof.getByRole('button',{name:'2. Direct question'}).click();
+  await expect(proof.locator('[data-fee]')).toHaveText('$8.25');
   await expect(decision).toHaveAttribute('data-verdict','match');
   await proof.getByRole('button',{name:'3. Official conflict'}).click();
   await expect(decision).toHaveAttribute('data-verdict','hold');
   await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
-  await proof.getByRole('button',{name:'1. Budget query'}).click();
+  await proof.getByRole('button',{name:'1. Recommendation'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await page.getByRole('link', { name:'Root-cause & eval design' }).click();
-  await expect(page.locator('#release')).toContainText('zero marginal inference cost');
-  await expect(page.locator('#evaluation')).toContainText('16-answer exploratory run');
+  await page.getByRole('link', { name:'Read the case study' }).click();
+  await expect(page.locator('#release')).toContainText('no inference cost');
+  await expect(page.locator('#evaluation')).toContainText('16 answers for one brand');
   await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
   await page.getByRole('link',{name:'Try YUYE'}).click();
   await expect(page).toHaveURL(/work\/yuye\/$/);
@@ -109,7 +109,7 @@ test.describe('without scripting', () => {
   test.use({javaScriptEnabled:false});
   test('answers and reasons remain available without inactive controls',async ({page}) => {
     await page.goto('/work/ai-price-check/');
-    await expect(page.locator('.verdict')).toContainText('Stale source page');
+    await expect(page.locator('.verdict')).toContainText('Old price traced');
     await expect(page.locator('.prompt-picker')).toBeHidden();
     await page.goto('/work/yuye/');
     await expect(page.locator('.entry small')).toBeVisible();

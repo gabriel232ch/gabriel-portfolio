@@ -8,6 +8,7 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
     <div><p class="eyebrow">01 / Product design</p><h2>Low-friction entry <em>with visual feedback</em></h2></div>
     <div>
       <p>Manual expense tracking is tedious to sustain, and cluttered dashboards create friction before the first entry. In December 2026 I rebuilt YUYE around an Italian coastal gallery theme, one-sentence postcard drafts, monthly net-spending readouts, and daily spending rhythm charts so logging stays effortless.</p>
+      <p>Some of my six early testers found the full version cluttered. I cut theirs down to one-sentence entry, with only the amount and category required.</p>
       <dl class="comparison">
         <div><dt>ChatGPT MCP capture</dt><dd>Send a sentence or bank-card charge screenshot to ChatGPT. If a merchant name is unclear, it asks one quick question, builds a draft via an independent MCP server, and saves on confirmation.</dd></div>
         <div><dt>Web postcard entry</dt><dd>One-sentence natural-language entry builds an editable postcard draft directly in the browser, paired with budget progress and daily spending charts.</dd></div>
@@ -18,7 +19,8 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
     <div><p class="eyebrow">02 / Accounting rules &amp; MCP</p><h2>Accurate budgets <em>without manual cleanup</em></h2></div>
     <div>
       <p>Multi-currency accounts, internal transfers, and prepaid passes often distort personal budgets. Moving $50 into savings updates two account balances while adding $0 to spending. Topping up a transit or gym pass shifts cash into a prepaid balance, with expense recognized upon use. Native-currency accounts avoid silent exchange-rate drift.</p>
-      <p>Every MCP write previews its exact budget impact before saving. Idempotency keys prevent network retries from duplicating entries, while two separately confirmed drafts remain distinct.</p>
+      <p>Every MCP write previews its exact budget impact before saving. Idempotency keys prevent network retries from duplicating entries, while two separately confirmed drafts remain distinct. In a local test, four simultaneous submissions of one entry saved once.</p>
+      <p>Local rules handle routine entries, so YUYE still works when AI is unavailable. ChatGPT can write to the ledger only after the user confirms.</p>
       <p class="method-note">The interactive postcard at the top runs locally in the browser with sample data and resets on reload.</p>
     </div>
   </section>
