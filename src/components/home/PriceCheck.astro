@@ -1,28 +1,28 @@
 ---
 import Icon from './Icon.astro';
-import { pricePage, scenarios, reviewPrice } from '../../lib/price-review';
+import { currentPrice, scenarios, reviewPrice } from '../../lib/price-review';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
 const initial = scenarios[0];
-const finding = reviewPrice(initial.fee, pricePage, initial.help);
+const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
 ---
 <article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
   <div class="price-copy">
-    <p class="eyebrow">AI Price Check</p>
+    <p class="eyebrow">FactVane</p>
     <Title id="price-title">Ask differently.<br/><em>Different AI price.</em></Title>
-    <p class="case-dek">Direct price queries often pass, while open buyer queries cite outdated fees. This tool breaks down Bad Case root causes across stale sources, crawl gaps, and source conflicts, pausing for human review at the boundary.</p>
-    <p class="try-it">Switch the three scenarios to see root-cause attribution and the human review gate.</p>
-    {!standalone && (
-      <div class="price-links">
-        <a class="read" href="/work/ai-price-check/#release">Root-cause &amp; eval design <Icon name="out"/></a>
-        <a class="read" href="/work/ai-price-check/#outreach">Pre-launch QA &amp; validation <Icon name="out"/></a>
-      </div>
-    )}
+    <p class="case-dek">FactVane finds where AI tools misquote SaaS prices, traces the sources, and delivers the fixes. In our Typefully audit, all four tools got the price right when asked directly. Two quoted an old one when recommending tools.</p>
+    <p class="try-it">Switch between three findings from the public Typefully report.</p>
+    <div class="price-links">
+      <a class="read" href="https://factvane.app/" target="_blank" rel="noreferrer">Visit factvane.app <Icon name="out"/></a>
+      {standalone
+        ? <a class="read" href="https://factvane.app/sample/" target="_blank" rel="noreferrer">Open the Typefully report <Icon name="out"/></a>
+        : <a class="read" href="/work/ai-price-check/#release">Read the case study <Icon name="right"/></a>}
+    </div>
   </div>
   <div class="price-lab" data-home-motion>
     <div class="proof-sheet" data-proof data-verdict-tone={finding.kind}>
-      <div class="sheet-meta"><span>Fact-drift check</span><span>Fictional demo</span></div>
-      <div hidden class="prompt-picker" role="group" aria-label="Choose a diagnostic scenario">
+      <div class="sheet-meta"><span>Typefully audit</span><span>Nov 30, 2026</span></div>
+      <div hidden class="prompt-picker" role="group" aria-label="Choose a finding">
         {scenarios.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.tab}</button>)}
       </div>
 
@@ -33,84 +33,84 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
         </div>
         <p class="diag-question" data-question>{initial.prompt}</p>
         <div class="diag-quote-box" data-tone={finding.kind}>
-          <p class="model-quote"><span data-reply>{initial.reply}</span> <strong data-fee>${initial.fee}</strong><span class="per-yr">/yr</span></p>
-          <small class="diag-cite">Source cited: <span data-citation>{initial.citation}</span></small>
+          <p class="model-quote"><span data-reply>{initial.reply}</span> <strong data-fee>{initial.quoted}</strong><span class="per-yr">/mo</span></p>
+          <small class="diag-cite">Sources cited: <span data-citation>{initial.citation}</span></small>
         </div>
       </div>
 
       <div class="diag-step diag-step--truth">
         <div class="diag-row-head">
           <span class="diag-kicker">02 · Official pages checked</span>
-          <span class="diag-sync" data-sync data-tone={finding.kind}>Both pages agree · AI is stale</span>
+          <span class="diag-sync" data-sync data-tone={finding.kind}>AI is quoting a retired price.</span>
         </div>
         <dl class="proof-sources">
           <div class="source-card">
             <dt>Pricing page</dt>
-            <dd>${pricePage}<small>/yr</small></dd>
+            <dd>${currentPrice}<small>/mo</small></dd>
           </div>
           <div class="source-card" data-help-card data-conflict="false">
-            <dt>Help center</dt>
-            <dd data-help>${initial.help}<small>/yr</small></dd>
+            <dt data-help-label>Billed yearly</dt>
+            <dd data-help>$99<small>/yr</small></dd>
           </div>
         </dl>
       </div>
 
       <div class="verdict" aria-live="polite" aria-atomic="true" data-verdict={finding.kind}>
-        <span class="diag-kicker">03 · Deterministic gate</span>
+        <span class="diag-kicker">03 · Finding</span>
         <strong>{finding.label}</strong>
         <p>{finding.action}</p>
       </div>
     </div>
-    <noscript>When asked for a budget recommendation, AI cites an outdated $84/yr launch post while both official pages list $120/yr. When the two official pages disagree, the gate pauses for human confirmation.</noscript>
+    <noscript>Asked to recommend a scheduler, Claude quoted Typefully at about $12.50 a month. The current price was $99 a year, or $8.25 a month.</noscript>
   </div>
   {!standalone && <div class="price-end"><a href="#yuye">Next demo · YUYE <Icon name="down"/></a></div>}
 </article>
 <script>
-  import { pricePage, scenarios, reviewPrice } from '../../lib/price-review';
+  import { currentPrice, scenarios, reviewPrice } from '../../lib/price-review';
   const zh = document.documentElement.lang === 'zh-CN';
   const zhScenarios = [
     {
-      tab: '① 按预算推荐',
-      prompt: '「年预算 $100 以内，推荐哪款修图软件？」',
-      reply: '推荐 Pico Plum，年费',
-      citation: '2024 年旧公告',
-      badge: '旧价偏差 −$36',
-      sync: '官网两页一致，AI 引用了旧价',
+      tab: '① 请 AI 推荐',
+      prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
+      reply: 'Claude：Typefully，约',
+      citation: '第三方测评汇总',
+      badge: '每月多报 $4.25',
+      sync: 'AI 引用了已停用的旧价',
     },
     {
       tab: '② 直接问价',
-      prompt: '「Pico Plum 每年多少钱？」',
-      reply: 'Pico Plum 年费',
-      citation: '2026 年定价页',
+      prompt: '「Typefully 2026 年怎么收费？」',
+      reply: 'Gemini：每年 $99，约合',
+      citation: 'typefully.com 等 4 个网站',
       badge: '与官网一致',
-      sync: '官网两页与 AI 回答一致',
+      sync: 'AI 回答与官网现价一致',
     },
     {
-      tab: '③ 官方口径冲突',
-      prompt: '「Pico Plum 每年多少钱？」',
-      reply: 'Pico Plum 年费',
-      citation: '2026 年定价页',
-      badge: '口径冲突，暂缓结论',
-      sync: '定价页与帮助中心报价不一致',
+      tab: '③ 官网前后矛盾',
+      prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
+      reply: 'Gemini：Typefully，约',
+      citation: '第三方测评汇总',
+      badge: '官网两页不一致',
+      sync: '定价页与官网旧博客报价不同',
     },
   ];
   const enSync = [
-    'Both official pages agree. AI cites an older price.',
-    'Official pages and AI answer match.',
-    'Pricing page and Help center disagree.',
+    'AI is quoting a retired price.',
+    'The AI answer matches the current price.',
+    'The pricing page and an old blog post disagree.',
   ];
   const zhFindings = {
     stale: {
-      label: '信源过时，已定位来源页',
-      action: '现价 $120/年 已超预算。先更新 2024 年旧公告，再复测。',
+      label: '已查到旧价的来源',
+      action: '第三方测评仍写着 $12.50。报告附有可直接发给对方的更正说明。',
     },
     match: {
-      label: '直接问价准确',
-      action: '两页一致。切回「① 按预算推荐」，看买家选型时的回答。',
+      label: '直接问价，回答准确',
+      action: '4 个 AI 平台都答对了。切回「① 请 AI 推荐」，看看换个问法的结果。',
     },
     hold: {
-      label: '暂停自动结论，交人工确认',
-      action: '定价页 $120/年 与帮助中心 $84/年 冲突，交由人工核对。',
+      label: '由人工确认现价',
+      action: 'Typefully 一篇旧博客仍写着 $12.50。确认现价后，用修改文件更正该页。',
     },
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
@@ -121,9 +121,9 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
   function refresh() {
     const s = scenarios[selected];
     const loc = zh ? zhScenarios[selected] : s;
-    const decision = reviewPrice(s.fee, pricePage, s.help);
+    const decision = reviewPrice(s.fee, currentPrice, s.secondPage);
     const message = zh ? zhFindings[decision.kind] : decision;
-    const conflict = s.help !== pricePage;
+    const conflict = s.secondPage !== null;
 
     sheet.dataset.verdictTone = decision.kind;
     buttons.forEach((el, i) => {
@@ -132,7 +132,7 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
     });
     find('[data-question]').textContent = loc.prompt;
     find('[data-reply]').textContent = loc.reply;
-    find('[data-fee]').textContent = '$' + s.fee;
+    find('[data-fee]').textContent = s.quoted;
     find('[data-citation]').textContent = loc.citation;
 
     const badge = find('[data-badge]');
@@ -146,7 +146,12 @@ const finding = reviewPrice(initial.fee, pricePage, initial.help);
 
     const helpCard = find('[data-help-card]');
     helpCard.dataset.conflict = String(conflict);
-    find('[data-help]').innerHTML = '$' + s.help + '<small>' + (zh ? '/年' : '/yr') + '</small>';
+    find('[data-help-label]').textContent = conflict
+      ? (zh ? '官网旧博客' : 'Old blog post')
+      : (zh ? '按年付费' : 'Billed yearly');
+    find('[data-help]').innerHTML = conflict
+      ? '$12.50<small>' + (zh ? '/月' : '/mo') + '</small>'
+      : '$99<small>' + (zh ? '/年' : '/yr') + '</small>';
 
     const verdict = find('.verdict');
     verdict.dataset.verdict = decision.kind;
