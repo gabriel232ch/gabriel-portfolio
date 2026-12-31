@@ -10,7 +10,7 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
       <p>Manual expense tracking is tedious to sustain, and cluttered dashboards create friction before the first entry. In December 2026 I rebuilt YUYE around an Italian coastal gallery theme, one-sentence postcard drafts, monthly net-spending readouts, and daily spending rhythm charts so logging stays effortless.</p>
       <p>Some of my six early testers found the full version cluttered. I cut theirs down to one-sentence entry, with only the amount and category required.</p>
       <dl class="comparison">
-        <div><dt>ChatGPT MCP capture</dt><dd>Send a sentence or bank-card charge screenshot to ChatGPT. If a merchant name is unclear, it asks one quick question, builds a draft via an independent MCP server, and saves on confirmation.</dd></div>
+        <div><dt>Any AI that supports MCP</dt><dd>YUYE runs its own MCP server, so it isn’t tied to one model. Send your AI a sentence or a bank-card charge screenshot. If the merchant is unclear, it asks one quick question, prepares a draft, and saves it once you confirm. You can also ask about monthly spending and remaining budget.</dd></div>
         <div><dt>Web postcard entry</dt><dd>One-sentence natural-language entry builds an editable postcard draft directly in the browser, paired with budget progress and daily spending charts.</dd></div>
       </dl>
     </div>
@@ -20,14 +20,14 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
     <div>
       <p>Multi-currency accounts, internal transfers, and prepaid passes often distort personal budgets. Moving $50 into savings updates two account balances while adding $0 to spending. Topping up a transit or gym pass shifts cash into a prepaid balance, with expense recognized upon use. Native-currency accounts avoid silent exchange-rate drift.</p>
       <p>Every MCP write previews its exact budget impact before saving. Idempotency keys prevent network retries from duplicating entries, while two separately confirmed drafts remain distinct. In a local test, four simultaneous submissions of one entry saved once.</p>
-      <p>Local rules handle routine entries, so YUYE still works when AI is unavailable. ChatGPT can write to the ledger only after the user confirms.</p>
+      <p>Local rules handle routine entries, so YUYE still works when AI is unavailable. A connected AI can write to the ledger only after the user confirms.</p>
       <p class="method-note">The interactive postcard at the top runs locally in the browser with sample data and resets on reload.</p>
     </div>
   </section>
   <section id="handoff">
     <div><p class="eyebrow">03 / Production setup</p><h2>Built and maintained <em>for daily use</em></h2></div>
     <div>
-      <p>YUYE runs on Cloudflare Pages and D1 with isolated staging and production databases, single-owner WebAuthn Passkey authentication, an independently deployed ChatGPT MCP server (v1.3+), and 120+ automated tests covering accounting rules, authentication, and MCP actions.</p>
+      <p>YUYE runs on Cloudflare Pages and D1 with isolated staging and production databases, single-owner WebAuthn Passkey authentication, an independently deployed MCP server (v1.3+), and 120+ automated tests covering accounting rules, authentication, and MCP actions.</p>
     </div>
   </section>
 </ProductCase>

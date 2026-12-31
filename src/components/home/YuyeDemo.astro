@@ -8,7 +8,7 @@ const samples = [
   {
     input: chinese ? ['买了一杯', '咖啡', '花了 ', '¥28', '。'] : ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
     kind: 'Coffee', detail: 'Food & drink', amount: chinese ? '¥28.00' : '€3.50',
-    before: chinese ? '一句话自动解析金额与分类，确认即入账' : 'Parsed automatically · Confirm to save',
+    before: chinese ? '金额和分类都填好了，确认就能入账' : 'Parsed automatically · Confirm to save',
     after: chinese ? '已入账 · 本月支出 +¥28.00' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: chinese ? '+¥28.00' : '+€3.50',
     art: '/work/yuye/vignette-coffee.webp',
@@ -17,7 +17,7 @@ const samples = [
   {
     input: chinese ? ['给', '交通卡', '充了 ', '¥100', '。'] : ['Topped up ', 'transit pass', ' for ', '€30', '.'],
     kind: 'Prepaid', detail: 'Cash → Transit pass', amount: chinese ? '¥100.00' : '€30.00',
-    before: chinese ? '识别为预付充值：转入卡余额，本月支出 ¥0.00' : 'Prepaid top-up · Moves to pass balance, €0.00 spent',
+    before: chinese ? '这是预付充值：钱转进了卡里，本月支出 ¥0.00' : 'Prepaid top-up · Moves to pass balance, €0.00 spent',
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Prepaid', result: chinese ? '¥0.00' : '€0.00',
     art: '/work/yuye/vignette-transit.webp',
@@ -26,7 +26,7 @@ const samples = [
   {
     input: chinese ? ['把', '¥500', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
     kind: 'Transfer', detail: 'Checking → Savings', amount: chinese ? '¥500.00' : '$50.00',
-    before: chinese ? '识别为内部转账：只动余额，不计入支出' : 'Internal transfer · Updates balances, $0.00 spent',
+    before: chinese ? '这是自己账户之间转钱，不计入支出' : 'Internal transfer · Updates balances, $0.00 spent',
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: chinese ? '¥0.00' : '$0.00',
     art: '/work/yuye/vignette-transfer.webp',
@@ -38,7 +38,7 @@ const samples = [
   <div class="frame">
     <p class="eyebrow">{chinese ? '余页 YUYE' : 'YUYE'}</p>
     <Title id="product-title">AI ledger,<br/><em>your financial steward.</em></Title>
-    <p class="case-dek">Manual tracking is tedious to sustain, while multi-currency accounts, prepaid passes, and transfers distort budgets. YUYE combines one-sentence natural-language entry, receipt screenshots via ChatGPT MCP, and daily spending charts, automatically separating spending from prepaid top-ups and transfers.</p>
+    <p class="case-dek">Most people give up on expense tracking because every entry is a chore. YUYE connects through MCP to whichever AI you already use. Tell it what you spent or send a screenshot, check the draft, and confirm. When you want to know how much you spent this month or what’s left in the budget, just ask.</p>
 
     <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
       <div class="ticket yuye-postcard" data-samples={JSON.stringify(samples)}>
@@ -179,7 +179,7 @@ const samples = [
     write('.impact b', sample.result);
     write('[data-state]', confirmed ? sample.after : sample.before);
     write('[data-demo-label]', zh
-      ? (confirmed ? (expense ? '再试试转账' : '再记一笔') : '收入这页账单')
+      ? (confirmed ? (expense ? '再试试转账' : '再记一笔') : '记下这一笔')
       : confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm sample');
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     if (!reduce.matches) {
@@ -195,7 +195,7 @@ const samples = [
 
   button.hidden = picker.hidden = false;
   category.addEventListener('change', () => {
-    write('[data-state]', (zh ? '已更新草稿 · ' : 'Draft updated · ') + category.selectedOptions[0].text);
+    write('[data-state]', (zh ? '草稿已更新 · ' : 'Draft updated · ') + category.selectedOptions[0].text);
     write('.entry small', category.selectedOptions[0].text);
   });
   categoryField.hidden = false;

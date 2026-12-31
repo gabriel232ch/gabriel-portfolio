@@ -97,7 +97,7 @@ export const HOME_STATE = {
       {
         name: 'YUYE (Personal Finance App)',
         detail:
-          'Private multi-currency ledger, dynamic monthly budget envelopes, and prepaid-entitlement tracker on Cloudflare Pages + D1, with a ChatGPT MCP server supporting preview-and-confirm write operations.',
+          'Private multi-currency ledger, dynamic monthly budget envelopes, and prepaid-entitlement tracker on Cloudflare Pages + D1, with an MCP server supporting preview-and-confirm write operations.',
         href: null,
       },
       {
