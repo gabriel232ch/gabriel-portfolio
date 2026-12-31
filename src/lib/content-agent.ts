@@ -489,7 +489,7 @@ export function buildFinalHtml(
   return [
     `<article class="brand-release" data-skill="${skill.id}-${skill.version}">`,
     `  <figure class="brand-hero" data-fixed-asset="${assetId}">`,
-    `    <img src="/assets/brand/${assetId}.webp" alt="${caption}" />`,
+    `    <img src="https://gabrielchen.me/assets/brand/${assetId}.webp" alt="${caption}" />`,
     `    <figcaption>${tag} · ${caption}</figcaption>`,
     `  </figure>`,
     `  <header>`,
