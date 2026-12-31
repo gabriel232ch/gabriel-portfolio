@@ -10,6 +10,7 @@ import {
   evaluateDraft,
   getSkill,
 } from '../../src/lib/content-agent';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 describe('Enterprise Content Agent multi-agent orchestration & cost-routing guardrails', () => {
   it('passes directly on flagship GPT-6.3 Astra while catching bare violations on low-cost DeepSeek-V4.1-Flash', () => {
@@ -65,6 +66,7 @@ describe('Enterprise Content Agent multi-agent orchestration & cost-routing guar
 
   it('contains zero real employer names, quant competitors, or L3 commercial identifiers', () => {
     const serialized = JSON.stringify({ MODELS, SKILLS, BRAND_QA_ITEMS, MONITOR_PROPOSALS });
-    expect(serialized).not.toMatch(/JoinQuant|聚宽|幻方|九坤|明汯|灵均|notion\.com|gabriel-finance/i);
+    expect(findPrivateTerms(serialized)).toEqual([]);
+    expect(serialized).not.toMatch(/幻方|九坤|明汯|灵均|notion\.com|gabriel-finance/i);
   });
 });

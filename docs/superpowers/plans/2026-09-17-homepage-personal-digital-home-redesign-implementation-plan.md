@@ -19,7 +19,7 @@
 - Remove reader-facing taxonomy that no longer belongs in the design: `RESEARCH / SYSTEMS / NOTES`, `VISUAL / MARKET`, `SYSTEM / ANALYTICS`, `STRATEGY / COMPARATIVE`, `CURRENT SNAPSHOT`, `PRIMARY THREAD / CURRENT ATTENTION`, `PRICE / HISTORY / PERFORMANCE`, `CLOSING / SOURCES`, folio numbering, and project-index language.
 - Preserve the exact Hero sentence: `I like following questions until they become clearer — and building things that help me think better.`
 - Preserve the exact canonical project titles from the spec.
-- Do not publicly name JoinQuant as the source of the employer-brand inquiry in this release.
+- Do not publicly name [employer] as the source of the employer-brand inquiry in this release.
 - Do not publish employee names, interview transcripts, mentor comments, candidate feedback, internal recruiting metrics, internal EVP/slogan exploration, or internal meeting/process details.
 - Do not imply that smaller companies are categorically better or that all strong candidates prefer them.
 - Do not imply that three GitHub SQL practice repositories represent Gabriel's complete SQL learning history.
@@ -162,8 +162,8 @@ describe('Home content contract', () => {
   it('keeps the active-employer inquiry anonymized', () => {
     const publicCopy = JSON.stringify(HOME_STATE.projects.smallerCompanies);
     expect(publicCopy).toContain('a quantitative investment firm');
-    expect(publicCopy).not.toContain('JoinQuant');
-    expect(publicCopy).not.toContain('聚宽');
+    expect(publicCopy).not.toContain('[employer]');
+    expect(publicCopy).not.toContain('[employer]');
   });
 
   it('exposes four human Now items and no required photo', () => {
@@ -1055,8 +1055,8 @@ test('smaller-company chapter stays open-ended and protects current-employer det
     'href',
     '/work/why-some-people-choose-smaller-companies/',
   );
-  await expect(inquiry).not.toContainText('JoinQuant');
-  await expect(inquiry).not.toContainText('聚宽');
+  await expect(inquiry).not.toContainText('[employer]');
+  await expect(inquiry).not.toContainText('[employer]');
   await expect(inquiry.locator('[data-competitive-mechanism]')).toHaveCount(0);
 });
 ```
@@ -1196,8 +1196,8 @@ test('Olist and smaller-company CTAs resolve to local expansion pages', async ({
   })).toBeVisible();
   await expect(page.getByText('Current research')).toBeVisible();
   await expect(page.getByText('I’m still trying to understand this.')).toBeVisible();
-  await expect(page.locator('body')).not.toContainText('JoinQuant');
-  await expect(page.locator('body')).not.toContainText('聚宽');
+  await expect(page.locator('body')).not.toContainText('[employer]');
+  await expect(page.locator('body')).not.toContainText('[employer]');
 });
 ```
 
@@ -1326,7 +1326,7 @@ test('Now shows a life in progress and the page ends warmly', async ({ page }) =
   await expect(now).toContainText('Why do some people choose smaller companies?');
   await expect(now.locator('[data-personal-snapshot]')).toHaveCount(0);
   await expect(now).not.toContainText('PRIMARY THREAD / CURRENT ATTENTION');
-  await expect(now).not.toContainText('Employer Brand / GEO at JoinQuant');
+  await expect(now).not.toContainText('Employer Brand / GEO at [employer]');
 
   const closing = page.locator('[data-home-closing]');
   await expect(closing).toContainText('I’ll keep adding things here as I go.');
@@ -1814,7 +1814,7 @@ Do not claim completion if any stage fails.
 Run:
 
 ```bash
-rg -n "RESEARCH / SYSTEMS / NOTES|VISUAL / MARKET|SYSTEM / ANALYTICS|STRATEGY / COMPARATIVE|PRIMARY THREAD / CURRENT ATTENTION|CLOSING / SOURCES|CHANEL PREMIUMIZATION STRATEGY|JoinQuant|聚宽|Scene 1|cinematic chapter|capability progression|living snapshot" src/pages/index.astro src/components/home src/data/home.ts
+rg -n "RESEARCH / SYSTEMS / NOTES|VISUAL / MARKET|SYSTEM / ANALYTICS|STRATEGY / COMPARATIVE|PRIMARY THREAD / CURRENT ATTENTION|CLOSING / SOURCES|CHANEL PREMIUMIZATION STRATEGY|[employer]|[employer]|Scene 1|cinematic chapter|capability progression|living snapshot" src/pages/index.astro src/components/home src/data/home.ts
 ```
 
 Expected: no matches in rendered-home source, except internal code comments if they are not user-visible. Prefer removing even unnecessary internal comments from render components so the result is unambiguous.

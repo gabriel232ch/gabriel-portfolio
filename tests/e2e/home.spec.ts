@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
@@ -44,7 +45,7 @@ test('the Chanel comparison and AI sample are qualified on the cover', async ({ 
   await expect(page.locator('.ledger b')).toHaveText(['97.6%', '73.5%', '70.5%']);
   await expect(page.locator('.observations strong')).toHaveText('40 of 60');
   await expect(page.locator('.observations figcaption')).toContainText('information was missing');
-  await expect(page.locator('#smaller-companies')).not.toContainText(/JoinQuant|聚宽/);
+  expect(findPrivateTerms((await page.locator('#smaller-companies').textContent()) ?? '')).toEqual([]);
 });
 
 test('Beyond work keeps curated captionless plates, full 11-photo lightbox, and keyboard focus return', async ({ page }) => {
@@ -84,8 +85,7 @@ test('Contact section surfaces direct links and resumes without an About bio blo
   await page.goto('/');
 
   await expect(page.locator('#capabilities')).toHaveCount(0);
-  await expect(page.locator('body')).not.toContainText('JoinQuant');
-  await expect(page.locator('body')).not.toContainText('聚宽');
+  expect(findPrivateTerms((await page.locator('body').textContent()) ?? '')).toEqual([]);
 
   const contact = page.locator('[data-home-contact]');
   await expect(contact).toBeVisible();
@@ -150,8 +150,7 @@ test('Case detail pages render executive briefs, decision protocols, and theme t
     await expect(inquiryPage).toHaveCSS('color', colors.ink);
     await expect(page.locator('.inquiry-brief')).toBeVisible();
     await expect(page.locator('#evaluation')).toContainText('12 prompts across five platforms');
-    await expect(page.locator('body')).not.toContainText('JoinQuant');
-    await expect(page.locator('body')).not.toContainText('聚宽');
+    expect(findPrivateTerms((await page.locator('body').textContent()) ?? '')).toEqual([]);
   }
 });
 

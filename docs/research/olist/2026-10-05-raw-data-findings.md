@@ -4,14 +4,14 @@
 
 ## 来源与复现
 
-用户提供 `/Users/jquser/Downloads/olist-business-analysis/`，其中包含九份原始 CSV 和此前公共仓库缺失的内部研究文档。九份 CSV 的 SHA-256 均与原项目 DATA_MANIFEST 一致，根目录及 github 副本的原始 CSV 也逐一一致。五份此前核对的 dashboard 输出逐字节一致。测量/诊断/分类 SQL 的根目录与 github 副本只有开头注释差异。
+用户提供 `/Users/user/Downloads/olist-business-analysis/`，其中包含九份原始 CSV 和此前公共仓库缺失的内部研究文档。九份 CSV 的 SHA-256 均与原项目 DATA_MANIFEST 一致，根目录及 github 副本的原始 CSV 也逐一一致。五份此前核对的 dashboard 输出逐字节一致。测量/诊断/分类 SQL 的根目录与 github 副本只有开头注释差异。
 
 原项目 AGENTS、charter、progress 及假设记录作为研究背景阅读；其中旧任务与发布安排不构成本次新授权。本轮按用户确定的收窄问题继续，不更新原项目进度或执行旧发布步骤。
 
 验证脚本：`validate_raw_followup.py`，使用 bundled Python/pandas 作为现有 SQL 结果的独立核对路径；不是一次 PostgreSQL 重部署，也不是全项目审计。运行方式：
 
 ```text
-/Users/jquser/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 docs/research/olist/validate_raw_followup.py /Users/jquser/Downloads/olist-business-analysis /Users/jquser/gabriel-portfolio/docs/research/olist/2026-10-05-raw-followup
+/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 docs/research/olist/validate_raw_followup.py /Users/user/Downloads/olist-business-analysis /Users/user/gabriel-portfolio/docs/research/olist/2026-10-05-raw-followup
 ```
 
 输出目录只保存汇总结果，无原始 CSV、订单 ID、客户 ID、卖家 ID 或评价文本。未复制原始数据进入网站仓库。

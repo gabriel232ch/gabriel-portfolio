@@ -103,4 +103,4 @@ Chanel 已获认可并发布到 gabrielchen.me，PR #4 已合并（main 合并�
 
 ## 新对话可直接使用的提示
 
-请先读取 /Users/jquser/gabriel-portfolio/docs/research/olist/2026-10-04-logic-assessment-and-handoff.md，继续评估和讨论 Olist 的研究逻辑。先核对原研究，不直接改页面或发布。沿用“确认现象 → 定位变化 → 评价解释 → 有限建议 → 未解问题”的原则；保护真实个人缘起，不把算术分解、观测关联或规则分类写成因果效果。Chanel 已发布并认可，保持不动。Olist 具体结构与补研究建议仍待讨论确认；英文发布前使用 humanize-ai 和 writing-analyst-prose。
+请先读取 /Users/user/gabriel-portfolio/docs/research/olist/2026-10-04-logic-assessment-and-handoff.md，继续评估和讨论 Olist 的研究逻辑。先核对原研究，不直接改页面或发布。沿用“确认现象 → 定位变化 → 评价解释 → 有限建议 → 未解问题”的原则；保护真实个人缘起，不把算术分解、观测关联或规则分类写成因果效果。Chanel 已发布并认可，保持不动。Olist 具体结构与补研究建议仍待讨论确认；英文发布前使用 humanize-ai 和 writing-analyst-prose。

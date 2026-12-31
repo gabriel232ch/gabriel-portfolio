@@ -27,4 +27,4 @@ The route test was added before the routes existed. Its first executable run fai
 
 ## Scope review
 
-Implementation changes are limited to the two requested route files and the route-resolution additions in `tests/e2e/home.spec.ts`. The only additional artifact is this task report. `git diff --check` is clean, and a focused privacy scan found no `JoinQuant`, `聚宽`, or private-process terms in either new route.
+Implementation changes are limited to the two requested route files and the route-resolution additions in `tests/e2e/home.spec.ts`. The only additional artifact is this task report. `git diff --check` is clean, and a focused privacy scan found no `[employer]`, `[employer]`, or private-process terms in either new route.

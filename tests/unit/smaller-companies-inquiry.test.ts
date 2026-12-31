@@ -3,6 +3,7 @@ import {
   PUBLIC_RESEARCH_ARCHIVE_URL,
   SMALLER_COMPANIES_INQUIRY,
 } from '../../src/data/smaller-companies-inquiry';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 describe('smaller-companies inquiry public content', () => {
   it('preserves the public inquiry title and points to the published archive', () => {
@@ -116,7 +117,8 @@ describe('smaller-companies inquiry public content', () => {
     const publicFindings = JSON.stringify(findings);
     expect(publicFindings).not.toMatch(/\b(?:caused|causes|proved|proves)\b|therefore AI will/i);
     expect(publicFindings).not.toMatch(/\/(?:Users|private|tmp)\/|[A-Z]:\\/i);
-    expect(publicFindings).not.toMatch(/JoinQuant|聚宽|employer[-_ ]?id/i);
+    expect(findPrivateTerms(publicFindings)).toEqual([]);
+    expect(publicFindings).not.toMatch(/employer[-_ ]?id/i);
     expect(evaluation?.body.join(' ').toLowerCase()).toContain('12 prompts');
     expect(evaluation?.body.join(' ').toLowerCase()).toContain('five platforms');
     expect(evaluation?.body.join(' ').toLowerCase()).toContain(
@@ -129,9 +131,8 @@ describe('smaller-companies inquiry public content', () => {
   it('keeps employer identity and private project assets out of public content', () => {
     const publicContent = JSON.stringify(SMALLER_COMPANIES_INQUIRY);
 
+    expect(findPrivateTerms(publicContent)).toEqual([]);
     for (const forbidden of [
-      'JoinQuant',
-      '聚宽',
       'Brand Master',
       'internal skill',
       'Golden Sample article text',

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 test('the first CTA leads to an interactive review with independent source conflicts', async ({ page }) => {
   await page.goto('/');
@@ -101,7 +102,8 @@ test('all three standalone cases keep readable decisions at phone and desktop wi
       await page.setViewportSize({width,height:850});
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
     }
-    await expect(page.locator('body')).not.toContainText(/JoinQuant|聚宽|notion\.com|gabriel-finance/i);
+    expect(findPrivateTerms(await page.locator('body').innerText())).toEqual([]);
+    await expect(page.locator('body')).not.toContainText(/notion\.com|gabriel-finance/i);
   }
 });
 

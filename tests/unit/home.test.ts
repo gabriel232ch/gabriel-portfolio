@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HOME_STATE, HOME_WORK_SLUGS } from '../../src/data/home';
 import { LUXURY_FLAGSHIP } from '../../src/data/luxury';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 describe('Home content contract', () => {
   it('keeps the research project order', () => {
@@ -34,8 +35,7 @@ describe('Home content contract', () => {
   it('keeps the active-employer inquiry and experience ledger anonymized', () => {
     const publicCopy = JSON.stringify(HOME_STATE);
     expect(publicCopy).toMatch(/a quantitative investment firm/i);
-    expect(publicCopy).not.toContain('JoinQuant');
-    expect(publicCopy).not.toContain('聚宽');
+    expect(findPrivateTerms(publicCopy)).toEqual([]);
     expect(publicCopy).not.toMatch(/1[3-9]\d{9}/);
     expect(publicCopy).not.toContain('gabriel-finance');
   });

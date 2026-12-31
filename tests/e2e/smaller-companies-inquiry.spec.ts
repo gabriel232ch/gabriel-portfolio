@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 const route = '/work/why-some-people-choose-smaller-companies/';
 const archiveRoot =
@@ -17,8 +18,6 @@ function redactionPatterns(): RegExp[] {
       : [];
 
   return [
-    /JoinQuant/i,
-    /聚宽/,
     /Brand Master/i,
     /internal skill/i,
     /Golden Sample article text/i,
@@ -148,6 +147,7 @@ test('keeps private employer material out of rendered page text', async ({ page 
   await page.goto(route);
 
   const publicText = (await page.locator('body').innerText()).normalize('NFC');
+  expect(findPrivateTerms(publicText)).toEqual([]);
   for (const pattern of redactionPatterns()) {
     expect(pattern.test(publicText), 'page text must pass the local privacy scan').toBe(false);
   }

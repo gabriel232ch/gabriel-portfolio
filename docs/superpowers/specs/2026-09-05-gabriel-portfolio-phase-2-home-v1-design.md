@@ -121,7 +121,7 @@ It provides identity and visual weight but must not consume the entire viewport 
 
 Current Phase is the second-most important Hero element.
 
-It represents a longer-lived personal or creative phase rather than a narrow employer label. JoinQuant/GEO belongs in `Now`, not as a permanent Hero identity.
+It represents a longer-lived personal or creative phase rather than a narrow employer label. [employer]/GEO belongs in `Now`, not as a permanent Hero identity.
 
 The Phase presentation may use the existing `PH.xx` vocabulary when a real phase coordinate exists. The accompanying copy should describe the current direction in natural language and remain durable enough not to expire whenever a job or individual task changes.
 
@@ -298,7 +298,7 @@ Role: **Argument / Strategy**
 
 Canonical source material is the approved private repository `gabriel232ch/small-high-impact-companies`, an independent comparative business-analysis archive. Its README explicitly limits the work to external cross-company analysis and excludes application to a specific employer, employer-brand positioning, internal interview validation, candidate/recruiting research for a specific company, and GEO distribution strategy.
 
-The Home must use the archive's real research materials and preserve those evidence boundaries. It must not present the archive as a JoinQuant-specific benchmark report, create decorative market numbers, or imply employer-specific conclusions that the source does not contain.
+The Home must use the archive's real research materials and preserve those evidence boundaries. It must not present the archive as a [employer]-specific benchmark report, create decorative market numbers, or imply employer-specific conclusions that the source does not contain.
 
 The current Home entry is grounded in the archive's research design, source registry, six longitudinal deep dives, two counterexamples, five strategic/talent archetypes, and final conclusion. The strongest supported conclusion is that smallness is not itself an advantage; disproportionate impact depends on a viable position, a leverage mechanism, organizational alignment, mission-critical talent fit, and credible visible output.
 
@@ -397,7 +397,7 @@ It is not a task manager, changelog, or fourth case study. It should feel more p
 
 Primary:
 
-- **Employer Brand / GEO at JoinQuant**
+- **Employer Brand / GEO at [employer]**
 
 Side threads:
 

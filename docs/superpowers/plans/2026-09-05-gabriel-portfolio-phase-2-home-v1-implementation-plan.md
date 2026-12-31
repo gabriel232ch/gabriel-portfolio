@@ -108,7 +108,7 @@ README.md
 06_outputs/project_conclusion.md
 ```
 
-Required behavior: if this archive cannot be opened or the listed files cannot be read, STOP the Competitive source gate and report the exact missing items. Do not synthesize a JoinQuant-specific narrative or silently substitute another source package.
+Required behavior: if this archive cannot be opened or the listed files cannot be read, STOP the Competitive source gate and report the exact missing items. Do not synthesize a [employer]-specific narrative or silently substitute another source package.
 
 - [ ] **Step 2: Write the failing Home-state unit test**
 
@@ -130,7 +130,7 @@ describe('Home content contract', () => {
   it('exposes one primary thread, two side threads, and exactly two movements', () => {
     expect(HOME_STATE.movements).toHaveLength(2);
     expect(HOME_STATE.now.side).toHaveLength(2);
-    expect(HOME_STATE.now.primary.title).toBe('Employer Brand / GEO at JoinQuant');
+    expect(HOME_STATE.now.primary.title).toBe('Employer Brand / GEO at [employer]');
   });
 
   it('does not pretend a personal photo or archive entry exists', () => {
@@ -204,7 +204,7 @@ export const HOME_STATE = {
   ],
   now: {
     primary: {
-      title: 'Employer Brand / GEO at JoinQuant',
+      title: 'Employer Brand / GEO at [employer]',
       state: 'Turning interview evidence and benchmark research into a more grounded employer-brand and GEO direction.',
     },
     side: [
@@ -662,7 +662,7 @@ On approval: final verify, commit `feat: choreograph Home editorial motion`, pus
 Assert:
 
 ```ts
-await expect(page.locator('#about')).toContainText('Employer Brand / GEO at JoinQuant');
+await expect(page.locator('#about')).toContainText('Employer Brand / GEO at [employer]');
 await expect(page.locator('#about [data-now-side]')).toHaveCount(2);
 await expect(page.locator('[data-personal-snapshot]')).toHaveCount(0);
 await expect(page.locator('#index')).toBeVisible();

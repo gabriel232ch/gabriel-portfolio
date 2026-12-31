@@ -312,7 +312,7 @@ It should acknowledge, implicitly or explicitly, that different people value dif
 
 The real origin is employer-brand work at Gabriel's current quantitative-investment internship.
 
-For now, do **not** name JoinQuant on the public homepage or project page as the source of the internal work.
+For now, do **not** name [employer] on the public homepage or project page as the source of the internal work.
 
 Use truthful abstraction such as:
 
