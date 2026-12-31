@@ -2113,5 +2113,6 @@
   "Every MCP write previews its exact budget impact before saving. Idempotency keys prevent network retries from duplicating entries, while two separately confirmed drafts remain distinct. In a local test, four simultaneous submissions of one entry saved once.": "通过 MCP 发起的写入都会先预览预算变化再入账，并靠幂等键防止网络重试记重账，同时保留分别确认的多笔同额消费。本地测试中，同一笔交易并发提交 4 次，只入账 1 次。",
   "Local rules handle routine entries, so YUYE still works when AI is unavailable. ChatGPT can write to the ledger only after the user confirms.": "常规支出由本地规则解析，AI 不可用时仍能记账。ChatGPT 须经用户确认才能写入账本。",
   "Ad-hoc prompts drift across authors and produce stiff template phrasing. Editorial rules, official fact-base docs, and interview notes are packaged into versioned Skills with reference examples, alongside a dedicated Phrasing-Polish Skill to keep writing clear and natural. Using the writing Skill cut my own drafting time from about 2–3 hours to 20–30 minutes per article.": "零散 Prompt 既容易随作者漂移，也常出现生硬的模板化套话。平台将写作规范、官方资料库与员工访谈沉淀为版本化 Skill 与配套范文，并接入专门的「措辞优化 Skill」，保持表达清晰自然。使用写作 Skill 后，我单篇起草的时间由约 2–3 小时缩短至 20–30 分钟。",
-  "AI answers mentioned it when the question named no brand": "提问中未点名品牌时，提到它的 AI 回答数"
+  "AI answers mentioned it when the question named no brand": "提问中未点名品牌时，提到它的 AI 回答数",
+  "I’m Gabriel Chen, a master’s student in International Business at Renmin University of China. I build AI products and check whether their answers hold up. I graduate in June 2027 and am looking for an AI Product Manager role.": "我是陈文涛，中国人民大学国际商务硕士在读。我独立开发 AI 产品，也评测 AI 的回答是否可靠。2027 年 6 月毕业，正在寻找 AI 产品经理机会。"
 }
