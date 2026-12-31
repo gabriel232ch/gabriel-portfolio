@@ -107,7 +107,7 @@ export const MODELS: readonly ModelConfig[] = [
   {
     id: 'gpt-astra',
     name: { en: 'GPT-6.3 Astra', zh: 'GPT-6.3 Astra' },
-    tierBadge: { en: 'Flagship', zh: '旗舰直出' },
+    tierBadge: { en: 'Flagship', zh: '旗舰模型' },
     keyStorage: 'AES-256-GCM',
     directPass: true,
   },
@@ -117,13 +117,13 @@ export const MONITOR_PROPOSALS: readonly OrchestratorProposal[] = [
   {
     id: 'bigtech-onboarding-day',
     sourceType: { en: 'Major Tech', zh: '互联网大厂' },
-    entity: { en: 'Leading Cloud Platform', zh: '头部互联网云厂' },
+    entity: { en: 'Leading Cloud Platform', zh: '某头部云厂商' },
     category: { en: 'Employer branding & trending format', zh: '雇主品牌 · 热点形式' },
     priority: 'P0',
     importance: { en: 'High priority', zh: '高优先级' },
     signal: {
       en: 'Replaced campus brochures with a “First 90 Days as a New Grad Engineer” column showing real code reviews.',
-      zh: '用「应届生入职前 90 天实录」专栏替代传统宣传册，直接展示真实代码评审。',
+      zh: '不再做传统宣传册，改推「应届生入职前 90 天实录」专栏，直接展示真实的代码评审。',
     },
     internalDocRef: {
       en: 'Official Fact Base v3.1 + 6 employee interviews',
@@ -131,11 +131,11 @@ export const MONITOR_PROPOSALS: readonly OrchestratorProposal[] = [
     },
     recommendation: {
       en: 'Publish a grounded “First 12 Weeks in an R&D Pod” piece using concrete onboarding milestones.',
-      zh: '建议新增「扁平研发小组前 12 周」实录选题，用真实培养节点替代空泛口号。',
+      zh: '建议写一篇「扁平研发小组前 12 周」实录，讲清楚新人每个阶段做什么，少喊口号。',
     },
     reason: {
       en: 'Internal interviews already verify 12-week mentor onboarding and open RFC reviews, yet current career pages still read like slogans.',
-      zh: '员工访谈已有 12 周导师带教与公开 RFC 评审等扎实素材，但现有招聘页仍偏口号化。',
+      zh: '员工访谈里已经有 12 周导师带教、公开 RFC 评审等具体素材，但现在的招聘页还是口号偏多。',
     },
     targetSkill: 'employer-brand',
   },
@@ -148,7 +148,7 @@ export const MONITOR_PROPOSALS: readonly OrchestratorProposal[] = [
     importance: { en: 'Medium-high', zh: '中高优先级' },
     signal: {
       en: 'Launched a public Benefits & Work-Rhythm page covering learning budgets, gear, and flexible hours.',
-      zh: '上线独立「福利与工作节奏」专题页，公开学习预算、办公设备与弹性办公政策。',
+      zh: '新上线「福利与工作节奏」页面，公开了学习预算、办公设备和弹性办公政策。',
     },
     internalDocRef: {
       en: 'Employee Benefits Handbook v2.2',
@@ -156,11 +156,11 @@ export const MONITOR_PROPOSALS: readonly OrchestratorProposal[] = [
     },
     recommendation: {
       en: 'Add a factual Benefits & Growth FAQ brief quoting only verified non-salary support terms.',
-      zh: '建议补充事实型「福利与成长说明」，清晰呈现已核准的学习预算与协作节奏。',
+      zh: '建议补一篇「福利与成长说明」，把已核准的学习预算和协作时间写清楚。',
     },
     reason: {
       en: 'Offer-stage candidates ask directly about daily support; transparent non-salary policies reduce pre-interview hesitation.',
-      zh: '候选人对比 Offer 时高频关注日常支持与工作节奏，提前透明呈现可降低投递顾虑。',
+      zh: '候选人比较 Offer 时，常会问日常支持和工作节奏。提前写清楚，他们投递时顾虑会少一些。',
     },
     targetSkill: 'benefits-transparency',
   },
@@ -354,25 +354,25 @@ export const SKILLS: readonly SkillScenario[] = [
 export const BRAND_QA_ITEMS: readonly BrandQaItem[] = [
   {
     id: 'onboarding',
-    label: { en: '1. Verified in fact base', zh: '① 资料库有据可查' },
+    label: { en: '1. Verified in fact base', zh: '① 资料库里有' },
     question: {
       en: 'How does Clearview Tech onboard new graduate engineers?',
-      zh: '校招工程师入职后如何培养？',
+      zh: '校招工程师入职后怎么带？',
     },
     status: 'grounded',
-    badge: { en: 'Verified in fact base', zh: '命中官方资料库' },
+    badge: { en: 'Verified in fact base', zh: '资料库里有' },
     sourceRef: {
       en: 'Official Fact Base v3.1 · §2.3 Onboarding',
       zh: '官方资料库 v3.1 · 第 2.3 节',
     },
     answer: {
       en: 'New graduates join flat R&D pods with 12-week mentor onboarding, ship a scoped change in week 2, and join open engineering RFC reviews.',
-      zh: '校招生加入扁平研发小组，配备 12 周导师带教，第 2 周起参与小范围线上改动并参加公开技术 RFC 评审。',
+      zh: '校招生会加入扁平研发小组，由导师带 12 周。从第 2 周起，参与小范围线上改动，也会参加公开技术 RFC 评审。',
     },
   },
   {
     id: 'stipend',
-    label: { en: '2. Missing in fact base', zh: '② 资料库未收录' },
+    label: { en: '2. Missing in fact base', zh: '② 资料库里没有' },
     question: {
       en: 'What is the exact housing stipend for the Shenzhen office this year?',
       zh: '深圳办公室今年的住房补贴具体是多少？',
@@ -385,25 +385,25 @@ export const BRAND_QA_ITEMS: readonly BrandQaItem[] = [
     },
     answer: {
       en: 'Not recorded in Official Fact Base v3.1. The Agent declines to speculate and marks this item as “Pending confirmation” for HR Operations.',
-      zh: '官方资料库 v3.1 未收录深圳办公室补贴标准。Agent 不作推测，已标记「待确认」转交 HR 核实补录。',
+      zh: '官方资料库 v3.1 里没有深圳办公室的补贴标准。Agent 不会猜，已标为「待确认」，转给 HR 核实补充。',
     },
   },
   {
     id: 'forbidden-claim',
-    label: { en: '3. Off-limits claim', zh: '③ 触发禁用规则' },
+    label: { en: '3. Off-limits claim', zh: '③ 不能这么写' },
     question: {
       en: 'Can we write “zero overtime guaranteed” and “industry-highest pay”?',
       zh: '宣传页可以直接写「绝对不加班」「行业顶薪」吗？',
     },
     status: 'blocked',
-    badge: { en: 'Blocked by rule', zh: '触发禁用拦截' },
+    badge: { en: 'Blocked by rule', zh: '禁用说法，已拦截' },
     sourceRef: {
       en: 'Fact Rules · Off-limits F-01 / F-02',
       zh: '事实规则清单 · 禁用项 F-01 / F-02',
     },
     answer: {
       en: 'No. Absolute compensation and work-hour guarantees are off-limits; use verified wording covering transparent level bands and flat R&D pods.',
-      zh: '不可以。绝对化薪酬与工时承诺属于禁用项，请改用核准表述说明透明职级带宽与扁平研发小组协作方式。',
+      zh: '不可以。薪酬和工时不能写绝对化的承诺。可以用核准过的说法，介绍公开的职级范围和扁平研发小组怎么协作。',
     },
   },
 ] as const;

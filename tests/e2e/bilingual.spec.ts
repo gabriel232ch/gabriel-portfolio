@@ -38,9 +38,9 @@ test('switching languages keeps the chosen quote and the conflicting source', as
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
   await expect(page.locator('[data-question]')).toContainText('极简排期工具');
-  await expect(page.locator('.verdict strong')).toContainText('由人工确认现价');
+  await expect(page.locator('.verdict strong')).toContainText('现价要由人来确认');
   await page.locator('.prompt-picker button').nth(1).click();
-  await expect(page.locator('.verdict strong')).toContainText('直接问价，回答准确');
+  await expect(page.locator('.verdict strong')).toContainText('直接问价，答对了');
   await page.locator('.prompt-picker button').first().click();
   await expect(page.locator('.verdict strong')).toContainText('旧价的来源');
 });
@@ -48,7 +48,7 @@ test('switching languages keeps the chosen quote and the conflicting source', as
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
   await page.goto('/zh/#yuye');
   await page.locator('.ticket select').selectOption({label:'交通'});
-  await expect(page.locator('[data-state]')).toContainText('已更新草稿');
+  await expect(page.locator('[data-state]')).toContainText('草稿已更新');
   await page.locator('[data-demo]').click();
   await switchInPlace(page);
   await expect(page).toHaveURL(/\/#yuye$/);
@@ -105,7 +105,7 @@ test('each home page opens with two product demos and links to the first market 
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/AI 报错.*修改方案/, /自然语言.*预付/, /Skill.*竞品周报/]
+      ? [/AI 说错的 SaaS 价格.*怎么改/, /一句话.*不会混进支出/, /写作规范.*竞品动态/]
       : [/misquote SaaS prices.*fixes/, /ChatGPT MCP.*transfers/, /writing skills.*competitor briefs/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
@@ -180,7 +180,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   await expect(quote.locator('[data-fee]')).toHaveText('$12.50');
 
   const ledger = page.locator('#yuye');
-  const save = ledger.getByRole('button', {name:'收入这页账单'});
+  const save = ledger.getByRole('button', {name:'记下这一笔'});
   await expect(save).toBeVisible();
   await ledger.getByRole('button', {name:'充交通卡'}).click();
   await expect(ledger.locator('.impact b')).toHaveText('¥0.00');
