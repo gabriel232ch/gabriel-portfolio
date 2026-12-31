@@ -21,10 +21,10 @@ const { id, label, eyebrow, body, caveat, href, linkLabel } = Astro.props;
   >
     <span>{label}</span><span class="evidence-popover-trigger__glyph" aria-hidden="true">?</span>
   </button>
-  <div id={id} class="evidence-popover" popover="auto" role="dialog" aria-label={eyebrow}>
-    <div class="evidence-popover__card">
-      <div class="evidence-popover__header">
-        <p class="evidence-popover__eyebrow">{eyebrow}</p>
+  <span id={id} class="evidence-popover" popover="auto" role="dialog" aria-label={eyebrow}>
+    <span class="evidence-popover__card">
+      <span class="evidence-popover__header">
+        <span class="evidence-popover__eyebrow">{eyebrow}</span>
         <button
           type="button"
           class="evidence-popover__close"
@@ -33,14 +33,14 @@ const { id, label, eyebrow, body, caveat, href, linkLabel } = Astro.props;
         >
           ×
         </button>
-      </div>
-      <p class="evidence-popover__body">{body}</p>
-      {caveat && <p class="evidence-popover__caveat">{caveat}</p>}
+      </span>
+      <span class="evidence-popover__body">{body}</span>
+      {caveat && <span class="evidence-popover__caveat">{caveat}</span>}
       {href && (
         <a class="evidence-popover__link" href={href} target="_blank" rel="noreferrer">
           {linkLabel ?? 'Source & method ↗'}
         </a>
       )}
-    </div>
-  </div>
+    </span>
+  </span>
 </span>

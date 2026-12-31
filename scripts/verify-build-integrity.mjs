@@ -98,7 +98,7 @@ if (existsSync(indexPath)) {
     '/life/italy/florence-portrait-edited@2x.webp',
     '/life/italy/bocconi-departments.webp',
     '/life/italy/old-town-walk.png',
-    '/life/hong-kong-2026/concert-full.webp',
+    '/photos/concert-full-1600.webp',
     '/life/hong-kong-2026/harbour-original.jpeg',
     'name="build-commit"',
   ];

@@ -62,7 +62,7 @@ test('the ledger keeps the corrected category and confirmation in both direction
 });
 
 test('research panels, month labels and chapter links follow the language', async ({page}) => {
-  await page.goto('/zh/');
+  await page.goto('/zh/#olist');
   await page.locator('.delay-pick label').first().click();
   await expect(page.locator('[data-answer]')).toContainText('收货前');
   await page.locator('#olist .study-extra summary').first().click();
@@ -106,7 +106,7 @@ test('each home page opens with two product demos and links to the first market 
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
       ? [/AI 说错的 SaaS 价格.*怎么改/, /支持 MCP 的 AI.*预算/, /写作规范.*竞品动态/]
-      : [/misquote SaaS prices.*fixes/, /any AI that supports MCP.*budget/, /writing skills.*competitor briefs/]);
+      : [/SaaS prices that AI tools get wrong.*fix/, /any AI that supports MCP.*budget/, /company’s rules.*competitors/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -173,7 +173,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const initial = await question.allTextContents();
   await quote.getByRole('button', {name:'② 直接问价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$8.25');
-  await quote.getByRole('button', {name:'③ 官网前后矛盾'}).click();
+  await quote.getByRole('button', {name:'③ 官网矛盾'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await quote.getByRole('button', {name:'① 请 AI 推荐'}).click();
   await expect(question).toHaveText(initial);

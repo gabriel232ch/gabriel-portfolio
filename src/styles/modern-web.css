@@ -599,6 +599,11 @@ th[aria-sort='descending'] > button[command='--sort'] .sort-indicator::before {
   color: var(--accent);
 }
 
+.evidence-popover__card,
+.evidence-popover__eyebrow,
+.evidence-popover__body,
+.evidence-popover__caveat { display: block; }
+
 .evidence-popover[popover] {
   max-inline-size: min(26rem, calc(100vw - 2rem));
   padding: 0;

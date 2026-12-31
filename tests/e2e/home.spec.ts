@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
-  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'Contact']);
+  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'Résumé', 'Contact']);
   await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
   await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
   await page.locator('.demo-link').click();
@@ -12,7 +12,7 @@ test('Home presents two demos and product decisions before the Samsung study', a
   await expect(page.locator('#price-title')).toBeInViewport();
   await expect(page.locator('#samsung')).not.toBeInViewport();
   expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > section').evaluateAll(nodes =>
-    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'samsung', 'research', 'olist', 'chanel', 'smaller-companies', 'about', 'contact']);
+    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'samsung', 'research', 'smaller-companies', 'olist', 'chanel', 'about', 'contact']);
   await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });
@@ -43,7 +43,7 @@ test('the Chanel comparison and AI sample are qualified on the cover', async ({ 
   await expect(page.locator('.ledger figcaption')).toHaveText('FY2025 as a share of FY2023');
   await expect(page.locator('.ledger b')).toHaveText(['97.6%', '73.5%', '70.5%']);
   await expect(page.locator('.observations strong')).toHaveText('40 of 60');
-  await expect(page.locator('.observations figcaption')).toContainText('information gap');
+  await expect(page.locator('.observations figcaption')).toContainText('information was missing');
   await expect(page.locator('#smaller-companies')).not.toContainText(/[employer]|[employer]/);
 });
 
@@ -251,6 +251,8 @@ test('each study opens individually and returns to the selected study', async ({
     await expect(page.locator('.study:visible')).toHaveCount(1);
     await page.locator('#' + id + ' .read').click();
     await page.getByRole('link', {name: '← Back to work', exact: true}).first().click();
+    // All chapters show until the script runs, so wait for it first.
+    await expect(page.locator('.study:visible')).toHaveCount(1);
     await expect(page.locator('.study:visible')).toHaveAttribute('id', id);
     await expect(page.locator('.research-top')).toBeInViewport();
   }

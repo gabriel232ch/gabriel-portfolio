@@ -3,6 +3,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .frame { width:min(calc(100% - 2 * var(--edge)), 100rem); margin-inline:auto; }
 .portfolio :is(h1,h2,h3,p,figure,dl,dd) { margin:0; }
 .portfolio :is(h1,h2,h3) { font-family:var(--font-display); font-weight:500; letter-spacing:-.03em; line-height:1; }
+:root:not(:lang(zh)) .portfolio {--font-reading:var(--font-numeric);font-family:var(--font-numeric);}
 .portfolio h2 {font-size:clamp(3rem,5.6vw,6.2rem);}
 .portfolio :is(h1,h2) em {font-weight:450;}
 .portfolio button {font:inherit;cursor:pointer;}
@@ -268,8 +269,8 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 .plate--old-town .snapshot {aspect-ratio:3 / 4;}
 .plate--venice {grid-column:5 / span 6;}
 .plate--venice .snapshot {aspect-ratio:4 / 3;}
-.plate--concert {grid-column:6 / span 3;}
-.plate--concert .snapshot {aspect-ratio:3 / 4;}
+.plate--street {grid-column:6 / span 3;}
+.plate--street .snapshot {aspect-ratio:3 / 4;}
 .plate--harbour {grid-column:10 / span 3;}
 .plate--harbour .snapshot {aspect-ratio:2 / 3;}
 .plate--harbour .snapshot img {object-position:center 48%;}
@@ -353,7 +354,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
   .portfolio {--edge:clamp(1.1rem,5.6vw,2.1rem);}
   .masthead-inner {gap:1rem;font-size:1rem;}
   .masthead nav {gap:clamp(.85rem,3.65vw,1.45rem);}
-  .masthead nav a[href="#research"],.masthead nav .glyph {display:none;}
+  .masthead nav a[href="#research"],.masthead nav a[href$="#price-check"],.masthead nav a[href$="#yuye"],.masthead nav a[href$="#workflow"],.masthead nav .glyph {display:none;}
   .brand svg {width:clamp(6.5rem,27vw,8rem);}
   .portfolio .masthead [data-theme-toggle] {margin-inline:-.8rem;}
   .research-top {align-items:start;flex-direction:column;padding-bottom:1.25rem;}
@@ -374,7 +375,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
   .personal-head {margin-bottom:1.75rem;}
   .album-spread {grid-template-columns:repeat(2, minmax(0, 1fr));column-gap:.85rem;row-gap:.85rem;align-items:start;}
   .plate--florence,.plate--venice {grid-column:1 / -1;}
-  .plate--bocconi,.plate--old-town,.plate--concert,.plate--harbour {grid-column:auto;}
+  .plate--bocconi,.plate--old-town,.plate--street,.plate--harbour {grid-column:auto;}
   .plate--harbour .snapshot {aspect-ratio:3 / 4;}
   .home-contact__email-row {gap:.1rem 1rem;}
   .home-contact__links {display:grid;grid-template-columns:max-content max-content;gap:0 1.5rem;}

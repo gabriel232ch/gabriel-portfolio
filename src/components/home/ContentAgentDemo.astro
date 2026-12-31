@@ -51,9 +51,9 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
   <header class="agent-bar">
     <div class="agent-brand">
       <span class="agent-dot" aria-hidden="true"></span>
-      <strong>{zh ? '澄观数科 · 雇主品牌内容流程' : 'Clearview Tech · Multi-Agent Workflow'}</strong>
+      <strong>{zh ? '澄观数科 · 雇主品牌内容流程' : 'Clearview Tech · Content workflow'}</strong>
     </div>
-    <span class="agent-meta-tag">{zh ? '虚构示例' : 'Fictional demo'}</span>
+    <span class="agent-meta-tag">{zh ? '虚构公司示例' : 'Made-up company'}</span>
   </header>
 
   <div class="agent-tablist" role="tablist" aria-label={zh ? '多 Agent 协作三步流程' : 'Three-step multi-agent flow'}>
@@ -210,11 +210,11 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           <p class="agent-check-summary" data-check-summary>
             {zh
               ? `发现 ${initialEval.forbiddenHits.length} 处禁用说法、${initialEval.sensitiveHits.length} 处未确认信息，还有套话，已拦截。`
-              : `Flagged ${initialEval.forbiddenHits.length} off-limits claims, ${initialEval.sensitiveHits.length} unapproved disclosure, and template clichés.`}
+              : `Flagged ${initialEval.forbiddenHits.length} off-limits claims, ${initialEval.sensitiveHits.length} unapproved disclosure, and stock phrases.`}
           </p>
           <div class="agent-actions" data-agent-interactive hidden>
             <button type="button" class="agent-btn agent-btn--primary" data-action-revise>
-              {zh ? '用 Skill 修改' : 'Apply Skills + Primary fix'}
+              {zh ? '用 Skill 修改' : 'Fix with Skills'}
             </button>
             <button type="button" class="agent-btn agent-btn--approve" data-action-to-export hidden>
               {zh ? '去改稿并导出 HTML' : 'Edit & export HTML'} <Icon name="right" />

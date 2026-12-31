@@ -5,6 +5,7 @@ import Signature from '../components/home/Signature.astro';
 import ThemeToggle from '../components/system/ThemeToggle.astro';
 import Icon from '../components/home/Icon.astro';
 import HomeMotionController from '../components/home/HomeMotionController.astro';
+import { resumeUrl } from '../data/home';
 import { getPortfolioPage } from '../lib/portfolio-pages';
 import '../styles/reading.css';
 import '../styles/portfolio.css';
@@ -22,6 +23,12 @@ const nextMap = {
   yuye: { slug: 'enterprise-content-agent', label: 'Try the Content Agent demo' },
   'enterprise-content-agent': { slug: 'ai-price-check', label: 'See FactVane' },
 } as const;
+// Dates, role and results match the public résumé.
+const facts = {
+  'ai-price-check': [['When', 'Nov 2026 – now'], ['My role', 'Solo project: product, audits, and build'], ['Status', 'Live at factvane.app'], ['So far', 'Three company audits finished']],
+  yuye: [['When', 'Oct 2026 – now'], ['My role', 'Solo project: product, design, and build'], ['Status', 'I use it every day'], ['So far', 'Tested with six early users']],
+  'enterprise-content-agent': [['When', 'Aug 2026 – now'], ['My role', 'AI brand strategy intern, quantitative investment firm'], ['Status', 'Internal platform, not public'], ['So far', 'My drafting time: 2–3 hours down to 20–30 minutes']],
+}[product];
 const nextInfo = nextMap[product];
 const next = getPortfolioPage(nextInfo.slug)!;
 ---
@@ -32,6 +39,7 @@ const next = getPortfolioPage(nextInfo.slug)!;
         <a class="brand" href="/" aria-label="Gabriel Chen, home"><Signature /></a>
         <nav aria-label="Product case navigation">
           <a href={anchorMap[product]}>Work</a>
+          <a href={resumeUrl(Astro.url.pathname)} target="_blank" rel="noreferrer">Résumé</a>
           <a href="/#contact">Contact <Icon name="out"/></a>
         </nav>
         <LanguageSwitch />
@@ -39,6 +47,9 @@ const next = getPortfolioPage(nextInfo.slug)!;
       </div>
     </header>
     <slot name="demo"/>
+    <div class="frame"><dl class="case-facts">
+      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl></div>
     <div class="decision frame"><slot/></div>
     <nav class="case-footer frame" aria-label="Continue exploring">
       <a href={next.path}>{nextInfo.label} <Icon name="right"/></a>

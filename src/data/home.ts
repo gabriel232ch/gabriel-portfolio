@@ -160,20 +160,20 @@ export const HOME_STATE = {
   projects: {
     olist: {
       context: 'POSTGRESQL · PYTHON · TABLEAU · POWER BI',
-      title: 'Cumulative totals mask monthly divergence.',
+      title: 'The eight-month total hid what changed each month.',
       samsung:
-        'Spanning nine tables and 1.55 million records, 19 PostgreSQL scripts and Python cross-checks isolated orders, items, and reviews to prevent join fan-out—answering one operational question: where should limited capacity go first?',
+        'I worked through nine tables and 1.55 million records with 19 PostgreSQL scripts, then checked the results in Python. The question was practical: with limited capacity, what should operations fix first?',
       learning:
-        'Eight-month totals flagged six high-risk markets. Split by month, watches & gifts in Rio rebounded above 95% on time after April while office furniture in São Paulo slid downward.',
+        'Eight-month totals flagged six high-risk markets. Month by month, they split. Watches & gifts in Rio averaged above 95% on time from April to August, while office furniture in São Paulo slipped.',
       highlight: 'For orders 8+ days late, 1,678 of 1,723 selected reviews (97.39%) were submitted before delivery.',
-      arrival: 'Join fan-out distorts order counts.',
+      arrival: 'One order can hold several items, so a careless table join counts it more than once.',
       noQuestion:
-        'Keeping order, item, and review grains separate across 19 SQL scripts ensured accurate metrics before exporting to Tableau and Power BI.',
+        'I kept orders, items, and reviews separate across the 19 scripts, then sent the checked numbers to Tableau and Power BI.',
       businessQuestion:
-        'Phased audit and dual-track experiments',
-      shift: 'Reprioritize by recent monthly trajectories.',
+        'What I would do next',
+      shift: 'Rank markets by recent months, not by the eight-month total.',
       reflection:
-        'Audit whether Rio’s rebound reflects looser promise dates, shift capacity to deteriorating markets, and test proactive delay alerts separately from review-invitation timing.',
+        'Check whether Rio really recovered or just started promising later dates. Move capacity to the markets that are slipping. Test delay alerts and review timing separately.',
       cta: 'Explore the analysis →',
       href: '/work/olist-marketplace-analysis/',
     },
@@ -181,34 +181,34 @@ export const HOME_STATE = {
       context: 'FINANCIAL & PRICING RESEARCH · MILAN · 2025 → NOW',
       title: 'Where Chanel actually stood in the slowdown',
       opening:
-        'In FY2025, Gucci and LVMH Fashion & Leather Goods contracted while Hermès kept growing. Chanel turned positive—prompting a check of consolidated accounts against 161 handbag observations across four brands in France and the US.',
+        'In FY2025, sales fell at Gucci and LVMH Fashion & Leather Goods while Hermès kept growing. Chanel returned to growth. I compared its accounts with 161 handbag prices from four brands in France and the US.',
       return:
-        'Three years of filings and the August 2026 pricing snapshot answer separate questions: how complete the financial recovery was, and whether high list prices insulated demand.',
-      resultsTitle: 'Uneven recovery behind the headline',
+        'The accounts show how complete the recovery was. The August 2026 prices show where Chanel sits against its rivals. They answer different questions.',
+      resultsTitle: 'Sales came back faster than profit',
       results:
-        'Chanel delivered 1.8% comparable growth in FY2025 over FY2024. Against FY2023, reported revenue reached 97.6%, while operating profit (73.5%) and free cash flow (70.5%) trailed nearly 30% below peak.',
+        'Chanel reported 1.8% comparable growth in FY2025. Against FY2023, revenue was back to 97.6%, but operating profit was at 73.5% and free cash flow at 70.5%.',
       recoveryTitle: 'Regional split and multi-category scope',
       recovery:
-        'Europe and the Americas drove reported revenue gains while Asia Pacific fell again; retail and wholesale both rose. Consolidated totals span fashion, beauty, watches, and fine jewellery—not handbags alone.',
+        'Europe and the Americas drove the revenue gains while Asia Pacific fell again. Retail and wholesale both rose. These totals cover fashion, beauty, watches, and fine jewellery, not just handbags.',
       explanationsTitle: 'Can list prices explain the rebound?',
       explanations:
-        'In the August 2026 snapshot, the pre-icon to icon gap stood at €3,300 in France and $3,600 in the US. Because those prices postdate the recovery, they define tier positioning rather than FY2025 realized prices.',
+        'In August 2026, the gap between Chanel’s pre-icon and icon bags was €3,300 in France and $3,600 in the US. Those prices came after the recovery, so they show how the range is positioned, not what customers paid in FY2025.',
       unresolved:
-        'Next internal check: pull division-level units, realized prices, and store-vintage SG&A to separate pricing gains, beauty resilience, and new-boutique cost drag.',
+        'To go further I would need Chanel’s internal data: units and actual selling prices by division, and costs by store age. That would separate price rises, beauty sales, and the cost of new boutiques.',
       status: 'Top-line recovered faster than operating profit or cash flow.',
       cta: 'Explore the research →',
       href: '/work/luxury-handbag-pricing-architecture/',
     },
     smallerCompanies: {
       context: 'AI EVALUATION · RESEARCH SYSTEMS · 2026',
-      title: 'From AI visibility to verifiable evidence',
+      title: 'From “does AI mention us?” to “can people check it?”',
       opening:
-        'Problem: Smaller employers face sharp information asymmetry. Early prompt checks at a quantitative investment firm revealed scattered, conflicting AI summaries—an evidence gap, not a visibility gap.',
+        'A quantitative investment firm wanted to know whether AI mentions it to job seekers. Early checks showed a bigger problem: the answers were scattered and contradicted each other.',
       shift:
-        'Findings: Six employee interviews surfaced concrete pre-offer doubts. Across 12 prompts on five AI platforms, 40 of 60 answers acknowledged at least one information gap and only 13 cited an official source.',
+        'Six employees told me what they had wanted to know before joining. I then put 12 questions to five AI platforms. In 40 of 60 answers, the AI said information was missing. Only 13 cited an official source.',
       turn: 'From ad-hoc inquiry to reusable AI workflows.',
       research:
-        'Solution: Three reviewed drafts became a reusable writing and fact-check guide; a shared checklist ran parallel agents on peer benchmarks. Insights shaped a nine-page recruiting prototype organized around real career choices.',
+        'I turned three reviewed drafts into a reusable writing and fact-checking guide, then had several agents research other employers from one shared checklist. The findings shaped a nine-page careers site prototype organized around the choices candidates face.',
       status: 'Next test: compare the prototype against the original page to measure whether readers describe the role accurately.',
       cta: 'Explore the research & workflows →',
       href: '/work/why-some-people-choose-smaller-companies/',
@@ -294,3 +294,7 @@ export const HOME_STATE = {
     ],
   },
 } as const;
+
+export function resumeUrl(pathname: string): string {
+  return pathname.startsWith('/zh/') ? HOME_STATE.profile.resumeZhUrl : HOME_STATE.profile.resumeEnUrl;
+}

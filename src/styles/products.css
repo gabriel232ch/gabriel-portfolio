@@ -81,7 +81,7 @@
 .diag-badge[data-tone="match"] {color:var(--tone-match);background:var(--tone-match-bg);border-color:var(--tone-match-border);}
 .diag-badge[data-tone="hold"] {color:var(--tone-hold);background:var(--tone-hold-bg);border-color:var(--tone-hold-border);}
 
-.diag-question {margin:.45rem 0 .6rem;font-size:.98em;color:#2e3447;text-wrap:pretty;}
+.proof-sheet .diag-question {margin:.45rem 0 .6rem;font-size:.98em;color:#2e3447;text-wrap:pretty;}
 .diag-quote-box {
   border-radius:.5rem;padding:.75rem .95rem;border:1px solid #2227351e;background:#faf8f2;
 }
@@ -807,6 +807,9 @@
 .workflow-steps p {padding-bottom:1.3em;}
 .portfolio .invitation {margin-top:1.4rem;max-width:37ch;}
 .case-study .price-case {padding-bottom:clamp(4rem,7vw,9rem);}
+.case-facts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem clamp(1.2rem,3vw,3.5rem);padding-block:clamp(1.6rem,2.6vw,2.6rem);border-top:1px solid var(--hairline);font-family:var(--font-numeric);}
+.case-facts dt {color:var(--ink-muted);font-size:.9rem;line-height:1.4;}
+.case-facts dd {margin-top:.25rem;font-size:1.05rem;font-weight:540;line-height:1.4;text-wrap:pretty;}
 .decision section,.case-footer {border-top:1px solid var(--hairline);}
 .decision section > div+div > p:first-child {font-size:clamp(1.3rem,1.98vw,2.1rem);line-height:1.36;color:var(--ink);}
 .decision p+p {margin-top:1.15em;}
@@ -847,6 +850,7 @@
   .build-notes>div:first-child {position:static;}
   .postcard-body {grid-template-columns:minmax(0,1fr);}
   .yuye-postcard .source {border-right:none;border-bottom:1px dashed #c8c0ad;}
+  .case-facts {grid-template-columns:repeat(2,minmax(0,1fr));}
   .decision section {padding-block:3rem;}
 }
 @media (max-width:47.99rem) {
@@ -859,6 +863,9 @@
   .portfolio .agent-tablist {padding-inline:.4rem;}
   .portfolio .agent-tablist [role="tab"] {padding:.65rem .62rem;font-size:.82rem;gap:.3rem;}
   .portfolio .agent-tablist [role="tab"] span {display:none;}
+}
+@media (max-width:28rem) {
+  .prompt-picker button {font-size:.74rem;padding:.45rem .2rem;}
 }
 @media (max-width:24rem) {
   .proof-sheet {padding:1rem .85rem;}
