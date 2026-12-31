@@ -2,6 +2,7 @@
 import LanguageSwitch from './LanguageSwitch.astro';
 import Signature from './Signature.astro';
 import ThemeToggle from '../system/ThemeToggle.astro';
+import { resumeUrl } from '../../data/home';
 interface Props { chapter: 'chanel' | 'olist' | 'smaller-companies' }
 const { chapter } = Astro.props;
 ---
@@ -9,6 +10,7 @@ const { chapter } = Astro.props;
   <a href="/" class="study-signature" aria-label="Gabriel Chen, home"><Signature /></a>
   <nav aria-label="Portfolio">
     <a href={'/#' + chapter}>← Back to work</a>
+    <a href={resumeUrl(Astro.url.pathname)} target="_blank" rel="noreferrer">Résumé</a>
     <a href="/#contact">Contact</a>
   </nav>
   <LanguageSwitch />

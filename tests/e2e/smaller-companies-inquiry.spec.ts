@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 const route = '/work/why-some-people-choose-smaller-companies/';
 const archiveRoot =
@@ -17,8 +18,6 @@ function redactionPatterns(): RegExp[] {
       : [];
 
   return [
-    /[employer]/i,
-    /[employer]/,
     /Brand Master/i,
     /internal skill/i,
     /Golden Sample article text/i,
@@ -41,7 +40,7 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
     name: 'Why Do Some People Choose Smaller Companies?',
   })).toBeVisible();
   await expect(article.locator('.inquiry-page__opening')).toContainText(
-    'reframed into a decision question',
+    'can candidates check what the job is really like',
   );
 
   const stageIds = await article.locator('[data-inquiry-stage]').evaluateAll((nodes) =>
@@ -65,7 +64,7 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
 
   const geo = article.locator('#geo');
   await expect(geo.getByRole('heading', { level: 2 })).toHaveText(
-    'Beyond pure AI visibility (GEO)',
+    'Being mentioned by AI is not enough',
   );
   await expect(geo).toContainText('exploratory prompt test');
   await expect(geo).not.toContainText(/\b\d+\s*\/\s*\d+\b/);
@@ -94,7 +93,7 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
 
   const evaluation = article.locator('#evaluation');
   await expect(evaluation).toContainText('six story drafts');
-  await expect(evaluation).toContainText('separate research moments');
+  await expect(evaluation).toContainText('after the drafts were written');
   const findings = evaluation.locator('.inquiry-page__findings li');
   await expect(findings).toHaveCount(3);
   await expect(findings.nth(0)).toContainText('7 of 30');
@@ -125,8 +124,8 @@ test('shows both systemization stages, bounded synthesis, prototype status, and 
 
   const crossroads = article.locator('#crossroads');
   await expect(crossroads).toContainText('interactive prototype');
-  await expect(crossroads).toContainText('interactive prototype completed for internal review');
-  await expect(crossroads).toContainText('Next test compares');
+  await expect(crossroads).toContainText('interactive prototype is ready for internal review');
+  await expect(crossroads).toContainText('next test compares');
 
   await expect(article.locator('.inquiry-page__status')).toContainText(
     'The most useful question so far remains what a reader can verify independently.',
@@ -148,6 +147,7 @@ test('keeps private employer material out of rendered page text', async ({ page 
   await page.goto(route);
 
   const publicText = (await page.locator('body').innerText()).normalize('NFC');
+  expect(findPrivateTerms(publicText)).toEqual([]);
   for (const pattern of redactionPatterns()) {
     expect(pattern.test(publicText), 'page text must pass the local privacy scan').toBe(false);
   }

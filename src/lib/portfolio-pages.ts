@@ -5,46 +5,46 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'Independent AI products, enterprise content Agent platform, MCP ledger, and commercial analysis studies.',
+      'AI products I built, from AI answer audits to a personal ledger, plus commercial research.',
     path: '/',
   },
   {
     slug: 'ai-price-check',
     title: 'FactVane — AI answer audits for SaaS companies',
-    summary: 'Live product that finds where AI tools misquote SaaS prices, traces the sources, and delivers fixes.',
+    summary: 'Live product that finds SaaS prices AI tools get wrong, traces the source, and says how to fix it.',
     path: '/work/ai-price-check/',
   },
   {
     slug: 'yuye',
-    title: 'YUYE — AI personal ledger with postcard drafts & MCP',
+    title: 'YUYE — Tell your AI what you spent',
     summary: 'Personal ledger that connects to any AI that supports MCP: log spending with a sentence or screenshot, then ask what’s left in your budget.',
     path: '/work/yuye/',
   },
   {
     slug: 'enterprise-content-agent',
-    title: 'Enterprise Content Agent — Multi-agent employer brand & tracking platform',
-    summary: 'Multi-agent employer-brand prototype: Monitoring Agent for peer and major-tech tracking, Orchestrator Agent proposals, Writer Agent with versioned Skills and Phrasing-Polish Skill, Primary Agent checks, human edit, and 1-click HTML output.',
+    title: 'Enterprise Content Agent — AI drafts that follow the company’s rules',
+    summary: 'Content platform for an employer-brand team: AI agents follow other employers, suggest topics, write drafts to the company’s rules, and check the facts. People choose the topics and approve every article.',
     path: '/work/enterprise-content-agent/',
   },
   {
     slug: 'chanel',
     title: 'How Chanel Stabilized Through the Luxury Slowdown',
     summary:
-      'Diagnosis of Chanel’s FY2023–FY2025 recovery, $1,695.5m profit gap, and four-brand handbag price architecture, plus required internal verification checks.',
+      'How complete Chanel’s FY2023–FY2025 recovery was, what explains the $1,695.5m profit gap, and how its handbag prices compare with three rivals.',
     path: '/work/luxury-handbag-pricing-architecture/',
   },
   {
     slug: 'olist',
     title: 'Olist Marketplace Operational Diagnosis',
     summary:
-      'Operational diagnosis of 1.55M Olist records separating deteriorating markets from recovered ones, isolating pre-delivery review timing, and proposing dual-track tests.',
+      'What 1.55M Olist records say about which markets were getting worse, how many reviews were written before delivery, and what to test next.',
     path: '/work/olist-marketplace-analysis/',
   },
   {
     slug: 'smaller-companies',
     title: 'Why Do Some People Choose Smaller Companies?',
     summary:
-      'Six employee interviews, 60 cross-platform AI answer evaluations, and a five-employer benchmark rebuilding recruiting architecture and reusable AI workflows.',
+      'Six employee interviews, 60 AI answers, and five employers’ websites, turned into a new careers site prototype and reusable AI workflows.',
     path: '/work/why-some-people-choose-smaller-companies/',
   },
 ] as const;
@@ -59,7 +59,7 @@ const chinesePages = {
     summary: '帮海外 SaaS 团队检查 AI 报的价格对不对，找到错误来源，告诉你怎么改。',
   },
   yuye: {
-    title: '余页 YUYE｜AI 记账，你的财务管家',
+    title: '余页 YUYE｜花了多少，跟 AI 说一声',
     summary: '接入任何支持 MCP 的 AI，说句话、发张图就能记账，还能问它这个月花了多少、还剩多少预算。',
   },
   'enterprise-content-agent': {

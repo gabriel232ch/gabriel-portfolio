@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HOME_STATE, HOME_WORK_SLUGS } from '../../src/data/home';
 import { LUXURY_FLAGSHIP } from '../../src/data/luxury';
+import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 describe('Home content contract', () => {
   it('keeps the research project order', () => {
@@ -21,22 +22,21 @@ describe('Home content contract', () => {
 
   it('locks the three public project identities', () => {
     expect(HOME_STATE.projects.olist.title).toBe(
-      'Cumulative totals mask monthly divergence.',
+      'The eight-month total hid what changed each month.',
     );
     expect(HOME_STATE.projects.chanel.title).toBe(
       'Where Chanel actually stood in the slowdown',
     );
     expect(HOME_STATE.projects.smallerCompanies.title).toBe(
-      'From AI visibility to verifiable evidence',
+      'From “does AI mention us?” to “can people check it?”',
     );
   });
 
   it('keeps the active-employer inquiry and experience ledger anonymized', () => {
     const publicCopy = JSON.stringify(HOME_STATE);
-    expect(publicCopy).toContain('a quantitative investment firm');
-    expect(publicCopy).not.toContain('[employer]');
-    expect(publicCopy).not.toContain('[employer]');
-    expect(publicCopy).not.toContain('[phone]');
+    expect(publicCopy).toMatch(/a quantitative investment firm/i);
+    expect(findPrivateTerms(publicCopy)).toEqual([]);
+    expect(publicCopy).not.toMatch(/1[3-9]\d{9}/);
     expect(publicCopy).not.toContain('gabriel-finance');
   });
 

@@ -54,6 +54,7 @@ html:lang(zh) body :is(.report-section,.inquiry-stage) p {line-height:1.75;}
   html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(1.22rem,min(5.8vw,5.9svh),2rem);}
   html .masthead-inner,html .masthead nav {gap:clamp(.55rem,2.5vw,.95rem);}
   html a[data-language]::before {display:none;}
+  html:lang(zh) .portfolio .market .case-copy h2 br {display:inline;}
   html .masthead-inner a[data-language],html .study-header a[data-language] {font-size:.875rem;}
 }
 @media (max-width: 28rem) {

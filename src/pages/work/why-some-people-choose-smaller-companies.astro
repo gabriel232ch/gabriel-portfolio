@@ -72,7 +72,7 @@ import '../../styles/journal.css';
       </StudyScene>
       <div class="inquiry-page__shell">
       <aside class="inquiry-toc" aria-label="On this page">
-        <p class="data-copy">THE EVOLUTION</p>
+        <p class="data-copy">HOW IT DEVELOPED</p>
         <ol>
           {inquiry.chapters.map((chapter, idx) => (
             <li>
@@ -92,15 +92,15 @@ import '../../styles/journal.css';
           <dl class="inquiry-brief" aria-label="Executive brief and AI workflows">
             <div>
               <dt class="data-copy">CONTEXT &amp; ROLE</dt>
-              <dd>AI brand strategy intern at a quantitative investment firm: diagnosed candidate information gaps and built a nine-page recruiting prototype.</dd>
+              <dd>I’m an AI brand strategy intern at a quantitative investment firm. I found out what candidates couldn’t learn about it and built a nine-page careers site prototype.</dd>
             </div>
             <div>
               <dt class="data-copy">CORE FINDING</dt>
-              <dd>Across 12 prompts on five AI platforms (one answer per combination), 40 of 60 answers acknowledged an information gap and only 13 linked to an official source (models and search settings varied). <a href="#evaluation">See evaluation ↓</a></dd>
+              <dd>I asked 12 questions on five AI platforms, once each. In 40 of 60 answers, the AI said information was missing, and only 13 linked to an official source. Models and search settings varied. <a href="#evaluation">See evaluation ↓</a></dd>
             </div>
             <div>
               <dt class="data-copy">SOLUTION &amp; NEXT TEST</dt>
-              <dd>Rebuilt recruiting navigation around real career choices and codified two reusable AI workflows. Next test benchmarks reader role-accuracy against the original page. <a href="#crossroads">See prototype &amp; test ↓</a></dd>
+              <dd>I rebuilt the careers site around real career choices and turned the process into two reusable AI workflows. Next, I’d test whether readers understand the job better than they do from the original page. <a href="#crossroads">See prototype &amp; test ↓</a></dd>
             </div>
           </dl>
 
@@ -110,8 +110,8 @@ import '../../styles/journal.css';
             aria-label="Interactive evolution of the inquiry across chapters"
           >
             <figcaption class="inquiry-arc__caption">
-              <span class="data-copy">INQUIRY ARC / {arcSummaries.length} STAGES</span>
-              <span class="data-copy">SELECT A STAGE TO PREVIEW THE REFRAME</span>
+              <span class="data-copy">THE QUESTIONS / {arcSummaries.length} STAGES</span>
+              <span class="data-copy">PICK A STAGE TO SEE HOW THE QUESTION CHANGED</span>
             </figcaption>
             <div class="inquiry-arc__rail anchor-tabs" role="group" aria-label="Select inquiry stage">
               {arcSummaries.map((item, idx) => (
@@ -134,7 +134,7 @@ import '../../styles/journal.css';
                   <p data-arc-before>{arcSummaries[0].questionBefore}</p>
                 </div>
                 <div>
-                  <span class="data-copy">HOW IT REFRAMED</span>
+                  <span class="data-copy">QUESTION AFTER</span>
                   <p data-arc-reframe>{arcSummaries[0].reframe}</p>
                 </div>
               </div>
@@ -188,7 +188,7 @@ import '../../styles/journal.css';
                   </div>
 
                   <div class="inquiry-page__reframe">
-                    <span class="data-copy">Reframe</span>
+                    <span class="data-copy">Next question</span>
                     <p class="body-copy">{stage.chapter.reframe}</p>
                   </div>
 
@@ -298,7 +298,7 @@ import '../../styles/journal.css';
 
         <section class="inquiry-protocol" aria-labelledby="inquiry-protocol-title">
           <p class="data-copy inquiry-protocol__kicker">VALIDATION PLAN</p>
-          <h2 id="inquiry-protocol-title">Three-step validation test for the new prototype</h2>
+          <h2 id="inquiry-protocol-title">How I would test the prototype</h2>
           <ol class="inquiry-protocol__steps">
             <li>
               <p class="data-copy">01 / SET VERIFICATION TASK</p>
