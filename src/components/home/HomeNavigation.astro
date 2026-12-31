@@ -3,6 +3,7 @@ import LanguageSwitch from './LanguageSwitch.astro';
 import ThemeToggle from '../system/ThemeToggle.astro';
 import Icon from './Icon.astro';
 import Signature from './Signature.astro';
+import { resumeUrl } from '../../data/home';
 ---
 <header class="masthead" aria-label="Home navigation">
   <div class="masthead-inner frame">
@@ -10,6 +11,7 @@ import Signature from './Signature.astro';
     <nav aria-label="Home sections">
       <a href="#price-check">Work</a>
       <a href="#research">Research</a>
+      <a href={resumeUrl(Astro.url.pathname)} target="_blank" rel="noreferrer">Résumé</a>
       <a href="#contact">Contact <Icon name="out" /></a>
     </nav>
     <LanguageSwitch />

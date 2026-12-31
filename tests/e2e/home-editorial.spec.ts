@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('market matrix follows the selected month with exact rates and denominators', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#olist');
   await page.locator('#olist-chart > summary').click();
   const matrix = page.locator('[data-market-matrix]');
   const watches = matrix.locator('[data-matrix-row]').first();
@@ -41,12 +41,12 @@ test('selected inquiry turns reveal evidence and link to the source chapter', as
   await map.locator('summary').last().click();
   await map.getByRole('link', { name: 'Follow this question ↗' }).click();
   await expect(page).toHaveURL(/\/work\/why-some-people-choose-smaller-companies\/#decision-support$/);
-  await expect(page.locator('#decision-support')).toContainText('concrete examples candidates can verify independently');
+  await expect(page.locator('#decision-support')).toContainText('concrete examples that candidates can check for themselves');
 });
 
 test('main Olist trajectory moves the guide and rates with keyboard months', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/#olist');
   await page.locator('#olist .study-extra > summary').click();
   const story = page.locator('[data-trajectory-story]');
   await expect(page.locator('[data-market-matrix]')).toBeVisible();
@@ -62,7 +62,7 @@ test('main Olist trajectory moves the guide and rates with keyboard months', asy
 
 test('chart entry animation advances observations and yields to user input', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await page.goto('/#olist');
   await page.locator('#olist .study-extra > summary').click();
   const story = page.locator('[data-trajectory-story]');
   await story.scrollIntoViewIfNeeded();

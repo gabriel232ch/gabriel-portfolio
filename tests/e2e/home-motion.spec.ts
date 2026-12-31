@@ -29,8 +29,8 @@ test('reduced motion preserves all Home information without displacement', async
   expect(statics).toBe(true);
   await expect(page.locator('[data-home-ambient]')).toHaveCount(0);
 
-  await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
-  for (const id of ['chanel', 'smaller-companies']) {
+  await expect(page.locator('[data-home-chapter="smaller-companies"]')).toBeVisible();
+  for (const id of ['olist', 'chanel']) {
     await page.locator('.research-top a[href="#' + id + '"]').click();
     await expect(page.locator('#' + id)).toBeVisible();
   }

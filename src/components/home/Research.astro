@@ -8,12 +8,12 @@ import { HOME_STATE } from '../../data/home';
   <div class="research-top">
     <h2 id="research-title">Research</h2>
     <nav aria-label="Research studies">
-      <a href="#olist">Olist</a><a href="#chanel">Chanel</a><a href="#smaller-companies">AI search</a>
+      <a href="#smaller-companies">AI search</a><a href="#olist">Olist</a><a href="#chanel">Chanel</a>
     </nav>
   </div>
+  <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
   <OlistChapter copy={HOME_STATE.projects.olist} />
   <ChanelChapter copy={HOME_STATE.projects.chanel} />
-  <SmallerCompaniesChapter copy={HOME_STATE.projects.smallerCompanies} />
 </section>
 <script>
   const group = document.querySelector<HTMLElement>('.research')!;

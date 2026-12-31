@@ -17,7 +17,7 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await proof.getByRole('button',{name:'1. Recommendation'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await page.getByRole('link', { name:'Read the case study' }).click();
+  await page.getByRole('link', { name:'Read the FactVane case study' }).click();
   await expect(page.locator('#release')).toContainText('no inference cost');
   await expect(page.locator('#evaluation')).toContainText('16 answers for one brand');
   await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
