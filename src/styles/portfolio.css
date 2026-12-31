@@ -448,7 +448,7 @@ html:has(.portfolio) { --bar:clamp(4.5rem,6.6vw,6.6rem); scroll-padding-top:var(
 
 @media (max-width:47.99rem) and (max-height:740px) {
   .cover {padding:10svh 0;}
-  .intro-copy .cover-lead {font-size:.9375rem;margin:.4rem 0 .85rem;}
+  .intro-copy .cover-lead {font-size:.9375rem;margin:.1rem 0 .45rem;}
   .cover-product {padding-block:1.5svh;}
   .cover-product p {font-size:.91rem;line-height:1.36;}
   .flight {top:1%;width:13svh;}

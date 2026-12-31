@@ -73,9 +73,9 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
       tab: '① 请 AI 推荐',
       prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
       reply: 'Claude：Typefully，约',
-      citation: '第三方测评汇总',
+      citation: '第三方测评文章',
       badge: '每月多报 $4.25',
-      sync: 'AI 引用了已停用的旧价',
+      sync: 'AI 报的是已经停用的旧价',
     },
     {
       tab: '② 直接问价',
@@ -83,15 +83,15 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
       reply: 'Gemini：每年 $99，约合',
       citation: 'typefully.com 等 4 个网站',
       badge: '与官网一致',
-      sync: 'AI 回答与官网现价一致',
+      sync: 'AI 说的和官网现价一样',
     },
     {
       tab: '③ 官网前后矛盾',
       prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
       reply: 'Gemini：Typefully，约',
-      citation: '第三方测评汇总',
-      badge: '官网两页不一致',
-      sync: '定价页与官网旧博客报价不同',
+      citation: '第三方测评文章',
+      badge: '官网两页价格不一样',
+      sync: '定价页和旧博客写的价格不同',
     },
   ];
   const enSync = [
@@ -101,16 +101,16 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
   ];
   const zhFindings = {
     stale: {
-      label: '已查到旧价的来源',
-      action: '第三方测评仍写着 $12.50。报告附有可直接发给对方的更正说明。',
+      label: '找到了旧价的来源',
+      action: '第三方测评里还写着 $12.50。报告里备好了更正说明，可以直接发给对方。',
     },
     match: {
-      label: '直接问价，回答准确',
-      action: '4 个 AI 平台都答对了。切回「① 请 AI 推荐」，看看换个问法的结果。',
+      label: '直接问价，答对了',
+      action: '4 个 AI 平台都答对了。切回「① 请 AI 推荐」，看看换个问法会怎样。',
     },
     hold: {
-      label: '由人工确认现价',
-      action: 'Typefully 一篇旧博客仍写着 $12.50。确认现价后，用修改文件更正该页。',
+      label: '现价要由人来确认',
+      action: 'Typefully 有一篇旧博客还写着 $12.50。先确认现价，再用修改文件把这一页改过来。',
     },
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;
