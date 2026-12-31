@@ -5,7 +5,7 @@ const englishPages = [
     slug: 'home',
     title: 'Gabriel Chen — AI Product Portfolio',
     summary:
-      'Independent AI products, enterprise content Agent platform, ChatGPT MCP ledger, and commercial analysis studies.',
+      'Independent AI products, enterprise content Agent platform, MCP ledger, and commercial analysis studies.',
     path: '/',
   },
   {
@@ -17,7 +17,7 @@ const englishPages = [
   {
     slug: 'yuye',
     title: 'YUYE — AI personal ledger with postcard drafts & MCP',
-    summary: 'Multi-currency personal ledger with natural-language postcard entry, ChatGPT MCP screenshot capture, and accurate prepaid/transfer accounting.',
+    summary: 'Personal ledger that connects to any AI that supports MCP: log spending with a sentence or screenshot, then ask what’s left in your budget.',
     path: '/work/yuye/',
   },
   {
@@ -60,7 +60,7 @@ const chinesePages = {
   },
   yuye: {
     title: '余页 YUYE｜AI 记账，你的财务管家',
-    summary: '说一句话就能记账，也能把截图发给 ChatGPT。支持多币种，消费、充值和转账自动分开算。',
+    summary: '接入任何支持 MCP 的 AI，说句话、发张图就能记账，还能问它这个月花了多少、还剩多少预算。',
   },
   'enterprise-content-agent': {
     title: '企业内容 Agent 平台｜从选题、写稿到审核',

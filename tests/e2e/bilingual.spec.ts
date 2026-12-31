@@ -105,8 +105,8 @@ test('each home page opens with two product demos and links to the first market 
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/AI 说错的 SaaS 价格.*怎么改/, /一句话.*不会混进支出/, /写作规范.*竞品动态/]
-      : [/misquote SaaS prices.*fixes/, /ChatGPT MCP.*transfers/, /writing skills.*competitor briefs/]);
+      ? [/AI 说错的 SaaS 价格.*怎么改/, /支持 MCP 的 AI.*预算/, /写作规范.*竞品动态/]
+      : [/misquote SaaS prices.*fixes/, /any AI that supports MCP.*budget/, /writing skills.*competitor briefs/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
