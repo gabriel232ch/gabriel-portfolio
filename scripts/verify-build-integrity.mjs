@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { findPrivateTerms } from './private-terms.mjs';
 
 const distDir = resolve('dist');
 const errors = [];
@@ -148,16 +149,13 @@ for (const route of requiredRoutes.filter(path => path.endsWith('.html'))) {
 const publicFilesToScan = [
   ...requiredRoutes.filter(route => route.endsWith('.html') || route === 'llms.txt' || route === 'api/portfolio.json'),
 ];
-const forbiddenPatterns = [/[employer]/i, /[employer]/];
 
 for (const relPath of publicFilesToScan) {
   const fullPath = resolve(distDir, relPath);
   if (!existsSync(fullPath)) continue;
   const content = readFileSync(fullPath, 'utf8');
-  for (const pattern of forbiddenPatterns) {
-    if (pattern.test(content)) {
-      errors.push(`Forbidden private term (${pattern}) found in dist/${relPath}`);
-    }
+  for (const label of findPrivateTerms(content)) {
+    errors.push(`Forbidden private term (${label}) found in dist/${relPath}`);
   }
 }
 
