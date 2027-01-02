@@ -97,16 +97,16 @@ test('each home page opens with two product demos and links to the first market 
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
-    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /AI 说的，\s*我会再查一遍/ : 'I double-check what AI says');
-    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /Gabriel.*AI 产品经理/ : /Gabriel.*AI Product Manager/);
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我叫\s*Gabriel/ : 'I’m Gabriel');
+    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 做一些项目.*AI 产品经理/ : /projects with AI.*AI product management/);
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/说错软件的价格.*该改的网页/, /跟 AI 说一句.*确认/, /写稿平台.*由人定稿/]
-      : [/software prices AI gets wrong.*misled/, /what you spent, confirm/, /writing platform.*people sign off/]);
+      ? [/说错软件的价格.*网页/, /跟 AI 说一句.*确认/, /写初稿.*人来定稿/]
+      : [/software prices wrong.*page/, /what I spent.*confirm/, /writes drafts.*People sign off/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
