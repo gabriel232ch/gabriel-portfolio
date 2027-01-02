@@ -97,7 +97,7 @@ test('each home page opens with two product demos and links to the first market 
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
-    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我做\s*AI 产品/ : 'Building AI products');
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /从商业问题到\s*AI 产品/ : 'Building AI products');
     await expect(cover.locator('.cover-lead')).toContainText(prefix ? /陈文涛.*AI 产品经理/ : /Gabriel Chen.*AI Product Manager/);
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
@@ -126,11 +126,11 @@ test('the agent workflow keeps the chosen step across languages and opens the ca
   await page.locator('.intro-copy a[href="#workflow"]').click();
   await expect(page.locator('#workflow-title')).toBeInViewport();
   const wb = page.locator('#workflow [data-agent-workbench]');
-  await wb.getByRole('tab', { name: /AI 写稿、初审/ }).click();
+  await wb.getByRole('tab', { name: /Skill 写稿与初审/ }).click();
   await expect(wb.locator('[data-gate-pill]')).toContainText('拦截');
   await switchInPlace(page);
   await expect(page).toHaveURL(/\/#workflow$/);
-  await expect(wb.getByRole('tab', { name: /Check the draft/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
   await expect(wb.locator('[data-gate-pill]')).toContainText('Blocked');
   await page.locator('#workflow .workflow-foot a').click();
   await expect(page).toHaveURL(/\/work\/enterprise-content-agent\/$/);
@@ -171,11 +171,11 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const quote = page.locator('[data-proof]');
   const question = quote.locator('[data-question], [data-reply], [data-citation], .verdict p');
   const initial = await question.allTextContents();
-  await quote.getByRole('button', {name:'直接问价'}).click();
+  await quote.getByRole('button', {name:'② 直接问价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$8.25');
-  await quote.getByRole('button', {name:'官网矛盾'}).click();
+  await quote.getByRole('button', {name:'③ 官网矛盾'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
-  await quote.getByRole('button', {name:'请 AI 推荐'}).click();
+  await quote.getByRole('button', {name:'① 请 AI 推荐'}).click();
   await expect(question).toHaveText(initial);
   await expect(quote.locator('[data-fee]')).toHaveText('$12.50');
 

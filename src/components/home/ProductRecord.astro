@@ -1,7 +1,0 @@
----
-import { productRecords, type ProductSlug } from '../../data/product-records';
-interface Props { product: ProductSlug }
-const chinese = Astro.url.pathname.startsWith('/zh/');
-const record = productRecords[Astro.props.product][chinese ? 'zh' : 'en'];
----
-<p class="product-record">{record.context}{chinese ? '' : ' '}<strong>{record.result}</strong></p>

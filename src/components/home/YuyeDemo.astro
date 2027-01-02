@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import ProductRecord from './ProductRecord.astro';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
 // Fictional transactions. The demo never reads or writes an account.
@@ -13,6 +12,7 @@ const samples = [
     after: chinese ? '已入账 · 本月支出 +¥28.00' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: chinese ? '+¥28.00' : '+€3.50',
     art: '/work/yuye/vignette-coffee.webp',
+    artLabel: chinese ? '日常餐饮' : 'Espresso & Sorrento Lemon',
   },
   {
     input: chinese ? ['给', '交通卡', '充了 ', '¥100', '。'] : ['Topped up ', 'transit pass', ' for ', '€30', '.'],
@@ -21,6 +21,7 @@ const samples = [
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Prepaid', result: chinese ? '¥0.00' : '€0.00',
     art: '/work/yuye/vignette-transit.webp',
+    artLabel: chinese ? '预付充值' : 'Coastal Vespa & Sea Breeze',
   },
   {
     input: chinese ? ['把', '¥500', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
@@ -29,6 +30,7 @@ const samples = [
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: chinese ? '¥0.00' : '$0.00',
     art: '/work/yuye/vignette-transfer.webp',
+    artLabel: chinese ? '账户互转' : 'Amalfi Lemon Blossom',
   },
 ];
 ---
@@ -37,8 +39,6 @@ const samples = [
     <p class="eyebrow">{chinese ? '余页 YUYE' : 'YUYE'}</p>
     <Title id="product-title">Just tell your AI<br/><em>what you spent.</em></Title>
     <p class="case-dek">Most people give up on budgeting because every entry is a chore. YUYE connects to the AI you already use, through MCP. Say what you spent or send a screenshot, check the draft, and confirm. To see this month’s spending or what’s left in the budget, just ask.</p>
-
-    {!standalone && <ProductRecord product="yuye" />}
 
     <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
       <div class="ticket" data-samples={JSON.stringify(samples)}>
@@ -50,16 +50,20 @@ const samples = [
 
         <div class="postcard">
           <div class="source">
+            <p class="nl-label">One-sentence entry</p>
             <p class="request display-line">{samples[0].input.map((part, i) => <span class:list={{ token: i % 2 === 1 }}>{part}</span>)}</p>
-            <p class="postcard-imprint">YUYE <span>余页</span></p>
+            <div class="postcard-foot">
+              <p class="postcard-imprint">YUYE <span>余页</span></p>
+              <p class="art-label" data-art-label>{samples[0].artLabel}</p>
+            </div>
           </div>
 
           <div class="draft" aria-live="polite">
             <div class="draft-head">
               <p><b data-phase>Preview</b><span data-impact>{samples[0].impact}</span></p>
-              <div class="postage" aria-hidden="true">
-                <div class="stamp"><img data-art src={samples[0].art} width="420" height="420" loading="lazy" decoding="async" alt="" /></div>
-                <svg class="postmark" viewBox="0 0 230 120">
+              <div class="postage">
+                <div class="stamp"><img data-art src={samples[0].art} width="420" height="420" loading="lazy" decoding="async" alt="Watercolor illustration of an espresso cup and Sorrento lemon from YUYE's Italian gallery theme." /></div>
+                <svg class="postmark" viewBox="0 0 230 120" aria-hidden="true" focusable="false">
                   <defs><path id="postmark-arc" d="M134 60a36 36 0 1 1 72 0a36 36 0 1 1-72 0" /></defs>
                   <g fill="none" stroke="currentColor" stroke-width="2.4">
                     <circle cx="170" cy="60" r="52" /><circle cx="170" cy="60" r="31" stroke-width="1.4" />
@@ -96,13 +100,14 @@ const samples = [
   const samples = JSON.parse(ticket.dataset.samples!) as {
     input: string[]; kind: string; detail: string; amount: string;
     before: string; after: string; impact: string; result: string;
-    art: string;
+    art: string; artLabel: string;
   }[];
   const button = ticket.querySelector<HTMLButtonElement>('[data-demo]')!;
   const picker = ticket.querySelector<HTMLElement>('.sample-pick')!;
   const choices = picker.querySelectorAll('button');
   const prompt = ticket.querySelectorAll('.request span');
   const artImg = ticket.querySelector<HTMLImageElement>('[data-art]')!;
+  const artLabel = ticket.querySelector<HTMLElement>('[data-art-label]')!;
   const write = (selector: string, value: string) => { ticket.querySelector(selector)!.textContent = value; };
   const category = ticket.querySelector('select')!;
   const detail = ticket.querySelector<HTMLElement>('.entry small')!;
@@ -154,9 +159,10 @@ const samples = [
     choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));
     prompt.forEach((part, i) => { part.textContent = sample.input[i]; });
     artImg.src = sample.art;
+    artLabel.textContent = sample.artLabel;
     const impactZh = sample.impact === 'Expense' ? '支出' : sample.impact === 'Prepaid' ? '预付' : '转账';
     write('[data-impact]', zh ? impactZh : sample.impact);
-    write('[data-phase]', zh ? (confirmed ? '已入账' : '预览') : (confirmed ? 'Confirmed' : 'Preview'));
+    write('[data-phase]', zh ? (confirmed ? '已入账' : '明信片预览') : (confirmed ? 'Confirmed' : 'Preview'));
     write('[data-type]', choices[index].textContent!.trim());
     const expense = sample.impact === 'Expense';
     if (!confirmed && expense) category.value = sample.detail;

@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import PencilMark from './PencilMark.astro';
-import ProductRecord from './ProductRecord.astro';
 import { currentPrice, scenarios, reviewPrice } from '../../lib/price-review';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
@@ -13,7 +12,6 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
     <p class="eyebrow">FactVane</p>
     <Title id="price-title">Ask differently.<br/><em>Different AI price.</em></Title>
     <p class="case-dek">FactVane finds where AI tools misquote SaaS prices, traces the sources, and delivers the fixes. In our Typefully audit, all four tools got the price right when asked directly. Two quoted an old one when recommending tools.</p>
-    {!standalone && <ProductRecord product="ai-price-check" />}
     <p class="try-it">Switch between three findings from the public Typefully report.</p>
     <div class="price-links">
       <a class="read" href="https://factvane.app/" target="_blank" rel="noreferrer">Visit factvane.app <Icon name="out"/></a>
@@ -30,6 +28,7 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
       <div class="proof-page">
         <div class="sheet-meta"><span>Typefully audit</span><span>Nov 30, 2026</span></div>
         <div class="proof-answer" aria-live="polite" aria-atomic="true">
+          <p class="proof-label">01 · Buyer asks AI</p>
           <p class="diag-question" data-question>{initial.prompt}</p>
           <p class="model-quote display-line">
             <span data-reply>{initial.reply}</span>{' '}
@@ -40,6 +39,10 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
           <p class="diag-cite">Sources cited: <span data-citation>{initial.citation}</span></p>
         </div>
 
+        <div class="proof-check">
+          <p class="proof-label">02 · Official pages checked</p>
+          <p class="proof-sync" data-sync data-tone={finding.kind}>AI is quoting a retired price.</p>
+        </div>
         <dl class="proof-sources">
           <div>
             <dt>Pricing page</dt>
@@ -52,6 +55,7 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
         </dl>
 
         <div class="verdict" aria-live="polite" aria-atomic="true" data-verdict={finding.kind}>
+          <span class="proof-label">03 · Finding</span>
           <strong>{finding.label}</strong>
           <p>{finding.action}</p>
         </div>
@@ -66,26 +70,34 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
   const zh = document.documentElement.lang === 'zh-CN';
   const zhScenarios = [
     {
-      tab: '请 AI 推荐',
+      tab: '① 请 AI 推荐',
       prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
       reply: 'Claude：Typefully，约',
       citation: '第三方测评文章',
       badge: '每月多报 $4.25',
+      sync: 'AI 报的是已经停用的旧价',
     },
     {
-      tab: '直接问价',
+      tab: '② 直接问价',
       prompt: '「Typefully 2026 年怎么收费？」',
       reply: 'Gemini：每年 $99，约合',
       citation: 'typefully.com 等 4 个网站',
       badge: '与官网一致',
+      sync: 'AI 说的和官网现价一样',
     },
     {
-      tab: '官网矛盾',
+      tab: '③ 官网矛盾',
       prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
       reply: 'Gemini：Typefully，约',
       citation: '第三方测评文章',
       badge: '官网两页价格不一样',
+      sync: '定价页和旧博客写的价格不同',
     },
+  ];
+  const enSync = [
+    'AI is quoting a retired price.',
+    'The AI answer matches the current price.',
+    'The pricing page and an old blog post disagree.',
   ];
   const zhFindings = {
     stale: {
@@ -94,7 +106,7 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
     },
     match: {
       label: '直接问价，答对了',
-      action: '4 个 AI 平台都答对了。切回「请 AI 推荐」，看看换个问法会怎样。',
+      action: '4 个 AI 平台都答对了。切回「① 请 AI 推荐」，看看换个问法会怎样。',
     },
     hold: {
       label: '现价要由人来确认',
@@ -126,6 +138,10 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
     const badge = find('[data-badge]');
     badge.textContent = loc.badge;
     badge.dataset.tone = decision.kind;
+
+    const sync = find('[data-sync]');
+    sync.textContent = zh ? zhScenarios[selected].sync : enSync[selected];
+    sync.dataset.tone = decision.kind;
 
     const helpCard = find('[data-help-card]');
     helpCard.dataset.conflict = String(conflict);

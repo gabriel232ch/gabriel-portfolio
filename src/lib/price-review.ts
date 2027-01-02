@@ -7,7 +7,7 @@ export const retiredPrice = 12.5;
 export const scenarios = [
   {
     id: 'stale' as const,
-    tab: 'Recommendation',
+    tab: '1. Recommendation',
     prompt: '“What are the best minimalist social media schedulers for X and LinkedIn…?”',
     reply: 'Claude: Typefully, from about',
     fee: retiredPrice,
@@ -18,7 +18,7 @@ export const scenarios = [
   },
   {
     id: 'match' as const,
-    tab: 'Direct question',
+    tab: '2. Direct question',
     prompt: '“How much does Typefully cost in 2026…?”',
     reply: 'Gemini: $99 a year, about',
     fee: currentPrice,
@@ -29,7 +29,7 @@ export const scenarios = [
   },
   {
     id: 'hold' as const,
-    tab: 'Official conflict',
+    tab: '3. Official conflict',
     prompt: '“What are the best minimalist social media schedulers for X and LinkedIn…?”',
     reply: 'Gemini: Typefully, about',
     fee: retiredPrice,
@@ -50,7 +50,7 @@ export function reviewPrice(quote: number, pricing: number, secondPage: number |
   if (quote === pricing) return {
     kind: 'match' as const,
     label: 'The direct question got the right price',
-    action: 'All four AI tools passed this one. Switch to “Recommendation” to see what changes.',
+    action: 'All four AI tools passed this one. Switch to “1. Recommendation” to see what changes.',
   };
   return {
     kind: 'stale' as const,
