@@ -11,19 +11,19 @@ const englishPages = [
   {
     slug: 'ai-price-check',
     title: 'FactVane — AI answer audits for SaaS companies',
-    summary: 'Live product that finds SaaS prices AI tools get wrong, traces the source, and says how to fix it.',
+    summary: 'Live audit tool for SaaS teams. It finds pricing errors in AI answers, traces their sources, and provides the corrections.',
     path: '/work/ai-price-check/',
   },
   {
     slug: 'yuye',
-    title: 'YUYE — Tell your AI what you spent',
-    summary: 'Personal ledger that connects to any AI that supports MCP: log spending with a sentence or screenshot, then ask what’s left in your budget.',
+    title: 'YUYE — Natural-language ledger',
+    summary: 'Natural-language ledger that connects to any AI supporting MCP. Enter a sentence or a screenshot to record spending, and query monthly totals and remaining budget.',
     path: '/work/yuye/',
   },
   {
     slug: 'enterprise-content-agent',
     title: 'Enterprise Content Agent — AI drafts that follow the company’s rules',
-    summary: 'Content platform for an employer-brand team: AI agents follow other employers, suggest topics, write drafts to the company’s rules, and check the facts. People choose the topics and approve every article.',
+    summary: 'Content production tool for an employer-brand team. AI agents track other employers, propose topics, draft to the company’s editorial rules and check facts. Editors choose the topics and approve every article.',
     path: '/work/enterprise-content-agent/',
   },
   {
@@ -52,31 +52,31 @@ const englishPages = [
 const chinesePages = {
   home: {
     title: '陈文涛 Gabriel Chen｜AI 产品作品集',
-    summary: '陈文涛的 AI 产品作品集：查 AI 报价对不对的 FactVane、一句话记账的余页 YUYE，以及帮企业写稿、盯同行的内容 Agent 平台。',
+    summary: '陈文涛的 AI 产品与商业分析作品：AI 报价核验工具 FactVane、自然语言记账工具余页 YUYE、企业内容 Agent 平台，以及商业与数据分析项目。',
   },
   'ai-price-check': {
-    title: 'FactVane｜查查 AI 有没有说错你的 SaaS 价格',
-    summary: '帮海外 SaaS 团队检查 AI 报的价格对不对，找到错误来源，告诉你怎么改。',
+    title: 'FactVane｜面向 SaaS 团队的 AI 回答核验工具',
+    summary: '面向海外 SaaS 团队的 AI 回答核验工具：发现 AI 报价错误，定位来源，并给出修改方案。',
   },
   yuye: {
-    title: '余页 YUYE｜花了多少，跟 AI 说一声',
-    summary: '接入任何支持 MCP 的 AI，说句话、发张图就能记账，还能问它这个月花了多少、还剩多少预算。',
+    title: '余页 YUYE｜自然语言记账工具',
+    summary: '自然语言记账工具，可接入支持 MCP 的 AI：以一句话或截图录入，并可查询当月支出与剩余预算。',
   },
   'enterprise-content-agent': {
-    title: '企业内容 Agent 平台｜从选题、写稿到审核',
-    summary: '给雇主品牌团队用的内容平台：追踪同行和大厂动态，对照官方资料库提出选题，用 Skill 写稿并自动初审，最后由人改稿，一键导出 HTML。',
+    title: '企业内容 Agent 平台｜选题、起草与事实核查',
+    summary: '面向雇主品牌团队的内容生产工具：追踪竞品动态，对照官方资料库提出选题，以 Skill 起草并自动初审，经人工修订后导出 HTML。',
   },
   chanel: {
-    title: '奢侈品生意变难做，香奈儿靠什么稳住？',
-    summary: '香奈儿 2023–2025 财年的营收回来了，营业利润却还差 $1,695.5m。我从财报和四个品牌的手袋标价里找原因，也说明哪些问题要看内部数据才能回答。',
+    title: '奢侈品行业放缓，香奈儿如何企稳',
+    summary: '香奈儿 2023–2025 财年业绩恢复与 $1,695.5m 营业利润缺口分析：对照合并财报与四个品牌的手袋标价，并列出需要内部数据验证的问题。',
   },
   olist: {
-    title: 'Olist 巴西电商研究：差评变多了，先解决什么？',
-    summary: '我分析了 Olist 的 155 万行历史交易数据：哪些市场真的在变差，差评里有多少是收货前写的，接下来先查什么、怎么做实验。',
+    title: 'Olist 巴西电商研究：配送与评价分析',
+    summary: '基于 Olist 155 万行历史交易数据的配送与评价分析：识别近期表现下滑的市场，检验评价与收货的先后顺序，并提出排查与实验方案。',
   },
   'smaller-companies': {
-    title: '为什么有人愿意去小公司？',
-    summary: '我访谈了 6 位员工，测了 5 个 AI 平台的 60 条回答，研究了 5 家企业的官网，重新设计了小公司的招聘页面，也留下了一套能重复使用的 AI 工作流。',
+    title: '为什么有人选择小公司？',
+    summary: '访谈 6 位员工，测试 5 个 AI 平台的 60 条回答，调研 5 家企业官网，据此完成小型企业的招聘网站原型，并沉淀为可复用的 AI 工作流。',
   },
 } as const;
 

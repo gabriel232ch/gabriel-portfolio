@@ -50,7 +50,7 @@ export function reviewPrice(quote: number, pricing: number, secondPage: number |
   if (quote === pricing) return {
     kind: 'match' as const,
     label: 'The direct question got the right price',
-    action: 'All four AI tools passed this one. Switch to “1. Recommendation” to see what changes.',
+    action: 'All four AI tools answered correctly. Switch to “1. Recommendation” to compare.',
   };
   return {
     kind: 'stale' as const,

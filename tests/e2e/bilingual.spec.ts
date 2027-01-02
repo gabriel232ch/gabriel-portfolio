@@ -38,11 +38,11 @@ test('switching languages keeps the chosen quote and the conflicting source', as
   await page.locator('[data-language]').click();
   await expect(page).toHaveURL(/\/zh\/work\/ai-price-check\/$/);
   await expect(page.locator('[data-question]')).toContainText('极简排期工具');
-  await expect(page.locator('.verdict strong')).toContainText('现价要由人来确认');
+  await expect(page.locator('.verdict strong')).toContainText('现价需人工确认');
   await page.locator('.prompt-picker button').nth(1).click();
-  await expect(page.locator('.verdict strong')).toContainText('直接问价，答对了');
+  await expect(page.locator('.verdict strong')).toContainText('直接询价，结果准确');
   await page.locator('.prompt-picker button').first().click();
-  await expect(page.locator('.verdict strong')).toContainText('旧价的来源');
+  await expect(page.locator('.verdict strong')).toContainText('旧价来源');
 });
 
 test('the ledger keeps the corrected category and confirmation in both directions', async ({page}) => {
@@ -83,7 +83,7 @@ test('Samsung case stays bilingual with market share findings and regional repor
   for (const zh of [false, true]) {
     await page.goto(zh ? '/zh/#samsung' : '/#samsung');
     const story = page.locator('#samsung');
-    await expect(story.locator('.case-dek')).toContainText(zh ? '市场份额' : 'losing share');
+    await expect(story.locator('.case-dek')).toContainText(zh ? '价格带' : 'declining refrigerator share');
     await expect(story.locator('.case-answer p:visible')).toContainText('550–600');
     await story.locator('.case-path button').first().click();
     await expect(story.locator('.case-answer p:visible')).toContainText('GfK');
@@ -97,8 +97,8 @@ test('each home page opens with two product demos and links to the first market 
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
-    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我叫\s*Gabriel/ : 'I’m Gabriel');
-    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 做一些项目.*欢迎下滑了解/ : /projects with AI.*scroll down/);
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我是\s*Gabriel/ : 'I’m Gabriel');
+    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 开发产品.*近期项目/ : /products with AI.*recent projects/);
     const products = cover.locator('a.cover-product');
     await expect(cover.locator('.cover-more')).toHaveAttribute('href', '#research');
     await expect(products).toHaveCount(3);
@@ -106,8 +106,8 @@ test('each home page opens with two product demos and links to the first market 
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/说错软件的价格.*网页/, /跟 AI 说一句.*确认/, /写初稿.*人来定稿/]
-      : [/software prices wrong.*page/, /what I spent.*confirm/, /writes drafts.*People sign off/]);
+      ? [/核验工具.*错误来源/, /自然语言记账工具.*确认后入账/, /事实核查.*定稿由人完成/]
+      : [/prices AI tools quote.*source/, /Natural-language ledger.*confirms/, /drafting and fact-checking.*editors approve/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -118,7 +118,7 @@ test('each home page opens with two product demos and links to the first market 
     await expect(outreach).toHaveAttribute('href', prefix + '/work/ai-price-check/#release');
     await outreach.click();
     await expect(page.locator('#release')).toBeInViewport();
-    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在团队' : 'prospective teams');
+    await expect(page.locator('#outreach')).toContainText(prefix ? '潜在客户' : 'prospective teams');
   }
 });
 
@@ -127,7 +127,7 @@ test('the agent workflow keeps the chosen step across languages and opens the ca
   await page.locator('.intro-copy a[href="#workflow"]').click();
   await expect(page.locator('#workflow-title')).toBeInViewport();
   const wb = page.locator('#workflow [data-agent-workbench]');
-  await wb.getByRole('tab', { name: /Skill 写稿与初审/ }).click();
+  await wb.getByRole('tab', { name: /Skill 起草与初审/ }).click();
   await expect(wb.locator('[data-gate-pill]')).toContainText('拦截');
   await switchInPlace(page);
   await expect(page).toHaveURL(/\/#workflow$/);
@@ -172,7 +172,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const quote = page.locator('[data-proof]');
   const question = quote.locator('[data-question], [data-reply], [data-citation], .verdict p');
   const initial = await question.allTextContents();
-  await quote.getByRole('button', {name:'② 直接问价'}).click();
+  await quote.getByRole('button', {name:'② 直接询价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$8.25');
   await quote.getByRole('button', {name:'③ 官网矛盾'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
@@ -181,7 +181,7 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   await expect(quote.locator('[data-fee]')).toHaveText('$12.50');
 
   const ledger = page.locator('#yuye');
-  const save = ledger.getByRole('button', {name:'记下这一笔'});
+  const save = ledger.getByRole('button', {name:'确认入账'});
   await expect(save).toBeVisible();
   await ledger.getByRole('button', {name:'充交通卡'}).click();
   await expect(ledger.locator('.impact b')).toHaveText('¥0.00');

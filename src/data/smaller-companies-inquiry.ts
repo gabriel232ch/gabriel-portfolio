@@ -62,18 +62,18 @@ export const SMALLER_COMPANIES_INQUIRY = {
     },
     {
       id: 'source-truth',
-      heading: 'Getting the facts straight first',
+      heading: 'Verifying the basic facts',
       questionBefore: 'When AI returns conflicting claims, which source resolves the discrepancy?',
       evidenceOrProblem: 'Available company information was scattered across channels, with conflicting details.',
       reframe: 'Which facts actually move an application decision?',
       body: [
-        'I put everything into one source of truth. That showed which facts were missing in public and which claims still needed checking at the source.',
+        'I consolidated the verified facts in one place, which showed what was missing in public and which claims still needed checking at the source.',
       ],
       archiveHref: `${timelineUrl}#early-inquiry-geo-and-information-quality`,
     },
     {
       id: 'positioning',
-      heading: 'Why people pick smaller teams',
+      heading: 'Why candidates choose smaller teams',
       questionBefore: 'Why do candidates consider a less familiar organization over large brands?',
       evidenceOrProblem: 'I combined six employee interviews with comparative research on 71 web pages from five employers.',
       reframe: 'What can an outsider actually inspect?',

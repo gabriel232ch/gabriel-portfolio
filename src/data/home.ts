@@ -162,18 +162,18 @@ export const HOME_STATE = {
       context: 'POSTGRESQL · PYTHON · TABLEAU · POWER BI',
       title: 'The eight-month total hid what changed each month.',
       samsung:
-        'I worked through nine tables and 1.55 million records with 19 PostgreSQL scripts, then checked the results in Python. The question was practical: with limited capacity, what should operations fix first?',
+        'The analysis covers nine tables and 1.55 million records, processed with 19 PostgreSQL scripts and verified in Python. The core question: with limited capacity, which markets should operations prioritize?',
       learning:
-        'Eight-month totals flagged six high-risk markets. Month by month, they split. Watches & gifts in Rio averaged above 95% on time from April to August, while office furniture in São Paulo slipped.',
+        'Eight-month totals flagged six high-risk markets, but their monthly trends diverged. Watches & gifts in Rio averaged above 95% on time from April to August, while office furniture in São Paulo declined.',
       highlight: 'For orders 8+ days late, 1,678 of 1,723 selected reviews (97.39%) were submitted before delivery.',
-      arrival: 'One order can hold several items, so a careless table join counts it more than once.',
+      arrival: 'One order can hold several items, so a direct table join counts it more than once.',
       noQuestion:
-        'I kept orders, items, and reviews separate across the 19 scripts, then sent the checked numbers to Tableau and Power BI.',
+        'The 19 scripts keep orders, items and reviews separate, and the verified figures feed Tableau and Power BI.',
       businessQuestion:
-        'What I would do next',
-      shift: 'Rank markets by recent months, not by the eight-month total.',
+        'Recommended next steps',
+      shift: 'Rank markets by recent months rather than the eight-month total.',
       reflection:
-        'Check whether Rio really recovered or just started promising later dates. Move capacity to the markets that are slipping. Test delay alerts and review timing separately.',
+        'Verify whether Rio’s recovery reflects faster delivery or later promised dates. Move capacity to the markets that are declining. Test delay alerts and review timing separately.',
       cta: 'Explore the analysis →',
       href: '/work/olist-marketplace-analysis/',
     },
@@ -201,7 +201,7 @@ export const HOME_STATE = {
     },
     smallerCompanies: {
       context: 'AI EVALUATION · RESEARCH SYSTEMS · 2026',
-      title: 'From “does AI mention us?” to “can people check it?”',
+      title: 'From AI mentions to verifiable information',
       opening:
         'A quantitative investment firm wanted to know whether AI mentions it to job seekers. Early checks showed a bigger problem: the answers were scattered and contradicted each other.',
       shift:
@@ -284,7 +284,7 @@ export const HOME_STATE = {
     },
   },
   closing: {
-    message: 'I’ll keep adding things here as I go.',
+    message: 'Updated as new projects are completed.',
     links: [
       { label: 'Email', href: 'mailto:gabrielchen060@gmail.com' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wentao-chen-476155367' },

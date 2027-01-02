@@ -5,29 +5,29 @@ import YuyeDemo from '../../components/home/YuyeDemo.astro';
 <ProductCase product="yuye">
   <YuyeDemo standalone slot="demo"/>
   <section id="first-entry">
-    <div><p class="eyebrow">01 / Product design</p><h2>Making logging <em>less of a hassle</em></h2></div>
+    <div><p class="eyebrow">01 / Product design</p><h2>Reducing the effort <em>of logging</em></h2></div>
     <div>
-      <p>Budgeting apps get dropped because logging is tedious and the screens are crowded. In December 2026 I rebuilt YUYE around one sentence: type what you spent and it becomes a postcard to check. The home screen shows this month’s spending and a day-by-day chart, in an Italian seaside style.</p>
-      <p>Some of my six early testers found the full version cluttered. I cut theirs down to one-sentence entry, with only the amount and category required.</p>
+      <p>Budgeting apps are often abandoned because logging is tedious and the screens are crowded. In December 2026 I rebuilt YUYE around single-sentence entry: each sentence becomes a postcard draft to review. The home screen shows monthly spending and a daily chart, in an Italian seaside style.</p>
+      <p>Some of the six early testers found the full version cluttered. The tester edition was reduced to one-sentence entry, with only the amount and category required.</p>
       <dl class="comparison">
-        <div><dt>Any AI that supports MCP</dt><dd>YUYE runs its own MCP server, so it isn’t tied to one model. Send your AI a sentence or a bank-card charge screenshot. If the merchant is unclear, it asks one quick question, prepares a draft, and saves it once you confirm. You can also ask about monthly spending and remaining budget.</dd></div>
-        <div><dt>Web postcard entry</dt><dd>No AI at hand? Type a sentence on the website and it fills in a draft you can edit. The budget and daily chart are on the same page.</dd></div>
+        <div><dt>Any AI that supports MCP</dt><dd>YUYE runs its own MCP server, so it isn’t tied to one model. It accepts a sentence or a screenshot of a bank-card charge. If the merchant is unclear, the AI asks a follow-up question before preparing the draft, and saves it only on confirmation. Monthly spending and remaining budget can also be queried.</dd></div>
+        <div><dt>Web postcard entry</dt><dd>Without an AI client, the website turns a sentence into an editable draft. The budget and daily chart are on the same page.</dd></div>
       </dl>
     </div>
   </section>
   <section id="rules">
-    <div><p class="eyebrow">02 / Keeping the numbers right</p><h2>Transfers and top-ups <em>shouldn’t mess up the budget</em></h2></div>
+    <div><p class="eyebrow">02 / Keeping the numbers right</p><h2>Transfers and top-ups <em>stay out of the budget</em></h2></div>
     <div>
-      <p>Transfers, prepaid cards, and foreign currencies often throw a budget off. In YUYE, moving $50 into savings changes two account balances and adds $0 to spending. A transit or gym top-up becomes a balance, and counts as spending only when you use it. Each account keeps its own currency, so exchange rates never change old entries.</p>
-      <p>Before an AI saves anything, YUYE shows exactly how the entry will change your budget. If the connection drops and the AI sends it again, it is still saved once. I tested this locally by submitting the same entry four times at the same moment: one was saved.</p>
+      <p>Transfers, prepaid cards and foreign currencies often distort a budget. In YUYE, moving $50 into savings changes two account balances and adds $0 to spending. A transit or gym top-up is held as a balance and counted as spending only when used. Each account keeps its own currency, so exchange rates never change past entries.</p>
+      <p>Before an AI writes an entry, YUYE shows its effect on the budget. If a dropped connection causes a resend, the entry is still saved only once. In a local test, four simultaneous submissions of the same entry produced one record.</p>
       <p>Local rules handle routine entries, so YUYE still works when AI is unavailable. A connected AI can write to the ledger only after the user confirms.</p>
       <p class="method-note">The interactive postcard at the top runs locally in the browser with sample data and resets on reload.</p>
     </div>
   </section>
   <section id="handoff">
-    <div><p class="eyebrow">03 / Running it</p><h2>I use it every day, <em>so it has to work</em></h2></div>
+    <div><p class="eyebrow">03 / Running it</p><h2>In daily use, <em>built to be dependable</em></h2></div>
     <div>
-      <p>I use YUYE every day, so it has to be dependable. It runs on Cloudflare Pages and D1, with separate databases for testing and real use, passkey sign-in, and its own MCP server. More than 120 automated tests cover the accounting rules, sign-in, and everything an AI is allowed to do.</p>
+      <p>YUYE runs on Cloudflare Pages and D1, with separate databases for testing and production, passkey sign-in, and its own MCP server. More than 120 automated tests cover the accounting rules, sign-in, and every operation open to an AI.</p>
     </div>
   </section>
 </ProductCase>

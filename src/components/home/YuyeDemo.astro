@@ -8,7 +8,7 @@ const samples = [
   {
     input: chinese ? ['买了一杯', '咖啡', '花了 ', '¥28', '。'] : ['A ', 'coffee', ' in Milan for ', '€3.50', '.'],
     kind: 'Coffee', detail: 'Food & drink', amount: chinese ? '¥28.00' : '€3.50',
-    before: chinese ? '金额和分类都填好了，确认就能入账' : 'Parsed automatically · Confirm to save',
+    before: chinese ? '金额与分类已解析，确认后入账' : 'Parsed automatically · Confirm to save',
     after: chinese ? '已入账 · 本月支出 +¥28.00' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: chinese ? '+¥28.00' : '+€3.50',
     art: '/work/yuye/vignette-coffee.webp',
@@ -17,7 +17,7 @@ const samples = [
   {
     input: chinese ? ['给', '交通卡', '充了 ', '¥100', '。'] : ['Topped up ', 'transit pass', ' for ', '€30', '.'],
     kind: 'Prepaid', detail: 'Cash → Transit pass', amount: chinese ? '¥100.00' : '€30.00',
-    before: chinese ? '这是预付充值：钱转进了卡里，本月支出 ¥0.00' : 'Prepaid top-up · Moves to pass balance, €0.00 spent',
+    before: chinese ? '预付充值：转为卡内余额，本月支出 ¥0.00' : 'Prepaid top-up · Moves to pass balance, €0.00 spent',
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Prepaid', result: chinese ? '¥0.00' : '€0.00',
     art: '/work/yuye/vignette-transit.webp',
@@ -26,7 +26,7 @@ const samples = [
   {
     input: chinese ? ['把', '¥500', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
     kind: 'Transfer', detail: 'Checking → Savings', amount: chinese ? '¥500.00' : '$50.00',
-    before: chinese ? '这是自己账户之间转钱，不计入支出' : 'Internal transfer · Updates balances, $0.00 spent',
+    before: chinese ? '账户间转账：仅更新余额，不计入支出' : 'Internal transfer · Updates balances, $0.00 spent',
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: chinese ? '¥0.00' : '$0.00',
     art: '/work/yuye/vignette-transfer.webp',
@@ -38,13 +38,13 @@ const samples = [
   <div class="frame">
     {standalone ? <>
     <p class="eyebrow">{chinese ? '余页 YUYE' : 'YUYE'}</p>
-    <Title id="product-title">Just tell your AI<br/><em>what you spent.</em></Title>
-    <p class="case-dek">Filling in every purchase by hand is a hassle. YUYE connects to any AI that supports MCP. Say what you spent or send a screenshot, it fills in the entry, and you confirm. You can also ask it how much budget is left this month.</p>
+    <Title id="product-title">Log spending<br/><em>in plain language</em></Title>
+    <p class="case-dek">YUYE connects to any AI that supports MCP. From a sentence or a screenshot, it parses the amount and category into a draft, which is saved once confirmed. Monthly spending and remaining budget can be queried in the same conversation.</p>
     </> : <>
     <h2 id="product-title" class="item-title">YUYE Ledger</h2>
-    <p class="case-dek">Tell your AI what you spent. Say it in a sentence or send a screenshot, it fills in the entry, and you confirm.</p>
-    <p class="item-result">I use it every day, and six early users have tried it.</p>
-    <a class="yuye-link" href="/work/yuye/">Read the YUYE case study <Icon name="right"/></a>
+    <p class="case-dek">A natural-language ledger. Enter a sentence or a screenshot; AI parses the amount and category, and the entry is saved once confirmed.</p>
+    <p class="item-result">In daily personal use, and tested by six early users.</p>
+    <a class="yuye-link" href="/work/yuye/">Read the case study <Icon name="right"/></a>
     </>}
 
     <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
@@ -91,13 +91,13 @@ const samples = [
             </label>
             <div class="impact">Change in spending <b>{samples[0].result}</b></div>
             <p class="postcard-note" data-state>{samples[0].before}</p>
-            <button type="button" hidden data-demo><span data-demo-label>Confirm sample</span></button>
+            <button type="button" hidden data-demo><span data-demo-label>Confirm entry</span></button>
           </div>
         </div>
       </div>
     </div>
 
-    <small class="disclaimer">This demo runs only in your browser. Log a coffee, then see why top-ups and transfers don’t count as spending.</small>
+    <small class="disclaimer">The demo runs locally in the browser. It covers an expense, a prepaid top-up and a transfer; only the expense counts as spending.</small>
   </div>
 </article>
 <script>
@@ -180,8 +180,8 @@ const samples = [
     write('.impact b', sample.result);
     write('[data-state]', confirmed ? sample.after : sample.before);
     write('[data-demo-label]', zh
-      ? (confirmed ? (expense ? '再试试转账' : '再记一笔') : '记下这一笔')
-      : confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm sample');
+      ? (confirmed ? (expense ? '查看转账示例' : '重新演示') : '确认入账')
+      : confirmed ? (expense ? 'Try a transfer' : 'Start over') : 'Confirm entry');
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     if (!reduce.matches) {
       if (!confirmed) matchFields(25);

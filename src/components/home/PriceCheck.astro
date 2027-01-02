@@ -8,23 +8,23 @@ const initial = scenarios[0];
 const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
 ---
 <article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
-  {!standalone && <h2 class="group-title">Products I’ve made</h2>}
+  {!standalone && <h2 class="group-title">Products</h2>}
   <div class="price-copy">
     {standalone ? <>
     <p class="eyebrow">FactVane</p>
-    <Title id="price-title">Ask differently.<br/><em>Different AI price.</em></Title>
-    <p class="case-dek">I tried this with Typefully, a tool for scheduling social posts. When I asked for its price, all four AI tools got it right. When I asked them to recommend a scheduler, two gave an old price. That’s what FactVane checks: what AI got wrong, which page it came from, and how to fix it.</p>
+    <Title id="price-title">A different question,<br/><em>a different price</em></Title>
+    <p class="case-dek">In a test on Typefully, a social media scheduler, all four AI tools gave the correct price when asked directly. Asked to recommend a scheduler, two of them quoted a retired price. FactVane audits such answers: the error, the page it came from, and the correction.</p>
     </> : <>
     <h2 id="price-title" class="item-title">FactVane</h2>
-    <p class="case-dek">Checks if AI gets software prices wrong, finds the page it got them from, and says how to fix it.</p>
-    <p class="item-result">I tried it on Typefully, a tool for scheduling social posts. When I asked for its price, all four AI tools got it right. When I asked them to recommend a scheduler, two gave an old price.</p>
+    <p class="case-dek">An audit tool for SaaS teams. It compares the prices AI tools quote with official pricing, traces errors to their source, and provides the corrections.</p>
+    <p class="item-result">Tested on Typefully, a social media scheduler. Asked directly for the price, all four AI tools answered correctly. Asked to recommend a scheduler, two of the four quoted a retired price.</p>
     </>}
-    <p class="try-it">Switch between three findings from the public Typefully report.</p>
+    <p class="try-it">Three findings from the public Typefully report.</p>
     <div class="price-links">
       <a class="read" href="https://factvane.app/" target="_blank" rel="noreferrer">Visit factvane.app <Icon name="out"/></a>
       {standalone
         ? <a class="read" href="https://factvane.app/sample/" target="_blank" rel="noreferrer">Open the Typefully report <Icon name="out"/></a>
-        : <a class="read" href="/work/ai-price-check/#release">Read the FactVane case study <Icon name="right"/></a>}
+        : <a class="read" href="/work/ai-price-check/#release">Read the case study <Icon name="right"/></a>}
     </div>
   </div>
   <div class="price-lab" data-home-motion>
@@ -80,24 +80,24 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
       prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
       reply: 'Claude：Typefully，约',
       citation: '第三方测评文章',
-      badge: '每月多报 $4.25',
-      sync: 'AI 报的是已经停用的旧价',
+      badge: '每月偏高 $4.25',
+      sync: 'AI 引用的是已停用的旧价',
     },
     {
-      tab: '② 直接问价',
+      tab: '② 直接询价',
       prompt: '「Typefully 2026 年怎么收费？」',
       reply: 'Gemini：每年 $99，约合',
       citation: 'typefully.com 等 4 个网站',
       badge: '与官网一致',
-      sync: 'AI 说的和官网现价一样',
+      sync: 'AI 回答与官网现价一致',
     },
     {
       tab: '③ 官网矛盾',
       prompt: '「适合 X 和 LinkedIn 的极简排期工具，推荐哪几款？」',
       reply: 'Gemini：Typefully，约',
       citation: '第三方测评文章',
-      badge: '官网两页价格不一样',
-      sync: '定价页和旧博客写的价格不同',
+      badge: '官网两处价格不一致',
+      sync: '定价页与旧博客价格不一致',
     },
   ];
   const enSync = [
@@ -107,16 +107,16 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
   ];
   const zhFindings = {
     stale: {
-      label: '找到了旧价的来源',
-      action: '第三方测评里还写着 $12.50。报告里备好了更正说明，可以直接发给对方。',
+      label: '已定位旧价来源',
+      action: '第三方测评仍标注 $12.50。报告附有更正说明，可直接发送给对方。',
     },
     match: {
-      label: '直接问价，答对了',
-      action: '4 个 AI 平台都答对了。切回「① 请 AI 推荐」，看看换个问法会怎样。',
+      label: '直接询价，结果准确',
+      action: '4 个 AI 平台均回答正确。切换至「① 请 AI 推荐」，可对比不同问法的结果。',
     },
     hold: {
-      label: '现价要由人来确认',
-      action: 'Typefully 有一篇旧博客还写着 $12.50。先确认现价，再用修改文件把这一页改过来。',
+      label: '现价需人工确认',
+      action: 'Typefully 的一篇旧博客仍标注 $12.50。确认现价后，可用修改文件更正该页面。',
     },
   };
   const sheet = document.querySelector<HTMLElement>('[data-proof]')!;

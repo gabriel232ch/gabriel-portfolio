@@ -72,7 +72,7 @@ test('renders the evolving inquiry in the approved evidence sequence', async ({ 
 
   const sourceTruth = article.locator('#source-truth');
   await expect(sourceTruth).toContainText('Available company information');
-  await expect(sourceTruth).toContainText('source of truth');
+  await expect(sourceTruth).toContainText('verified facts in one place');
 
   const positioning = article.locator('#positioning');
   await expect(positioning).toContainText('employee interviews');

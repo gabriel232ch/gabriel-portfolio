@@ -9,33 +9,33 @@ import Icon from '../../components/home/Icon.astro';
     <div class="agent-case-head">
       <div>
         <p class="eyebrow">Enterprise Content Agent</p>
-        <h1 id="agent-case-title">AI writes the draft, <em>people sign it off</em></h1>
+        <h1 id="agent-case-title">AI drafts and checks, <em>editors approve</em></h1>
       </div>
       <div class="agent-case-intro">
-        <p class="case-dek">A content platform I built for an employer-brand team. It follows what other employers publish, suggests topics, writes drafts to the company’s rules, and checks them against approved facts. People make the final call.</p>
-        <p class="try-it">The real platform is internal, so this demo uses a made-up company, Clearview Tech. It takes three steps.</p>
+        <p class="case-dek">A content production tool built for an employer-brand team. It tracks what other employers publish, proposes topics, drafts to the company’s editorial rules, and checks each draft against approved facts. Editors decide what is published.</p>
+        <p class="try-it">The platform is internal, so the demo uses a fictional company, Clearview Tech, to show the workflow in three steps.</p>
       </div>
     </div>
     <ContentAgentDemo standalone />
   </article>
 
   <section id="orchestration">
-    <div><p class="eyebrow">01 / Choosing topics</p><h2>AI suggests topics, <em>people choose them</em></h2></div>
+    <div><p class="eyebrow">01 / Choosing topics</p><h2>AI suggests topics, <em>editors select them</em></h2></div>
     <div>
       <p>Keeping up with other employers means more than reading their articles. Each week the Monitoring Agent checks 13 public pages from peers and big tech companies for news on employer branding, benefits, hiring campaigns, and popular content formats.</p>
-      <p>The Orchestrator Agent compares what it finds with the company’s approved facts, benefits handbook, and employee interviews. It suggests topics, each with a reason, a priority, and an angle. A person decides which ones to write.</p>
+      <p>The Orchestrator Agent compares these findings with the company’s approved facts, benefits handbook and employee interviews. Each proposed topic comes with a rationale, a priority and an angle, and editors choose which to pursue.</p>
     </div>
   </section>
 
   <section id="guardrails">
-    <div><p class="eyebrow">02 / Writing and checking</p><h2>Write to the rules, <em>then a person signs off</em></h2></div>
+    <div><p class="eyebrow">02 / Writing and checking</p><h2>Write to the rules, <em>then edited by a person</em></h2></div>
     <div>
-      <p>When everyone writes their own prompts, the tone drifts and the copy sounds canned. I packed the editorial rules, approved facts, interview notes, and good examples into reusable Skills, plus one that removes stock phrases. The writing Skill cut my own drafting time from about 2–3 hours to 20–30 minutes an article.</p>
+      <p>When each editor writes separate prompts, tone varies and stock phrases accumulate. I packaged the editorial rules, approved facts, interview notes and sample articles into reusable Skills, with a separate one for removing stock phrases. In my own use, the writing Skill cut drafting time from about 2–3 hours to 20–30 minutes an article.</p>
       <dl class="comparison">
         <div><dt>First check by AI</dt><dd>Every fact is approved, off-limits, or needs confirmation. The Primary Agent checks each draft against those lists and scores tone, facts, sources, and clarity. A draft that fails gets up to two targeted auto-revisions.</dd></div>
         <div><dt>Final edit by a person</dt><dd>Drafts that pass go to an editor, who can change the wording, add the brand artwork, and export a page that is ready to publish.</dd></div>
       </dl>
-      <p class="method-note">The demo above uses made-up company data. It runs only in your browser and resets when you reload.</p>
+      <p class="method-note">The demo above uses fictional company data. It runs locally in the browser and resets on reload.</p>
     </div>
   </section>
 

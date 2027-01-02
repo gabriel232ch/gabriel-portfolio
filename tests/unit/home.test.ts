@@ -28,7 +28,7 @@ describe('Home content contract', () => {
       'Where Chanel actually stood in the slowdown',
     );
     expect(HOME_STATE.projects.smallerCompanies.title).toBe(
-      'From “does AI mention us?” to “can people check it?”',
+      'From AI mentions to verifiable information',
     );
   });
 
@@ -64,8 +64,8 @@ describe('Home content contract', () => {
     ]);
   });
 
-  it('keeps the warm closing message', () => {
-    expect(HOME_STATE.closing.message).toBe('I’ll keep adding things here as I go.');
+  it('keeps the closing message', () => {
+    expect(HOME_STATE.closing.message).toBe('Updated as new projects are completed.');
   });
 
   it('keeps the flagship evidence facts source-backed', () => {

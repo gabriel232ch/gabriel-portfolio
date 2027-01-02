@@ -29,9 +29,9 @@ import PriceCheck from '../../components/home/PriceCheck.astro';
     </div>
   </section>
   <section id="qa-gtm">
-    <div><p class="eyebrow">03 / Checking the AI’s work</p><h2>Letting AI screen, <em>and people decide</em></h2></div>
+    <div><p class="eyebrow">03 / Checking the AI’s work</p><h2>Letting AI screen, <em>and a person resolves conflicts</em></h2></div>
     <div>
-      <p>The first sample report read smoothly, so I asked for the raw captures before publishing. They turned out to include simulated answers. I stopped the release and had all four tools tested again in clean sessions.</p>
+      <p>Before publishing the first sample report, I checked it against the raw captures and found that some answers had been simulated. I stopped the release and had all four tools retested in clean sessions.</p>
       <p>I then had a second AI review the first one’s work independently. All 20 tests were passing, yet it found reports too large for the database and failing refund callbacks. Both were fixed.</p>
       <p>Fixed checks run before every report goes out. All 16 answers must be present, each critical finding must quote the captured answer word for word, and all seven fix files must use the same verified prices. A clean site gets a clean report.</p>
       <p>To see how far AI judgement could be trusted, I built a blind-labelled set of 80 judgements and held out 49 for the final test:</p>
@@ -50,7 +50,7 @@ import PriceCheck from '../../components/home/PriceCheck.astro';
         <div><dt>Flowith</dt><dd><strong>2 of 12</strong> AI answers mentioned it when the question named no brand</dd></div>
         <div><dt>Creatify</dt><dd>It led all 12 answers, but its own pages disagreed on credit costs.</dd></div>
       </dl>
-      <p>Selling it raised practical questions too. In an early price list, a five-pack cost more per audit than five singles, so I cut the offer to one $19.99 audit. Payment providers also treat self-serve software and human-checked work differently, so I reworked the checkout to fit.</p>
+      <p>Pricing and checkout also needed revision. In an early price list, a five-pack cost more per audit than five singles, so the offer is now one $19.99 audit. Payment providers apply different rules to self-serve software and human-reviewed work, so I reworked the checkout accordingly.</p>
       <p>I have started emailing prospective teams, opening with one error they can check for themselves. The open question is whether a reader can follow a finding to its source and decide on an edit without a sales call. I don’t have paid conversion or retention results to report yet.</p>
     </div>
   </section>

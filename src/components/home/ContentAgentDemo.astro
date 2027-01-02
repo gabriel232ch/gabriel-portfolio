@@ -55,14 +55,14 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
 >
   <header class="agent-bar">
     <strong>{zh ? '澄观数科 · 雇主品牌内容流程' : 'Clearview Tech · Content workflow'}</strong>
-    <span class="agent-meta-tag">{zh ? '虚构公司示例' : 'Made-up company'}</span>
+    <span class="agent-meta-tag">{zh ? '虚构公司示例' : 'Fictional company'}</span>
   </header>
 
   <div class="agent-tablist" role="tablist" aria-label={zh ? '多 Agent 协作三步流程' : 'Three-step multi-agent flow'}>
     {[
-      ['orchestrate', zh ? '看动态、定选题' : 'Track & Propose'],
-      ['draft', zh ? 'Skill 写稿与初审' : 'Draft & Check'],
-      ['export', zh ? '改稿并导出' : 'Edit & HTML'],
+      ['orchestrate', zh ? '动态监测与选题' : 'Track & Propose'],
+      ['draft', zh ? 'Skill 起草与初审' : 'Draft & Check'],
+      ['export', zh ? '修订与导出' : 'Edit & HTML'],
     ].map(([id, label], i) => (
       <button
         type="button"
@@ -87,7 +87,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
   >
     <div class="desk-topics">
       <div class="desk-clippings" role="group" aria-label={zh ? '选择监测信号' : 'Choose a monitored signal'}>
-        <p class="desk-label">{zh ? '监测 Agent · 大厂和同行的新动作' : 'Monitoring Agent · External moves'}</p>
+        <p class="desk-label">{zh ? '监测 Agent · 大厂与同行动态' : 'Monitoring Agent · External moves'}</p>
         {MONITOR_PROPOSALS.map((item, idx) => (
           <button
             type="button"
@@ -113,7 +113,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
 
         <div class="agent-actions" data-agent-interactive hidden>
           <button type="button" class="agent-btn agent-btn--primary" data-proposal-adopt>
-            {zh ? '采纳，交给写稿 Agent' : 'Adopt & send to Writer Agent'}
+            {zh ? '采纳并交由写稿 Agent' : 'Adopt & send to Writer Agent'}
           </button>
           <button type="button" class="agent-btn agent-btn--subtle" data-proposal-dismiss>
             {zh ? '暂不采纳' : 'Dismiss'}
@@ -123,7 +123,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
         <noscript>
           <p class="agent-noscript">
             {zh
-                ? '静态预览：监测 Agent 发现大厂和同行的新动作，总控 Agent 对照官方资料库提出 P0 建议，由人决定要不要做。写稿 Agent 用 Skill 写出初稿，主 Agent 先审一遍，最后由人改稿，一键导出 HTML。'
+                ? '静态预览：监测 Agent 追踪大厂与同行动态，总控 Agent 对照官方资料库提出 P0 建议，由编辑决定是否采纳。写稿 Agent 以 Skill 起草，主 Agent 初审，经人工修订后导出 HTML。'
                 : 'Static preview: Monitoring Agent tracks peer and major-tech moves; Orchestrator Agent proposes a P0 action for human sign-off, followed by Skill drafting, Primary Agent review, human edits, and 1-click HTML output.'}
             </p>
         </noscript>
@@ -145,7 +145,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           {model.name[locale]} <small>{model.tierBadge[locale]}</small>
         </button>
       ))}
-      <span title={zh ? '密钥加密存储，换模型不换规则' : 'Encrypted key, identical rules'}>{initialModel.keyStorage}</span>
+      <span title={zh ? '密钥加密存储，各模型审核规则一致' : 'Encrypted key, identical rules'}>{initialModel.keyStorage}</span>
     </div>
 
     <div class="desk-manuscript" data-draft-box data-tone="blocked">
@@ -174,18 +174,18 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       <div class="agent-verdict-row" data-gate-box data-tone="blocked" aria-live="polite">
         <p class="agent-check-summary" data-check-summary>
           {zh
-            ? `发现 ${initialEval.forbiddenHits.length} 处禁用说法、${initialEval.sensitiveHits.length} 处未确认信息，还有套话，已拦截。`
+            ? `发现 ${initialEval.forbiddenHits.length} 处禁用说法、${initialEval.sensitiveHits.length} 处未确认信息及套话，已拦截。`
             : `Flagged ${initialEval.forbiddenHits.length} off-limits claims, ${initialEval.sensitiveHits.length} unapproved disclosure, and stock phrases.`}
         </p>
         <div class="agent-actions" data-agent-interactive hidden>
           <button type="button" class="agent-btn agent-btn--primary" data-action-revise>
-            {zh ? '用 Skill 修改' : 'Fix with Skills'}
+            {zh ? '以 Skill 修订' : 'Fix with Skills'}
           </button>
           <button type="button" class="agent-btn agent-btn--primary" data-action-to-export hidden>
-            {zh ? '去改稿并导出 HTML' : 'Edit & export HTML'}
+            {zh ? '修订并导出 HTML' : 'Edit & export HTML'}
           </button>
           <button type="button" class="agent-btn agent-btn--subtle" data-action-compare-cost hidden>
-            {zh ? '换低成本模型 + Skill' : 'Compare low-cost + Skills'}
+            {zh ? '对比低成本模型 + Skill' : 'Compare low-cost + Skills'}
           </button>
           <button type="button" class="agent-btn agent-btn--subtle" data-action-reset hidden>
             {zh ? '重置初稿' : 'Reset'}
@@ -205,7 +205,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
   >
     <div class="agent-export-grid">
       <div class="desk-copy">
-        <label for={`${idPrefix}-human-textarea`}>{zh ? '人工终审（直接改，右侧同步更新）' : 'Human edit (syncs live on the right)'}</label>
+        <label for={`${idPrefix}-human-textarea`}>{zh ? '人工修订（右侧同步更新）' : 'Human edit (syncs live on the right)'}</label>
         <textarea
           id={`${idPrefix}-human-textarea`}
           class="agent-human-textarea"
@@ -213,7 +213,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
           data-human-textarea
         >{initialV2.text[locale]}</textarea>
         <button type="button" class="agent-inline-action" data-apply-human-polish>
-          {zh ? '看看人工改后的版本' : 'Apply human polish'}
+          {zh ? '查看人工修订示例' : 'Apply human polish'}
         </button>
         <p class="agent-asset-tag" data-fixed-asset-label>{initialSkill.fixedAsset.label[locale]}</p>
       </div>
@@ -344,7 +344,7 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       statusNote.hidden = !isDismissed;
       if (isDismissed) {
         statusNote.textContent = zh
-          ? '已标为暂不采纳，不会交给写稿 Agent。'
+          ? '已标记为暂不采纳，不进入起草环节。'
           : 'Dismissed — Writer Agent will not run.';
       }
       dismissBtn.textContent = isDismissed
@@ -419,14 +419,14 @@ const idPrefix = standalone ? 'agent-case' : 'agent-home';
       q('[data-gate-box]').dataset.tone = tone;
       q('[data-check-summary]').textContent = model.directPass
         ? zh
-          ? '旗舰模型一次就能达标，但每次调用更贵。换成低成本模型，配上 Skill，也能达到同样的标准。'
+          ? '旗舰模型初稿直接达标，但单次调用成本更高。低成本模型配合 Skill 可达到同一标准。'
           : 'Flagship passes directly at higher token cost; pair a low-cost model with Skills to match this bar.'
         : evaluation.passedDeterministic
           ? zh
-            ? `用上 Skill、经主 Agent 初审后，没有违规说法，也没有套话，用到了 ${evaluation.allowedMatched.length} 条资料库事实。低成本模型也能达标。`
+            ? `经 Skill 修订与主 Agent 初审，无禁用说法与套话，引用 ${evaluation.allowedMatched.length} 条资料库事实。低成本模型同样达标。`
             : `With Skills + Primary checks: 0 violations, 0 clichés, ${evaluation.allowedMatched.length} verified facts—matching flagship quality at lower cost.`
           : zh
-            ? `没用 Skill 的初稿里，有 ${evaluation.forbiddenHits.length} 处禁用说法、${evaluation.sensitiveHits.length} 处未确认信息，还有套话，已拦截。`
+            ? `未使用 Skill 的初稿含 ${evaluation.forbiddenHits.length} 处禁用说法、${evaluation.sensitiveHits.length} 处未确认信息及套话，已拦截。`
             : `Bare draft flagged ${evaluation.forbiddenHits.length} off-limits claims, ${evaluation.sensitiveHits.length} unapproved disclosure, and clichés.`;
 
       reviseBtn.hidden = model.directPass || effectiveVersion !== 'v1';

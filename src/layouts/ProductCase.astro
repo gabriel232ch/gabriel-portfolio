@@ -21,13 +21,13 @@ const anchorMap = {
 } as const;
 const nextMap = {
   'ai-price-check': { slug: 'yuye', label: 'Try YUYE' },
-  yuye: { slug: 'enterprise-content-agent', label: 'Try the Content Agent demo' },
+  yuye: { slug: 'enterprise-content-agent', label: 'See the Content Agent' },
   'enterprise-content-agent': { slug: 'ai-price-check', label: 'See FactVane' },
 } as const;
 // Dates, role and results match the public résumé.
 const facts = {
   'ai-price-check': [['When', 'Nov 2026 – now'], ['My role', 'Solo project: product, audits, and build'], ['Status', 'Live at factvane.app'], ['So far', 'Three company audits finished']],
-  yuye: [['When', 'Oct 2026 – now'], ['My role', 'Solo project: product, design, and build'], ['Status', 'I use it every day'], ['So far', 'Tested with six early users']],
+  yuye: [['When', 'Oct 2026 – now'], ['My role', 'Solo project: product, design, and build'], ['Status', 'In daily personal use'], ['So far', 'Tested with six early users']],
   'enterprise-content-agent': [['When', 'Aug 2026 – now'], ['My role', 'AI brand strategy intern, quantitative investment firm'], ['Status', 'Internal platform, not public'], ['So far', 'My drafting time: 2–3 hours down to 20–30 minutes']],
 }[product];
 const nextInfo = nextMap[product];

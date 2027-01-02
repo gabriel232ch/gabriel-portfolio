@@ -1,6 +1,6 @@
 ---
 import { SMALLER_COMPANIES_INQUIRY as inquiry } from '../../data/smaller-companies-inquiry';
-const nodes=[{id:'geo',label:'Visibility',question:'Can people find accurate information?'},{id:'reality',label:'Reality',question:'What makes the company worth choosing?'},{id:'decision-support',label:'Decision support',question:'What helps someone judge fit?'}].map(n=>({...n,chapter:inquiry.chapters.find(c=>c.id===n.id)!}));
+const nodes=[{id:'geo',label:'Visibility',question:'Can candidates find accurate information?'},{id:'reality',label:'Reality',question:'What makes the company worth choosing?'},{id:'decision-support',label:'Decision support',question:'What helps someone judge fit?'}].map(n=>({...n,chapter:inquiry.chapters.find(c=>c.id===n.id)!}));
 ---
 <figure id="inquiry-questions" class="question-map question-map--progressive">
   <figcaption class="data-copy">THREE TURNS IN THE INQUIRY</figcaption>

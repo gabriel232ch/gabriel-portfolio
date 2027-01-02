@@ -18,14 +18,14 @@ test('the first CTA leads to an interactive review with independent source confl
   await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
   await proof.getByRole('button',{name:'1. Recommendation'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await page.getByRole('link', { name:'Read the FactVane case study' }).click();
+  await page.locator('#price-check').getByRole('link', { name:'Read the case study' }).click();
   await expect(page.locator('#release')).toContainText('no inference cost');
   await expect(page.locator('#evaluation')).toContainText('16 answers for one brand');
-  await expect(page.locator('#qa-gtm')).toContainText('simulated answers');
+  await expect(page.locator('#qa-gtm')).toContainText('answers had been simulated');
   await page.getByRole('link',{name:'Try YUYE'}).click();
   await expect(page).toHaveURL(/work\/yuye\/$/);
   await expect(page.locator('#first-entry .comparison div')).toHaveCount(2);
-  await page.getByRole('link', { name: 'Try the Content Agent demo' }).click();
+  await page.getByRole('link', { name: 'See the Content Agent' }).click();
   await expect(page).toHaveURL(/work\/enterprise-content-agent\/$/);
   await expect(page.locator('[data-agent-workbench]')).toBeVisible();
 });
