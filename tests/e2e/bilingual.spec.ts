@@ -97,7 +97,7 @@ test('each home page opens with two product demos and links to the first market 
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
-    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /从商业问题到\s*AI 产品/ : 'Building AI products');
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /AI 说的，\s*我会再查一遍/ : 'I double-check what AI says');
     await expect(cover.locator('.cover-lead')).toContainText(prefix ? /陈文涛.*AI 产品经理/ : /Gabriel Chen.*AI Product Manager/);
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
@@ -105,8 +105,8 @@ test('each home page opens with two product demos and links to the first market 
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/AI 说错的 SaaS 价格.*怎么改/, /支持 MCP 的 AI.*预算/, /写作规范.*竞品动态/]
-      : [/SaaS prices that AI tools get wrong.*fix/, /any AI that supports MCP.*budget/, /company’s rules.*competitors/]);
+      ? [/说错软件的价格.*该改的网页/, /跟 AI 说一句.*确认/, /写稿平台.*由人定稿/]
+      : [/right software prices.*misled/, /what you spent, confirm/, /writing platform.*people sign off/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }

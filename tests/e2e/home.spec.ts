@@ -3,7 +3,7 @@ import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'I double-check what AI says' })).toBeVisible();
   await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'Résumé', 'Contact']);
   await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
   await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
@@ -173,7 +173,7 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
   const page = await context.newPage();
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'I double-check what AI says' })).toBeVisible();
     await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="smaller-companies"]')).toBeVisible();
