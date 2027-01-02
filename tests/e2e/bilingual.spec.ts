@@ -98,7 +98,7 @@ test('each home page opens with two product demos and links to the first market 
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
     await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我叫\s*Gabriel/ : 'I’m Gabriel');
-    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 做一些项目.*AI 产品经理/ : /projects with AI.*AI product management/);
+    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 做一些项目.*欢迎下滑了解/ : /projects with AI.*scroll down/);
     const products = cover.getByRole('link');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix

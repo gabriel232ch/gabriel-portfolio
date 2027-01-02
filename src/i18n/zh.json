@@ -2316,14 +2316,12 @@
   "I’m looking for a full-time AI Product Manager role from around July 2027. If you have a role in mind, or want to hear more about a project, email me.": "我在找 AI 产品经理的全职工作，2027 年 7 月左右可以入职。有合适的岗位，或者想听我讲讲哪个项目，都可以发邮件给我。",
   "Gabriel builds AI products: FactVane checks the software prices AI tools quote, YUYE logs spending from one sentence, and a content platform drafts and fact-checks articles.": "Gabriel 做的 AI 产品：FactVane 查 AI 有没有说错软件价格，余页一句话就能记账，还有一个帮团队写稿、查事实的内容平台。",
   "I’m": "我叫",
-  "I’ve been making projects with AI lately, and I’d like to work in AI product management. Here’s what I’ve made recently. Feel free to scroll down.": "最近在用 AI 做一些项目，以后想做 AI 产品经理。以下是我近期做的，欢迎下滑了解。",
   "Checks if AI gets software prices wrong, and which page it got them from.": "看看 AI 有没有说错软件的价格，是从哪个网页看来的。",
   "I tell my AI what I spent, it fills in the entry, and I confirm. I use it every day.": "花了多少跟 AI 说一句，它填好，我确认就记上了。每天都在用。",
   "I made this during my internship. AI finds topics, writes drafts and checks facts. People sign off.": "实习时做的。AI 找选题、写初稿、查事实，最后人来定稿。",
   "I tried this with Typefully, a tool for scheduling social posts. When I asked for its price, all four AI tools got it right. When I asked them to recommend a scheduler, two gave an old price. That’s what FactVane checks: what AI got wrong, which page it came from, and how to fix it.": "我拿一个叫 Typefully 的排期工具试了一下。直接问多少钱，4 个 AI 都答对了；让它们推荐排期工具，有 2 个说的是旧价格。FactVane 就是查这个的：AI 哪里说错了，是从哪个网页看来的，该怎么改。",
   "Filling in every purchase by hand is a hassle. YUYE connects to any AI that supports MCP. Say what you spent or send a screenshot, it fills in the entry, and you confirm. You can also ask it how much budget is left this month.": "记账一笔一笔手动填，挺麻烦的。余页可以接到支持 MCP 的 AI 上，花了钱说一句，或者发张截图，它填好，你确认一下就记上了。这个月还剩多少预算，也可以直接问它。",
   "Samsung was losing share in South China’s refrigerator market, and I wanted to see why. I compared sales and product specs by price band.": "三星冰箱在华南的市场份额在掉，我想看看是为什么。先按价位比销量，再看同一个价位里，大家买得多的是哪些机型。",
-  "I’m looking for a full-time AI Product Manager role from around July 2027. If you have something that fits, or just want to talk about these projects, email me.": "我在找 AI 产品经理的全职工作，2027 年 7 月左右可以入职。有合适的机会，或者想聊聊这些项目，发邮件给我就行。",
   "Making logging": "怎么让记账",
   "less of a hassle": "没那么麻烦",
   "Transfers and top-ups": "转账、充值、外币，",
@@ -2331,5 +2329,7 @@
   "I use it every day,": "我每天都在用，",
   "so it has to work": "所以它得稳定",
   "What FactVane": "FactVane ",
-  "does": "是做什么的"
+  "does": "是做什么的",
+  "I’ve been making projects with AI lately. Here’s what I’ve made recently. Feel free to scroll down.": "最近在用 AI 做一些项目。以下是我近期做的，欢迎下滑了解。",
+  "If you’d like to talk about any of these projects, email me.": "想聊聊这些项目，发邮件给我就行。"
 }

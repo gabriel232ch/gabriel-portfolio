@@ -51,8 +51,8 @@ const englishPages = [
 
 const chinesePages = {
   home: {
-    title: '陈文涛 Gabriel Chen｜AI 产品经理作品集',
-    summary: '陈文涛的 AI 产品经理作品集：查 AI 报价对不对的 FactVane、一句话记账的余页 YUYE，以及帮企业写稿、盯同行的内容 Agent 平台。',
+    title: '陈文涛 Gabriel Chen｜AI 产品作品集',
+    summary: '陈文涛的 AI 产品作品集：查 AI 报价对不对的 FactVane、一句话记账的余页 YUYE，以及帮企业写稿、盯同行的内容 Agent 平台。',
   },
   'ai-price-check': {
     title: 'FactVane｜查查 AI 有没有说错你的 SaaS 价格',
