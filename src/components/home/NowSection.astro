@@ -1,14 +1,12 @@
 ---
 import Photo from './Photo.astro';
-import Icon from './Icon.astro';
 import { HOME_STATE } from '../../data/home';
-import { variants, type Photograph } from '../../lib/photography';
+import type { Photograph } from '../../lib/photography';
 
 interface Props { now: typeof HOME_STATE.now }
 const { now } = Astro.props;
-const { photography, intro } = HOME_STATE;
-const [quietStreet, fellowPassenger, gelato, oldTownWalk] = now.personalMoments.photos;
-const [concert, harbour] = now.personalTrip.photos;
+const oldTownWalk = now.personalMoments.photos[3];
+const harbour = now.personalTrip.photos[1];
 
 interface CuratedPlate {
   id: string;
@@ -20,62 +18,27 @@ interface CuratedPlate {
 const curated: CuratedPlate[] = [
   {
     id: 'florence',
-    photo: intro.portrait,
+    photo: HOME_STATE.intro.portrait,
     lightboxCaption: 'Florence',
-    sizes: '(max-width: 767px) 92vw, 56vw',
-  },
-  {
-    id: 'bocconi',
-    photo: photography.milan,
-    lightboxCaption: 'Università Bocconi',
-    sizes: '(max-width: 767px) 45vw, 31vw',
+    sizes: '(max-width: 767px) 92vw, 44vw',
   },
   {
     id: 'old-town',
     photo: oldTownWalk,
     lightboxCaption: 'An afternoon in the old town',
-    sizes: '(max-width: 767px) 45vw, 31vw',
-  },
-  {
-    id: 'venice',
-    photo: photography.venice,
-    lightboxCaption: 'Venice',
-    sizes: '(max-width: 767px) 92vw, 56vw',
-  },
-  {
-    id: 'street',
-    photo: quietStreet,
-    lightboxCaption: 'Italy',
-    sizes: '(max-width: 767px) 45vw, 39vw',
+    sizes: '(max-width: 767px) 45vw, 25vw',
   },
   {
     id: 'harbour',
     photo: harbour,
     lightboxCaption: 'Hong Kong',
-    sizes: '(max-width: 767px) 45vw, 47vw',
+    sizes: '(max-width: 767px) 45vw, 25vw',
   },
 ];
-
-const archive: { photo: Photograph; lightboxCaption: string }[] = [
-  { photo: fellowPassenger, lightboxCaption: 'Italy' },
-  { photo: gelato, lightboxCaption: 'Italy' },
-  { photo: photography.campus, lightboxCaption: 'Milan' },
-  { photo: concert, lightboxCaption: 'Hong Kong' },
-  { photo: photography.coast, lightboxCaption: 'On the Italian coast' },
-];
-
-const fullUrl = (photo: Photograph) => {
-  const images = variants(photo);
-  return '/photos/' + images[images.length - 1].name + '.webp';
-};
 ---
 <section id="about" class="personal frame" aria-labelledby="now-title" data-album>
   <div class="personal-head">
     <h2 id="now-title">Beyond <em>work</em></h2>
-    <button type="button" class="album-more" hidden data-album-open={String(curated.length)}>
-      <span>All 11</span>
-      <Icon name="right" />
-    </button>
   </div>
 
   <div class="gallery">
@@ -84,20 +47,6 @@ const fullUrl = (photo: Photograph) => {
         <figure class={`plate plate--${plate.id}`} data-personal-plate={plate.id}>
           <Photo photo={plate.photo} sizes={plate.sizes} caption={plate.lightboxCaption} />
         </figure>
-      ))}
-    </div>
-
-    <div class="album-archive" hidden>
-      {archive.map(({ photo, lightboxCaption }) => (
-        <a
-          class="snapshot"
-          href={fullUrl(photo)}
-          data-caption={lightboxCaption}
-          aria-label={photo.alt}
-          data-personal-archive
-        >
-          {lightboxCaption}
-        </a>
       ))}
     </div>
   </div>
