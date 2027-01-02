@@ -3,8 +3,8 @@ import { findPrivateTerms } from '../../scripts/private-terms.mjs';
 
 test('Home presents two demos and product decisions before the Samsung study', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
-  await expect(page.locator('.masthead nav a')).toHaveText(['Work', 'Research', 'Résumé', 'Contact']);
+  await expect(page.getByRole('heading', { level: 1, name: 'I’m Gabriel' })).toBeVisible();
+  await expect(page.locator('.masthead nav a')).toHaveText(['Products', 'Analysis', 'Résumé', 'Contact']);
   await expect(page.locator('.demo-link')).toHaveAttribute('href', '#price-check');
   await expect(page.locator('.jump')).toHaveAttribute('href', '#yuye');
   await page.locator('.demo-link').click();
@@ -12,8 +12,8 @@ test('Home presents two demos and product decisions before the Samsung study', a
   await expect(page.locator('#price-check')).toBeFocused();
   await expect(page.locator('#price-title')).toBeInViewport();
   await expect(page.locator('#samsung')).not.toBeInViewport();
-  expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > section').evaluateAll(nodes =>
-    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'samsung', 'research', 'smaller-companies', 'olist', 'chanel', 'about', 'contact']);
+  expect(await page.locator('.opening #work, #work > [id], .build-notes, main > [id], #research > article, #research .study').evaluateAll(nodes =>
+    nodes.map(n => n.id || 'decisions'))).toEqual(['work', 'price-check', 'yuye', 'workflow', 'research', 'samsung', 'olist', 'chanel', 'smaller-companies', 'about', 'contact']);
   await expect(page.locator('#research .read')).toHaveCount(3);
   await expect(page.locator('.study-extra[open]')).toHaveCount(0);
 });
@@ -173,7 +173,7 @@ test('Home core narrative remains readable with JavaScript disabled', async ({ b
   const page = await context.newPage();
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: 'Building AI products' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'I’m Gabriel' })).toBeVisible();
     await expect(page.locator('[data-home-chapter="olist"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="chanel"]')).toBeVisible();
     await expect(page.locator('[data-home-chapter="smaller-companies"]')).toBeVisible();
@@ -242,17 +242,16 @@ test('the YUYE example distinguishes spending from moving money without a server
   }
 });
 
-test('each study opens individually and returns to the selected study', async ({ page }) => {
+test('every study is on the page and its case page returns to it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#research');
   for (const id of ['chanel', 'smaller-companies', 'olist']) {
     await page.locator('.research-top a[href="#' + id + '"]').click();
-    await expect(page.locator('.study:visible')).toHaveCount(1);
+    await expect(page.locator('.study:visible')).toHaveCount(3);
+    await expect(page.locator('#' + id + ' h2').first()).toBeInViewport();
     await page.locator('#' + id + ' .read').click();
-    await page.getByRole('link', {name: '← Back to work', exact: true}).first().click();
-    // All chapters show until the script runs, so wait for it first.
-    await expect(page.locator('.study:visible')).toHaveCount(1);
-    await expect(page.locator('.study:visible')).toHaveAttribute('id', id);
-    await expect(page.locator('.research-top')).toBeInViewport();
+    await page.getByRole('link', {name: '← Analysis', exact: true}).first().click();
+    await expect(page).toHaveURL(new RegExp('/#' + id + '$'));
+    await expect(page.locator('#' + id + ' h2').first()).toBeInViewport();
   }
 });

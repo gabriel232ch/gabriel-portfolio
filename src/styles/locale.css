@@ -114,3 +114,13 @@ html:lang(zh) .portfolio .notes-list p {line-height:1.75;}
   html:lang(zh) .portfolio .decision h2 {font-size:clamp(1.85rem,9.5vw,3.4rem);}
   html:lang(zh) .portfolio #product-title {font-size:clamp(2rem,9.9vw,3rem);}
 }
+
+html:lang(zh) body .portfolio :is(.group-title,#now-title,#contact-title) {font-size:clamp(2.3rem,4.4vw,5rem);line-height:1.2;}
+html:lang(zh) body .portfolio .item-title#price-title,
+html:lang(zh) body .portfolio .item-title#product-title,
+html:lang(zh) body .portfolio .item-title#workflow-title,
+html:lang(zh) body .portfolio .study-text h2[id],
+html:lang(zh) body .portfolio .case-copy h2#market-title {font-size:clamp(2rem,3.5vw,3.9rem);line-height:1.2;}
+html:lang(zh) body .portfolio .item-result {line-height:1.72;letter-spacing:0;}
+
+html:not([lang^="zh"]) .zh-break { display: none; }

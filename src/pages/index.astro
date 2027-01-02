@@ -4,7 +4,6 @@ import HomeNavigation from '../components/home/HomeNavigation.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import FeaturedWork from '../components/home/FeaturedWork.astro';
 import BuildNotes from '../components/home/BuildNotes.astro';
-import SamsungStudy from '../components/home/SamsungStudy.astro';
 import Research from '../components/home/Research.astro';
 import WorkWithMeSection from '../components/home/WorkWithMeSection.astro';
 import NowSection from '../components/home/NowSection.astro';
@@ -22,7 +21,7 @@ import '../styles/demos.css';
 
 <BaseLayout
   title="Gabriel Chen — AI Product Portfolio"
-  description="Gabriel Chen’s AI product portfolio: FactVane AI answer audits, the YUYE personal ledger that connects to any AI over MCP, and an internal enterprise content and competitor monitoring Agent platform."
+  description="Gabriel builds AI products: FactVane checks the software prices AI tools quote, YUYE logs spending from one sentence, and a content platform drafts and fact-checks articles."
   noindex={false}
 >
   <main id="top" class="portfolio">
@@ -32,7 +31,6 @@ import '../styles/demos.css';
       <FeaturedWork />
     </div>
     <BuildNotes />
-    <SamsungStudy />
     <Research />
     <NowSection now={HOME_STATE.now} />
     <WorkWithMeSection profile={HOME_STATE.profile} />

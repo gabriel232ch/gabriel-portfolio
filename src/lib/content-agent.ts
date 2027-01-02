@@ -117,25 +117,25 @@ export const MONITOR_PROPOSALS: readonly OrchestratorProposal[] = [
   {
     id: 'bigtech-onboarding-day',
     sourceType: { en: 'Major Tech', zh: '互联网大厂' },
-    entity: { en: 'A leading cloud platform', zh: '某头部云厂商' },
+    entity: { en: 'Leading Cloud Platform', zh: '某头部云厂商' },
     category: { en: 'Employer branding & trending format', zh: '雇主品牌 · 热点形式' },
     priority: 'P0',
     importance: { en: 'High priority', zh: '高优先级' },
     signal: {
-      en: 'Campus brochures are out. A “First 90 Days as a New Grad Engineer” column now shows real code reviews.',
+      en: 'Replaced campus brochures with a “First 90 Days as a New Grad Engineer” column showing real code reviews.',
       zh: '不再做传统宣传册，改推「应届生入职前 90 天实录」专栏，直接展示真实的代码评审。',
     },
     internalDocRef: {
-      en: 'Based on the approved fact base and 6 employee interviews',
-      zh: '依据：官方资料库、6 份员工访谈',
+      en: 'Official Fact Base v3.1 + 6 employee interviews',
+      zh: '对照：官方资料库 v3.1 + 6 份员工访谈',
     },
     recommendation: {
-      en: 'Show a new engineer’s first 12 weeks, milestone by milestone',
-      zh: '写写新人进研发小组的前 12 周',
+      en: 'Publish a grounded “First 12 Weeks in an R&D Pod” piece using concrete onboarding milestones.',
+      zh: '建议写一篇「扁平研发小组前 12 周」实录，讲清楚新人每个阶段做什么，少喊口号。',
     },
     reason: {
-      en: 'Employees already described the 12 weeks of mentoring and the open design reviews. The careers page still reads like slogans.',
-      zh: '员工访谈里已经有导师带教 12 周、公开技术评审这些素材，现在的招聘页却还是口号偏多。',
+      en: 'Internal interviews already verify 12-week mentor onboarding and open RFC reviews, yet current career pages still read like slogans.',
+      zh: '员工访谈里已经有 12 周导师带教、公开 RFC 评审等具体素材，但现在的招聘页还是口号偏多。',
     },
     targetSkill: 'employer-brand',
   },
@@ -145,21 +145,21 @@ export const MONITOR_PROPOSALS: readonly OrchestratorProposal[] = [
     entity: { en: 'HarborStack', zh: 'HarborStack' },
     category: { en: 'Employee benefits page', zh: '员工福利 · 招聘页升级' },
     priority: 'P1',
-    importance: { en: 'Medium priority', zh: '中优先级' },
+    importance: { en: 'Medium-high', zh: '中高优先级' },
     signal: {
-      en: 'A new public benefits page covers learning budgets, equipment, and flexible hours.',
+      en: 'Launched a public Benefits & Work-Rhythm page covering learning budgets, gear, and flexible hours.',
       zh: '新上线「福利与工作节奏」页面，公开了学习预算、办公设备和弹性办公政策。',
     },
     internalDocRef: {
-      en: 'Based on the employee benefits handbook',
-      zh: '依据：员工福利手册',
+      en: 'Employee Benefits Handbook v2.2',
+      zh: '对照：员工福利手册 v2.2',
     },
     recommendation: {
-      en: 'Answer the benefits questions candidates ask before an offer',
-      zh: '把候选人常问的福利一次讲清楚',
+      en: 'Add a factual Benefits & Growth FAQ brief quoting only verified non-salary support terms.',
+      zh: '建议补一篇「福利与成长说明」，把已核准的学习预算和协作时间写清楚。',
     },
     reason: {
-      en: 'Candidates comparing offers ask about learning budgets and working hours. Only approved policies go in.',
+      en: 'Offer-stage candidates ask directly about daily support; transparent non-salary policies reduce pre-interview hesitation.',
       zh: '候选人比较 Offer 时，常会问日常支持和工作节奏。提前写清楚，他们投递时顾虑会少一些。',
     },
     targetSkill: 'benefits-transparency',
@@ -210,7 +210,7 @@ export const SKILLS: readonly SkillScenario[] = [
           version: 'v2',
           text: {
             en: 'Inside Clearview Tech, flat R&D pods pair each new graduate with 12-week mentor onboarding. Engineers ship scoped changes in week two and join open engineering RFCs, with level bands shared clearly during interviews.',
-            zh: '澄观数科的扁平研发小组为新人配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级和分工，面试时会讲清楚。',
+            zh: '澄观数科的扁平研发小组为新人配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级带宽与分工在面试阶段如实同步。',
           },
           highlights: {
             en: ['flat R&D pods', '12-week mentor onboarding', 'open engineering RFCs'],
@@ -223,7 +223,7 @@ export const SKILLS: readonly SkillScenario[] = [
           version: 'v1',
           text: {
             en: 'New grads at Clearview Tech join flat R&D pods with 12-week mentor onboarding. By week two, engineers ship scoped changes and join open engineering RFCs, with level bands discussed plainly during interviews.',
-            zh: '校招生入职澄观数科后加入扁平研发小组，配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级和分工，面试时会讲清楚。',
+            zh: '校招生入职澄观数科后加入扁平研发小组，配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级带宽与分工在面试阶段如实同步。',
           },
           highlights: {
             en: ['flat R&D pods', '12-week mentor onboarding', 'open engineering RFCs'],
@@ -234,7 +234,7 @@ export const SKILLS: readonly SkillScenario[] = [
           version: 'v2',
           text: {
             en: 'New grads at Clearview Tech join flat R&D pods with 12-week mentor onboarding. By week two, engineers ship scoped changes and join open engineering RFCs, with level bands discussed plainly during interviews.',
-            zh: '校招生入职澄观数科后加入扁平研发小组，配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级和分工，面试时会讲清楚。',
+            zh: '校招生入职澄观数科后加入扁平研发小组，配备 12 周导师带教。第 2 周起参与小范围线上改动并进入公开技术 RFC 评审，职级带宽与分工在面试阶段如实同步。',
           },
           highlights: {
             en: ['flat R&D pods', '12-week mentor onboarding', 'open engineering RFCs'],
@@ -245,7 +245,7 @@ export const SKILLS: readonly SkillScenario[] = [
     },
     humanPolishSample: {
       en: 'New grads join flat R&D pods with 12-week mentor onboarding. Instead of waiting on toy tasks, you ship a scoped change in week two and join open engineering RFCs—and we walk through level bands plainly in interviews.',
-      zh: '校招生进组后直接加入扁平研发小组，配备 12 周导师带教。不用先做一堆练手的活，第 2 周就能提小范围线上改动并参与公开技术 RFC 评审；职级和分工，面试时都会如实讲清楚。',
+      zh: '校招生进组后直接加入扁平研发小组，配备 12 周导师带教。不用在边缘需求里空转，第 2 周就能提小范围线上改动并参与公开技术 RFC 评审；职级和分工，面试时都会如实讲清楚。',
     },
     fixedAsset: {
       id: 'asset-pod-banner',
@@ -464,23 +464,6 @@ export function evaluateDraft(
     maxRevisions: MAX_AUTO_REVISIONS,
     gateStatus: passedDeterministic ? 'ready_for_human' : 'blocked',
   };
-}
-
-export interface ReviewNote { reason: string; phrases: string }
-
-// Margin notes for the draft: what was found and why it matters.
-export function reviewNotes(evaluation: GuardrailEvaluation, locale: Locale): ReviewNote[] {
-  const zh = locale === 'zh';
-  const note = (reason: string, hits: string[]) =>
-    hits.length ? [{ reason, phrases: hits.join(zh ? '、' : ', ') }] : [];
-  if (evaluation.passedDeterministic) {
-    return note(zh ? '资料库里有' : 'In the fact base', evaluation.allowedMatched);
-  }
-  return [
-    ...note(zh ? '不能这么写' : 'Off limits', evaluation.forbiddenHits),
-    ...note(zh ? '还没公开' : 'Not announced', evaluation.sensitiveHits),
-    ...note(zh ? '套话' : 'Stock phrases', evaluation.templateClicheHits),
-  ];
 }
 
 function escapeHtml(value: string): string {

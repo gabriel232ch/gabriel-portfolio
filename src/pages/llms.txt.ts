@@ -12,7 +12,7 @@ export function GET(): Response {
 
   const content = `# Gabriel Chen
 
-> AI Product Manager portfolio: shipped AI web products, deterministic factual guardrails, MCP workflows, and commercial analysis.
+> AI product portfolio: shipped AI web products, deterministic factual guardrails, MCP workflows, and commercial analysis.
 
 ## AI product work
 

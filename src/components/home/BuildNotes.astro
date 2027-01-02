@@ -1,27 +1,21 @@
 ---
 import Icon from './Icon.astro';
-import ProductRecord from './ProductRecord.astro';
 import ContentAgentDemo from './ContentAgentDemo.astro';
 ---
 <section id="workflow" class="build-notes workflow workflow--with-demo frame" aria-labelledby="workflow-title">
   <div class="workflow-head">
     <div>
-      <p class="eyebrow">Enterprise Content Agent</p>
-      <h2 id="workflow-title">AI drafts that follow <em>the company’s rules</em></h2>
+      <h2 id="workflow-title" class="item-title">Enterprise Content Agent</h2>
+      <p class="case-dek">A writing platform for an employer-brand team. Each week AI reads what other employers publish, suggests topics, writes drafts and checks facts. People choose the topics and approve every article.</p>
     </div>
     <div class="workflow-intro">
-      <p>I built this during my internship at a quantitative investment firm. One agent follows what other employers publish, one suggests topics, one writes drafts, and one checks them against approved facts. People choose the topics and approve every article.</p>
-      <ProductRecord product="enterprise-content-agent" />
-      <p class="try-it">The real platform is internal, so this demo uses a made-up company. Pick a topic, fix the draft, then edit and export it.</p>
+      <p class="item-result">I built this as an intern at a quantitative investment firm. My own first drafts now take 20–30 minutes instead of 2–3 hours.</p>
+      <p class="try-it">The real platform is internal, so this demo uses a made-up company. Pick a topic, fix the draft, and export it.</p>
+      <a class="read" href="/work/enterprise-content-agent/">Read the Content Agent case study <Icon name="right"/></a>
     </div>
   </div>
 
   <div class="workflow-stage">
     <ContentAgentDemo />
-  </div>
-
-  <div class="workflow-foot">
-    <p class="workflow-meta">The platform also follows 13 public pages each week, switches between AI models, and answers questions from the company’s approved documents.</p>
-    <a class="read" href="/work/enterprise-content-agent/">Read the Content Agent case study <Icon name="out"/></a>
   </div>
 </section>

@@ -97,16 +97,17 @@ test('each home page opens with two product demos and links to the first market 
   for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/');
     const cover = page.locator('.intro-copy');
-    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我做\s*AI 产品/ : 'Building AI products');
-    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /陈文涛.*AI 产品经理/ : /Gabriel Chen.*AI Product Manager/);
-    const products = cover.getByRole('link');
+    await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我叫\s*Gabriel/ : 'I’m Gabriel');
+    await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 做一些项目.*欢迎下滑了解/ : /projects with AI.*scroll down/);
+    const products = cover.locator('a.cover-product');
+    await expect(cover.locator('.cover-more')).toHaveAttribute('href', '#research');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
-      ? [/AI 说错的 SaaS 价格.*怎么改/, /支持 MCP 的 AI.*预算/, /写作规范.*竞品动态/]
-      : [/SaaS prices that AI tools get wrong.*fix/, /any AI that supports MCP.*budget/, /company’s rules.*competitors/]);
+      ? [/说错软件的价格.*网页/, /跟 AI 说一句.*确认/, /写初稿.*人来定稿/]
+      : [/software prices wrong.*page/, /what I spent.*confirm/, /writes drafts.*People sign off/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }
@@ -126,13 +127,13 @@ test('the agent workflow keeps the chosen step across languages and opens the ca
   await page.locator('.intro-copy a[href="#workflow"]').click();
   await expect(page.locator('#workflow-title')).toBeInViewport();
   const wb = page.locator('#workflow [data-agent-workbench]');
-  await wb.getByRole('tab', { name: /AI 写稿、初审/ }).click();
+  await wb.getByRole('tab', { name: /Skill 写稿与初审/ }).click();
   await expect(wb.locator('[data-gate-pill]')).toContainText('拦截');
   await switchInPlace(page);
   await expect(page).toHaveURL(/\/#workflow$/);
-  await expect(wb.getByRole('tab', { name: /Check the draft/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
   await expect(wb.locator('[data-gate-pill]')).toContainText('Blocked');
-  await page.locator('#workflow .workflow-foot a').click();
+  await page.locator('#workflow .workflow-intro a.read').click();
   await expect(page).toHaveURL(/\/work\/enterprise-content-agent\/$/);
   await expect(page.locator('#agent-case-title')).toBeInViewport();
 });
@@ -171,11 +172,11 @@ test('Chinese demo copy stays consistent when cycling through each example', asy
   const quote = page.locator('[data-proof]');
   const question = quote.locator('[data-question], [data-reply], [data-citation], .verdict p');
   const initial = await question.allTextContents();
-  await quote.getByRole('button', {name:'直接问价'}).click();
+  await quote.getByRole('button', {name:'② 直接问价'}).click();
   await expect(quote.locator('[data-fee]')).toHaveText('$8.25');
-  await quote.getByRole('button', {name:'官网矛盾'}).click();
+  await quote.getByRole('button', {name:'③ 官网矛盾'}).click();
   await expect(quote.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
-  await quote.getByRole('button', {name:'请 AI 推荐'}).click();
+  await quote.getByRole('button', {name:'① 请 AI 推荐'}).click();
   await expect(question).toHaveText(initial);
   await expect(quote.locator('[data-fee]')).toHaveText('$12.50');
 
