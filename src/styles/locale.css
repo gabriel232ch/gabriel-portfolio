@@ -114,3 +114,5 @@ html:lang(zh) .portfolio .notes-list p {line-height:1.75;}
   html:lang(zh) .portfolio .decision h2 {font-size:clamp(1.85rem,9.5vw,3.4rem);}
   html:lang(zh) .portfolio #product-title {font-size:clamp(2rem,9.9vw,3rem);}
 }
+
+html:not([lang^="zh"]) .zh-break { display: none; }
