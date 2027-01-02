@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import ProductRecord from './ProductRecord.astro';
 const { standalone = false } = Astro.props;
 const Title = standalone ? 'h1' : 'h2';
 // Fictional transactions. The demo never reads or writes an account.
@@ -12,7 +13,6 @@ const samples = [
     after: chinese ? '已入账 · 本月支出 +¥28.00' : 'Confirmed · €3.50 spent',
     impact: 'Expense', result: chinese ? '+¥28.00' : '+€3.50',
     art: '/work/yuye/vignette-coffee.webp',
-    artLabel: chinese ? '日常餐饮' : 'Espresso & Sorrento Lemon',
   },
   {
     input: chinese ? ['给', '交通卡', '充了 ', '¥100', '。'] : ['Topped up ', 'transit pass', ' for ', '€30', '.'],
@@ -21,7 +21,6 @@ const samples = [
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Prepaid', result: chinese ? '¥0.00' : '€0.00',
     art: '/work/yuye/vignette-transit.webp',
-    artLabel: chinese ? '预付充值' : 'Coastal Vespa & Sea Breeze',
   },
   {
     input: chinese ? ['把', '¥500', '转到', '储蓄账户', '。'] : ['Move ', '$50', ' into ', 'savings', '.'],
@@ -30,7 +29,6 @@ const samples = [
     after: chinese ? '已入账 · 本月支出不变' : 'Confirmed · Spending unchanged',
     impact: 'Transfer', result: chinese ? '¥0.00' : '$0.00',
     art: '/work/yuye/vignette-transfer.webp',
-    artLabel: chinese ? '账户互转' : 'Amalfi Lemon Blossom',
   },
 ];
 ---
@@ -40,44 +38,37 @@ const samples = [
     <Title id="product-title">Just tell your AI<br/><em>what you spent.</em></Title>
     <p class="case-dek">Most people give up on budgeting because every entry is a chore. YUYE connects to the AI you already use, through MCP. Say what you spent or send a screenshot, check the draft, and confirm. To see this month’s spending or what’s left in the budget, just ask.</p>
 
-    <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
-      <div class="ticket yuye-postcard" data-samples={JSON.stringify(samples)}>
-        <header class="postcard-bar">
-          <div class="ticket-top">
-            <span class="yuye-wordmark">YUYE</span>
-            <span class="yuye-zh-mark">余页</span>
-          </div>
-          <div hidden class="sample-pick" role="group" aria-label="Choose an example">
-            <button type="button" aria-pressed="true">Coffee</button>
-            <button type="button" aria-pressed="false">Transit pass</button>
-            <button type="button" aria-pressed="false">Transfer</button>
-          </div>
-        </header>
+    {!standalone && <ProductRecord product="yuye" />}
 
-        <div class="postcard-body">
+    <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
+      <div class="ticket" data-samples={JSON.stringify(samples)}>
+        <div hidden class="sample-pick" role="group" aria-label="Choose an example">
+          {['Coffee', 'Transit pass', 'Transfer'].map((name, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><img src={samples[i].art} width="420" height="420" alt="" loading="lazy" decoding="async" /><span>{name}</span></button>
+          ))}
+        </div>
+
+        <div class="postcard">
           <div class="source">
-            <figure class="postcard-art">
-              <img
-                data-art
-                src={samples[0].art}
-                width="420"
-                height="420"
-                loading="lazy"
-                decoding="async"
-                alt="Watercolor illustration of an espresso cup and Sorrento lemon from YUYE's Italian gallery theme."
-              />
-              <figcaption data-art-label>{samples[0].artLabel}</figcaption>
-            </figure>
-            <div class="nl-bubble">
-              <span class="nl-label">One-sentence entry</span>
-              <p class="request">{samples[0].input.map((part, i) => <span class:list={{ token: i % 2 === 1 }}>{part}</span>)}</p>
-            </div>
+            <p class="request display-line">{samples[0].input.map((part, i) => <span class:list={{ token: i % 2 === 1 }}>{part}</span>)}</p>
+            <p class="postcard-imprint">YUYE <span>余页</span></p>
           </div>
 
           <div class="draft" aria-live="polite">
             <div class="draft-head">
-              <span class="pill-tag" data-impact>{samples[0].impact}</span>
-              <span class="phase-pill" data-phase>Preview</span>
+              <p><b data-phase>Preview</b><span data-impact>{samples[0].impact}</span></p>
+              <div class="postage" aria-hidden="true">
+                <div class="stamp"><img data-art src={samples[0].art} width="420" height="420" loading="lazy" decoding="async" alt="" /></div>
+                <svg class="postmark" viewBox="0 0 230 120">
+                  <defs><path id="postmark-arc" d="M134 60a36 36 0 1 1 72 0a36 36 0 1 1-72 0" /></defs>
+                  <g fill="none" stroke="currentColor" stroke-width="2.4">
+                    <circle cx="170" cy="60" r="52" /><circle cx="170" cy="60" r="31" stroke-width="1.4" />
+                    <path d="M4 34q14-9 28 0t28 0 28 0 28 0M2 52q14-9 28 0t28 0 28 0 26 0M2 70q14-9 28 0t28 0 28 0 26 0M4 88q14-9 28 0t28 0 28 0 28 0" />
+                  </g>
+                  <text class="postmark-ring"><textPath href="#postmark-arc" textLength="216">YUYE 余页 · YUYE 余页 · </textPath></text>
+                  <path d="M156 61l10 10 19-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
             </div>
             <div class="entry">
               <span><span data-type>{samples[0].kind}</span><small>{samples[0].detail}</small></span>
@@ -89,7 +80,7 @@ const samples = [
             </label>
             <div class="impact">Change in spending <b>{samples[0].result}</b></div>
             <p class="postcard-note" data-state>{samples[0].before}</p>
-            <button type="button" hidden data-demo><span class="lemon-dot" aria-hidden="true"></span><span data-demo-label>Confirm sample</span> <Icon name="right" /></button>
+            <button type="button" hidden data-demo><span data-demo-label>Confirm sample</span></button>
           </div>
         </div>
       </div>
@@ -105,14 +96,13 @@ const samples = [
   const samples = JSON.parse(ticket.dataset.samples!) as {
     input: string[]; kind: string; detail: string; amount: string;
     before: string; after: string; impact: string; result: string;
-    art: string; artLabel: string;
+    art: string;
   }[];
   const button = ticket.querySelector<HTMLButtonElement>('[data-demo]')!;
   const picker = ticket.querySelector<HTMLElement>('.sample-pick')!;
   const choices = picker.querySelectorAll('button');
   const prompt = ticket.querySelectorAll('.request span');
   const artImg = ticket.querySelector<HTMLImageElement>('[data-art]')!;
-  const artLabel = ticket.querySelector<HTMLElement>('[data-art-label]')!;
   const write = (selector: string, value: string) => { ticket.querySelector(selector)!.textContent = value; };
   const category = ticket.querySelector('select')!;
   const detail = ticket.querySelector<HTMLElement>('.entry small')!;
@@ -164,11 +154,10 @@ const samples = [
     choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));
     prompt.forEach((part, i) => { part.textContent = sample.input[i]; });
     artImg.src = sample.art;
-    artLabel.textContent = sample.artLabel;
     const impactZh = sample.impact === 'Expense' ? '支出' : sample.impact === 'Prepaid' ? '预付' : '转账';
     write('[data-impact]', zh ? impactZh : sample.impact);
-    write('[data-phase]', zh ? (confirmed ? '已入账' : '明信片预览') : (confirmed ? 'Confirmed' : 'Preview'));
-    write('[data-type]', choices[index].textContent!);
+    write('[data-phase]', zh ? (confirmed ? '已入账' : '预览') : (confirmed ? 'Confirmed' : 'Preview'));
+    write('[data-type]', choices[index].textContent!.trim());
     const expense = sample.impact === 'Expense';
     if (!confirmed && expense) category.value = sample.detail;
     categoryField.hidden = confirmed || !expense;
@@ -184,12 +173,20 @@ const samples = [
     fields.forEach(field => field.getAnimations().forEach(animation => animation.cancel()));
     if (!reduce.matches) {
       if (!confirmed) matchFields(25);
-      const parts = ticket.querySelectorAll<HTMLElement>(confirmed ? '.draft-head, .impact, [data-state]' : '.postcard-art, .token, .impact');
-      parts.forEach((part, i) => {
-        part.getAnimations().forEach(a => a.cancel());
-        part.animate([{ opacity: .45, transform: 'translate3d(0,5px,0)' }, { opacity: 1, transform: 'none' }],
-          { fill: 'backwards', delay: i * 50, duration: 300, easing: 'cubic-bezier(.22,.8,.2,1)' });
-      });
+      // Confirming a draft postmarks the stamp.
+      const postmark = ticket.querySelector<SVGElement>('.postmark')!;
+      postmark.getAnimations().forEach(a => a.cancel());
+      if (confirmed) postmark.animate([
+        { opacity: 0, transform: 'rotate(-4deg) scale(1.55)' },
+        { opacity: 1, transform: 'rotate(-13deg) scale(.97)', offset: .7 },
+        { opacity: 1, transform: 'rotate(-11deg) scale(1)' },
+      ], { duration: 340, easing: 'cubic-bezier(.5,0,.3,1)' });
+      else {
+        const stamp = ticket.querySelector<HTMLElement>('.stamp')!;
+        stamp.getAnimations().forEach(a => a.cancel());
+        stamp.animate([{ opacity: 0, transform: 'rotate(7deg) translateY(-8px)' }, { opacity: 1, transform: 'rotate(2.5deg)' }],
+          { duration: 320, easing: 'cubic-bezier(.22,.8,.2,1)' });
+      }
     }
   }
 

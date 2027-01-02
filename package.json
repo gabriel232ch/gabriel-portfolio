@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots",
-    "verify:build": "node scripts/verify-build-integrity.mjs",
+    "verify:build": "node scripts/verify-build-integrity.mjs && node scripts/subset-zh-display.mjs --check",
     "verify:ci": "npm run check && npm run lint && npm run test && npm run build && npm run verify:build",
     "verify": "npm run verify:ci && npm run test:e2e",
     "deploy": "node scripts/guard-production-deploy.mjs && npm run build && npm run verify:build && wrangler deploy",

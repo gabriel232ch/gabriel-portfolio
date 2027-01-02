@@ -10,13 +10,13 @@ test('the first CTA leads to an interactive review with independent source confl
   const decision = proof.locator('[data-verdict]');
   await expect(proof).toContainText('Typefully audit');
   await expect(decision).toHaveAttribute('data-verdict','stale');
-  await proof.getByRole('button',{name:'2. Direct question'}).click();
+  await proof.getByRole('button',{name:'Direct question'}).click();
   await expect(proof.locator('[data-fee]')).toHaveText('$8.25');
   await expect(decision).toHaveAttribute('data-verdict','match');
-  await proof.getByRole('button',{name:'3. Official conflict'}).click();
+  await proof.getByRole('button',{name:'Official conflict'}).click();
   await expect(decision).toHaveAttribute('data-verdict','hold');
   await expect(proof.locator('[data-help-card]')).toHaveAttribute('data-conflict','true');
-  await proof.getByRole('button',{name:'1. Recommendation'}).click();
+  await proof.getByRole('button',{name:'Recommendation'}).click();
   await expect(decision).toHaveAttribute('data-verdict','stale');
   await page.getByRole('link', { name:'Read the FactVane case study' }).click();
   await expect(page.locator('#release')).toContainText('no inference cost');
@@ -34,14 +34,14 @@ test('Enterprise Content Agent demo runs 3-step multi-agent flow and detail-page
   await page.goto('/work/enterprise-content-agent/');
   const wb = page.locator('[data-agent-workbench]');
 
-  // Step 1: Monitoring Agent + Orchestrator Agent -> Human adopts P1 benefits proposal
+  // Step 1: Monitoring Agent + Orchestrator Agent -> Human adopts the medium-priority benefits proposal
   await expect(wb.locator('.agent-signal-card')).toHaveCount(2);
   await wb.locator('[data-proposal-btn="harborstack-welfare-page"]').click();
-  await expect(wb.locator('[data-proposal-importance]')).toContainText('P1');
+  await expect(wb.locator('[data-proposal-importance]')).toContainText('Medium priority');
   await wb.locator('[data-proposal-adopt]').click();
 
   // Step 2: Compare flagship direct pass (GPT-6.3 Astra) vs low-cost DeepSeek-V4.1-Flash + Skills
-  await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.getByRole('tab', { name: /Check the draft/ })).toHaveAttribute('aria-selected', 'true');
   await expect(wb.locator('[data-skill-badge]')).toContainText('Benefits FAQ Skill');
   await expect(wb.locator('[data-gate-pill]')).toHaveAttribute('data-tone', 'blocked');
 
@@ -58,7 +58,7 @@ test('Enterprise Content Agent demo runs 3-step multi-agent flow and detail-page
 
   // Step 3: Live human edit syncs into brand preview and HTML export
   await wb.locator('[data-action-to-export]').click();
-  await expect(wb.getByRole('tab', { name: /Edit & HTML/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(wb.getByRole('tab', { name: /Edit and export/ })).toHaveAttribute('aria-selected', 'true');
   await wb.locator('[data-apply-human-polish]').click();
   await expect(wb.locator('[data-human-textarea]')).toHaveValue(/uninterrupted build time/);
   await expect(wb.locator('[data-html-body-preview]')).toContainText('uninterrupted build time');
@@ -118,7 +118,7 @@ test.describe('without scripting', () => {
     await expect(page.locator('select')).toBeHidden();
     await expect(page.locator('#rules')).toContainText('two account balances');
     await page.goto('/work/enterprise-content-agent/');
-    await expect(page.locator('[data-proposal-importance]')).toContainText('P0');
+    await expect(page.locator('[data-proposal-importance]')).toContainText('High priority');
     await expect(page.locator('.agent-actions').first()).toBeHidden();
     await expect(page.locator('#guardrails')).toContainText('two targeted auto-revisions');
   });
