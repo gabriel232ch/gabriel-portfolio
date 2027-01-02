@@ -106,7 +106,7 @@ test('each home page opens with two product demos and links to the first market 
       : ['FactVane', 'YUYE Ledger', 'Enterprise Content Agent']);
     await expect(products.locator('p')).toHaveText(prefix
       ? [/说错软件的价格.*该改的网页/, /跟 AI 说一句.*确认/, /写稿平台.*由人定稿/]
-      : [/right software prices.*misled/, /what you spent, confirm/, /writing platform.*people sign off/]);
+      : [/software prices AI gets wrong.*misled/, /what you spent, confirm/, /writing platform.*people sign off/]);
     for (const product of await products.all()) {
       await expect(product).toBeInViewport({ratio:1});
     }

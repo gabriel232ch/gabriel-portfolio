@@ -54,6 +54,12 @@ html:lang(zh) .portfolio .decision section > div + div > p:first-child {
 html:lang(zh) .portfolio .intro-copy h1 {font-size:clamp(2rem,min(5.2vw,9svh),6.2rem);line-height:1.23;}
 .portfolio .intro-copy h1 {white-space:nowrap;}
 .portfolio .intro-copy h1 em {display:block;}
+@media (min-width:900px) and (max-height:820px) {
+  html:lang(en) .portfolio .intro-copy h1 {font-size:min(4.5vw,3.9rem);}
+  html:lang(en) .portfolio .intro-copy h1 em {display:inline;}
+  html:lang(zh) .portfolio .intro-copy h1 {margin-bottom:1.1rem;}
+  html .portfolio .cover-product {padding-block:1.3svh;}
+}
 html:lang(zh) .portfolio .cover-product h2 {font-size:clamp(1.65rem,min(2.7vw,5svh),3.35rem);line-height:1.25;}
 html:lang(zh) .portfolio .intro-copy p {letter-spacing:0;}
 html:lang(zh) .portfolio .cover-lead {max-width:27em;text-wrap:balance;}
