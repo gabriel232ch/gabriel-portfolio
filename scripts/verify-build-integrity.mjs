@@ -97,9 +97,7 @@ if (existsSync(indexPath)) {
     '/work/olist-marketplace-analysis/',
     '/work/why-some-people-choose-smaller-companies/',
     '/life/italy/florence-portrait-edited@2x.webp',
-    '/life/italy/bocconi-departments.webp',
     '/life/italy/old-town-walk.png',
-    '/photos/concert-full-1600.webp',
     '/life/hong-kong-2026/harbour-original.jpeg',
     'name="build-commit"',
   ];

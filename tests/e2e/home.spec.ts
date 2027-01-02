@@ -48,37 +48,28 @@ test('the Chanel comparison and AI sample are qualified on the cover', async ({ 
   expect(findPrivateTerms((await page.locator('#smaller-companies').textContent()) ?? '')).toEqual([]);
 });
 
-test('Beyond work keeps curated captionless plates, full 11-photo lightbox, and keyboard focus return', async ({ page }) => {
+test('Beyond work shows three captionless photos with a lightbox and keyboard focus return', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#about');
   await expect(page.locator('#now-title')).toHaveText('Beyond work');
-  await expect(page.locator('[data-personal-plate]')).toHaveCount(6);
+  await expect(page.locator('[data-personal-plate]')).toHaveCount(3);
   await expect(page.locator('[data-personal-plate]').first()).toHaveAttribute('data-personal-plate', 'florence');
   await expect(page.locator('#about figcaption')).toHaveCount(0);
   await expect(page.locator('[data-now-item]')).toHaveCount(0);
-  await expect(page.locator('#about a.snapshot')).toHaveCount(11);
+  await expect(page.locator('#about a.snapshot')).toHaveCount(3);
   const first = page.locator('#about [data-personal-plate="florence"] .snapshot');
   await first.focus();
   await page.keyboard.press('Enter');
   const viewer = page.getByRole('dialog', { name: 'Photographs' });
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator('p')).toContainText('1 / 11');
+  await expect(viewer.locator('p')).toContainText('1 / 3');
   await page.keyboard.press('ArrowLeft');
-  await expect(viewer.locator('p')).toContainText('11 / 11');
+  await expect(viewer.locator('p')).toContainText('3 / 3');
   await page.keyboard.press('ArrowRight');
-  await expect(viewer.locator('p')).toContainText('1 / 11');
+  await expect(viewer.locator('p')).toContainText('1 / 3');
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
   await expect(first).toBeFocused();
-
-  const more = page.locator('#about [data-album-open]');
-  await expect(more).toBeVisible();
-  await more.click();
-  await expect(viewer).toBeVisible();
-  await expect(viewer.locator('p')).toContainText('7 / 11');
-  await page.keyboard.press('Escape');
-  await expect(viewer).toBeHidden();
-  await expect(more).toBeFocused();
 });
 
 test('Contact section surfaces direct links and resumes without an About bio block', async ({ page, request }) => {
