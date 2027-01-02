@@ -8,10 +8,17 @@ const initial = scenarios[0];
 const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
 ---
 <article class="price-case frame" id={standalone ? 'price-check' : undefined} aria-labelledby="price-title">
+  {!standalone && <h2 class="group-title">Products I’ve made</h2>}
   <div class="price-copy">
+    {standalone ? <>
     <p class="eyebrow">FactVane</p>
     <Title id="price-title">Ask differently.<br/><em>Different AI price.</em></Title>
     <p class="case-dek">I tried this with Typefully, a tool for scheduling social posts. When I asked for its price, all four AI tools got it right. When I asked them to recommend a scheduler, two gave an old price. That’s what FactVane checks: what AI got wrong, which page it came from, and how to fix it.</p>
+    </> : <>
+    <h2 id="price-title" class="item-title">FactVane</h2>
+    <p class="case-dek">Checks if AI gets software prices wrong, finds the page it got them from, and says how to fix it.</p>
+    <p class="item-result">I tried it on Typefully, a tool for scheduling social posts. When I asked for its price, all four AI tools got it right. When I asked them to recommend a scheduler, two gave an old price.</p>
+    </>}
     <p class="try-it">Switch between three findings from the public Typefully report.</p>
     <div class="price-links">
       <a class="read" href="https://factvane.app/" target="_blank" rel="noreferrer">Visit factvane.app <Icon name="out"/></a>
@@ -63,7 +70,6 @@ const finding = reviewPrice(initial.fee, currentPrice, initial.secondPage);
     </div>
     <noscript>Asked to recommend a scheduler, Claude quoted Typefully at about $12.50 a month. The current price was $99 a year, or $8.25 a month.</noscript>
   </div>
-  {!standalone && <div class="price-end"><a href="#yuye">Next demo · YUYE <Icon name="down"/></a></div>}
 </article>
 <script>
   import { currentPrice, scenarios, reviewPrice } from '../../lib/price-review';

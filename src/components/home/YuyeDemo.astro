@@ -36,9 +36,16 @@ const samples = [
 ---
 <article class="product product--postcard" id="yuye" aria-labelledby="product-title" data-home-motion>
   <div class="frame">
+    {standalone ? <>
     <p class="eyebrow">{chinese ? '余页 YUYE' : 'YUYE'}</p>
     <Title id="product-title">Just tell your AI<br/><em>what you spent.</em></Title>
     <p class="case-dek">Filling in every purchase by hand is a hassle. YUYE connects to any AI that supports MCP. Say what you spent or send a screenshot, it fills in the entry, and you confirm. You can also ask it how much budget is left this month.</p>
+    </> : <>
+    <h2 id="product-title" class="item-title">YUYE Ledger</h2>
+    <p class="case-dek">Tell your AI what you spent. Say it in a sentence or send a screenshot, it fills in the entry, and you confirm.</p>
+    <p class="item-result">I use it every day, and six early users have tried it.</p>
+    <a class="yuye-link" href="/work/yuye/">Read the YUYE case study <Icon name="right"/></a>
+    </>}
 
     <div class="demo" data-home-motion aria-label="YUYE interactive Italian postcard demo">
       <div class="ticket" data-samples={JSON.stringify(samples)}>
@@ -91,7 +98,6 @@ const samples = [
     </div>
 
     <small class="disclaimer">This demo runs only in your browser. Log a coffee, then see why top-ups and transfers don’t count as spending.</small>
-    {!standalone && <a class="yuye-link" href="/work/yuye/">Read the YUYE case study <Icon name="out"/></a>}
   </div>
 </article>
 <script>

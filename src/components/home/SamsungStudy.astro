@@ -14,8 +14,8 @@ const steps = [
     </div>
     <div class="case-frame frame">
       <div class="case-copy">
-        <p class="eyebrow">Samsung <span>/</span> Sales operations</p>
-        <h2 id="market-title">A gap in<br/> the lineup.</h2>
+        <p class="eyebrow">Samsung <span>/</span> Sales data analysis</p>
+        <h2 id="market-title">Which fridge was<br/> Samsung missing?</h2>
         <p class="case-dek">Samsung was losing share in South China’s refrigerator market, and I wanted to see why. I compared sales and product specs by price band.</p>
         <div class="case-path" role="group" aria-label="Explore the sales analysis" hidden>
           {steps.map((step, i) => <button type="button" aria-pressed={i === 2 ? 'true':'false'}>{step.name}</button>)}
@@ -27,10 +27,9 @@ const steps = [
           <summary>Two reports for regional reviews <span aria-hidden="true"></span></summary>
           <div>
             <p>I documented the gap in two reports. The HQ lead forwarded both to regional general managers for business reviews.</p>
-            <small>Sales Operations Support Intern · Home Appliances · Jun–Sep 2025</small>
+            <small>I did this during an internship at Samsung, Jun–Sep 2025.</small>
           </div>
         </details>
-        <a class="market-next" href="#research">Explore more research ↓</a>
       </div>
       <div class="measure" aria-hidden="true">
         {steps.map((step,i) => <div hidden={i!==2}><strong>{step.title}</strong><small>{step.unit}</small></div>)}

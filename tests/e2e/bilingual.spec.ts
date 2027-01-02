@@ -99,7 +99,8 @@ test('each home page opens with two product demos and links to the first market 
     const cover = page.locator('.intro-copy');
     await expect(cover.getByRole('heading', {level:1})).toHaveText(prefix ? /我叫\s*Gabriel/ : 'I’m Gabriel');
     await expect(cover.locator('.cover-lead')).toContainText(prefix ? /用 AI 做一些项目.*欢迎下滑了解/ : /projects with AI.*scroll down/);
-    const products = cover.getByRole('link');
+    const products = cover.locator('a.cover-product');
+    await expect(cover.locator('.cover-more')).toHaveAttribute('href', '#research');
     await expect(products).toHaveCount(3);
     await expect(products.locator('h2')).toHaveText(prefix
       ? ['FactVane', '余页 YUYE', '企业内容 Agent 平台']
@@ -132,7 +133,7 @@ test('the agent workflow keeps the chosen step across languages and opens the ca
   await expect(page).toHaveURL(/\/#workflow$/);
   await expect(wb.getByRole('tab', { name: /Draft & Check/ })).toHaveAttribute('aria-selected', 'true');
   await expect(wb.locator('[data-gate-pill]')).toContainText('Blocked');
-  await page.locator('#workflow .workflow-foot a').click();
+  await page.locator('#workflow .workflow-intro a.read').click();
   await expect(page).toHaveURL(/\/work\/enterprise-content-agent\/$/);
   await expect(page.locator('#agent-case-title')).toBeInViewport();
 });
