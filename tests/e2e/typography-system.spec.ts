@@ -41,10 +41,15 @@ test('the headline, body and receipt keep a clear hierarchy on a phone', async (
   await expect(page.locator('.review-group').first()).toHaveCSS('font-variant-numeric', /tabular-nums/);
 });
 
-test('contact stays at reading size and isolated figures use the numeric face', async ({ page }) => {
+test('the contact email is display size and isolated figures use the numeric face', async ({ page }) => {
   await page.goto('/#contact');
-  const size = await page.locator('.home-contact__email').evaluate(node => parseFloat(getComputedStyle(node).fontSize));
-  expect(size).toBeLessThanOrEqual(19);
+  const email = await page.locator('.home-contact__email').evaluate(node => ({
+    size: parseFloat(getComputedStyle(node).fontSize), lines: node.getClientRects().length,
+    right: node.getBoundingClientRect().right, viewport: innerWidth,
+  }));
+  expect(email.size).toBeGreaterThanOrEqual(26);
+  expect(email.lines).toBe(1);
+  expect(email.right).toBeLessThanOrEqual(email.viewport);
   await expect(page.locator('.receipt strong')).toHaveCSS('font-family', /DM Sans Variable/);
   const figures = await page.evaluate(async () => {
     const faces = await document.fonts.load('normal 400 18px "Portfolio figures"', '123');

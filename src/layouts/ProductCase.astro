@@ -10,6 +10,7 @@ import { getPortfolioPage } from '../lib/portfolio-pages';
 import '../styles/reading.css';
 import '../styles/portfolio.css';
 import '../styles/products.css';
+import '../styles/demos.css';
 interface Props { product:'ai-price-check' | 'yuye' | 'enterprise-content-agent' }
 const { product } = Astro.props;
 const info = getPortfolioPage(product)!;
